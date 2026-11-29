@@ -1,0 +1,352 @@
+# Repasa
+
+Repasa es una aplicación de tarjetas de estudio (*flashcards*) con repetición espaciada **FSRS-6**. Funciona sin conexión (*offline-first*) y sincroniza entre dispositivos. Una sola base de código en Flutter sirve para Windows, macOS, Linux, Android, iOS/iPadOS y web.
+
+> **Estado actual:** versión 0.3 (rediseño «Academia del Distrito»). Lee [`docs/ESTADO.md`](docs/ESTADO.md) antes de nada. Ahí se detalla qué está implementado, qué se ha verificado y cómo, y qué falta.
+> Resumen honesto: el SQL (SQLite local y Supabase/PostgreSQL) se ejecutó y probó de verdad. El código Dart/Flutter **todavía no se ha compilado**: el entorno donde se escribió no tenía acceso a Flutter. El primer paso en tu equipo es `flutter analyze` + `flutter test` (ver «Primer arranque»).
+
+---
+
+## Estructura
+
+```
+repasa/
+├── packages/repasa_core/   Núcleo en Dart puro (sin Flutter): dominio, esquema SQL,
+│                           repositorios, FSRS, cola de estudio, cloze, formato de texto,
+│                           CSV, copias de seguridad, estadísticas y motor de sincronización.
+├── app/                    Aplicación Flutter: interfaz adaptable, Drift (SQLite nativo/WASM),
+│                           Riverpod, GoRouter, transporte de sincronización con Supabase.
+├── supabase/
+│   ├── migrations/         Esquema remoto, RLS, funciones sync_push/sync_pull, Storage.
+│   └── tests/              Pruebas SQL (RLS, idempotencia, LWW) y stub para PostgreSQL local.
+├── tools/                  Verificadores (SQL, PostgreSQL local) y descarga de recursos web.
+└── docs/                   Arquitectura, sincronización, estado del proyecto.
+```
+
+La lógica crítica (FSRS, sincronización, cola, CSV…) está en `repasa_core` y se prueba con `dart test`, sin interfaz.
+
+## Requisitos
+
+| Herramienta | Versión | Para qué |
+|---|---|---|
+| Flutter | **3.50** o superior (Dart 3.13+) | Todo. Usa `package:material_ui` (Material separado del SDK desde 3.47) |
+| Android Studio + SDK | Actual | Android |
+| Xcode (en macOS) | Actual | iOS, iPadOS y macOS |
+| Visual Studio 2022, carga «Desktop development with C++» | Actual | Windows |
+| `clang cmake ninja-build pkg-config libgtk-3-dev` | Actual | Linux |
+| Supabase CLI | 2.x | Aplicar migraciones (opcional; también puedes pegar el SQL en el panel) |
+| Cuenta de Supabase | Plan gratuito suficiente | Sincronización |
+
+> La compilación para iOS y macOS **solo puede hacerse en un Mac con Xcode**. La de Windows, en Windows. La de Linux, en Linux (o WSL). Android y web se compilan desde cualquiera.
+
+## Gratis en el navegador, en cualquier dispositivo
+
+La forma recomendada de usar Repasa en el iPhone, el iPad, Android u otra computadora:
+
+1. **`4_SUBIR_A_GITHUB.bat`** sube el proyecto a *tu* repositorio público de GitHub.
+2. GitHub Actions (`.github/workflows/web.yml`) lo compila y lo publica en GitHub Pages: `https://TU-USUARIO.github.io/repasa/`.
+3. Con un proyecto gratuito de Supabase y dos variables del repositorio, todos tus dispositivos comparten mazos, tarjetas y progreso.
+
+Paso a paso, con los límites de los planes gratuitos: **[PUBLICAR_GRATIS.md](PUBLICAR_GRATIS.md)**.
+
+## Windows en dos clics
+
+1. Extrae el ZIP.
+2. Ejecuta **`1_INSTALAR_Y_PROBAR.bat`**. Si faltan, instala Git (con winget) y Flutter estable (zip oficial, con comprobación SHA-256). Después:
+   - prepara la plataforma web, analiza y ejecuta las pruebas;
+   - guarda todo en `registro/` y `registro.zip`;
+   - si todo compila, crea la versión optimizada y la abre en **http://localhost:8642**.
+3. Las siguientes veces basta con **`2_ABRIR_REPASA.bat`**. Deja abierta su ventana mientras estudias: es el servidor local (`tools/serve_web.dart`, solo accesible desde tu equipo).
+
+**Por qué una dirección fija.** El navegador guarda los datos de Repasa por dirección, y eso incluye el puerto. `flutter run -d chrome` cambia de puerto y usa un perfil temporal de Chrome en cada arranque, así que los datos podían «desaparecer». Si usabas esa versión, haz esto:
+1. Exporta una copia (**Ajustes → Copia de seguridad → Exportar**) antes de cerrarla.
+2. Impórtala en la nueva dirección.
+
+**Actualizar con un parche** (`repasa_parche_N.zip`): extráelo donde quieras y ejecuta **`APLICAR_ESTE_PARCHE.bat`** desde la carpeta extraída. Localiza tu carpeta de Repasa, copia los archivos y abre la versión nueva. `2_ABRIR_REPASA.bat` recompila cuando cambia el contenido del código (no se fía de las fechas de los archivos) y cierra el servidor anterior. La versión abierta aparece en *Ajustes → Acerca de*.
+
+Detalles en `COMO_EJECUTAR_EN_WINDOWS.txt`. El script está en `tools/windows/repasa_windows.ps1`.
+
+### En iPhone y iPad (sin Mac)
+
+La opción recomendada es la de arriba (dirección fija, se actualiza sola y sincroniza). Esta otra sigue disponible si prefieres Netlify:
+
+1. Ejecuta **`3_PREPARAR_PARA_IPHONE_IPAD.bat`**. Compila una copia para publicar, crea `Repasa-para-iPhone-iPad.zip` y abre Netlify Drop.
+2. Arrastra la carpeta `app/build/web_publicar` (o el ZIP) a Netlify Drop. Obtienes una dirección `https://….netlify.app` (con una cuenta gratuita se conserva).
+3. En el iPhone/iPad abre esa dirección en **Safari → Compartir → Agregar a inicio**. Se abre a pantalla completa, con su icono.
+
+Notas:
+- Cada dispositivo guarda sus propios datos. Para tener las mismas tarjetas, exporta una copia en la PC e impórtala en el iPhone, o configura Supabase (`app/config/dev.json`); los scripts lo usan si existe.
+- Las apps de la pantalla de inicio no están sujetas al borrado de 7 días que Safari aplica a los sitios.
+- La app nativa de iOS requiere un Mac con Xcode.
+
+## Primer arranque (solo local, sin cuenta)
+
+```bash
+cd app
+# 1. Generar las carpetas de plataforma (no toca lib/ ni pubspec.yaml)
+flutter create --org io.repasa --project-name repasa \
+  --platforms=android,ios,macos,windows,linux,web .
+# 2. Dependencias
+flutter pub get
+# 3. Verificar que compila y que pasan las pruebas
+flutter analyze
+flutter test
+(cd ../packages/repasa_core && dart pub get && dart analyze && dart test)
+# 4. Ejecutar (elige un dispositivo con `flutter devices`)
+flutter run -d windows     # o macos, linux, chrome, <id de tu teléfono>
+```
+
+Sin configurar Supabase, la app funciona completa en modo local: mazos, tarjetas, estudio con FSRS, estadísticas, CSV y copias de seguridad. Solo faltan la cuenta y la sincronización.
+
+### Web: recursos de SQLite
+
+La versión web usa SQLite compilado a WebAssembly. Después de `flutter pub get`:
+
+```bash
+bash tools/fetch_web_assets.sh   # descarga app/web/sqlite3.wasm y app/web/drift_worker.js
+cd app && flutter run -d chrome
+```
+
+Para usar el almacenamiento más rápido (OPFS), el servidor debe enviar estas cabeceras:
+- `Cross-Origin-Opener-Policy: same-origin`
+- `Cross-Origin-Embedder-Policy: require-corp` (o `credentialless`)
+
+También debe servir `sqlite3.wasm` como `application/wasm`. Sin esas cabeceras, Drift usa IndexedDB automáticamente (más lento, igual de persistente).
+
+## Configurar la sincronización (Supabase)
+
+1. Crea un proyecto en [supabase.com](https://supabase.com).
+2. Aplica **las migraciones, en orden**: `20261122000000_repasa_init.sql`, `20261122010000_repasa_survival.sql` (modo supervivencia) y `20261123000000_repasa_ping.sql` (latido para que el plan gratuito no se pause). Todas son re-ejecutables. Hay tres formas:
+   - **La más sencilla:** pega `supabase/INSTALAR_TODO.sql` (todas juntas; lo genera `tools/combine_migrations.py`) en *SQL Editor* y ejecútalo.
+   - **Con la CLI:**
+     ```bash
+     supabase init            # crea supabase/config.toml (no borra migrations/)
+     supabase link --project-ref TU_REF
+     supabase db push
+     ```
+   - **Archivo por archivo:** pega el contenido de cada migración en *SQL Editor* y ejecútala, en orden.
+
+   La migración crea las tablas, las políticas **RLS** (cada usuario solo ve sus filas), las funciones `sync_push`/`sync_pull` y el bucket privado `repasa-media` con sus políticas.
+3. En *Authentication → URL Configuration*, añade a **Redirect URLs**:
+   - `io.repasa.app://login-callback` (móvil y escritorio)
+   - la URL de tu web, por ejemplo `https://TU-USUARIO.github.io/repasa/` (y ponla también como *Site URL* si es tu uso principal)
+4. Copia `app/config/example.json` a `app/config/dev.json` y rellénalo con la URL del proyecto y la **clave publicable** (*Project Settings → API Keys → Publishable key*).
+   > ⚠️ **Nunca** uses la clave `service_role`/secreta en la app. La publicable es segura en el cliente porque RLS protege los datos.
+5. Ejecuta con la configuración:
+   ```bash
+   cd app && flutter run --dart-define-from-file=config/dev.json
+   ```
+
+### Enlaces de recuperación de contraseña (deep links)
+
+Para que el enlace del correo abra la app en el móvil, registra el esquema `io.repasa.app`:
+
+- **Android**: en `android/app/src/main/AndroidManifest.xml`, dentro de la `<activity>` principal:
+  ```xml
+  <intent-filter>
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <category android:name="android.intent.category.BROWSABLE" />
+    <data android:scheme="io.repasa.app" android:host="login-callback" />
+  </intent-filter>
+  ```
+- **iOS y macOS**: en `Info.plist`, añade `CFBundleURLTypes` con el esquema `io.repasa.app`.
+- **macOS**: en `macos/Runner/DebugProfile.entitlements` y `Release.entitlements`, añade:
+  - `com.apple.security.network.client` (red)
+  - `com.apple.security.files.user-selected.read-write` (importar, exportar y copias de seguridad)
+
+### Probar la migración sin Supabase
+
+```bash
+pip install psycopg2-binary          # requiere PostgreSQL 15+ instalado
+python3 tools/test_supabase_local.py
+```
+
+El script levanta un PostgreSQL temporal y carga un *stub* mínimo de Supabase (roles, `auth.uid()`, Storage). Después aplica las migraciones dos veces y ejecuta todos los `supabase/tests/repasa_*_test.sql`: RLS, idempotencia, LWW, historial inmutable, paginación, Storage y las tablas del modo supervivencia. Termina con pruebas de concurrencia que usan varias conexiones.
+
+Contra un Supabase real (local con `supabase start` o un proyecto de pruebas) puedes ejecutar directamente:
+`psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/repasa_sync_test.sql` (se revierte al final).
+
+## Compilar y distribuir
+
+Añade `--dart-define-from-file=config/prod.json` a cada comando si usas sincronización.
+
+| Plataforma | Comando (en `app/`) | Resultado |
+|---|---|---|
+| Android (APK) | `flutter build apk --release` | `build/app/outputs/flutter-apk/app-release.apk` |
+| Android (Play Store) | `flutter build appbundle --release` | `build/app/outputs/bundle/release/app-release.aab` |
+| iOS / iPadOS | `flutter build ipa --release` (en macOS) | `build/ios/ipa/*.ipa` (firmar con tu equipo de Apple en Xcode) |
+| macOS | `flutter build macos --release` | `build/macos/Build/Products/Release/repasa.app` |
+| Windows | `flutter build windows --release` | `build/windows/x64/runner/Release/` (carpeta con `repasa.exe` y DLL; distribúyela entera o empaquétala con MSIX/Inno Setup) |
+| Linux | `flutter build linux --release` | `build/linux/x64/release/bundle/` |
+| Web | `flutter build web --release` | `build/web/` (cualquier hosting estático; con GitHub Pages lo hace solo `.github/workflows/web.yml`, ver `PUBLICAR_GRATIS.md`) |
+
+Notas:
+- **Firma en Android**: crea un *keystore* y configura `android/key.properties` según la guía oficial «Build and release an Android app».
+- **iPad**: el mismo binario de iOS. La interfaz usa un riel lateral a partir de 600 px de ancho.
+- **Instalador de Windows**: el paquete `msix` de pub.dev genera un `.msix` firmado desde la carpeta Release.
+
+## Pruebas
+
+```bash
+# Núcleo (FSRS, cola, sync con servidor simulado, CSV, copias, estadísticas…)
+cd packages/repasa_core && dart pub get && dart test
+# App (cloze, flujo completo de estudio y flujo de supervivencia con SQLite en memoria)
+cd app && flutter test
+# SQL embebido en el núcleo contra el esquema real (no requiere Dart)
+python3 tools/check_sql.py packages/repasa_core/lib
+# Supabase en PostgreSQL local (incluye supabase/INSTALAR_TODO.sql en una base vacía)
+python3 tools/test_supabase_local.py
+# INSTALAR_TODO.sql coincide con las migraciones
+python3 tools/combine_migrations.py --check
+# Lógica SQL de XP, misiones y atributos con datos de ejemplo
+python3 tools/test_progression_sql.py
+```
+
+En GitHub, cada subida ejecuta además «Análisis y pruebas (informativo)» de `.github/workflows/web.yml`: `dart analyze`, `dart test`, `flutter analyze` y `flutter test`.
+
+## Uso
+
+### Formato del texto de las tarjetas
+
+| Escribes | Resultado |
+|---|---|
+| `**negrita**` · `*cursiva*` · `__subrayado__` · `==resaltado==` | estilos |
+| `x^2^` · `H~2~O` | superíndice · subíndice |
+| `$\frac{mg}{kg}$` · `$$...$$` | fórmula LaTeX en línea · en bloque |
+| `- elemento` (dos espacios = subnivel) · `1. elemento` | listas |
+| `\| Signo \| Valor \|` + `\|---\|---\|` | tabla (cuadros comparativos) |
+| `{{c1::respuesta}}` · `{{c1::respuesta::pista}}` | omisión (cloze), compatible con Anki |
+| botón 🖼 del editor | imagen (se amplía al tocarla) |
+
+El texto **nunca** se interpreta como HTML. Si importas HTML (por ejemplo, un CSV exportado de Anki), se convierte a este formato y se descartan scripts y recursos externos.
+
+### Atajos de teclado
+
+| Dónde | Atajo | Acción |
+|---|---|---|
+| Global | Ctrl/⌘+N | Nueva tarjeta |
+| Global | Ctrl/⌘+1…8 | Ir a una sección (Inicio, Mazos, Explorar, Estadísticas, Recompensas, Personajes, Música, Ajustes) |
+| Estudio | Espacio / Intro | Mostrar respuesta; después, «Medio» |
+| Estudio | 1 / 2 / 3 / 4 | Muy difícil / Difícil / Medio / Bien (FSRS: Otra vez / Difícil / Bien / Fácil) |
+| Estudio | Ctrl+Z o U · P · E · Esc | Deshacer · Pausa · Editar nota · Salir |
+| Editor | Ctrl+B / I / U · Ctrl+Shift+C | Negrita / cursiva / subrayado · Cloze |
+| Editor | Ctrl+S · Ctrl+Intro | Guardar · Guardar y añadir otra |
+
+En pantallas táctiles, una vez mostrada la respuesta: deslizar a la derecha = «Medio», a la izquierda = «Muy difícil».
+
+### Progreso: rango, misiones y atributos (The Arena of Knowledge 2.0)
+
+La sección **Progreso** reúne tu rango, las misiones del día y tus atributos académicos.
+
+- **XP calculada a partir de tu historial real.** Repetir, deshacer o sincronizar nunca la duplica, y ninguna recompensa cambia FSRS.
+
+  | Fuente | XP |
+  |---|---|
+  | Primer repaso de cada tarjeta en el día (también si respondes «Muy difícil») | +4 |
+  | Olvido corregido | +3 |
+  | Consolidación (21 días o más) | +4 |
+  | Práctica | +1 por tarjeta, máximo 20 al día |
+  | Supervivencia | ×1, ×1,5 o ×2 según la dificultad |
+  | Cada misión diaria | +25 |
+
+- **Niveles 1–100 con rangos.** Van de Aprendiz a Vencedor y sus nombres se pueden editar. Son del juego, no acreditaciones.
+- **Misiones diarias.** Se comprueban con lo que estudias de verdad. No hay rachas ni castigos.
+- **Atributos.** Se calculan con tu retención observada y muestran la evidencia usada. Con menos de 20 repasos dicen «Datos insuficientes».
+- **Para estudiar sin juego**: *Ajustes → Personalización → Mostrar elementos de juego*.
+
+Plan completo y estado de cada entrega: [`docs/ARENA_2_0.md`](docs/ARENA_2_0.md).
+
+### Seguir estudiando (cuando ya no quedan pendientes)
+
+Al terminar lo de hoy, la pantalla de resumen, **Estudiar ahora**, la tarjeta del mazo y su menú (**Seguir estudiando**) ofrecen:
+
+| Opción | ¿Cambia los intervalos (FSRS)? |
+|---|---|
+| **Más tarjetas nuevas** (+10, +20, +50) por encima del límite diario, solo en esa sesión | Sí, como cualquier tarjeta nueva |
+| **Repasos por encima del límite** (si el límite diario dejó vencidas fuera) | Sí |
+| **Adelantar repasos** que vencen mañana, en 3 o en 7 días | Sí. FSRS usa el tiempo real transcurrido, así que un repaso anticipado alarga menos el intervalo. Útil antes de un examen, no a diario |
+| **Repetir las que fallaste hoy** | No (práctica) |
+| **Las más difíciles** (más olvidos y mayor dificultad FSRS) | No (práctica) |
+| **Práctica libre al azar** entre las ya estudiadas | No (práctica) |
+
+La práctica se registra en el historial como `cram`: cuenta en tus estadísticas de actividad, pero no en la programación. El **Repaso personalizado** (filtros por mazo, etiqueta y estado) sigue disponible desde el mismo panel.
+
+### Modo supervivencia
+
+Ábrelo desde **Inicio → MODO SUPERVIVENCIA**, desde el menú de un mazo o desde **Ajustes → Gamificación**. Repasas tus tarjetas pendientes de siempre, pero con vidas.
+
+| Botón (tecla) | Se envía a FSRS como | Efecto en el juego |
+|---|---|---|
+| Muy difícil (1) | Otra vez | 2 oportunidades gratuitas por tarjeta para siempre; después −½ / −1 / −1½ ♥ |
+| Difícil (2) | Difícil | Entrenamiento: −½ ♥ cada dos (el primero gratis) · Arena: −½ ♥ · Vasallaje: −1 ♥ |
+| Medio (3) | Bien | Sin cambios |
+| Bien (4) | Fácil | +½ ♥ |
+
+| Modo | Vidas | XP |
+|---|---|---|
+| Entrenamiento | 7 ♥ | ×1 |
+| Arena (predeterminado) | 5 ♥ | ×1,5 |
+| Vasallaje | 3 ♥ | ×2 |
+
+- Espacio muestra la respuesta y después cuenta como «Medio».
+- **La dificultad nunca cambia tu programación**: FSRS recibe la misma calificación que en el estudio normal. Perder no borra tarjetas ni historial.
+- Si cambias la dificultad durante una partida, se aplica a la siguiente.
+- Cada tarjeta da XP una sola vez al día.
+
+### Academia del Distrito (interfaz)
+
+- **Menú lateral**:
+  - ocho secciones: Inicio, Mazos, Explorar, Estadísticas, Recompensas, Personajes, Música y Ajustes;
+  - se contrae con el botón inferior;
+  - en el teléfono pasa a una barra inferior con «Más».
+- **Inicio**:
+  - encabezado con una escena dibujada por código y saludo según la hora;
+  - botones reales «Estudiar ahora» y «Modo supervivencia»;
+  - indicadores con datos de tu base y mazos con su progreso real (tarjetas estudiadas / total; al pasar el cursor, las maduras);
+  - panel «Música de estudio» y tu acompañante.
+- **Barra del jugador**:
+  - corazones con los que empiezas en la dificultad elegida, XP, nivel y avatar;
+  - un menú para cambiar la dificultad, que se aplica a la próxima partida.
+- **Personajes**: Lía, Teo y Mara son personajes originales. Reaccionan a cada respuesta sin tapar la tarjeta ni los botones. Se pueden ocultar.
+- **Música**:
+  - **Himno de Panem**: Repasa no lo incluye; importas tu archivo autorizado.
+  - **Lo-fi**: cinco pistas originales de Repasa (CC0).
+  - **Mis pistas**: importa MP3, WAV, OGG, M4A o FLAC.
+  - **Favoritas** y **Listas** propias.
+  - La música sigue sonando al cambiar de pantalla y al estudiar.
+  - Volúmenes de música y efectos independientes.
+  - Nada suena sin que pulses reproducir.
+  - Las pistas importadas se guardan solo en ese dispositivo.
+- **Personalización** (Ajustes → Personalización): tema (Academia o Clásico), nombre del tributo, fondo (cuatro escenas o una imagen tuya), avatar, acompañante, color de acento, diseño de corazones (dos se desbloquean con insignias), aspecto y tamaño de las flashcards, animaciones (completas, reducidas o desactivadas), partículas, efectos de daño, volúmenes y dificultad. Se guarda sola y no toca tu progreso.
+
+### CSV
+
+- UTF-8; el separador (`,` `;` o tabulador) se detecta automáticamente.
+- Las columnas se asignan en la vista previa. Ejemplo:
+  ```
+  pregunta;respuesta;explicacion;fuente;etiquetas;mazo
+  ¿Antídoto de opioides?;Naloxona;;;farmaco toxico;Medicina::Farmacología
+  ```
+- La columna `mazo` admite rutas `A::B::C` y crea los mazos que falten.
+
+### Copias de seguridad
+
+*Ajustes → Datos → Crear copia de seguridad* genera un único `.json` documentado en `BackupService`. Incluye mazos, notas, tarjetas, historial, preferencias e imágenes. Al restaurar puedes **combinar** (no duplica nada) o **reemplazar**. «Reemplazar» también se propaga a la nube.
+
+## Seguridad y privacidad
+
+- Las contraseñas las gestiona Supabase Auth; la app nunca las guarda. La sesión se renueva sola.
+- RLS en todas las tablas: un usuario no puede leer ni escribir filas de otro. Esto está probado en `repasa_sync_test.sql`.
+- Los clientes no pueden borrar filas físicamente (solo enviar lápidas). Si cambias la hora del dispositivo, la marca de tiempo se recorta en el servidor para que un reloj adelantado no «gane» siempre.
+- Las imágenes van a un bucket privado, en la ruta `<user_id>/…`, y solo su dueño puede leerlas.
+- `repasa_delete_my_data()` borra todos los datos del usuario en el servidor.
+
+## Licencias
+
+- **Repasa**: elige la licencia que prefieras antes de publicar (MIT o Apache-2.0 son habituales).
+- Dependencias: `fsrs` (MIT), `drift` (MIT), `flutter_riverpod` (MIT), `go_router` (BSD-3), `supabase_flutter` (MIT), `file_picker` (MIT), `flutter_math_fork` (Apache-2.0), `material_ui` (BSD-3), `audioplayers` (MIT), `web` (BSD-3).
+- Fuente **Cinzel** (SIL Open Font License 1.1): `app/assets/fonts/Cinzel-OFL.txt`.
+- Música Lo-fi y efectos: **originales**, generados con `tools/audio/compose_lofi.py` y publicados en CC0 (`app/assets/audio/LICENCIA.txt`).
+- Ilustraciones, emblema y personajes: **originales**, dibujados por código. La temática se inspira en el género de supervivencia distópica, sin usar nombres, logotipos, personajes ni imágenes de ninguna franquicia. El «Himno de Panem» solo existe en tu biblioteca si importas un archivo que tengas derecho a usar. Puedes consultarlas en *Ajustes → Licencias de software*.
+- Repasa se inspira en las funciones de Anki, pero no usa su código, marca, interfaz ni recursos.

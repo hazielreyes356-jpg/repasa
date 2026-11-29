@@ -1,0 +1,47 @@
+name: repasa
+description: >-
+  Repasa: tarjetas de estudio con repetición espaciada (FSRS), offline-first y
+  sincronizadas entre dispositivos.
+publish_to: none
+version: 0.4.0+9
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Desde Flutter 3.50, package:flutter/material.dart está deprecado: Material
+  # vive en este paquete oficial (localizaciones incluidas).
+  material_ui: ^1.11.1
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.4
+  drift: ^2.35.4
+  drift_flutter: ^0.3.1
+  supabase_flutter: ^2.18.3
+  file_picker: ^12.0.0
+  flutter_math_fork: ^0.7.4
+  # Reproductor de música y efectos (web, Android, iOS, macOS, Windows, Linux).
+  audioplayers: ^6.8.1
+  # Solo web: pedir almacenamiento persistente al navegador.
+  web: ^1.1.0
+  repasa_core:
+    path: ../packages/repasa_core
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Música Lo-fi y efectos originales (CC0), ver assets/audio/LICENCIA.txt.
+    - assets/audio/lofi/
+    - assets/audio/sfx/
+  fonts:
+    # Cinzel (SIL Open Font License 1.1, ver assets/fonts/Cinzel-OFL.txt).
+    - family: Cinzel
+      fonts:
+        - asset: assets/fonts/Cinzel-Variable.ttf

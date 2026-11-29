@@ -1,0 +1,42 @@
+REPASA EN WINDOWS - PASOS
+
+1. Extrae el ZIP completo: clic derecho > "Extraer todo...".
+   Si quieres, elige una carpeta sin acentos, por ejemplo C:\Users\TU_USUARIO\Documents\repasa
+   No ejecutes nada desde dentro del ZIP sin extraer.
+
+2. Abre la carpeta extraida y haz doble clic en 1_INSTALAR_Y_PROBAR.bat
+   - Si Windows avisa "Windows protegio tu PC", pulsa "Mas informacion" > "Ejecutar de todas formas".
+   - Si falta Git, se instala con winget. Windows pedira permiso de administrador: aceptalo.
+   - Si falta Flutter, se descarga el oficial (~1-1,5 GB), se comprueba su SHA-256 y se instala en
+     C:\Users\TU_USUARIO\develop\flutter (se anade a tu PATH de usuario).
+   - Despues prepara el proyecto, lo analiza, ejecuta las pruebas y, si compila, abre Repasa en Chrome o Edge.
+   La primera vez tarda bastante (descargas y compilacion). No cierres la ventana negra.
+
+3. Al terminar se crea registro.zip en la carpeta del proyecto.
+   Si algo falla, envia ese archivo a Claude para corregirlo.
+
+4. Las siguientes veces, para abrir la app: doble clic en 2_ABRIR_REPASA.bat
+   Repasa se abre SIEMPRE en http://localhost:8642 en tu navegador normal, y tus datos
+   se guardan ahi. Deja abierta la ventana negra mientras estudias (es el servidor local).
+
+5. Para usarla GRATIS en cualquier dispositivo (iPhone, iPad, Android, otra PC):
+   doble clic en 4_SUBIR_A_GITHUB.bat y sigue PUBLICAR_GRATIS.md.
+   GitHub la publica en https://TU_USUARIO.github.io/repasa/ y, con Supabase (gratis),
+   todos tus dispositivos comparten las mismas tarjetas.
+
+6. ACTUALIZAR con un parche (repasa_parche_N.zip):
+   clic derecho en el ZIP > "Extraer todo..." > Extraer, y en la carpeta extraida
+   doble clic en APLICAR_ESTE_PARCHE.bat. Busca tu carpeta de Repasa, copia los
+   archivos y abre la version nueva. Comprueba la version en Ajustes > Acerca de.
+
+IMPORTANTE si ya usabas Repasa con la version anterior (localhost con otro puerto):
+   antes de cerrar esa ventana, ve a Ajustes > Copia de seguridad > Exportar.
+   Luego abre la nueva version (localhost:8642) y usa Ajustes > Copia de seguridad > Importar.
+   Asi no pierdes tus mazos ni tu historial.
+
+Notas
+- Esta primera prueba usa la version web (en el navegador): no necesita Visual Studio.
+  La app de escritorio para Windows requiere ademas Visual Studio 2022 con
+  "Desarrollo para el escritorio con C++" y activar el Modo de desarrollador de Windows.
+- Sin configurar Supabase, Repasa funciona en modo local; los datos se guardan en el navegador.
+- Si tu antivirus bloquea el script, puedes revisar lo que hace en tools\windows\repasa_windows.ps1

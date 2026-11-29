@@ -1,0 +1,35 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+**/pubspec.lock
+!app/pubspec.lock
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+
+# Configuración con claves reales (usa app/config/example.json como plantilla)
+app/config/dev.json
+app/config/prod.json
+
+# Recursos web descargados (tools/fetch_web_assets.sh)
+app/web/sqlite3.wasm
+app/web/drift_worker.js
+
+# Supabase CLI local
+supabase/.branches
+supabase/.temp
+
+# Registros del instalador de Windows
+registro/
+registro.zip
+
+# Carpeta web generada por flutter create (la CI la crea y le aplica
+# tools/web_overrides); paquetes y compilaciones locales
+app/web/
+app/.metadata
+/*.zip
+# Carpetas de parches extraídas dentro del proyecto
+repasa_parche_*/

@@ -1,0 +1,222 @@
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:repasa/src/app.dart';
+import 'package:repasa/src/data/drift_executor.dart';
+import 'package:repasa/src/music/music_controller.dart';
+import 'package:repasa/src/state/providers.dart';
+import 'package:repasa/src/widgets/markup_view.dart';
+import 'package:repasa_core/repasa_core.dart';
+
+Future<RepasaDatabase> memoryDb() async {
+  final drift = AppDriftDatabase(NativeDatabase.memory());
+  return RepasaDatabase.open(DriftSqlExecutor(drift));
+}
+
+Widget wrap(Widget child) => MaterialApp(home: Scaffold(body: child));
+
+/// La pantalla de estudio tiene un cronómetro periódico, así que no se puede
+/// usar pumpAndSettle: se avanza el tiempo en pasos fijos.
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 20; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+void main() {
+  testWidgets('MarkupView oculta el cloze activo en el frente y lo muestra al reverso',
+      (tester) async {
+    const text = 'Agente: {{c1::E. coli::bacteria}} y {{c2::IVU}}';
+    await tester.pumpWidget(wrap(const MarkupView(text, cloze: ClozeRender(active: 1, revealed: false))));
+    expect(find.textContaining('[bacteria]', findRichText: true), findsOneWidget);
+    expect(find.textContaining('E. coli', findRichText: true), findsNothing);
+    expect(find.textContaining('IVU', findRichText: true), findsOneWidget);
+
+    await tester.pumpWidget(wrap(const MarkupView(text, cloze: ClozeRender(active: 1, revealed: true))));
+    expect(find.textContaining('E. coli', findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('flujo completo: mazo → tarjeta → estudiar → calificar → programada', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    final deck = await db.decks.create(name: 'Microbiología');
+    final res = await db.notes.create(
+      noteTypeId: BuiltinNoteTypes.basicId,
+      fields: {
+        'front': '¿Microorganismo más frecuente en IVU comunitaria no complicada?',
+        'back': '*Escherichia coli*',
+        'explanation': 'Agente etiológico predominante.',
+      },
+      deckId: deck.id,
+    );
+    final cardId = (await db.cards.forNote(res.note.id)).single.id;
+
+    await tester.pumpWidget(ProviderScope(
+      // Sin complemento nativo de audio en las pruebas.
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    expect(find.text('Microbiología'), findsWidgets);
+
+    // Abrir la sesión de estudio desde el botón del mazo.
+    await tester.tap(find.byTooltip('Estudiar Microbiología'));
+    await settle(tester);
+    expect(find.textContaining('IVU comunitaria', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Escherichia', findRichText: true), findsNothing);
+
+    await tester.tap(find.textContaining('Mostrar respuesta'));
+    await settle(tester);
+    expect(find.textContaining('Escherichia coli', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Agente etiológico', findRichText: true), findsOneWidget);
+
+    // "Bien" del juego = "Fácil" de FSRS (misma calificación que antes).
+    await tester.tap(find.byTooltip('Bien · FSRS Fácil (tecla 4)'));
+    await settle(tester);
+    expect(find.textContaining('Sesión terminada'), findsOneWidget);
+
+    final card = await db.cards.byId(cardId);
+    expect(card!.schedule.state, CardState.review);
+    expect(card.schedule.due.isAfter(DateTime.now().toUtc()), isTrue);
+    expect(await db.reviews.logsForCard(cardId), hasLength(1));
+
+    // Seguir estudiando: práctica libre sin cambiar el intervalo.
+    expect(find.text('¿Quieres seguir estudiando?'), findsOneWidget);
+    final practice = find.byKey(const Key('extra-practice-1'));
+    await tester.ensureVisible(practice);
+    await tester.tap(practice);
+    await settle(tester);
+    expect(find.textContaining('IVU comunitaria', findRichText: true), findsOneWidget);
+    await tester.tap(find.textContaining('Mostrar respuesta'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Bien · FSRS Fácil (tecla 4)'));
+    await settle(tester);
+    expect(find.textContaining('Sesión terminada'), findsOneWidget);
+    final after = await db.cards.byId(cardId);
+    expect(after!.schedule.dueMs, card.schedule.dueMs);
+    final logs = await db.reviews.logsForCard(cardId);
+    expect(logs, hasLength(2));
+    expect(logs.last.kind, ReviewKind.cram);
+
+    // Desmontar para cancelar temporizadores de la sesión.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  survivalTests();
+  districtTests();
+}
+
+void survivalTests() {
+  testWidgets('supervivencia: selector con 3 modos (Arena por defecto) y partida con corazones', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final db = await memoryDb();
+    final deck = await db.decks.create(name: 'Farmacología');
+    final cardIds = <String>[];
+    for (final q in ['¿Antídoto del paracetamol?', '¿Antídoto de la heparina?']) {
+      final res = await db.notes.create(
+        noteTypeId: BuiltinNoteTypes.basicId,
+        fields: {'front': q, 'back': 'Respuesta'},
+        deckId: deck.id,
+      );
+      cardIds.addAll((await db.cards.forNote(res.note.id)).map((c) => c.id));
+    }
+    expect((await db.survival.preferences()).difficulty, SurvivalDifficulty.arena);
+
+    await tester.pumpWidget(ProviderScope(
+      // Sin complemento nativo de audio en las pruebas.
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+
+    // Encabezado cinematográfico: botones reales del panel.
+    expect(find.text('ESTUDIAR AHORA'), findsOneWidget);
+    expect(find.text('El conocimiento también es una forma de supervivencia.'), findsOneWidget);
+    await tester.tap(find.text('MODO SUPERVIVENCIA'));
+    await settle(tester);
+    expect(find.text('Elige tu dificultad'), findsOneWidget);
+    for (final name in ['Entrenamiento', 'Arena', 'Vasallaje']) {
+      expect(find.text(name), findsWidgets);
+    }
+    expect(find.text('Modo activo'), findsOneWidget);
+    expect(find.textContaining('Entrar · modo Arena (5 ♥)'), findsOneWidget);
+
+    await tester.tap(find.textContaining('Entrar · modo Arena'));
+    await settle(tester);
+    expect(find.text('Modo Arena'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('5 de 5 corazones')), findsOneWidget);
+
+    await tester.tap(find.textContaining('Mostrar respuesta'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Bien (tecla 4)'));
+    await settle(tester);
+    expect(find.text('¡Lo has hecho excelente!'), findsOneWidget);
+    expect(find.textContaining('+15 XP'), findsOneWidget); // 10 × 1,5
+
+    // La respuesta se registró en FSRS como "Fácil", igual que en el estudio normal.
+    final logs = [for (final id in cardIds) ...await db.reviews.logsForCard(id)];
+    expect(logs.single.rating, ReviewRating.easy);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 3));
+  });
+}
+
+void districtTests() {
+  testWidgets('Academia del Distrito: secciones, música y personalización persistente', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    expect(find.text('REPASA'), findsOneWidget);
+    expect(find.text('ACADEMIA DEL DISTRITO'), findsOneWidget);
+
+    // Navegar por las secciones nuevas del menú lateral.
+    await tester.tap(find.text('Progreso').first);
+    await settle(tester);
+    expect(find.text('Misiones de hoy'), findsWidgets);
+    expect(find.text('Atributos académicos'), findsOneWidget);
+    expect(find.text('Datos insuficientes'), findsWidgets);
+    expect(find.text('Aprendiz'), findsWidgets);
+    await tester.tap(find.text('Personajes').first);
+    await settle(tester);
+    expect(find.text('Lía'), findsWidgets);
+    expect(find.text('Teo'), findsWidgets);
+    expect(find.text('Mara'), findsWidgets);
+
+    // Música: las pistas Lo-fi originales están en la biblioteca y se elige una.
+    await tester.tap(find.text('Música').first);
+    await settle(tester);
+    await tester.tap(find.text('Lo-fi'));
+    await settle(tester);
+    expect(find.text('Brasas en la ventana'), findsWidgets);
+    await tester.tap(find.text('Guardia nocturna').first);
+    await settle(tester);
+    await tester.pump(const Duration(seconds: 1));
+    expect((await db.settings.music()).lastTrackId, 'builtin:lofi-05');
+
+    // Personalización: cambiar el tema se guarda solo y sobrevive a un reinicio.
+    await tester.tap(find.text('Ajustes').first);
+    await settle(tester);
+    await tester.tap(find.text('Personalización — Tu distrito, tu historia'));
+    await settle(tester);
+    await tester.tap(find.text('Clásico'));
+    await settle(tester);
+    expect((await db.settings.personalization()).visualTheme, VisualTheme.classic);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 3));
+  });
+}

@@ -1,0 +1,27 @@
+# Los proyectos GRATUITOS de Supabase se pausan tras una semana con poca
+# actividad. Este flujo llama dos veces por semana a la función
+# public.repasa_ping() (no toca tus datos). Solo actúa si existe la variable
+# SUPABASE_URL. Si tu proyecto llegara a pausarse, se reanuda desde el panel
+# de Supabase sin perder datos.
+name: Mantener Supabase activo
+
+on:
+  schedule:
+    - cron: '23 14 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: ${{ vars.SUPABASE_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Latido
+        env:
+          URL: ${{ vars.SUPABASE_URL }}
+          KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          curl -fsS -X POST "${URL%/}/rest/v1/rpc/repasa_ping" \
+            -H "apikey: ${KEY}" -H "Content-Type: application/json" -d '{}'

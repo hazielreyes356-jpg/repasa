@@ -1,0 +1,113 @@
+# Compila Repasa para la web y la publica GRATIS en GitHub Pages:
+#   https://TU_USUARIO.github.io/NOMBRE_DEL_REPOSITORIO/
+# Se ejecuta con cada cambio en "main" (o a mano desde la pestaña Actions).
+#
+# Sincronización entre dispositivos (opcional): crea estas VARIABLES del
+# repositorio en Settings > Secrets and variables > Actions > Variables:
+#   SUPABASE_URL                 https://xxxx.supabase.co
+#   SUPABASE_PUBLISHABLE_KEY     sb_publishable_...   (nunca la secreta)
+# Sin ellas, la app funciona igual, guardando los datos solo en cada navegador.
+name: Repasa web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Compilar la web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Preparar la plataforma web
+        working-directory: app
+        run: |
+          if [ ! -f web/index.html ]; then
+            flutter create --org io.repasa --project-name repasa --platforms=web .
+          fi
+          flutter pub get
+
+      - name: Recursos web de SQLite (drift)
+        run: bash tools/fetch_web_assets.sh
+
+      - name: Iconos, nombre y colores de la app
+        run: python3 tools/apply_web_overrides.py app/web
+
+      - name: Compilar
+        working-directory: app
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          if [ "${REPO,,}" = "${OWNER}.github.io" ]; then BASE="/"; else BASE="/${REPO}/"; fi
+          SITE="https://${OWNER}.github.io${BASE}"
+          echo "Dirección de la app: ${SITE}"
+          flutter build web --release --base-href "${BASE}" \
+            --dart-define=SUPABASE_URL="${SUPABASE_URL}" \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY="${SUPABASE_PUBLISHABLE_KEY}" \
+            --dart-define=AUTH_REDIRECT_URL="${SITE}"
+          touch build/web/.nojekyll
+          echo "### Repasa publicada en ${SITE}" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: app/build/web
+
+  deploy:
+    name: Publicar en GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  checks:
+    # Informativo: si falla, la app se publica igual (es independiente).
+    name: Análisis y pruebas (informativo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Servidor al día (supabase/INSTALAR_TODO.sql)
+        run: python3 tools/combine_migrations.py --check
+      - name: SQL de progresión, misiones y atributos (prueba semántica)
+        run: python3 tools/test_progression_sql.py
+      - name: Núcleo (FSRS, sincronización, supervivencia…)
+        working-directory: packages/repasa_core
+        run: |
+          dart pub get
+          dart analyze --no-fatal-warnings
+          dart test
+      - name: App
+        working-directory: app
+        run: |
+          if [ ! -f web/index.html ]; then
+            flutter create --org io.repasa --project-name repasa --platforms=web .
+          fi
+          flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter test

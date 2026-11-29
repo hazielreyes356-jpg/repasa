@@ -1,0 +1,180 @@
+import 'dart:async';
+
+import '../db/schema.dart';
+import '../db/sql_executor.dart';
+import '../domain/note_types.dart';
+import '../game/attributes.dart';
+import '../game/missions.dart';
+import '../game/progression.dart';
+import '../game/survival_repository.dart';
+import '../util/clock.dart';
+import '../util/ids.dart';
+import '../util/study_day.dart';
+import 'cards_repository.dart';
+import 'decks_repository.dart';
+import 'local_assets_repository.dart';
+import 'media_repository.dart';
+import 'notes_repository.dart';
+import 'review_repository.dart';
+import 'settings_repository.dart';
+import 'stats_repository.dart';
+
+/// Nombres de tabla usados en las notificaciones de cambio.
+abstract final class Tables {
+  static const decks = 'decks';
+  static const noteTypes = 'note_types';
+  static const notes = 'notes';
+  static const cards = 'cards';
+  static const reviewLogs = 'review_logs';
+  static const settings = 'settings';
+  static const media = 'media';
+  static const gameRuns = 'game_runs';
+  static const gameEvents = 'game_events';
+  /// Biblioteca local (no sincronizada); no forma parte de [all].
+  static const localAssets = 'local_assets';
+  static const all = {
+    decks, noteTypes, notes, cards, reviewLogs, settings, media, gameRuns,
+    gameEvents,
+  };
+}
+
+/// Fachada de la base local: abre/migra el esquema y expone repositorios.
+///
+/// Es la "fuente principal" de la experiencia de estudio (offline-first):
+/// toda lectura y escritura de la interfaz pasa por aquí, y la
+/// sincronización trabaja en segundo plano sobre las mismas tablas.
+class RepasaDatabase {
+  RepasaDatabase._(
+      this.executor, this.clock, this.ids, this.deviceId, this.dayCalculator);
+
+  /// Abre la base, aplica migraciones y prepara los tipos de nota incluidos.
+  static Future<RepasaDatabase> open(
+    SqlExecutor executor, {
+    Clock clock = const SystemClock(),
+    IdGenerator? ids,
+    StudyDayCalculator Function(int dayStartHour)? dayCalculator,
+  }) async {
+    await Schema.migrate(executor);
+    final gen = ids ?? IdGenerator();
+    final rows = await executor.select(
+      "SELECT value FROM sync_meta WHERE key = 'device_id'",
+    );
+    String deviceId;
+    if (rows.isEmpty || rows.first['value'] == null) {
+      deviceId = gen.newId();
+      await executor.execute(
+        "INSERT INTO sync_meta (key, value) VALUES ('device_id', ?)",
+        [deviceId],
+      );
+    } else {
+      deviceId = rows.first['value']! as String;
+    }
+    final db = RepasaDatabase._(executor, clock, gen, deviceId,
+        dayCalculator ?? ((h) => StudyDayCalculator(dayStartHour: h)));
+    await db._seedBuiltinNoteTypes();
+    return db;
+  }
+
+  final SqlExecutor executor;
+  final Clock clock;
+  final IdGenerator ids;
+
+  /// Identificador estable de esta instalación (desempate LWW).
+  final String deviceId;
+
+  /// Crea el calculador de "día de estudio" (zona horaria local por defecto;
+  /// las pruebas inyectan una zona fija).
+  final StudyDayCalculator Function(int dayStartHour) dayCalculator;
+
+  final _changes = StreamController<Set<String>>.broadcast();
+
+  /// Emite los nombres de las tablas modificadas tras cada escritura.
+  Stream<Set<String>> get changes => _changes.stream;
+
+  void notify(Set<String> tables) {
+    if (!_changes.isClosed && tables.isNotEmpty) _changes.add(tables);
+  }
+
+  late final DecksRepository decks = DecksRepository(this);
+  late final NotesRepository notes = NotesRepository(this);
+  late final CardsRepository cards = CardsRepository(this);
+  late final ReviewRepository reviews = ReviewRepository(this);
+  late final SettingsRepository settings = SettingsRepository(this);
+  late final MediaRepository media = MediaRepository(this);
+  late final StatsRepository stats = StatsRepository(this);
+  late final SurvivalRepository survival = SurvivalRepository(this);
+
+  /// Progresión del jugador (XP derivada del historial, niveles y rangos),
+  /// misiones diarias y atributos académicos. Solo LEEN el historial FSRS.
+  late final ProgressionRepository progression = ProgressionRepository(this);
+  late final MissionsRepository missions = MissionsRepository(this);
+  late final AttributesRepository attributes = AttributesRepository(this);
+  late final LocalAssetsRepository localAssets = LocalAssetsRepository(this);
+
+  int nowMs() => clock.nowUtc().millisecondsSinceEpoch;
+
+  Future<T> transaction<T>(Future<T> Function() action) =>
+      executor.transaction(action);
+
+  Future<String?> getMeta(String key) async {
+    final rows =
+        await executor.select('SELECT value FROM sync_meta WHERE key = ?', [key]);
+    return rows.isEmpty ? null : rows.first['value'] as String?;
+  }
+
+  Future<void> setMeta(String key, String? value) => executor.execute(
+        'INSERT INTO sync_meta (key, value) VALUES (?, ?) '
+        'ON CONFLICT (key) DO UPDATE SET value = excluded.value',
+        [key, value],
+      );
+
+  /// Siguiente posición para tarjetas nuevas (orden de creación).
+  Future<int> nextCardPosition() async {
+    final rows = await executor
+        .select('SELECT COALESCE(MAX(position), 0) AS p FROM cards');
+    return rows.first.int_('p') + 1;
+  }
+
+  Future<void> _seedBuiltinNoteTypes() async {
+    final now = nowMs();
+    for (final t in BuiltinNoteTypes.all) {
+      await executor.execute(
+        'INSERT INTO note_types '
+        '(id, name, kind, config, builtin, created_at, updated_at, deleted, '
+        'device_id, dirty) VALUES (?, ?, ?, ?, 1, 0, ?, 0, ?, 0) '
+        'ON CONFLICT (id) DO UPDATE SET name = excluded.name, '
+        'kind = excluded.kind, config = excluded.config, builtin = 1, dirty = 0',
+        [t.id, t.name, t.kind.name, t.encodeConfig(), now, ''],
+      );
+    }
+  }
+
+  /// Borra todos los datos locales (p. ej. al cambiar de cuenta).
+  Future<void> wipeAllData() async {
+    await executor.transaction(() async {
+      for (final t in [
+        'game_events',
+        'game_runs',
+        'review_logs',
+        'cards',
+        'note_tags',
+        'notes',
+        'decks',
+        'settings',
+        'media',
+        'local_assets',
+      ]) {
+        await executor.execute('DELETE FROM $t');
+      }
+      await executor.execute('DELETE FROM note_types WHERE builtin = 0');
+      await executor.execute(
+        "DELETE FROM sync_meta WHERE key NOT IN ('schema_version', 'device_id')",
+      );
+    });
+    notify({...Tables.all, Tables.localAssets});
+  }
+
+  Future<void> close() async {
+    await _changes.close();
+  }
+}
