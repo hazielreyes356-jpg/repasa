@@ -55,7 +55,14 @@ class GlassPanel extends StatelessWidget {
             BoxShadow(color: (glow ?? c.accent).withValues(alpha: 0.35), blurRadius: 18, spreadRadius: -2),
         ],
       ),
-      child: Padding(padding: padding, child: child),
+      // Material transparente: los ListTile e InkWell de dentro pintan su
+      // fondo y sus salpicaduras sobre el panel (si no, el fondo del panel
+      // las taparía).
+      child: Material(
+        type: MaterialType.transparency,
+        borderRadius: BorderRadius.circular(radius),
+        child: Padding(padding: padding, child: child),
+      ),
     );
   }
 }

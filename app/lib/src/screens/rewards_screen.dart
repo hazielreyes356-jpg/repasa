@@ -111,8 +111,11 @@ class _ModeStats extends StatelessWidget {
           Row(children: [
             CircleAvatar(radius: 6, backgroundColor: style.accent),
             const SizedBox(width: 8),
-            Text(d.label, style: displayFont(size: 17, color: c.text)),
-            const Spacer(),
+            Expanded(
+              child: Text(d.label,
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: displayFont(size: 17, color: c.text)),
+            ),
+            const SizedBox(width: 6),
             Text('×${(d.rules.xpMultiplierPercent / 100).toString().replaceAll('.', ',').replaceAll(',0', '')} XP',
                 style: TextStyle(color: c.gold, fontWeight: FontWeight.w700)),
           ]),

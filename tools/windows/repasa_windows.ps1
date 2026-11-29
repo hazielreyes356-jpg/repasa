@@ -41,8 +41,22 @@ function Bien([string]$t) { Write-Host $t -ForegroundColor Green }
 
 function Salir([int]$codigo) {
   if (Test-Path $Registro) {
+    # Copia los registros (aunque otra ventana, como el servidor, tenga uno
+    # abierto) y los comprime. Un registro bloqueado nunca debe dar error.
     try {
-      Compress-Archive -Path (Join-Path $Registro '*') -DestinationPath (Join-Path $Raiz 'registro.zip') -Force
+      $tmp = Join-Path ([IO.Path]::GetTempPath()) ('repasa_registro_' + [Guid]::NewGuid().ToString('N'))
+      New-Item -ItemType Directory -Force $tmp | Out-Null
+      foreach ($f in @(Get-ChildItem $Registro -File -ErrorAction SilentlyContinue)) {
+        try {
+          $src = [IO.File]::Open($f.FullName, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+          try {
+            $dst = [IO.File]::Create((Join-Path $tmp $f.Name))
+            try { $src.CopyTo($dst) } finally { $dst.Dispose() }
+          } finally { $src.Dispose() }
+        } catch {}
+      }
+      Compress-Archive -Path (Join-Path $tmp '*') -DestinationPath (Join-Path $Raiz 'registro.zip') -Force -ErrorAction SilentlyContinue
+      Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
     } catch {}
   }
   exit $codigo
@@ -370,6 +384,14 @@ function Publicar {
 # navegador. Antes de subir, comprueba que no vaya ninguna clave secreta.
 function Subir-GitHub {
   Titulo 'Subir Repasa a tu GitHub (para usarla gratis desde cualquier navegador)'
+  # Solo desde la carpeta COMPLETA de Repasa: una carpeta de parche tiene
+  # únicamente los archivos cambiados y subiría un proyecto incompleto.
+  if (-not (Test-Path (Join-Path $Raiz '1_INSTALAR_Y_PROBAR.bat'))) {
+    Fallo 'Esta es la carpeta de un PARCHE, no tu carpeta de Repasa: no subo nada desde aquí.'
+    Fallo '1. Ejecuta APLICAR_ESTE_PARCHE.bat de esta carpeta (copia el parche a tu carpeta de Repasa).'
+    Fallo '2. Después ejecuta 4_SUBIR_A_GITHUB.bat desde tu carpeta de Repasa.'
+    return 1
+  }
   Push-Location $Raiz
   try {
     $hayRepo = Test-Path (Join-Path $Raiz '.git')

@@ -99,6 +99,11 @@ if (Es-Repasa $Origen) {
   $n = 0
   Get-ChildItem -LiteralPath $Origen -Recurse -File |
     Where-Object { -not ($_.DirectoryName -eq $Origen -and $Propios -contains $_.Name) } |
+    Where-Object {
+      # Nunca copiar el historial de git, los registros ni ZIPs de la carpeta del parche.
+      $rel0 = $_.FullName.Substring($Origen.Length).TrimStart('\')
+      -not ($rel0 -match '^(\.git|registro)(\\|$)' -or ($_.DirectoryName -eq $Origen -and $_.Extension -eq '.zip'))
+    } |
     ForEach-Object {
       $rel = $_.FullName.Substring($Origen.Length).TrimStart('\')
       $dst = Join-Path $Destino $rel
@@ -109,6 +114,15 @@ if (Es-Repasa $Origen) {
     }
   Bien "Parche aplicado: $n archivos copiados en $Destino"
   Bien "Versión: $antes -> $(Version-De $Destino)"
+}
+
+# Si tu carpeta ya está conectada a GitHub, ofrecer subir la versión nueva.
+$subir = Join-Path $Destino '4_SUBIR_A_GITHUB.bat'
+if ((Test-Path (Join-Path $Destino '.git')) -and (Test-Path $subir)) {
+  $r = Read-Host '¿Subo también esta versión a tu GitHub? (S/N)'
+  if ($r -match '^\s*[sS]') {
+    Start-Process -FilePath $subir -WorkingDirectory $Destino
+  }
 }
 
 $abrir = Join-Path $Destino '2_ABRIR_REPASA.bat'

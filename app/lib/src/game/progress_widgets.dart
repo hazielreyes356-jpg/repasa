@@ -555,7 +555,7 @@ class _AttributeTile extends StatelessWidget {
               ),
           ]),
           const SizedBox(height: 4),
-          Row(children: [
+          Wrap(spacing: 10, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               decoration: BoxDecoration(
@@ -565,7 +565,6 @@ class _AttributeTile extends StatelessWidget {
               ),
               child: Text(a.status.label, style: TextStyle(fontSize: 11.5, color: c.text)),
             ),
-            const Spacer(),
             if (measured)
               Text('${(a.retention! * 100).round()} % · ${a.reviews} repasos',
                   style: TextStyle(fontSize: 12, color: c.muted)),

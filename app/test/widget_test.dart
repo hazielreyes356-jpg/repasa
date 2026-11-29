@@ -28,13 +28,21 @@ void main() {
   testWidgets('MarkupView oculta el cloze activo en el frente y lo muestra al reverso',
       (tester) async {
     const text = 'Agente: {{c1::E. coli::bacteria}} y {{c2::IVU}}';
+    // Texto VISIBLE (sin las etiquetas para lectores de pantalla, que el
+    // hueco del cloze sí tiene: «espacio en blanco, pista: …»).
+    String visible() => tester
+        .widgetList<RichText>(find.byType(RichText))
+        .map((r) => r.text.toPlainText(includeSemanticsLabels: false))
+        .join(' ');
+
     await tester.pumpWidget(wrap(const MarkupView(text, cloze: ClozeRender(active: 1, revealed: false))));
-    expect(find.textContaining('[bacteria]', findRichText: true), findsOneWidget);
-    expect(find.textContaining('E. coli', findRichText: true), findsNothing);
-    expect(find.textContaining('IVU', findRichText: true), findsOneWidget);
+    expect(visible(), contains('[bacteria]'));
+    expect(visible(), isNot(contains('E. coli')));
+    expect(visible(), contains('IVU'));
 
     await tester.pumpWidget(wrap(const MarkupView(text, cloze: ClozeRender(active: 1, revealed: true))));
-    expect(find.textContaining('E. coli', findRichText: true), findsOneWidget);
+    expect(visible(), contains('E. coli'));
+    expect(visible(), isNot(contains('[bacteria]')));
   });
 
   testWidgets('flujo completo: mazo → tarjeta → estudiar → calificar → programada', (tester) async {
@@ -142,7 +150,8 @@ void survivalTests() {
     await tester.tap(find.text('MODO SUPERVIVENCIA'));
     await settle(tester);
     expect(find.text('Elige tu dificultad'), findsOneWidget);
-    for (final name in ['Entrenamiento', 'Arena', 'Vasallaje']) {
+    // Las tarjetas de modo muestran el nombre en mayúsculas.
+    for (final name in ['ENTRENAMIENTO', 'ARENA', 'VASALLAJE']) {
       expect(find.text(name), findsWidgets);
     }
     expect(find.text('Modo activo'), findsOneWidget);

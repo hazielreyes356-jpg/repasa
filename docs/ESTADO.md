@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 29 nov 2026 · versión 0.4.0 (The Arena of Knowledge 2.0 · Entrega 1: progresión real)
+Última actualización: 29 nov 2026 · versión 0.4.1 (integración continua en GitHub funcionando)
 
 ## Cómo se verificó (y qué NO)
 
@@ -301,3 +301,17 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
     - `progression_test.dart`;
     - la ampliación de la prueba de widgets;
     - la compilación de la app.
+- **2026-11-29 (v0.4.1)**: primera integración continua real, en <https://github.com/hazielreyes356-jpg/repasa>.
+  - **Compilación web**: correcta.
+    - Publicada en <https://hazielreyes356-jpg.github.io/repasa/>.
+    - La 0.4.0 compiló también en Windows con `flutter build web`.
+  - **Núcleo**: `dart analyze` sin errores (solo 8 avisos informativos) y **126 pruebas superadas**, entre ellas las nuevas de progresión, misiones, atributos y «Seguir estudiando».
+  - **App**: `flutter analyze` sin errores ni advertencias (7 avisos informativos), pero **fallaron las 4 pruebas de interfaz**. Era la primera vez que se ejecutaban. Corregido en esta versión:
+    - desbordes de filas con textos largos: mazo en Progreso, estado de los atributos y etiquetas de «Seguir estudiando»;
+    - los ListTile dentro de `GlassPanel` sin Material propio (ahora tiene uno transparente);
+    - la prueba del cloze leía la etiqueta para lectores de pantalla en lugar del texto visible;
+    - la prueba de supervivencia buscaba los nombres de modo sin mayúsculas.
+  - **Scripts de Windows**:
+    - `4_SUBIR_A_GITHUB.bat` se niega a subir desde una carpeta de parche;
+    - comprimir los registros ya no falla si el servidor tiene uno abierto;
+    - `APLICAR_ESTE_PARCHE.bat` no copia `.git` ni los registros y ofrece subir a GitHub.
