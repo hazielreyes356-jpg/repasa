@@ -1,0 +1,257 @@
+import 'sql_executor.dart';
+
+/// Esquema local (SQLite) de Repasa y sus migraciones.
+///
+/// Convenciones de todas las tablas sincronizables:
+///  * `id` TEXT: UUID generado en el cliente (estable entre dispositivos).
+///  * `created_at` / `updated_at`: milisegundos UTC. `updated_at` es el reloj
+///    de "última escritura gana" (LWW) y crece estrictamente en cada cambio.
+///  * `deleted`: lápida (*tombstone*). Nunca se borran filas sincronizables;
+///    así un borrado se propaga y puede deshacerse.
+///  * `device_id`: dispositivo que escribió la versión actual (desempate LWW).
+///  * `dirty`: 1 si la fila tiene cambios locales pendientes de enviar.
+///
+/// No se declaran claves foráneas entre tablas sincronizables a propósito: al
+/// sincronizar por páginas una tarjeta puede llegar antes que su nota. La
+/// integridad se mantiene en los repositorios (borrado lógico en cascada) y
+/// las consultas usan JOIN, que ignora huérfanos temporales.
+class Schema {
+  static const latestVersion = 3;
+
+  static const createMetaTable = '''
+CREATE TABLE IF NOT EXISTS sync_meta (
+  key TEXT PRIMARY KEY NOT NULL,
+  value TEXT
+)''';
+
+  /// Migraciones por versión. Nunca modificar una versión ya publicada:
+  /// añadir una nueva entrada.
+  static const Map<int, List<String>> migrations = {
+    1: [
+      '''
+CREATE TABLE decks (
+  id TEXT PRIMARY KEY NOT NULL,
+  parent_id TEXT,
+  name TEXT NOT NULL CHECK (length(trim(name)) > 0),
+  description TEXT NOT NULL DEFAULT '',
+  color INTEGER,
+  position REAL NOT NULL DEFAULT 0,
+  archived INTEGER NOT NULL DEFAULT 0 CHECK (archived IN (0, 1)),
+  new_limit INTEGER CHECK (new_limit IS NULL OR new_limit >= 0),
+  review_limit INTEGER CHECK (review_limit IS NULL OR review_limit >= 0),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      'CREATE INDEX idx_decks_parent ON decks (parent_id)',
+      'CREATE INDEX idx_decks_dirty ON decks (dirty) WHERE dirty = 1',
+      '''
+CREATE TABLE note_types (
+  id TEXT PRIMARY KEY NOT NULL,
+  name TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('standard', 'cloze')),
+  config TEXT NOT NULL,
+  builtin INTEGER NOT NULL DEFAULT 0 CHECK (builtin IN (0, 1)),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      '''
+CREATE TABLE notes (
+  id TEXT PRIMARY KEY NOT NULL,
+  note_type_id TEXT NOT NULL,
+  fields TEXT NOT NULL,
+  tags TEXT NOT NULL DEFAULT '',
+  sort_field TEXT NOT NULL DEFAULT '',
+  search_text TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      'CREATE INDEX idx_notes_dirty ON notes (dirty) WHERE dirty = 1',
+      'CREATE INDEX idx_notes_created ON notes (created_at)',
+      '''
+CREATE TABLE note_tags (
+  note_id TEXT NOT NULL,
+  tag TEXT NOT NULL,
+  PRIMARY KEY (note_id, tag)
+) WITHOUT ROWID''',
+      'CREATE INDEX idx_note_tags_tag ON note_tags (tag)',
+      '''
+CREATE TABLE cards (
+  id TEXT PRIMARY KEY NOT NULL,
+  note_id TEXT NOT NULL,
+  deck_id TEXT NOT NULL,
+  ord INTEGER NOT NULL CHECK (ord >= 0),
+  suspended INTEGER NOT NULL DEFAULT 0 CHECK (suspended IN (0, 1)),
+  flag INTEGER NOT NULL DEFAULT 0 CHECK (flag BETWEEN 0 AND 7),
+  position INTEGER NOT NULL DEFAULT 0,
+  state INTEGER NOT NULL DEFAULT 0 CHECK (state BETWEEN 0 AND 3),
+  step INTEGER,
+  stability REAL,
+  difficulty REAL,
+  due INTEGER NOT NULL DEFAULT 0,
+  last_review INTEGER,
+  reps INTEGER NOT NULL DEFAULT 0,
+  lapses INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      'CREATE INDEX idx_cards_note ON cards (note_id)',
+      'CREATE INDEX idx_cards_queue ON cards (deck_id, state, due) '
+          'WHERE deleted = 0 AND suspended = 0',
+      'CREATE INDEX idx_cards_dirty ON cards (dirty) WHERE dirty = 1',
+      '''
+CREATE TABLE review_logs (
+  id TEXT PRIMARY KEY NOT NULL,
+  card_id TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('review', 'reschedule', 'reset', 'cram')),
+  rating INTEGER CHECK (rating IS NULL OR rating BETWEEN 1 AND 4),
+  state_before INTEGER NOT NULL DEFAULT 0 CHECK (state_before BETWEEN 0 AND 3),
+  reviewed_at INTEGER NOT NULL,
+  duration_ms INTEGER NOT NULL DEFAULT 0 CHECK (duration_ms >= 0),
+  interval_days REAL,
+  due_after INTEGER,
+  undone INTEGER NOT NULL DEFAULT 0 CHECK (undone IN (0, 1)),
+  updated_at INTEGER NOT NULL,
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      'CREATE INDEX idx_logs_card ON review_logs (card_id, reviewed_at)',
+      'CREATE INDEX idx_logs_time ON review_logs (reviewed_at)',
+      'CREATE INDEX idx_logs_dirty ON review_logs (dirty) WHERE dirty = 1',
+      '''
+CREATE TABLE settings (
+  key TEXT PRIMARY KEY NOT NULL,
+  value TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      '''
+CREATE TABLE media (
+  id TEXT PRIMARY KEY NOT NULL,
+  mime TEXT NOT NULL,
+  file_name TEXT NOT NULL DEFAULT '',
+  size INTEGER NOT NULL DEFAULT 0 CHECK (size >= 0),
+  data BLOB,
+  uploaded INTEGER NOT NULL DEFAULT 0 CHECK (uploaded IN (0, 1)),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+    ],
+    // v2 — Modo supervivencia. Tablas nuevas: no se modifica ninguna tabla
+    // académica (tarjetas, notas, historial FSRS).
+    2: [
+      '''
+CREATE TABLE game_runs (
+  id TEXT PRIMARY KEY NOT NULL,
+  difficulty TEXT NOT NULL CHECK (difficulty IN ('training', 'arena', 'quell')),
+  rules TEXT NOT NULL,
+  deck_ids TEXT NOT NULL DEFAULT '[]',
+  started_at INTEGER NOT NULL,
+  ended_at INTEGER,
+  outcome TEXT NOT NULL DEFAULT 'active'
+    CHECK (outcome IN ('active', 'victory', 'defeat', 'abandoned')),
+  half_hearts INTEGER NOT NULL CHECK (half_hearts >= 0),
+  max_half_hearts INTEGER NOT NULL CHECK (max_half_hearts > 0),
+  answers INTEGER NOT NULL DEFAULT 0,
+  xp INTEGER NOT NULL DEFAULT 0,
+  damage_taken INTEGER NOT NULL DEFAULT 0,
+  best_streak INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      'CREATE INDEX idx_game_runs_difficulty ON game_runs (difficulty, outcome)',
+      'CREATE INDEX idx_game_runs_dirty ON game_runs (dirty) WHERE dirty = 1',
+      '''
+CREATE TABLE game_events (
+  id TEXT PRIMARY KEY NOT NULL,
+  run_id TEXT NOT NULL,
+  card_id TEXT NOT NULL,
+  review_log_id TEXT,
+  grade INTEGER NOT NULL CHECK (grade BETWEEN 1 AND 4),
+  heart_delta INTEGER NOT NULL,
+  half_hearts_after INTEGER NOT NULL CHECK (half_hearts_after >= 0),
+  free_chance INTEGER NOT NULL DEFAULT 0 CHECK (free_chance IN (0, 1)),
+  xp_base INTEGER NOT NULL DEFAULT 0,
+  xp_multiplier_pct INTEGER NOT NULL DEFAULT 100,
+  xp_awarded INTEGER NOT NULL DEFAULT 0 CHECK (xp_awarded >= 0),
+  created_at INTEGER NOT NULL,
+  undone INTEGER NOT NULL DEFAULT 0 CHECK (undone IN (0, 1)),
+  updated_at INTEGER NOT NULL,
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      'CREATE INDEX idx_game_events_card ON game_events (card_id, grade)',
+      'CREATE INDEX idx_game_events_run ON game_events (run_id)',
+      'CREATE INDEX idx_game_events_time ON game_events (created_at)',
+      'CREATE INDEX idx_game_events_dirty ON game_events (dirty) WHERE dirty = 1',
+    ],
+    // v3: biblioteca LOCAL (no se sincroniza ni entra en las copias): música
+    // importada por el usuario e imágenes propias de fondo y avatar. Solo
+    // añade una tabla; no modifica ningún dato existente.
+    3: [
+      '''
+CREATE TABLE local_assets (
+  id TEXT PRIMARY KEY NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('audio', 'image')),
+  title TEXT NOT NULL DEFAULT '',
+  artist TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL DEFAULT '',
+  mime TEXT NOT NULL,
+  file_name TEXT NOT NULL DEFAULT '',
+  size INTEGER NOT NULL CHECK (size > 0),
+  duration_ms INTEGER,
+  data BLOB NOT NULL,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+)''',
+      'CREATE INDEX idx_local_assets_kind ON local_assets (kind, category, created_at)',
+    ],
+  };
+
+  /// Aplica las migraciones pendientes. Idempotente.
+  static Future<void> migrate(SqlExecutor db) async {
+    await db.execute(createMetaTable);
+    final rows = await db.select(
+      "SELECT value FROM sync_meta WHERE key = 'schema_version'",
+    );
+    final current =
+        rows.isEmpty ? 0 : int.tryParse(rows.first['value'] as String? ?? '') ?? 0;
+    if (current > latestVersion) {
+      throw StateError(
+        'La base local tiene la versión de esquema $current, más nueva que '
+        'la que entiende esta app ($latestVersion). Actualiza la aplicación.',
+      );
+    }
+    for (var v = current + 1; v <= latestVersion; v++) {
+      final statements = migrations[v]!;
+      await db.transaction(() async {
+        for (final sql in statements) {
+          await db.execute(sql);
+        }
+        await db.execute(
+          "INSERT INTO sync_meta (key, value) VALUES ('schema_version', ?) "
+          'ON CONFLICT (key) DO UPDATE SET value = excluded.value',
+          ['$v'],
+        );
+      });
+    }
+  }
+}

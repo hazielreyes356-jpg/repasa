@@ -1,0 +1,24 @@
+name: repasa_core
+description: >-
+  Núcleo de Repasa (Dart puro): dominio, esquema SQL, repositorios,
+  programación FSRS, cola de estudio, cloze, CSV, respaldos, estadísticas y
+  motor de sincronización offline-first. No depende de Flutter.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  # Implementación oficial de FSRS-6 de open-spaced-repetition (MIT).
+  # https://github.com/open-spaced-repetition/dart-fsrs
+  fsrs: ^2.0.1
+  # SHA-256 para derivar IDs deterministas de tarjetas (nota + ordinal).
+  crypto: ^3.0.6
+  meta: ^1.15.0
+
+dev_dependencies:
+  lints: ^6.1.0
+  # Solo para pruebas: SQLite real en memoria (incluye SQLite vía hooks).
+  sqlite3: ^3.9.1
+  test: ^1.33.0

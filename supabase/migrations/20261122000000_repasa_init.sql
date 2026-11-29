@@ -1,0 +1,463 @@
+-- =============================================================================
+-- Repasa · esquema remoto inicial (Supabase / PostgreSQL 15+)
+--
+-- Principios:
+--  * Cada fila pertenece a un usuario (user_id = auth.uid()) y RLS impide que
+--    un usuario lea o modifique datos ajenos.
+--  * Los clientes no borran filas: envían lápidas (deleted = true). Solo el
+--    borrado de la cuenta elimina datos (ON DELETE CASCADE) o la función
+--    repasa_delete_my_data().
+--  * Resolución de conflictos "última escritura gana" por
+--    (updated_at, device_id); el historial de revisiones es inmutable salvo la
+--    marca monótona undone.
+--  * server_seq: secuencia global asignada en cada escritura bajo un candado
+--    por usuario. Como las escrituras de un mismo usuario se serializan, el
+--    orden de server_seq coincide con el orden de confirmación y el cursor de
+--    sync_pull nunca se salta cambios.
+-- =============================================================================
+
+create schema if not exists repasa_private;
+revoke all on schema repasa_private from public;
+
+create sequence if not exists repasa_private.sync_seq as bigint;
+
+-- ---------------------------------------------------------------- tablas
+
+create table if not exists public.decks (
+  id uuid primary key,
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  parent_id uuid,
+  name text not null check (char_length(name) between 1 and 120),
+  description text not null default '' check (char_length(description) <= 5000),
+  color bigint,
+  position double precision not null default 0,
+  archived boolean not null default false,
+  new_limit integer check (new_limit is null or new_limit between 0 and 9999),
+  review_limit integer check (review_limit is null or review_limit between 0 and 99999),
+  created_at bigint not null,
+  updated_at bigint not null,
+  deleted boolean not null default false,
+  device_id text not null default '' check (char_length(device_id) <= 64),
+  server_seq bigint not null default 0
+);
+
+create table if not exists public.note_types (
+  id uuid primary key,
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  name text not null check (char_length(name) between 1 and 120),
+  kind text not null check (kind in ('standard', 'cloze')),
+  config jsonb not null check (jsonb_typeof(config) = 'object' and octet_length(config::text) <= 65536),
+  created_at bigint not null,
+  updated_at bigint not null,
+  deleted boolean not null default false,
+  device_id text not null default '' check (char_length(device_id) <= 64),
+  server_seq bigint not null default 0
+);
+
+create table if not exists public.notes (
+  id uuid primary key,
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  note_type_id uuid not null,
+  fields jsonb not null check (jsonb_typeof(fields) = 'object' and octet_length(fields::text) <= 1048576),
+  tags text not null default '' check (char_length(tags) <= 4000),
+  created_at bigint not null,
+  updated_at bigint not null,
+  deleted boolean not null default false,
+  device_id text not null default '' check (char_length(device_id) <= 64),
+  server_seq bigint not null default 0
+);
+
+create table if not exists public.cards (
+  id uuid primary key,
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  note_id uuid not null,
+  deck_id uuid not null,
+  ord integer not null check (ord between 0 and 999),
+  suspended boolean not null default false,
+  flag smallint not null default 0 check (flag between 0 and 7),
+  position bigint not null default 0,
+  created_at bigint not null,
+  updated_at bigint not null,
+  deleted boolean not null default false,
+  device_id text not null default '' check (char_length(device_id) <= 64),
+  server_seq bigint not null default 0
+);
+
+create table if not exists public.review_logs (
+  id uuid primary key,
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  card_id uuid not null,
+  kind text not null check (kind in ('review', 'reschedule', 'reset', 'cram')),
+  rating smallint check (rating is null or rating between 1 and 4),
+  state_before smallint not null default 0 check (state_before between 0 and 3),
+  reviewed_at bigint not null,
+  duration_ms integer not null default 0 check (duration_ms >= 0),
+  interval_days double precision,
+  due_after bigint,
+  undone boolean not null default false,
+  updated_at bigint not null,
+  device_id text not null default '' check (char_length(device_id) <= 64),
+  server_seq bigint not null default 0
+);
+
+create table if not exists public.settings (
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  key text not null check (char_length(key) between 1 and 64),
+  value jsonb not null check (octet_length(value::text) <= 65536),
+  updated_at bigint not null,
+  device_id text not null default '' check (char_length(device_id) <= 64),
+  server_seq bigint not null default 0,
+  primary key (user_id, key)
+);
+
+create table if not exists public.media (
+  id uuid primary key,
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  mime text not null check (mime in ('image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/bmp')),
+  file_name text not null default '' check (char_length(file_name) <= 200),
+  size integer not null default 0 check (size between 0 and 8388608),
+  created_at bigint not null,
+  updated_at bigint not null,
+  deleted boolean not null default false,
+  device_id text not null default '' check (char_length(device_id) <= 64),
+  server_seq bigint not null default 0
+);
+
+-- Índices para el cursor de sincronización (user_id, server_seq).
+create index if not exists decks_user_seq on public.decks (user_id, server_seq);
+create index if not exists note_types_user_seq on public.note_types (user_id, server_seq);
+create index if not exists notes_user_seq on public.notes (user_id, server_seq);
+create index if not exists cards_user_seq on public.cards (user_id, server_seq);
+create index if not exists review_logs_user_seq on public.review_logs (user_id, server_seq);
+create index if not exists settings_user_seq on public.settings (user_id, server_seq);
+create index if not exists media_user_seq on public.media (user_id, server_seq);
+
+-- ---------------------------------------------------------------- trigger
+
+-- Asigna server_seq bajo un candado transaccional por usuario y protege
+-- user_id. SECURITY DEFINER solo para poder usar la secuencia privada.
+create or replace function repasa_private.before_write()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if tg_op = 'UPDATE' and new.user_id is distinct from old.user_id then
+    raise exception 'user_id no se puede modificar' using errcode = '42501';
+  end if;
+  perform pg_advisory_xact_lock(hashtextextended('repasa:' || new.user_id::text, 0));
+  new.server_seq := nextval('repasa_private.sync_seq');
+  return new;
+end;
+$$;
+
+do $$
+declare
+  t text;
+begin
+  foreach t in array array['decks', 'note_types', 'notes', 'cards', 'review_logs', 'settings', 'media'] loop
+    execute format('drop trigger if exists repasa_before_write on public.%I', t);
+    execute format(
+      'create trigger repasa_before_write before insert or update on public.%I '
+      'for each row execute function repasa_private.before_write()', t);
+  end loop;
+end;
+$$;
+
+-- ---------------------------------------------------------------- RLS
+
+do $$
+declare
+  t text;
+begin
+  foreach t in array array['decks', 'note_types', 'notes', 'cards', 'review_logs', 'settings', 'media'] loop
+    execute format('alter table public.%I enable row level security', t);
+    execute format('drop policy if exists "propietario lee" on public.%I', t);
+    execute format('drop policy if exists "propietario inserta" on public.%I', t);
+    execute format('drop policy if exists "propietario actualiza" on public.%I', t);
+    execute format(
+      'create policy "propietario lee" on public.%I for select to authenticated '
+      'using (user_id = (select auth.uid()))', t);
+    execute format(
+      'create policy "propietario inserta" on public.%I for insert to authenticated '
+      'with check (user_id = (select auth.uid()))', t);
+    execute format(
+      'create policy "propietario actualiza" on public.%I for update to authenticated '
+      'using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()))', t);
+    -- Sin política de DELETE: los clientes no pueden borrar físicamente.
+    execute format('revoke all on public.%I from anon, authenticated', t);
+    execute format('grant select, insert, update on public.%I to authenticated', t);
+  end loop;
+end;
+$$;
+
+-- ---------------------------------------------------------------- sync_push
+
+-- Inserta o actualiza un lote de filas de una tabla con LWW.
+-- Idempotente: reenviar el mismo lote no cambia nada.
+-- Devuelve cuántas filas cambiaron en el servidor.
+create or replace function public.sync_push(p_table text, p_rows jsonb, p_device_id text default '')
+returns integer
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+declare
+  v_uid uuid := auth.uid();
+  -- Tolerancia de 5 minutos para relojes adelantados; más allá se recorta
+  -- para que un dispositivo con la hora mal configurada no "gane" siempre.
+  v_max_ts bigint := (extract(epoch from clock_timestamp()) * 1000)::bigint + 300000;
+  v_count integer := 0;
+begin
+  if v_uid is null then
+    raise exception 'Se requiere iniciar sesión' using errcode = '28000';
+  end if;
+  if p_rows is null or jsonb_typeof(p_rows) <> 'array' then
+    raise exception 'p_rows debe ser un arreglo JSON' using errcode = '22023';
+  end if;
+  if jsonb_array_length(p_rows) > 1000 then
+    raise exception 'Lote demasiado grande (máx. 1000 filas)' using errcode = '22023';
+  end if;
+
+  case p_table
+  when 'decks' then
+    insert into public.decks as t
+      (id, user_id, parent_id, name, description, color, position, archived,
+       new_limit, review_limit, created_at, updated_at, deleted, device_id)
+    select r.id, v_uid, r.parent_id, r.name, coalesce(r.description, ''), r.color,
+           coalesce(r.position, 0), coalesce(r.archived, false), r.new_limit,
+           r.review_limit, r.created_at, least(r.updated_at, v_max_ts),
+           coalesce(r.deleted, false), coalesce(r.device_id, '')
+    from jsonb_populate_recordset(null::public.decks, p_rows) r
+    on conflict (id) do update set
+      parent_id = excluded.parent_id, name = excluded.name,
+      description = excluded.description, color = excluded.color,
+      position = excluded.position, archived = excluded.archived,
+      new_limit = excluded.new_limit, review_limit = excluded.review_limit,
+      created_at = excluded.created_at, updated_at = excluded.updated_at,
+      deleted = excluded.deleted, device_id = excluded.device_id
+    where (excluded.updated_at, excluded.device_id) > (t.updated_at, t.device_id);
+
+  when 'note_types' then
+    insert into public.note_types as t
+      (id, user_id, name, kind, config, created_at, updated_at, deleted, device_id)
+    select r.id, v_uid, r.name, r.kind, r.config, r.created_at,
+           least(r.updated_at, v_max_ts), coalesce(r.deleted, false),
+           coalesce(r.device_id, '')
+    from jsonb_populate_recordset(null::public.note_types, p_rows) r
+    on conflict (id) do update set
+      name = excluded.name, kind = excluded.kind, config = excluded.config,
+      created_at = excluded.created_at, updated_at = excluded.updated_at,
+      deleted = excluded.deleted, device_id = excluded.device_id
+    where (excluded.updated_at, excluded.device_id) > (t.updated_at, t.device_id);
+
+  when 'notes' then
+    insert into public.notes as t
+      (id, user_id, note_type_id, fields, tags, created_at, updated_at, deleted, device_id)
+    select r.id, v_uid, r.note_type_id, r.fields, coalesce(r.tags, ''),
+           r.created_at, least(r.updated_at, v_max_ts), coalesce(r.deleted, false),
+           coalesce(r.device_id, '')
+    from jsonb_populate_recordset(null::public.notes, p_rows) r
+    on conflict (id) do update set
+      note_type_id = excluded.note_type_id, fields = excluded.fields,
+      tags = excluded.tags, created_at = excluded.created_at,
+      updated_at = excluded.updated_at, deleted = excluded.deleted,
+      device_id = excluded.device_id
+    where (excluded.updated_at, excluded.device_id) > (t.updated_at, t.device_id);
+
+  when 'cards' then
+    insert into public.cards as t
+      (id, user_id, note_id, deck_id, ord, suspended, flag, position,
+       created_at, updated_at, deleted, device_id)
+    select r.id, v_uid, r.note_id, r.deck_id, r.ord, coalesce(r.suspended, false),
+           coalesce(r.flag, 0), coalesce(r.position, 0), r.created_at,
+           least(r.updated_at, v_max_ts), coalesce(r.deleted, false),
+           coalesce(r.device_id, '')
+    from jsonb_populate_recordset(null::public.cards, p_rows) r
+    on conflict (id) do update set
+      note_id = excluded.note_id, deck_id = excluded.deck_id, ord = excluded.ord,
+      suspended = excluded.suspended, flag = excluded.flag,
+      position = excluded.position, created_at = excluded.created_at,
+      updated_at = excluded.updated_at, deleted = excluded.deleted,
+      device_id = excluded.device_id
+    where (excluded.updated_at, excluded.device_id) > (t.updated_at, t.device_id);
+
+  when 'review_logs' then
+    -- Historial inmutable: solo puede pasar de "no deshecho" a "deshecho".
+    insert into public.review_logs as t
+      (id, user_id, card_id, kind, rating, state_before, reviewed_at,
+       duration_ms, interval_days, due_after, undone, updated_at, device_id)
+    select r.id, v_uid, r.card_id, r.kind, r.rating, coalesce(r.state_before, 0),
+           r.reviewed_at, coalesce(r.duration_ms, 0), r.interval_days, r.due_after,
+           coalesce(r.undone, false), least(r.updated_at, v_max_ts),
+           coalesce(r.device_id, '')
+    from jsonb_populate_recordset(null::public.review_logs, p_rows) r
+    on conflict (id) do update set
+      undone = true,
+      updated_at = greatest(t.updated_at, excluded.updated_at),
+      device_id = excluded.device_id
+    where excluded.undone and not t.undone;
+
+  when 'settings' then
+    insert into public.settings as t (user_id, key, value, updated_at, device_id)
+    select v_uid, r.key, r.value, least(r.updated_at, v_max_ts), coalesce(r.device_id, '')
+    from jsonb_populate_recordset(null::public.settings, p_rows) r
+    on conflict (user_id, key) do update set
+      value = excluded.value, updated_at = excluded.updated_at,
+      device_id = excluded.device_id
+    where (excluded.updated_at, excluded.device_id) > (t.updated_at, t.device_id);
+
+  when 'media' then
+    insert into public.media as t
+      (id, user_id, mime, file_name, size, created_at, updated_at, deleted, device_id)
+    select r.id, v_uid, r.mime, coalesce(r.file_name, ''), coalesce(r.size, 0),
+           r.created_at, least(r.updated_at, v_max_ts), coalesce(r.deleted, false),
+           coalesce(r.device_id, '')
+    from jsonb_populate_recordset(null::public.media, p_rows) r
+    on conflict (id) do update set
+      mime = excluded.mime, file_name = excluded.file_name, size = excluded.size,
+      created_at = excluded.created_at, updated_at = excluded.updated_at,
+      deleted = excluded.deleted, device_id = excluded.device_id
+    where (excluded.updated_at, excluded.device_id) > (t.updated_at, t.device_id);
+
+  else
+    raise exception 'Tabla desconocida: %', p_table using errcode = '22023';
+  end case;
+
+  get diagnostics v_count = row_count;
+  return v_count;
+end;
+$$;
+
+-- ---------------------------------------------------------------- sync_pull
+
+-- Devuelve las filas del usuario con server_seq > p_since, en orden.
+-- Formato: {"changes": [{"table", "seq", "row"}], "has_more", "cursor"}.
+create or replace function public.sync_pull(p_since bigint, p_limit integer default 500)
+returns jsonb
+language plpgsql
+stable
+security invoker
+set search_path = ''
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_limit integer := least(greatest(coalesce(p_limit, 500), 1), 1000);
+  v_result jsonb;
+begin
+  if v_uid is null then
+    raise exception 'Se requiere iniciar sesión' using errcode = '28000';
+  end if;
+
+  with changes as (
+    (select 'decks'::text as tbl, x.server_seq as seq,
+            to_jsonb(x) - 'user_id' - 'server_seq' as row
+       from public.decks x where x.user_id = v_uid and x.server_seq > p_since
+      order by x.server_seq limit v_limit + 1)
+    union all
+    (select 'note_types', x.server_seq, to_jsonb(x) - 'user_id' - 'server_seq'
+       from public.note_types x where x.user_id = v_uid and x.server_seq > p_since
+      order by x.server_seq limit v_limit + 1)
+    union all
+    (select 'notes', x.server_seq, to_jsonb(x) - 'user_id' - 'server_seq'
+       from public.notes x where x.user_id = v_uid and x.server_seq > p_since
+      order by x.server_seq limit v_limit + 1)
+    union all
+    (select 'cards', x.server_seq, to_jsonb(x) - 'user_id' - 'server_seq'
+       from public.cards x where x.user_id = v_uid and x.server_seq > p_since
+      order by x.server_seq limit v_limit + 1)
+    union all
+    (select 'review_logs', x.server_seq, to_jsonb(x) - 'user_id' - 'server_seq'
+       from public.review_logs x where x.user_id = v_uid and x.server_seq > p_since
+      order by x.server_seq limit v_limit + 1)
+    union all
+    (select 'settings', x.server_seq, to_jsonb(x) - 'user_id' - 'server_seq'
+       from public.settings x where x.user_id = v_uid and x.server_seq > p_since
+      order by x.server_seq limit v_limit + 1)
+    union all
+    (select 'media', x.server_seq, to_jsonb(x) - 'user_id' - 'server_seq'
+       from public.media x where x.user_id = v_uid and x.server_seq > p_since
+      order by x.server_seq limit v_limit + 1)
+  ),
+  page as (
+    select tbl, seq, row from changes order by seq limit v_limit + 1
+  ),
+  kept as (
+    select tbl, seq, row from page order by seq limit v_limit
+  )
+  select jsonb_build_object(
+    'changes', coalesce(
+      (select jsonb_agg(jsonb_build_object('table', tbl, 'seq', seq, 'row', row) order by seq) from kept),
+      '[]'::jsonb),
+    'has_more', (select count(*) > v_limit from page),
+    'cursor', coalesce((select max(seq) from kept), p_since)
+  ) into v_result;
+
+  return v_result;
+end;
+$$;
+
+-- ---------------------------------------------------------------- privacidad
+
+-- Borra todos los datos de Repasa del usuario actual (no borra la cuenta ni
+-- los archivos de Storage; la app los elimina con la API de Storage).
+create or replace function public.repasa_delete_my_data()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_uid uuid := auth.uid();
+begin
+  if v_uid is null then
+    raise exception 'Se requiere iniciar sesión' using errcode = '28000';
+  end if;
+  delete from public.review_logs where user_id = v_uid;
+  delete from public.cards where user_id = v_uid;
+  delete from public.notes where user_id = v_uid;
+  delete from public.note_types where user_id = v_uid;
+  delete from public.decks where user_id = v_uid;
+  delete from public.settings where user_id = v_uid;
+  delete from public.media where user_id = v_uid;
+end;
+$$;
+
+revoke all on function public.sync_push(text, jsonb, text) from public, anon;
+revoke all on function public.sync_pull(bigint, integer) from public, anon;
+revoke all on function public.repasa_delete_my_data() from public, anon;
+revoke all on function repasa_private.before_write() from public, anon, authenticated;
+grant execute on function public.sync_push(text, jsonb, text) to authenticated;
+grant execute on function public.sync_pull(bigint, integer) to authenticated;
+grant execute on function public.repasa_delete_my_data() to authenticated;
+
+-- ---------------------------------------------------------------- Storage
+
+-- Imágenes en un bucket privado. Ruta: <user_id>/<media_id>.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('repasa-media', 'repasa-media', false, 8388608,
+        array['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/bmp'])
+on conflict (id) do nothing;
+
+drop policy if exists "repasa media: leer propias" on storage.objects;
+drop policy if exists "repasa media: subir propias" on storage.objects;
+drop policy if exists "repasa media: actualizar propias" on storage.objects;
+drop policy if exists "repasa media: borrar propias" on storage.objects;
+
+create policy "repasa media: leer propias" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'repasa-media' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+create policy "repasa media: subir propias" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'repasa-media' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+create policy "repasa media: actualizar propias" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'repasa-media' and (storage.foldername(name))[1] = (select auth.uid())::text)
+  with check (bucket_id = 'repasa-media' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+create policy "repasa media: borrar propias" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'repasa-media' and (storage.foldername(name))[1] = (select auth.uid())::text);

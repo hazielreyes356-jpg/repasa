@@ -1,0 +1,5 @@
+{
+  "SUPABASE_URL": "https://TU-PROYECTO.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_xxxxxxxxxxxxxxxxxxxxxxxx",
+  "AUTH_REDIRECT_URL": "io.repasa.app://login-callback"
+}

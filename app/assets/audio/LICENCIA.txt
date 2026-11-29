@@ -1,0 +1,19 @@
+Música y efectos de Repasa
+==========================
+
+Todo el audio de esta carpeta es ORIGINAL: se generó solo con síntesis
+(sin muestras ni grabaciones de terceros) con tools/audio/compose_lofi.py.
+
+Se publica bajo CC0 1.0 (dominio público): puedes usarlo, modificarlo y
+compartirlo sin pedir permiso ni dar atribución.
+
+lofi/lofi-01.mp3  Brasas en la ventana
+lofi/lofi-02.mp3  Lluvia sobre el distrito
+lofi/lofi-03.mp3  Vigilia antes del alba
+lofi/lofi-04.mp3  Bosque al amanecer
+lofi/lofi-05.mp3  Guardia nocturna
+sfx/*.wav         Efectos del modo supervivencia
+
+Repasa NO incluye el «Himno de Panem» ni música de terceros. El reproductor
+permite importar archivos que tengas derecho a usar; se guardan solo en tu
+dispositivo y no se sincronizan.
