@@ -4,10 +4,12 @@ import '../db/schema.dart';
 import '../db/sql_executor.dart';
 import '../domain/note_types.dart';
 import '../game/attributes.dart';
+import '../game/boss_battle.dart';
 import '../game/exams.dart';
 import '../game/missions.dart';
 import '../game/progression.dart';
 import '../game/survival_repository.dart';
+import '../learning/error_log.dart';
 import '../util/clock.dart';
 import '../util/ids.dart';
 import '../util/study_day.dart';
@@ -111,6 +113,8 @@ class RepasaDatabase {
   late final MissionsRepository missions = MissionsRepository(this);
   late final AttributesRepository attributes = AttributesRepository(this);
   late final ExamsRepository exams = ExamsRepository(this);
+  late final ErrorLogRepository errors = ErrorLogRepository(this);
+  late final BossRepository bosses = BossRepository(this);
   late final LocalAssetsRepository localAssets = LocalAssetsRepository(this);
 
   int nowMs() => clock.nowUtc().millisecondsSinceEpoch;

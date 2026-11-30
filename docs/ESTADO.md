@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 29 nov 2026 · versión 0.5.1 (Entrega 2 verificada)
+Última actualización: 30 nov 2026 · versión 0.6.0 (Entrega 3 escrita, pendiente de la integración continua)
 
 ## Cómo se verificó (y qué NO)
 
@@ -395,3 +395,22 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
 - **2026-11-29 (v0.5.1)**: el formulario «Nuevo examen» se abre al instante.
   - Antes esperaba a cargar mazos y etiquetas: en la web tardaba 2 o 3 s y un segundo toque abría otra ventana.
   - Ahora los carga dentro, con un indicador de progreso, y «Crear plan» se activa cuando están listos.
+- **2026-11-30 (v0.6.0)**: Entrega 3 de «The Arena of Knowledge 2.0»: errores y combates.
+  - **Núcleo**:
+    - `learning/error_log.dart`: seis tipos de error guardados como etiqueta de la nota (`error::<tipo>`), sin cambiar el servidor. `ErrorLogRepository.recent` lista las tarjetas con «Otra vez» (auténtico o de práctica) en 30 días.
+    - `game/boss_battle.dart`:
+      - `BossRepository.setup` elige las tarjetas ya estudiadas (vencidas hoy primero; después, menor recuerdo FSRS) y arma las fases por tema (etiquetas o submazos) o por dificultad;
+      - `BossBattleState` lleva la resistencia, las vidas y las falladas;
+      - los resultados se guardan en ajustes `boss:<id>`, sincronizados;
+      - XP: fuente «Combates», +30 por día con victoria.
+    - `StudySession.custom` gana `rescheduleDue` (solo las vencidas hoy cuentan para FSRS; el resto es práctica) y `singlePass` (cada tarjeta sale una vez).
+  - **App**:
+    - franja «¿Por qué fallaste?» tras «Muy difícil»;
+    - pantallas `/errores` (registro) y `/recuperar` (recuperación guiada en 4 pasos);
+    - modo combate en la pantalla de estudio: marcador, sin deshacer, resumen con las falladas y revancha;
+    - accesos desde el menú del mazo, el plan del examen y Progreso;
+    - «Revisar mis errores» en el resumen de sesión.
+  - Pruebas nuevas, escritas aquí sin ejecutar (las ejecutará la integración continua):
+    - `packages/repasa_core/test/errors_bosses_test.dart`;
+    - pruebas de widgets del combate y del registro con recuperación guiada.
+  - Comprobado aquí: `tools/check_sql.py` (243 consultas, 0 errores) y `tools/check_dart_balance.py`.

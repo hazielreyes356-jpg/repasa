@@ -51,7 +51,10 @@ enum SessionStatus { card, waitingForLearning, finished }
 /// queda nada, se adelantan las de aprendizaje dentro del margen configurado.
 class StudySession {
   StudySession._(this._db, this.prefs, this.scheduler, this.deckIds,
-      {required this.customMode, required this.customReschedules});
+      {required this.customMode,
+      required this.customReschedules,
+      this.rescheduleDue = false,
+      this.singlePass = false});
 
   final RepasaDatabase _db;
   final StudyPreferences prefs;
@@ -64,6 +67,19 @@ class StudySession {
   /// En modo personalizado, si las respuestas deben afectar a la
   /// programación (solo si el usuario lo autoriza explícitamente).
   final bool customReschedules;
+
+  /// En modo personalizado: las tarjetas que ya tocaba repasar hoy cuentan
+  /// como repaso auténtico (FSRS); el resto, como práctica. Lo usan los
+  /// combates.
+  final bool rescheduleDue;
+
+  /// En modo personalizado: cada tarjeta sale una sola vez (no se repite
+  /// al fallarla). Las olvidadas siguen sus pasos de reaprendizaje en el
+  /// estudio normal.
+  final bool singlePass;
+
+  /// Límite de "vence hoy" para [rescheduleDue].
+  int _dueCutoffMs = 0;
 
   final List<_Queued> _learning = [];
   final List<_Queued> _reviews = [];
@@ -128,12 +144,36 @@ class StudySession {
     required List<String> cardIds,
     required StudyPreferences prefs,
     bool reschedule = false,
+    bool rescheduleDue = false,
+    bool singlePass = false,
   }) async {
     final s = StudySession._(db, prefs, RepasaScheduler(prefs.scheduler), const {},
-        customMode: true, customReschedules: reschedule);
+        customMode: true,
+        customReschedules: reschedule,
+        rescheduleDue: rescheduleDue,
+        singlePass: singlePass);
     s._custom.addAll(cardIds.map((id) => _Queued(id, QueueKind.custom, 0)));
     s._dayEndMs = 0;
+    if (rescheduleDue) {
+      s._dueCutoffMs =
+          db.dayCalculator(prefs.dayStartHour).endOfStudyDay(db.clock.nowUtc()).millisecondsSinceEpoch;
+    }
     return s;
+  }
+
+  /// La respuesta a [item] cambia FSRS: sesiones normales, repaso
+  /// personalizado con reprogramación, o tarjeta vencida con [rescheduleDue].
+  bool _authentic(StudyItem item) {
+    if (!customMode || customReschedules) return true;
+    if (!rescheduleDue) return false;
+    final s = item.card.schedule;
+    return s.state != CardState.newCard && s.dueMs < _dueCutoffMs;
+  }
+
+  /// La tarjeta en pantalla cuenta para FSRS (si no, es práctica).
+  bool get currentIsAuthentic {
+    final item = _current;
+    return item != null && _authentic(item);
   }
 
   Future<void> _loadNormal(Deck? limitDeck, {int extraNew = 0, int extraReviews = 0}) async {
@@ -318,7 +358,7 @@ class StudySession {
   /// Intervalos que produciría cada botón para la tarjeta actual.
   Map<ReviewRating, ReviewOutcome>? previewCurrent() {
     final item = _current;
-    if (item == null || (customMode && !customReschedules)) return null;
+    if (item == null || !_authentic(item)) return null;
     return scheduler.preview(item.card.id, item.card.schedule, _db.clock.nowUtc());
   }
 
@@ -332,11 +372,11 @@ class StudySession {
     }
     final capped = durationMs.clamp(0, prefs.maxAnswerSeconds * 1000).toInt();
     final String logId;
-    if (customMode && !customReschedules) {
+    if (!_authentic(item)) {
       logId = await _db.reviews
           .recordCram(cardId: item.card.id, rating: rating, durationMs: capped);
       _undo.add(_UndoEntry(logId, item.card.id, kind, rating, capped, cram: true));
-      if (rating == ReviewRating.again) {
+      if (rating == ReviewRating.again && !singlePass) {
         _custom.add(_Queued(item.card.id, QueueKind.custom, 0));
       }
     } else {
@@ -348,7 +388,9 @@ class StudySession {
       );
       logId = res.logId;
       _undo.add(_UndoEntry(res.logId, item.card.id, kind, rating, capped, cram: false));
-      if (res.after.state.isLearningLike && res.after.dueMs < _dayEndMs) {
+      if (singlePass) {
+        // Combate: una sola pasada; el reaprendizaje sigue en el estudio normal.
+      } else if (res.after.state.isLearningLike && res.after.dueMs < _dayEndMs) {
         _learning.add(_Queued(item.card.id, QueueKind.learning, res.after.dueMs));
       } else if (customMode && res.after.state.isLearningLike) {
         _custom.add(_Queued(item.card.id, QueueKind.custom, res.after.dueMs));

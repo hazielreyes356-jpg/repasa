@@ -5,6 +5,7 @@ import 'package:repasa_core/repasa_core.dart';
 
 import '../district/district_providers.dart';
 import '../district/subject_art.dart';
+import '../game/boss_ui.dart';
 import '../state/providers.dart';
 import '../util/file_io.dart';
 import '../widgets/common.dart';
@@ -19,6 +20,9 @@ List<PopupMenuEntry<String>> deckMenuEntries(Deck d) => [
           value: 'more', child: ListTile(leading: Icon(Icons.trending_up_rounded), title: Text('Seguir estudiando'))),
       const PopupMenuItem(value: 'custom', child: ListTile(leading: Icon(Icons.tune), title: Text('Repaso personalizado'))),
       const PopupMenuItem(value: 'survival', child: ListTile(leading: Icon(Icons.favorite), title: Text('Modo supervivencia'))),
+      const PopupMenuItem(
+          value: 'boss',
+          child: ListTile(leading: Icon(Icons.local_fire_department_rounded), title: Text('Combate contra el jefe'))),
       const PopupMenuItem(value: 'add', child: ListTile(leading: Icon(Icons.add_card), title: Text('Añadir tarjeta'))),
       const PopupMenuItem(value: 'browse', child: ListTile(leading: Icon(Icons.search), title: Text('Ver tarjetas'))),
       const PopupMenuItem(value: 'stats', child: ListTile(leading: Icon(Icons.insights), title: Text('Estadísticas'))),
@@ -56,6 +60,8 @@ Future<void> runDeckAction(BuildContext context, WidgetRef ref, DeckOverview o, 
       await showCustomStudyDialog(context, ref, deckId: d.id);
     case 'survival':
       await context.push('/supervivencia?deck=${Uri.encodeQueryComponent(d.id)}');
+    case 'boss':
+      await startBossBattle(context, ref, [d.id]);
     case 'add':
       await context.push('/nota/nueva?deck=${Uri.encodeQueryComponent(d.id)}');
     case 'browse':

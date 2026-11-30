@@ -5,6 +5,7 @@ import 'package:repasa_core/repasa_core.dart';
 
 import '../district/components.dart';
 import '../district/district_theme.dart';
+import '../game/boss_ui.dart';
 import '../screens/extra_study.dart';
 import '../screens/study_screen.dart';
 import '../state/providers.dart';
@@ -212,6 +213,13 @@ class ExamPlanCard extends ConsumerWidget {
                   onPressed: () => startExamPractice(context, ref, plan),
                   icon: const Icon(Icons.fitness_center_rounded),
                   label: const Text('Practicar puntos débiles'),
+                ),
+              // Combate con las tarjetas ya estudiadas de los mazos del examen.
+              if (!compact && e.deckIds.isNotEmpty)
+                OutlinedButton.icon(
+                  onPressed: () => startBossBattle(context, ref, e.deckIds),
+                  icon: const Icon(Icons.local_fire_department_rounded),
+                  label: const Text('Combate de repaso'),
                 ),
               if (compact)
                 TextButton(onPressed: () => context.go('/examenes'), child: const Text('Ver plan')),

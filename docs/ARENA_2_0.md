@@ -9,7 +9,8 @@ Documento de trabajo de la actualización «La Arena del Conocimiento». Parte d
 | 0 | Hecha. Repositorio con integración continua: <https://github.com/hazielreyes356-jpg/repasa>. |
 | 1 | Hecha (0.4.1). Verificada en la integración continua: 126 pruebas del núcleo y 4 de interfaz, compilación web publicada. |
 | 2 | Hecha (0.5.0). Exámenes con plan diario, sesiones por tiempo con resumen, continuar la última sesión e inicio rápido. Verificada en la integración continua: 138 pruebas del núcleo y 15 de interfaz, compilación web publicada. |
-| 3–8 | Pendientes. |
+| 3 | Escrita (0.6.0), pendiente de verificar en la integración continua. Registro de errores con clasificación, recuperación guiada en 4 pasos y combates contra jefes por fases. |
+| 4–8 | Pendientes. |
 
 ---
 

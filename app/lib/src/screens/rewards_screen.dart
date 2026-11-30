@@ -7,6 +7,7 @@ import '../district/components.dart';
 import '../district/district_providers.dart';
 import '../district/district_theme.dart';
 import '../district/player_status.dart';
+import '../game/boss_ui.dart';
 import '../game/progress_providers.dart';
 import '../game/progress_widgets.dart';
 import '../survival/heart_bar.dart';
@@ -49,6 +50,14 @@ class RewardsScreen extends ConsumerWidget {
             const SectionHeader('Atributos académicos', icon: Icons.psychology_rounded),
             const SizedBox(height: 10),
             const AttributesSection(),
+            const SizedBox(height: 20),
+            const SectionHeader('Combates contra jefes', icon: Icons.local_fire_department_rounded),
+            const SizedBox(height: 10),
+            const BossHistoryPanel(),
+            const SizedBox(height: 20),
+            const SectionHeader('Registro de errores', icon: Icons.psychology_alt_rounded),
+            const SizedBox(height: 10),
+            const ErrorSummaryPanel(),
             const SizedBox(height: 20),
             const SectionHeader('Por dificultad', icon: Icons.shield_rounded),
             const SizedBox(height: 10),

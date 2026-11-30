@@ -14,8 +14,11 @@ import '../district/flashcard_surface.dart';
 import '../district/motion.dart';
 import '../district/scenes.dart';
 import '../exams/exam_providers.dart';
+import '../game/boss_ui.dart';
 import '../game/progress_providers.dart';
 import '../game/progress_widgets.dart';
+import '../learning/error_providers.dart';
+import '../learning/errors_screen.dart';
 import '../music/music_controller.dart';
 import '../state/providers.dart';
 import '../survival/survival_providers.dart';
@@ -33,10 +36,15 @@ class CustomStudyRequest {
     this.reschedule = false,
     this.title = 'Repaso personalizado',
     this.deckIds = const [],
+    this.boss,
   });
   final List<String> cardIds;
   final bool reschedule;
   final String title;
+
+  /// Combate contra un jefe: cada tarjeta sale una vez; las que ya tocaban
+  /// hoy cuentan para FSRS y las demás son práctica.
+  final BossSetup? boss;
 
   /// Mazos de origen, para ofrecer "seguir estudiando" al terminar
   /// (vacío = todos).
@@ -104,6 +112,20 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   bool get _timeUp => _limit != null && _sessionWatch.elapsed >= _limit!;
 
+  /// Combate en curso (null = sesión normal).
+  BossBattleState? _battle;
+
+  /// El combate terminó (victoria, derrota o sin más tarjetas).
+  bool _battleOver = false;
+  BossResult? _bossResult;
+
+  /// Daño de la última respuesta, para el marcador del combate.
+  int? _lastHit;
+
+  /// Nota de la última tarjeta respondida «Muy difícil», para preguntar por
+  /// qué (null = no preguntar).
+  String? _askNoteId;
+
   @override
   void initState() {
     super.initState();
@@ -155,12 +177,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         );
       } else if (custom != null) {
         _title = custom.title;
+        final boss = custom.boss;
         session = await StudySession.custom(
           db: db,
           cardIds: custom.cardIds,
           prefs: prefs,
-          reschedule: custom.reschedule,
+          reschedule: boss == null && custom.reschedule,
+          rescheduleDue: boss != null,
+          singlePass: boss != null,
         );
+        if (boss != null) _battle = BossBattleState(boss);
       } else {
         final tree = await db.decks.tree();
         final ids = <String>{for (final id in widget.deckIds) ...tree.subtreeIds(id)};
@@ -217,6 +243,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       _sessionWatch.stop();
       // Terminada de verdad: ya no hay nada que continuar.
       if (widget.custom == null) unawaited(forgetSession(ref.read(databaseProvider)));
+      // Combate sin más tarjetas: termina aquí (el jefe resistió).
+      if (_battle != null) unawaited(_finishBattle());
     }
     if (status == SessionStatus.waitingForLearning) {
       final due = s.nextLearningDueMs ?? DateTime.now().millisecondsSinceEpoch;
@@ -227,7 +255,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   }
 
   void _reveal() {
-    if (_status != SessionStatus.card || _showBack || _paused || _endedByTime) return;
+    if (_status != SessionStatus.card || _showBack || _paused || _endedByTime || _battleOver) return;
     setState(() {
       _showBack = true;
       _preview = _session?.previewCurrent();
@@ -236,11 +264,23 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   Future<void> _answer(ReviewRating rating) async {
     final s = _session;
-    if (s == null || !_showBack || _busy || _paused || _endedByTime) return;
+    if (s == null || !_showBack || _busy || _paused || _endedByTime || _battleOver) return;
     setState(() => _busy = true);
     try {
+      final item = s.current;
       await s.answer(rating, durationMs: _cardWatch.elapsedMilliseconds);
       _react(rating);
+      final ask = ref.read(askErrorReasonProvider).value ?? true;
+      _askNoteId = rating == ReviewRating.again && ask ? item?.note.id : null;
+      final battle = _battle;
+      if (battle != null && item != null) {
+        _lastHit = battle.apply(item.card.id, rating);
+        final o = battle.outcome;
+        if (o == BossOutcome.victory || o == BossOutcome.defeat) {
+          await _finishBattle();
+          return;
+        }
+      }
       if (_timeUp) {
         _endByTime();
       } else {
@@ -250,6 +290,28 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       if (mounted) showMessage(context, 'No se pudo guardar la respuesta: $e');
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// Fin del combate: guarda el resultado (sincronizado) y muestra el
+  /// resumen. Las tarjetas que no salieron no se tocan.
+  Future<void> _finishBattle() async {
+    final battle = _battle;
+    if (battle == null || _battleOver) return;
+    _waitTimer?.cancel();
+    _sessionWatch.stop();
+    _cardWatch.stop();
+    setState(() {
+      _battleOver = true;
+      _showBack = false;
+      _preview = null;
+      _askNoteId = null;
+    });
+    try {
+      final result = await ref.read(databaseProvider).bosses.save(battle);
+      if (mounted) setState(() => _bossResult = result);
+    } on Object catch (e) {
+      if (mounted) showMessage(context, 'No se pudo guardar el resultado del combate: $e');
     }
   }
 
@@ -291,9 +353,12 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     });
   }
 
+  /// En un combate no se deshace (cada respuesta ya cambió el marcador).
+  bool get _canUndo => _battle == null && (_session?.canUndo ?? false);
+
   Future<void> _undo() async {
     final s = _session;
-    if (s == null || !s.canUndo || _busy) return;
+    if (s == null || !_canUndo || _busy) return;
     setState(() => _busy = true);
     final ok = await s.undo();
     if (!mounted) return;
@@ -307,6 +372,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       _status = ok ? SessionStatus.card : _status;
       _showBack = false;
       _preview = null;
+      _askNoteId = null;
     });
     _cardWatch
       ..reset()
@@ -412,6 +478,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   }
 
   String _subtitle() {
+    final battle = _battle;
+    if (battle != null) {
+      if (_battleOver) return 'Combate terminado';
+      return 'Combate · fase ${battle.phaseIndex + 1} de ${battle.setup.phases.length}: ${battle.phase.title}';
+    }
     final base = widget.custom != null
         ? 'Repaso personalizado'
         : widget.examId != null
@@ -431,6 +502,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final colors = DistrictColors.of(context);
     final musicLoaded = ref.watch(musicControllerProvider.select((m) => m.current != null));
     final musicPlaying = ref.watch(musicControllerProvider.select((m) => m.playing));
+    // Se observa para tenerlo listo al responder «Muy difícil».
+    ref.watch(askErrorReasonProvider);
     return Focus(
       focusNode: _focus,
       autofocus: true,
@@ -457,7 +530,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 icon: Icon(musicPlaying ? Icons.music_note_rounded : Icons.music_off_rounded),
                 onPressed: ref.read(musicControllerProvider.notifier).toggle,
               ),
-            if (s != null && _status != SessionStatus.finished && !_endedByTime) ...[
+            if (s != null && _status != SessionStatus.finished && !_endedByTime && !_battleOver) ...[
               Semantics(
                 label: 'Restantes: ${s.remaining.newCount} nuevas, '
                     '${s.remaining.learning} en aprendizaje, ${s.remaining.review} repasos',
@@ -475,14 +548,14 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                   style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()])),
             ],
             IconButton(
-              tooltip: 'Deshacer (Ctrl+Z)',
+              tooltip: _battle != null ? 'En un combate no se puede deshacer' : 'Deshacer (Ctrl+Z)',
               icon: const Icon(Icons.undo),
-              onPressed: s != null && s.canUndo && !_busy ? _undo : null,
+              onPressed: _canUndo && !_busy ? _undo : null,
             ),
             IconButton(
               tooltip: _paused ? 'Reanudar (P)' : 'Pausar (P)',
               icon: Icon(_paused ? Icons.play_arrow : Icons.pause),
-              onPressed: _status == SessionStatus.card && !_endedByTime ? _togglePause : null,
+              onPressed: _status == SessionStatus.card && !_endedByTime && !_battleOver ? _togglePause : null,
             ),
             PopupMenuButton<String>(
               tooltip: 'Más',
@@ -525,6 +598,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     }
     final s = _session;
     if (s == null || _status == null) return const Center(child: CircularProgressIndicator());
+    final battle = _battle;
+    if (battle != null && _battleOver) {
+      return _BossSummary(battle: battle, result: _bossResult, elapsed: _sessionWatch.elapsed);
+    }
     if (_endedByTime) {
       return _Summary(
         summary: s.summary,
@@ -586,7 +663,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 size: wide ? 150 : 64,
                 bubbleMaxWidth: wide ? 200 : 260,
               );
+        final askNote = _askNoteId;
         return Column(children: [
+          if (battle != null) _BossHud(battle: battle, lastHit: _lastHit),
           // En pantallas estrechas el personaje aparece en una franja propia
           // (nunca encima de la pregunta, la respuesta o los botones).
           if (!wide)
@@ -644,6 +723,12 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               if (wide) const SizedBox(width: 300),
             ]),
           ),
+          if (askNote != null)
+            ErrorReasonStrip(
+              key: ValueKey(askNote),
+              noteId: askNote,
+              onDone: () => setState(() => _askNoteId = null),
+            ),
           _AnswerBar(
             showBack: _showBack,
             busy: _busy,
@@ -893,6 +978,16 @@ class _Summary extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
             ],
+            if (summary.ratings[0] > 0) ...[
+              OutlinedButton.icon(
+                onPressed: () => context.push('/errores'),
+                icon: const Icon(Icons.psychology_alt_outlined),
+                label: Text(summary.ratings[0] == 1
+                    ? 'Revisar mi error (1 «Muy difícil»)'
+                    : 'Revisar mis errores (${summary.ratings[0]} «Muy difícil»)'),
+              ),
+              const SizedBox(height: 12),
+            ],
             if (onExtend != null && remaining > 0) ...[
               FilledButton.icon(
                 onPressed: onExtend,
@@ -1041,4 +1136,246 @@ Future<void> showCustomStudyDialog(BuildContext context, WidgetRef ref, {String?
     return;
   }
   await context.push('/estudiar', extra: request);
+}
+
+/// Marcador del combate: resistencia del jefe, vidas y fase.
+class _BossHud extends StatelessWidget {
+  const _BossHud({required this.battle, required this.lastHit});
+
+  final BossBattleState battle;
+
+  /// Daño de la última respuesta (null = aún ninguna).
+  final int? lastHit;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = DistrictColors.of(context);
+    final hpFrac = battle.maxHp == 0 ? 0.0 : battle.hp / battle.maxHp;
+    final hit = lastHit;
+    return Semantics(
+      label: 'Resistencia del jefe ${battle.hp} de ${battle.maxHp}. '
+          'Vidas ${battle.lives} de ${BossRules.lives}. Tarjeta ${battle.answered + 1} de ${battle.total}.',
+      child: ExcludeSemantics(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 760),
+              child: Row(children: [
+                Icon(Icons.local_fire_department_rounded, color: c.crimson),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(children: [
+                      Expanded(
+                        child: Text(
+                          'Resistencia ${battle.hp}/${battle.maxHp}',
+                          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: c.text),
+                        ),
+                      ),
+                      if (hit != null)
+                        Text(
+                          hit == 0 ? 'Sin daño' : '−$hit',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: hit == 0 ? c.muted : c.gold,
+                          ),
+                        ),
+                    ]),
+                    const SizedBox(height: 4),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(end: hpFrac),
+                        duration: MotionScope.duration(context, const Duration(milliseconds: 400)),
+                        builder: (_, v, _) => LinearProgressIndicator(
+                          value: v,
+                          minHeight: 8,
+                          color: c.crimson,
+                          backgroundColor: c.muted.withValues(alpha: 0.25),
+                        ),
+                      ),
+                    ),
+                  ]),
+                ),
+                const SizedBox(width: 12),
+                for (var i = 0; i < BossRules.lives; i++)
+                  Icon(
+                    i < battle.lives ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                    size: 20,
+                    color: i < battle.lives ? DistrictPalette.veryHard : c.muted,
+                  ),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Resumen del combate: resultado, cifras y las tarjetas falladas.
+class _BossSummary extends ConsumerWidget {
+  const _BossSummary({required this.battle, required this.result, required this.elapsed});
+
+  final BossBattleState battle;
+  final BossResult? result;
+  final Duration elapsed;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = DistrictColors.of(context);
+    final outcome = battle.outcome ?? BossOutcome.escaped;
+    final setup = battle.setup;
+    final (icon, title, message) = switch (outcome) {
+      BossOutcome.victory => (
+          Icons.emoji_events_rounded,
+          '¡Victoria!',
+          'Derrotaste al ${setup.title}. La victoria da +${BossRules.victoryXp} XP '
+              '(una vez por día de estudio).',
+        ),
+      BossOutcome.defeat => (
+          Icons.heart_broken_rounded,
+          'Derrota',
+          'Te quedaste sin vidas. Las tarjetas que fallaste te dicen exactamente qué repasar.',
+        ),
+      BossOutcome.escaped => (
+          Icons.shield_moon_outlined,
+          'El jefe resistió',
+          'Respondiste todas las tarjetas, pero le quedó ${battle.hp} de resistencia.',
+        ),
+    };
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Icon(icon, size: 64, color: outcome == BossOutcome.victory ? c.gold : c.muted),
+            const SizedBox(height: 12),
+            Text(title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 6),
+            Text(message, textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(children: [
+                  _row('Tarjetas respondidas', '${battle.answered} de ${battle.total}'),
+                  _row('Aciertos', '${battle.correct}'),
+                  _row('Resistencia del jefe', '${battle.hp} de ${battle.maxHp}'),
+                  _row('Vidas', '${battle.lives} de ${BossRules.lives}'),
+                  _row('Tiempo', '${elapsed.inMinutes} min ${elapsed.inSeconds % 60} s'),
+                  const SizedBox(height: 6),
+                  Text(
+                    result == null
+                        ? 'Guardando el resultado…'
+                        : 'Resultado guardado en Progreso (se sincroniza con tu cuenta).',
+                    style: TextStyle(fontSize: 12, color: c.muted),
+                  ),
+                ]),
+              ),
+            ),
+            if (outcome == BossOutcome.victory) ...[const SizedBox(height: 8), const LevelUpBanner()],
+            if (battle.missed.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Text('Falladas en el combate', style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 4),
+              Text('Clasifica por qué fallaste o haz la recuperación guiada.',
+                  style: TextStyle(color: c.muted, fontSize: 13)),
+              const SizedBox(height: 8),
+              for (final id in battle.missed) _MissedCardTile(cardId: id),
+              const SizedBox(height: 8),
+              FilledButton.tonalIcon(
+                onPressed: () => context.pushReplacement(
+                  '/estudiar',
+                  extra: CustomStudyRequest(
+                    cardIds: battle.missed,
+                    title: 'Práctica de las falladas',
+                    deckIds: setup.deckIds,
+                  ),
+                ),
+                icon: const Icon(Icons.fitness_center_rounded),
+                label: const Text('Practicar las falladas sin afectar a FSRS'),
+              ),
+            ],
+            const SizedBox(height: 12),
+            Wrap(alignment: WrapAlignment.center, spacing: 12, runSpacing: 8, children: [
+              OutlinedButton.icon(
+                onPressed: () => startBossBattle(context, ref, setup.deckIds, replace: true),
+                icon: const Icon(Icons.replay_rounded),
+                label: const Text('Revancha'),
+              ),
+              FilledButton(onPressed: () => context.pop(), child: const Text('Terminar')),
+            ]),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _row(String a, String b) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(children: [Expanded(child: Text(a)), Text(b, style: const TextStyle(fontWeight: FontWeight.w600))]),
+      );
+}
+
+/// Una tarjeta fallada en el combate, con su clasificación.
+class _MissedCardTile extends ConsumerStatefulWidget {
+  const _MissedCardTile({required this.cardId});
+  final String cardId;
+
+  @override
+  ConsumerState<_MissedCardTile> createState() => _MissedCardTileState();
+}
+
+class _MissedCardTileState extends ConsumerState<_MissedCardTile> {
+  StudyItem? _item;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final item = await ref.read(databaseProvider).cards.studyItem(widget.cardId);
+    if (mounted) setState(() => _item = item);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final item = _item;
+    if (item == null) return const SizedBox.shrink();
+    final front = Markup.toPlainText(item.note.field(item.type.sortFieldKey)).trim();
+    final type = ErrorType.fromTags(item.note.tags);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 6),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(front.isEmpty ? '(sin texto)' : front, maxLines: 2, overflow: TextOverflow.ellipsis),
+          Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            PopupMenuButton<String>(
+              tooltip: 'Por qué fallaste',
+              onSelected: (id) async {
+                await classifyError(context, ref, item.note.id, ErrorType.fromId(id));
+                await _load();
+              },
+              itemBuilder: (_) => [
+                for (final t in ErrorType.values)
+                  PopupMenuItem(value: t.id, child: ListTile(title: Text(t.label), subtitle: Text(t.hint))),
+              ],
+              child: Chip(label: Text(type?.label ?? 'Clasificar el error')),
+            ),
+            TextButton(
+              onPressed: () => context.push('/recuperar?carta=${Uri.encodeQueryComponent(item.card.id)}'),
+              child: const Text('Recuperación guiada'),
+            ),
+          ]),
+        ]),
+      ),
+    );
+  }
 }

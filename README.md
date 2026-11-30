@@ -302,6 +302,36 @@ El progreso de cada tarea sale del historial real. El plan muestra también:
 
 **Continuar donde lo dejaste.** Si sales de una sesión sin terminarla, Inicio ofrece retomarla ese mismo día.
 
+### Registro de errores y recuperación guiada
+
+**¿Por qué fallaste?** Al responder «Muy difícil», aparece una franja sobre los botones con seis tipos de error: falta de conocimiento, confusión, interpretación, razonamiento, recuperación y respuesta incompleta.
+- Un toque la clasifica. La ✕ la omite. No bloquea: la siguiente tarjeta ya está en pantalla.
+- Se guarda como etiqueta de la nota (`error::confusion`, `error::razonamiento`…). Así viaja con la sincronización, se ve en el editor y sirve para filtrar en Explorar o para el temario de un examen.
+- Se puede desactivar en el propio registro («Preguntar por qué fallé»).
+
+**Registro de errores** (Progreso → «Abrir el registro de errores», o «Revisar mis errores» al terminar una sesión):
+- muestra las tarjetas que respondiste «Muy difícil» en los últimos 30 días, con cuántas veces y cuándo;
+- filtra por tipo de error y cambia la clasificación;
+- «Practicar» abre una práctica de esas tarjetas sin afectar a FSRS.
+
+**Recuperación guiada.** Se recomienda para las tarjetas con 3 olvidos o más, o falladas 3 veces en 30 días, aunque está disponible para todas. Tiene cuatro pasos:
+1. **Explicación**: la respuesta completa con su explicación.
+2. **Con tus palabras**: escribes la explicación sin mirar. Si quieres, se añade al final del campo «Explicación» de la nota; lo que había no se borra.
+3. **Otra pregunta**: otra tarjeta de la misma nota (la inversa u otra omisión). Si no hay, la pregunta al revés; si tampoco se puede, la original. Te calificas tú y queda como práctica.
+4. **Nueva recuperación**: la fecha en que FSRS te la volverá a preguntar. Esa es la prueba de verdad; la recuperación guiada no cambia intervalos.
+
+### Combates contra jefes
+
+Desde el menú de un mazo (**Combate contra el jefe**) o desde un plan de examen (**Combate de repaso**).
+- Salen de las tarjetas que **ya estudiaste** (hacen falta al menos 6): primero las que te tocaban hoy y después las que menos recuerdas, hasta 24.
+- **Fases**: si tus etiquetas o submazos nombran temas (etiología, fisiopatología, clínica, diagnóstico, tratamiento, caso integrador), hay una fase por tema en ese orden, con hasta 6 tarjetas cada una. Si no, son tres fases de menor a mayor dificultad: Calentamiento, Núcleo y Golpe final.
+- El jefe tiene una resistencia de 1,5 por tarjeta. «Difícil» le quita 1; «Medio» y «Bien», 2. Tienes 3 vidas: cada «Muy difícil» quita una.
+- Cada tarjeta sale una sola vez y no se puede deshacer.
+- **FSRS**: las tarjetas que te tocaban hoy cuentan como repaso normal. Las demás son práctica y no cambian sus intervalos.
+- Ganar da +30 XP, una vez por día de estudio.
+- El resumen muestra las falladas, con su clasificación, recuperación guiada y práctica. Hay también «Revancha».
+- Los resultados se guardan en ajustes sincronizados (`boss:<id>`) y aparecen en Progreso.
+
 ### Modo supervivencia
 
 Ábrelo desde **Inicio → MODO SUPERVIVENCIA**, desde el menú de un mazo o desde **Ajustes → Gamificación**. Repasas tus tarjetas pendientes de siempre, pero con vidas.

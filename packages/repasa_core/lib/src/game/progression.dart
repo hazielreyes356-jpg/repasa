@@ -132,7 +132,8 @@ enum XpSource {
   consolidation('Consolidación', 'Recordar una tarjeta que no repasabas desde hace 21 días o más: +4.'),
   practice('Práctica', 'Práctica que no cambia intervalos: +1 por tarjeta, máximo 20 al día.'),
   survival('Supervivencia', 'Una vez por tarjeta y día; ×1, ×1,5 o ×2 según la dificultad.'),
-  missions('Misiones', 'Cada misión diaria completada: +25.');
+  missions('Misiones', 'Cada misión diaria completada: +25.'),
+  bosses('Combates', 'Derrotar a un jefe: +30, una vez por día de estudio.');
 
   const XpSource(this.label, this.rule);
   final String label;
@@ -345,6 +346,7 @@ class ProgressionRepository {
     final practice = await _practiceXp(dayStart);
     final survival = await _survivalXp(dayStart);
     final missions = await _missionsXp(missionsKeyFor(prefs));
+    final bosses = await _db.bosses.victoryXp(_db.dayCalculator(prefs.dayStartHour));
     return Progression.fromSources(
       total: {
         XpSource.reviews: f.reviews * XpRules.review,
@@ -353,6 +355,7 @@ class ProgressionRepository {
         XpSource.practice: practice.total,
         XpSource.survival: survival.total,
         XpSource.missions: missions.total,
+        XpSource.bosses: bosses.total,
       },
       today: {
         XpSource.reviews: f.reviewsToday * XpRules.review,
@@ -361,6 +364,7 @@ class ProgressionRepository {
         XpSource.practice: practice.today,
         XpSource.survival: survival.today,
         XpSource.missions: missions.today,
+        XpSource.bosses: bosses.today,
       },
       ranks: await ranks(),
     );

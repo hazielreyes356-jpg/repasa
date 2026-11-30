@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa/src/app.dart';
 import 'package:repasa/src/data/drift_executor.dart';
+import 'package:repasa/src/learning/recovery_screen.dart';
 import 'package:repasa/src/music/music_controller.dart';
 import 'package:repasa/src/state/providers.dart';
 import 'package:repasa/src/widgets/markup_view.dart';
@@ -120,6 +121,7 @@ void main() {
   districtTests();
   companionLookTests();
   examTests();
+  errorsBossTests();
 }
 
 void survivalTests() {
@@ -340,6 +342,189 @@ void examTests() {
     await tester.tap(find.text('10 min'));
     await settle(tester);
     expect(find.textContaining('Sesión de 10 min'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}
+
+void errorsBossTests() {
+  test('dueLabel: hoy, mañana, fecha y pendiente', () {
+    final now = DateTime(2026, 12, 1, 10);
+    int at(DateTime d) => d.millisecondsSinceEpoch;
+    expect(dueLabel(at(DateTime(2026, 12, 1, 22)), now: now), 'hoy');
+    expect(dueLabel(at(DateTime(2026, 12, 2, 8)), now: now), 'mañana');
+    expect(dueLabel(at(DateTime(2026, 12, 5, 8)), now: now), 'el 5/12/2026 (en 4 días)');
+    expect(dueLabel(at(DateTime(2026, 11, 28)), now: now), contains('pendiente'));
+  });
+
+  testWidgets('Combate contra el jefe: reglas, marcador, «¿por qué fallaste?» y victoria guardada',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    final deck = await db.decks.create(name: 'Urgencias');
+    final sched = RepasaScheduler(const StudyPreferences().scheduler);
+    final past = DateTime.now().toUtc().subtract(const Duration(days: 40));
+    final ids = <String>[];
+    for (var i = 0; i < 6; i++) {
+      final r = await db.notes.create(
+        noteTypeId: BuiltinNoteTypes.basicId,
+        fields: {'front': 'Pregunta de combate $i', 'back': 'Respuesta $i'},
+        deckId: deck.id,
+      );
+      final id = (await db.cards.forNote(r.note.id)).single.id;
+      // Estudiada hace 40 días: hoy le toca repaso (cuenta para FSRS).
+      await db.reviews.answer(cardId: id, rating: ReviewRating.easy, scheduler: sched, nowUtc: past);
+      ids.add(id);
+    }
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+
+    await tester.tap(find.byTooltip('Opciones de Urgencias').first);
+    await settle(tester);
+    await tester.tap(find.text('Combate contra el jefe'));
+    await settle(tester);
+    // Sin temas reconocibles: tres fases por dificultad.
+    expect(find.text('Guardián de Urgencias'), findsOneWidget);
+    expect(find.text('6 tarjetas en 3 fases:'), findsOneWidget);
+    await tester.tap(find.text('¡Al combate!'));
+    await settle(tester);
+
+    expect(find.text('Resistencia 9/9'), findsOneWidget);
+    expect(find.text('Combate · fase 1 de 3: Calentamiento'), findsOneWidget);
+    expect(find.byTooltip('En un combate no se puede deshacer'), findsOneWidget);
+
+    // Un fallo: quita una vida y pregunta por qué, sin bloquear.
+    await tester.tap(find.textContaining('Mostrar respuesta'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Muy difícil · FSRS Otra vez (tecla 1)'));
+    await settle(tester);
+    expect(find.text('Sin daño'), findsOneWidget);
+    expect(find.text('¿Por qué fallaste la anterior?'), findsOneWidget);
+    await tester.tap(find.text('Confusión'));
+    await settle(tester);
+    expect(find.text('¿Por qué fallaste la anterior?'), findsNothing);
+    expect((await db.notes.tagCounts())['error::confusion'], 1);
+
+    // Cinco aciertos con «Bien» (2 de daño cada uno) derrotan al jefe (9).
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.textContaining('Mostrar respuesta'));
+      await settle(tester);
+      await tester.tap(find.byTooltip('Bien · FSRS Fácil (tecla 4)'));
+      await settle(tester);
+    }
+    expect(find.text('¡Victoria!'), findsOneWidget);
+    expect(find.text('Falladas en el combate'), findsOneWidget);
+    expect(find.text('Confusión'), findsOneWidget);
+
+    final history = await db.bosses.history();
+    expect(history, hasLength(1));
+    expect(history.single.outcome, BossOutcome.victory);
+    expect(history.single.answered, 6);
+    expect(history.single.correct, 5);
+
+    // Todas tocaban hoy: las 6 respuestas son repasos auténticos de FSRS.
+    var authentic = 0;
+    for (final id in ids) {
+      authentic += (await db.reviews.logsForCard(id)).where((l) => l.kind != ReviewKind.cram).length;
+    }
+    expect(authentic, 12);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('Registro de errores y recuperación guiada en 4 pasos', (tester) async {
+    tester.view.physicalSize = const Size(1400, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    final deck = await db.decks.create(name: 'Nefrología');
+    final r = await db.notes.create(
+      noteTypeId: BuiltinNoteTypes.basicId,
+      fields: {
+        'front': '¿Dónde actúa la furosemida?',
+        'back': 'Asa de Henle',
+        'explanation': 'Inhibe el cotransportador.',
+      },
+      deckId: deck.id,
+    );
+    final cardId = (await db.cards.forNote(r.note.id)).single.id;
+    await db.reviews.answer(
+      cardId: cardId,
+      rating: ReviewRating.good,
+      scheduler: RepasaScheduler(const StudyPreferences().scheduler),
+      nowUtc: DateTime.now().toUtc().subtract(const Duration(days: 3)),
+    );
+    // Tres fallos de práctica recientes: toca recuperación guiada.
+    for (var i = 0; i < 3; i++) {
+      await db.reviews.recordCram(cardId: cardId, rating: ReviewRating.again);
+    }
+    final dueBefore = (await db.cards.byId(cardId))!.schedule.dueMs;
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+
+    // Progreso resume el registro y lo abre.
+    await tester.tap(find.text('Progreso').first);
+    await settle(tester);
+    expect(find.text('Registro de errores'), findsOneWidget);
+    final open = find.text('Abrir el registro de errores');
+    await tester.ensureVisible(open);
+    await tester.tap(open);
+    await settle(tester);
+
+    expect(find.text('¿Dónde actúa la furosemida?'), findsOneWidget);
+    expect(find.textContaining('Fallada 3 veces'), findsOneWidget);
+    expect(find.text('Sin clasificar (1)'), findsOneWidget);
+
+    // Clasificar desde el menú del tipo de error.
+    await tester.tap(find.text('Sin clasificar').last);
+    await settle(tester);
+    await tester.tap(find.text('Razonamiento').last);
+    await settle(tester);
+    expect((await db.notes.byId(r.note.id))!.tags, contains('error::razonamiento'));
+    expect(find.text('Razonamiento (1)'), findsOneWidget);
+
+    // Recuperación guiada.
+    await tester.tap(find.text('Recuperación guiada'));
+    await settle(tester);
+    expect(find.textContaining('Inhibe el cotransportador', findRichText: true), findsOneWidget);
+    await tester.tap(find.text('Siguiente'));
+    await settle(tester);
+
+    await tester.enterText(find.byType(TextField), 'Bloquea la reabsorción en el asa');
+    await tester.tap(find.text('Siguiente'));
+    await settle(tester);
+    expect((await db.notes.byId(r.note.id))!.fields['explanation'],
+        'Inhibe el cotransportador.\n\n*Con mis palabras:* Bloquea la reabsorción en el asa');
+
+    // Paso 3: la pregunta al revés; se registra como práctica.
+    expect(find.textContaining('al revés'), findsOneWidget);
+    await tester.tap(find.text('Mostrar respuesta'));
+    await settle(tester);
+    await tester.tap(find.text('Me salió bien'));
+    await settle(tester);
+    final logs = await db.reviews.logsForCard(cardId);
+    expect(logs.last.kind, ReviewKind.cram);
+    expect(logs.last.rating, ReviewRating.good);
+    expect((await db.cards.byId(cardId))!.schedule.dueMs, dueBefore);
+    await tester.tap(find.text('Siguiente'));
+    await settle(tester);
+
+    expect(find.text('Tu próxima recuperación'), findsOneWidget);
+    await tester.tap(find.text('Terminar'));
+    await settle(tester);
+    expect(find.text('Registro de errores'), findsWidgets);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));
