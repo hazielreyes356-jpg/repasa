@@ -28,6 +28,8 @@ export 'src/game/survival_session.dart';
 export 'src/io/backup.dart';
 export 'src/io/csv.dart';
 export 'src/io/csv_import.dart';
+export 'src/knowledge/district_map.dart';
+export 'src/knowledge/skill_tree.dart';
 export 'src/learning/error_log.dart';
 export 'src/scheduling/card_scope.dart';
 export 'src/scheduling/extra_study.dart';

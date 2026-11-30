@@ -122,6 +122,7 @@ void main() {
   companionLookTests();
   examTests();
   errorsBossTests();
+  mapTests();
 }
 
 void survivalTests() {
@@ -480,7 +481,7 @@ void errorsBossTests() {
     // Progreso resume el registro y lo abre.
     await tester.tap(find.text('Progreso').first);
     await settle(tester);
-    expect(find.text('Registro de errores'), findsOneWidget);
+    expect(find.text('Errores'), findsOneWidget);
     final open = find.text('Abrir el registro de errores');
     await tester.ensureVisible(open);
     await tester.tap(open);
@@ -528,6 +529,98 @@ void errorsBossTests() {
     await tester.tap(find.text('Terminar'));
     await settle(tester);
     expect(find.text('Registro de errores'), findsWidgets);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}
+
+void mapTests() {
+  testWidgets('Mapa de la Academia: distritos, árbol de habilidades y edición sin borrar mazos', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    final cardio = await db.decks.create(name: 'Cardiología');
+    final arr = await db.decks.create(name: 'Arritmias', parentId: cardio.id);
+    final urg = await db.decks.create(name: 'Urgencias');
+    final sched = RepasaScheduler(const StudyPreferences().scheduler);
+    for (final f in ['FA', 'Flutter']) {
+      final r = await db.notes.create(
+        noteTypeId: BuiltinNoteTypes.basicId,
+        fields: {'front': f, 'back': 'R'},
+        deckId: arr.id,
+      );
+      if (f == 'FA') {
+        final id = (await db.cards.forNote(r.note.id)).single.id;
+        await db.reviews.answer(
+          cardId: id,
+          rating: ReviewRating.good,
+          scheduler: sched,
+          nowUtc: DateTime.now().toUtc().subtract(const Duration(hours: 2)),
+        );
+      }
+    }
+    for (final (f, tag) in [('S1', 'shock::septico'), ('S2', 'shock::septico'), ('T1', 'trauma'), ('T2', 'trauma')]) {
+      await db.notes.create(
+        noteTypeId: BuiltinNoteTypes.basicId,
+        fields: {'front': f, 'back': 'R'},
+        deckId: urg.id,
+        tags: [tag],
+      );
+    }
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+
+    await tester.tap(find.text('Mapa'));
+    await settle(tester);
+    expect(find.text('Mapa de la Academia'), findsOneWidget);
+    // Un distrito por mazo principal, con su estado real.
+    expect(find.text('Cardiología'), findsOneWidget);
+    expect(find.text('Urgencias'), findsOneWidget);
+    expect(find.text('Aprendiendo'), findsOneWidget);
+    expect(find.text('Sin explorar'), findsOneWidget);
+
+    // Árbol de habilidades: mazo y temas por etiqueta.
+    await tester.tap(find.text('Urgencias'));
+    await settle(tester);
+    expect(find.text('Habilidades'), findsOneWidget);
+    expect(find.text('Estudiar el distrito'), findsOneWidget);
+    expect(find.text('shock'), findsOneWidget);
+    expect(find.text('trauma'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+
+    // Editar: renombrar un distrito y quitar otro del mapa.
+    await tester.tap(find.byTooltip('Editar el mapa'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Editar Urgencias'));
+    await settle(tester);
+    await tester.enterText(find.byType(TextField), 'Sala de choque');
+    await tester.tap(find.text('Guardar'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Quitar Cardiología del mapa'));
+    await settle(tester);
+    await tester.tap(find.text('Listo'));
+    await settle(tester);
+
+    final map = await db.districts.load();
+    expect(map.custom, isTrue);
+    expect([for (final e in map.entries) e.name], ['Sala de choque']);
+    // Quitar del mapa no borra el mazo ni sus tarjetas.
+    expect((await db.decks.tree()).deck(cardio.id), isNotNull);
+    expect(await db.cards.search(CardQuery(deckIds: {arr.id})), hasLength(2));
+    expect(find.text('Sala de choque'), findsOneWidget);
+    expect(find.text('Mazos fuera del mapa'), findsOneWidget);
+
+    // Volver a añadirlo desde «Mazos fuera del mapa».
+    await tester.tap(find.widgetWithText(ActionChip, 'Cardiología'));
+    await settle(tester);
+    expect([for (final e in (await db.districts.load()).entries) e.name], ['Sala de choque', 'Cardiología']);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));

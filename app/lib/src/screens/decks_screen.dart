@@ -56,6 +56,11 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
               title: const Text('Mazos'),
               actions: [
                 IconButton(
+                  tooltip: 'Mapa de la Academia',
+                  icon: const Icon(Icons.map_outlined),
+                  onPressed: () => context.push('/mapa'),
+                ),
+                IconButton(
                   tooltip: _showArchived ? 'Ocultar archivados' : 'Mostrar archivados',
                   icon: Icon(_showArchived ? Icons.inventory_2 : Icons.inventory_2_outlined),
                   onPressed: () => setState(() => _showArchived = !_showArchived),

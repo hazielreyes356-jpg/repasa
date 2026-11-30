@@ -329,11 +329,26 @@ class _DeckSection extends ConsumerWidget {
       SectionHeader(
         'Tus mazos',
         icon: Icons.style_rounded,
-        trailing: TextButton.icon(
-          onPressed: () => context.go('/mazos'),
-          icon: const Icon(Icons.arrow_forward_rounded),
-          label: const Text('Ver todos'),
-        ),
+        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+          // En el teléfono, solo el icono, para no cortar el título.
+          if (MediaQuery.sizeOf(context).width < 600)
+            IconButton(
+              tooltip: 'Mapa de la Academia',
+              onPressed: () => context.push('/mapa'),
+              icon: const Icon(Icons.map_outlined),
+            )
+          else
+            TextButton.icon(
+              onPressed: () => context.push('/mapa'),
+              icon: const Icon(Icons.map_outlined),
+              label: const Text('Mapa'),
+            ),
+          TextButton.icon(
+            onPressed: () => context.go('/mazos'),
+            icon: const Icon(Icons.arrow_forward_rounded),
+            label: const Text('Ver todos'),
+          ),
+        ]),
       ),
       const SizedBox(height: 10),
       AsyncView(

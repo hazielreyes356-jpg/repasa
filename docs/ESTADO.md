@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 30 nov 2026 · versión 0.6.1 (Entrega 3 escrita, pendiente de la integración continua)
+Última actualización: 30 nov 2026 · versión 0.7.0 (Entrega 4A escrita, pendiente de la integración continua)
 
 ## Cómo se verificó (y qué NO)
 
@@ -419,3 +419,21 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
 - **2026-11-30 (v0.6.1)**: sin avisos que tapen botones.
   - La franja «¿Por qué fallaste?» confirma dentro de ella misma («Anotado: …») y se cierra sola.
   - En el registro, el combate y la recuperación guiada, el cambio se ve en el chip; solo se avisa si algo falla.
+- **2026-11-30 (v0.6.1, verificada)**: la ejecución n.º 11 de la integración continua quedó en verde.
+  - Pruebas: 147 del núcleo y 18 de la app, todas pasaron. El analizador solo muestra los avisos informativos de antes.
+  - En la web publicada se ven las secciones nuevas de Progreso, con datos reales de la cuenta (12 tarjetas falladas en 30 días, 3 para recuperación guiada), y se abre el registro de errores.
+  - No se clasificó ningún error ni se hizo ningún combate en la cuenta del usuario.
+  - Detalle visual pendiente de subir: en el teléfono, los títulos «Combates contra jefes» y «Registro de errores» de Progreso se cortaban; ahora son «Combates» y «Errores».
+- **2026-11-30 (v0.7.0)**: Entrega 4A de «The Arena of Knowledge 2.0»: mapa de distritos y árbol de habilidades.
+  - **Núcleo** (`knowledge/`):
+    - `district_map.dart`: mapa automático (un distrito por mazo principal) o editado, guardado en el ajuste sincronizado `district_map`. Un mazo pertenece a un solo distrito, y quitar un distrito nunca borra mazos.
+    - `skill_tree.dart`: cifras por mazo (cobertura, recuerdo FSRS de hoy, estabilidad media, vencidas) sumadas por el árbol de mazos, temas por etiqueta raíz en los mazos sin submazos, y seis estados con reglas fijas.
+    - Solo lectura: una prueba comprueba que leer el árbol no cambia tarjetas ni historial.
+  - **App**:
+    - pantalla `/mapa` con el camino de distritos, mazos fuera del mapa y leyenda;
+    - editor del mapa y de cada distrito (nombre, ilustración, mazos, orden, quitar, volver al automático);
+    - pantalla `/mapa/<id>` con el árbol de habilidades y accesos para estudiar, combatir, practicar un tema o ver sus tarjetas;
+    - accesos desde Inicio y Mazos.
+  - El §13 original no está en el repositorio: los estados se definieron con datos de FSRS y se documentan en el README.
+  - Pruebas nuevas, escritas aquí sin ejecutar: `packages/repasa_core/test/knowledge_test.dart` y una prueba de widgets del mapa.
+  - Comprobado aquí: `tools/check_sql.py` (245 consultas, 0 errores) y `tools/check_dart_balance.py`.

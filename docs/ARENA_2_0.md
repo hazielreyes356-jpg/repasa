@@ -9,8 +9,9 @@ Documento de trabajo de la actualización «La Arena del Conocimiento». Parte d
 | 0 | Hecha. Repositorio con integración continua: <https://github.com/hazielreyes356-jpg/repasa>. |
 | 1 | Hecha (0.4.1). Verificada en la integración continua: 126 pruebas del núcleo y 4 de interfaz, compilación web publicada. |
 | 2 | Hecha (0.5.0). Exámenes con plan diario, sesiones por tiempo con resumen, continuar la última sesión e inicio rápido. Verificada en la integración continua: 138 pruebas del núcleo y 15 de interfaz, compilación web publicada. |
-| 3 | Escrita (0.6.0), pendiente de verificar en la integración continua. Registro de errores con clasificación, recuperación guiada en 4 pasos y combates contra jefes por fases. |
-| 4–8 | Pendientes. |
+| 3 | Hecha (0.6.1). Registro de errores con clasificación, recuperación guiada en 4 pasos y combates contra jefes por fases. Verificada en la integración continua: 147 pruebas del núcleo y 18 de interfaz, compilación web publicada. |
+| 4 | En curso. 4A escrita (0.7.0), pendiente de verificar en la integración continua: mapa de distritos editable y árbol de habilidades. 4B pendiente: campamento, perfiles gráficos, clima y hora del día, y campaña. |
+| 5–8 | Pendientes. |
 
 ---
 
@@ -150,6 +151,7 @@ Ninguna se declara terminada si solo es visual.
 
 - Mapa de distritos editable, enlazado a mazos sin poder borrarlos por accidente.
 - Árbol de habilidades por distrito con los estados del §13.
+  - El texto original del §13 no está en el repositorio. Los estados se definieron a partir de datos reales de FSRS (ver `knowledge/skill_tree.dart`): Sin tarjetas, Sin explorar, Aprendiendo, En progreso, Dominado y En riesgo. Ninguno bloquea el estudio.
 - Campamento.
 - Perfiles gráficos, clima y hora del día.
 - Campaña breve y opcional.

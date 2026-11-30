@@ -332,6 +332,26 @@ Desde el menú de un mazo (**Combate contra el jefe**) o desde un plan de examen
 - El resumen muestra las falladas, con su clasificación, recuperación guiada y práctica. Hay también «Revancha».
 - Los resultados se guardan en ajustes sincronizados (`boss:<id>`) y aparecen en Progreso.
 
+### Mapa de la Academia y árbol de habilidades
+
+Ábrelo desde **Inicio → Mapa** (junto a «Tus mazos») o desde **Mazos** (icono del mapa).
+- **Distritos**: al principio, uno por cada mazo principal, unidos por un camino. Cada uno muestra su estado, cuánto has visto y tu recuerdo estimado por FSRS.
+- **Editar el mapa** (lápiz): renombrar, cambiar la ilustración, agrupar varios mazos en un distrito, ordenar y quitar distritos. «Volver al automático» deshace la edición.
+  - Quitar un distrito o un mazo del mapa **nunca borra** el mazo ni sus tarjetas. Los mazos que quedan fuera aparecen en «Mazos fuera del mapa» para volver a añadirlos.
+  - Un mazo está en un solo distrito. El mapa editado se guarda en el ajuste sincronizado `district_map`.
+- **Árbol de habilidades** (toca un distrito): sus mazos y submazos. En los mazos sin submazos, los temas salen de la primera parte de tus etiquetas (`cardio::arritmias` → «cardio»), sin contar etiquetas de control como `error::…`. Desde cada rama puedes estudiar, hacer un combate, practicar un tema sin afectar a FSRS o ver sus tarjetas.
+
+| Estado | Cuándo |
+|---|---|
+| Sin tarjetas | No tiene tarjetas activas |
+| Sin explorar | Aún no has estudiado ninguna |
+| Aprendiendo | Has visto menos de la mitad, o la mayoría sigue en aprendizaje |
+| En progreso | Lo estudias y lo recuerdas, pero aún no está consolidado |
+| Dominado | Has visto al menos el 90 %, recuerdo medio FSRS de 90 % o más y estabilidad media de 21 días o más |
+| En riesgo | Recuerdo medio FSRS por debajo del 80 % (repasos atrasados) |
+
+Los estados solo leen tu historial: no bloquean nada ni cambian intervalos.
+
 ### Modo supervivencia
 
 Ábrelo desde **Inicio → MODO SUPERVIVENCIA**, desde el menú de un mazo o desde **Ajustes → Gamificación**. Repasas tus tarjetas pendientes de siempre, pero con vidas.

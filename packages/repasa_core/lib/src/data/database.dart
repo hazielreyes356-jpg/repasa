@@ -9,6 +9,8 @@ import '../game/exams.dart';
 import '../game/missions.dart';
 import '../game/progression.dart';
 import '../game/survival_repository.dart';
+import '../knowledge/district_map.dart';
+import '../knowledge/skill_tree.dart';
 import '../learning/error_log.dart';
 import '../util/clock.dart';
 import '../util/ids.dart';
@@ -115,6 +117,8 @@ class RepasaDatabase {
   late final ExamsRepository exams = ExamsRepository(this);
   late final ErrorLogRepository errors = ErrorLogRepository(this);
   late final BossRepository bosses = BossRepository(this);
+  late final DistrictMapRepository districts = DistrictMapRepository(this);
+  late final SkillTreeRepository skills = SkillTreeRepository(this);
   late final LocalAssetsRepository localAssets = LocalAssetsRepository(this);
 
   int nowMs() => clock.nowUtc().millisecondsSinceEpoch;

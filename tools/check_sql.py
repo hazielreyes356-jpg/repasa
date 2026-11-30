@@ -115,6 +115,8 @@ SUBST = {
     "setClause": "suspended = ?",
     "sets": "name = ?",
     # Temario de un examen (CardScope.condition): mazos y etiquetas.
+    # Árbol de habilidades: lista de mazos de un distrito.
+    "skillMarks": "?",
     "scopeSql": "(c.deck_id IN (?) OR c.note_id IN (SELECT note_id FROM note_tags WHERE (tag = ? OR substr(tag, 1, ?) = ?)))",
 }
 

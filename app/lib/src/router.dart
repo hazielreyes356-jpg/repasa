@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'auth_callback.dart';
 import 'exams/exams_screen.dart';
+import 'knowledge/district_screen.dart';
+import 'knowledge/map_screen.dart';
 import 'learning/errors_screen.dart';
 import 'learning/recovery_screen.dart';
 import 'screens/auth_screen.dart';
@@ -133,6 +135,16 @@ GoRouter buildRouter() => GoRouter(
           path: '/nota/:id',
           parentNavigatorKey: rootNavigatorKey,
           builder: (_, state) => NoteEditorScreen(noteId: state.pathParameters['id']),
+        ),
+        GoRoute(
+          path: '/mapa',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const MapScreen(),
+        ),
+        GoRoute(
+          path: '/mapa/:id',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, state) => DistrictScreen(districtId: state.pathParameters['id']!),
         ),
         GoRoute(
           path: '/errores',
