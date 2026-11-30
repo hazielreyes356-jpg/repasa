@@ -14,6 +14,7 @@ import 'router.dart';
 import 'state/providers.dart';
 import 'sync/sync_controller.dart';
 import 'theme/app_theme.dart';
+import 'world/world_providers.dart';
 
 class RepasaApp extends ConsumerStatefulWidget {
   const RepasaApp({super.key});
@@ -62,6 +63,7 @@ class _RepasaAppState extends ConsumerState<RepasaApp> {
   Widget build(BuildContext context) {
     final appearance =
         ref.watch(appearanceProvider).value ?? const AppearancePreferences();
+    final graphics = ref.watch(graphicsSettingsProvider).value ?? const GraphicsSettings();
     final look = ref.watch(personalizationProvider
         .select((a) => a.value ?? const PersonalizationPreferences()));
     final district = look.visualTheme == VisualTheme.district;
@@ -89,6 +91,7 @@ class _RepasaAppState extends ConsumerState<RepasaApp> {
       builder: (context, child) => MotionScope(
         level: look.motion,
         particles: look.particles,
+        graphics: graphics.profile,
         child: MaterialUiCompatibilityBridge(child: child!),
       ),
     );

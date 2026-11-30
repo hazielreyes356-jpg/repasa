@@ -6,10 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa/src/app.dart';
 import 'package:repasa/src/data/drift_executor.dart';
+import 'package:repasa/src/district/motion.dart';
 import 'package:repasa/src/learning/recovery_screen.dart';
 import 'package:repasa/src/music/music_controller.dart';
 import 'package:repasa/src/state/providers.dart';
 import 'package:repasa/src/widgets/markup_view.dart';
+import 'package:repasa/src/world/graphics_panel.dart';
 import 'package:repasa_core/repasa_core.dart';
 
 Future<RepasaDatabase> memoryDb() async {
@@ -123,6 +125,8 @@ void main() {
   examTests();
   errorsBossTests();
   mapTests();
+  worldTests();
+  clinicalTests();
 }
 
 void survivalTests() {
@@ -621,6 +625,174 @@ void mapTests() {
     await tester.tap(find.widgetWithText(ActionChip, 'Cardiología'));
     await settle(tester);
     expect([for (final e in (await db.districts.load()).entries) e.name], ['Sala de choque', 'Cardiología']);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}
+
+void worldTests() {
+  testWidgets('Perfil gráfico: «Bajo» detiene escenas y partículas; «Alto» las permite', (tester) async {
+    late BuildContext ctx;
+    Future<void> pump(GraphicsProfile g) => tester.pumpWidget(MaterialApp(
+          home: MotionScope(
+            level: MotionLevel.full,
+            particles: true,
+            graphics: g,
+            child: Builder(builder: (c) {
+              ctx = c;
+              return const SizedBox();
+            }),
+          ),
+        ));
+    await pump(GraphicsProfile.low);
+    expect(MotionScope.ambient(ctx), isFalse);
+    expect(MotionScope.particlesOn(ctx), isFalse);
+    await pump(GraphicsProfile.medium);
+    expect(MotionScope.ambient(ctx), isTrue);
+    expect(MotionScope.particlesOn(ctx), isFalse);
+    expect(MotionScope.weatherAnimated(ctx), isFalse);
+    await pump(GraphicsProfile.high);
+    expect(MotionScope.particlesOn(ctx), isTrue);
+    expect(MotionScope.weatherAnimated(ctx), isTrue);
+  });
+
+  testWidgets('Ajustes gráficos: se guardan en este dispositivo', (tester) async {
+    tester.view.physicalSize = const Size(900, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: GraphicsSettingsPanel()))),
+    ));
+    await settle(tester);
+    await tester.tap(find.text('Bajo'));
+    await settle(tester);
+    expect((await db.atmosphere.graphics()).profile, GraphicsProfile.low);
+    expect(find.text(GraphicsProfile.low.description), findsOneWidget);
+    await tester.tap(find.text('Según tu estudio'));
+    await settle(tester);
+    await tester.tap(find.text('Niebla').last);
+    await settle(tester);
+    expect((await db.atmosphere.graphics()).weather, WeatherMode.fog);
+    // No se sincroniza.
+    expect(await db.settings.getJson(AtmosphereRepository.metaKey), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('Campamento con datos reales y campaña opcional', (tester) async {
+    tester.view.physicalSize = const Size(1400, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    final deck = await db.decks.create(name: 'Urgencias');
+    final r = await db.notes.create(
+      noteTypeId: BuiltinNoteTypes.basicId,
+      fields: {'front': 'Choque', 'back': 'R'},
+      deckId: deck.id,
+    );
+    // Estudiada hace 300 días y nunca repasada: atrasada y en riesgo.
+    await db.reviews.answer(
+      cardId: (await db.cards.forNote(r.note.id)).single.id,
+      rating: ReviewRating.good,
+      scheduler: RepasaScheduler(const StudyPreferences().scheduler),
+      nowUtc: DateTime.now().toUtc().subtract(const Duration(days: 300)),
+    );
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    final go = find.text('Ir al campamento');
+    await tester.ensureVisible(go);
+    await tester.tap(go);
+    await settle(tester);
+
+    expect(find.text('Plan de hoy'), findsOneWidget);
+    expect(find.text('Ponerte al día: 1 repaso atrasado'), findsOneWidget);
+    expect(find.text('Distrito en riesgo: Urgencias'), findsOneWidget);
+    expect(find.text('Blair L. · Comandante de la Academia'), findsOneWidget);
+    expect(find.textContaining('Lluvia: tienes 1 repaso atrasado.'), findsWidgets);
+    // Un repaso hecho: capítulo 1 cumplido, el 2 en curso.
+    expect(find.text('Capítulo 2 de 6: La primera ronda'), findsOneWidget);
+
+    await tester.tap(find.text('Abrir la campaña'));
+    await settle(tester);
+    expect(find.text('Capítulo 1: Llegada al Distrito'), findsOneWidget);
+    expect(find.text('Se abre al terminar el capítulo anterior.'), findsNWidgets(4));
+    await tester.tap(find.text('Mostrar la campaña en el campamento'));
+    await settle(tester);
+    expect(await db.campaign.enabled(), isFalse);
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    expect(find.text('La campaña está oculta.'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}
+
+void clinicalTests() {
+  testWidgets('Simulador: revisar y aprobar un caso, hacer la guardia y guardar el resultado', (tester) async {
+    tester.view.physicalSize = const Size(1400, 9000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    final open = find.text('Abrir simulador');
+    await tester.ensureVisible(open);
+    await tester.tap(open);
+    await settle(tester);
+
+    // Nada se usa sin revisar.
+    expect(find.text(kSimulationNotice), findsOneWidget);
+    expect(find.text('Primero aprueba algún caso'), findsNWidgets(2));
+    await tester.tap(find.text('Fiebre, confusión e hipotensión'));
+    await settle(tester);
+    expect(find.text('Pendiente de tu revisión'), findsOneWidget);
+    final approve = find.text('Aprobar para usar');
+    await tester.ensureVisible(approve);
+    await tester.tap(approve);
+    await settle(tester);
+    final reviews = await db.clinical.reviews();
+    expect(reviews['guardia-choque-septico-01']?.approved, isTrue);
+
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    expect(find.text('1 de 3 casos aprobados.'), findsOneWidget);
+    await tester.tap(find.text('Empezar'));
+    await settle(tester);
+
+    // Paso 1: correcta. Paso 2: incorrecta. Paso 3: correcta.
+    await tester.tap(find.text(
+        'Hemocultivos lo antes posible e iniciar antimicrobianos de inmediato, idealmente en la primera hora, sin retrasarlos.'));
+    await settle(tester);
+    expect(find.text('Decisión correcta.'), findsOneWidget);
+    await tester.tap(find.text('Siguiente'));
+    await settle(tester);
+    await tester.tap(find.text('Iniciar vasopresor sin dar líquidos.'));
+    await settle(tester);
+    expect(find.text('Decisión incorrecta.'), findsOneWidget);
+    await tester.tap(find.text('Siguiente'));
+    await settle(tester);
+    await tester.tap(find.text('Norepinefrina como vasopresor de primera línea, con una PAM objetivo inicial de 65 mmHg.'));
+    await settle(tester);
+    await tester.tap(find.text('Siguiente'));
+    await settle(tester);
+
+    expect(find.text('Guardia terminada'), findsOneWidget);
+    expect(find.text('3 decisiones: 2 correctas.'), findsOneWidget);
+    final history = await db.clinical.history();
+    expect(history, hasLength(1));
+    expect(history.single.answers, hasLength(3));
+    expect(history.single.correct, 2);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));

@@ -138,9 +138,14 @@ void main() {
       final memory = attrs.firstWhere((x) => x.spec.id == 'memory');
       expect(memory.status, AttributeStatus.insufficient);
       expect(memory.evidence, contains('Hacen falta al menos'));
+      // Se mide con el simulador clínico: sin decisiones, datos insuficientes.
       final decisions = attrs.firstWhere((x) => x.spec.id == 'decisions');
-      expect(decisions.status, AttributeStatus.notMeasured);
+      expect(decisions.status, AttributeStatus.insufficient);
       expect(decisions.retention, isNull);
+      expect(decisions.evidence, contains('simulador clínico'));
+      // La explicación aún no tiene actividad que la mida.
+      final explanation = attrs.firstWhere((x) => x.spec.id == 'explanation');
+      expect(explanation.status, AttributeStatus.notMeasured);
     });
   });
 }

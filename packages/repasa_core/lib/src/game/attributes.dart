@@ -15,6 +15,7 @@ class AttributeSpec {
     this.allDecks = false,
     this.minPreviousIntervalDays = 0,
     this.measuredLater,
+    this.simulator = false,
   });
 
   final String id;
@@ -33,6 +34,9 @@ class AttributeSpec {
   /// Si aún no hay actividades que lo midan: cuáles lo medirán.
   final String? measuredLater;
 
+  /// Se mide con las decisiones del simulador clínico, no con tarjetas.
+  final bool simulator;
+
   bool get measurableNow => measuredLater == null;
 
   static const all = <AttributeSpec>[
@@ -45,8 +49,7 @@ class AttributeSpec {
     AttributeSpec('interpretation', 'Interpretación de estudios',
         ['ecg', 'electrocardio', 'laborat', 'gasometr', 'imagen', 'radiolog', 'tomograf', 'ultrason']),
     AttributeSpec('anatomy', 'Anatomía', ['anatom', 'histolog', 'embriolog']),
-    AttributeSpec('decisions', 'Toma de decisiones clínicas simuladas', [],
-        measuredLater: 'la Guardia médica (próxima entrega)'),
+    AttributeSpec('decisions', 'Toma de decisiones clínicas simuladas', [], simulator: true),
     AttributeSpec('integration', 'Integración de conocimientos', ['integra', 'enarm', 'mixto']),
     AttributeSpec('explanation', 'Capacidad de explicación', [],
         measuredLater: 'el modo Feynman (próxima entrega)'),
@@ -109,6 +112,14 @@ class AttributeResult {
   /// Texto con la evidencia usada (se muestra tal cual en la app).
   String get evidence {
     if (!spec.measurableNow) return 'Se medirá con ${spec.measuredLater}.';
+    if (spec.simulator) {
+      final base = '$reviews decisiones en el simulador clínico (Guardia médica e Investigación) en los '
+          'últimos ${AttributesRepository.windowDays} días';
+      if (status == AttributeStatus.insufficient) {
+        return '$base. Hacen falta al menos ${AttributesRepository.minDecisions} para estimarlo.';
+      }
+      return '$base: acertaste ${(retention! * 100).round()} %. Sólido desde 85 %; en consolidación desde 70 %.';
+    }
     final what = spec.allDecks
         ? 'repasos de tarjetas maduras (intervalo anterior de ${spec.minPreviousIntervalDays} días o más)'
         : 'repasos de tarjetas en mazos o con etiquetas que contienen '
@@ -127,6 +138,8 @@ class AttributeResult {
           'Practica las más difíciles de estos mazos y revisa por qué las olvidas.',
         AttributeStatus.consolidating => 'Mantén los repasos al día: vas por buen camino.',
         AttributeStatus.solid => 'Buen dominio. Ponlo a prueba en contextos nuevos (casos, combates).',
+        AttributeStatus.insufficient when spec.simulator =>
+          'Haz casos de Guardia médica o Investigación (primero revísalos y apruébalos).',
         AttributeStatus.insufficient => spec.allDecks
             ? 'Sigue repasando: tus tarjetas aún no han llegado a intervalos largos.'
             : 'Etiqueta o nombra tus mazos con alguna de las palabras clave para medirlo.',
@@ -144,6 +157,9 @@ class AttributesRepository {
   static const recentDays = 30;
   static const minReviews = 20;
 
+  /// Decisiones mínimas del simulador para estimar.
+  static const minDecisions = 10;
+
   Future<List<AttributeResult>> compute({required StudyPreferences prefs}) async {
     final tree = await _db.decks.tree();
     final nowMs = _db.clock.nowUtc().millisecondsSinceEpoch;
@@ -155,6 +171,30 @@ class AttributesRepository {
     for (final spec in AttributeSpec.all) {
       if (!spec.measurableNow) {
         out.add(AttributeResult(spec: spec, status: AttributeStatus.notMeasured, targetRetention: target));
+        continue;
+      }
+      if (spec.simulator) {
+        final d = await _db.clinical.decisions(sinceMs: since, recentMs: recent);
+        final AttributeStatus status;
+        if (d.total < minDecisions) {
+          status = AttributeStatus.insufficient;
+        } else {
+          final acc = d.correct / d.total;
+          status = acc >= 0.85
+              ? AttributeStatus.solid
+              : acc >= 0.70
+                  ? AttributeStatus.consolidating
+                  : AttributeStatus.reinforce;
+        }
+        out.add(AttributeResult(
+          spec: spec,
+          status: status,
+          reviews: d.total,
+          recalled: d.correct,
+          recentReviews: d.recentTotal,
+          recentRecalled: d.recentCorrect,
+          targetRetention: target,
+        ));
         continue;
       }
       final deckIds = <String>[];

@@ -1,0 +1,696 @@
+{
+  "pack": "base",
+  "title": "Casos base de la Academia",
+  "cases": [
+    {
+      "id": "guardia-choque-septico-01",
+      "version": 1,
+      "mode": "guardia",
+      "title": "Fiebre, confusión e hipotensión",
+      "specialty": "Urgencias",
+      "summary": "Mujer de 67 años con probable choque séptico de origen urinario: primera hora, líquidos y vasopresor.",
+      "updated": "2026-11-30",
+      "references": [
+        {
+          "vancouver": "Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med. 2026. doi:10.1097/CCM.0000000000007075",
+          "url": "https://doi.org/10.1097/CCM.0000000000007075"
+        },
+        {
+          "vancouver": "Society of Critical Care Medicine, European Society of Intensive Care Medicine. Surviving Sepsis Campaign adult guidelines 2026: recommendations [Internet]. Mount Prospect (IL): SCCM; 2026 [citado 30 nov 2026].",
+          "url": "https://survivingsepsis.org/survivingsepsiscampaign/guidelines-and-resources/surviving-sepsis-campaign-adult-guidelines"
+        }
+      ],
+      "steps": [
+        {
+          "id": "primera-hora",
+          "text": "Paciente ficticia de 67 años, 60 kg. Tres días con disuria y fiebre; hoy su familia la nota confundida. Llega a urgencias.",
+          "findings": [
+            "TA 84/50 mmHg, FC 118 lpm, FR 26 rpm, temperatura 38.9 °C, SpO2 93 %",
+            "Llenado capilar de 4 segundos, piel fría"
+          ],
+          "question": "Sospechas choque séptico. ¿Qué haces con los cultivos y los antimicrobianos?",
+          "skill": "decisiones",
+          "seconds": 90,
+          "options": [
+            {
+              "id": "a",
+              "text": "Hemocultivos lo antes posible e iniciar antimicrobianos de inmediato, idealmente en la primera hora, sin retrasarlos.",
+              "correct": true,
+              "feedback": "Correcto. Con choque séptico posible, probable o definido se recomienda iniciar antimicrobianos de inmediato, idealmente en la primera hora, y tomar hemocultivos lo antes posible, idealmente antes del antimicrobiano."
+            },
+            {
+              "id": "b",
+              "text": "Pedir procalcitonina y decidir el antimicrobiano cuando llegue el resultado.",
+              "correct": false,
+              "feedback": "No. Para decidir si iniciar antimicrobianos, la guía 2026 sugiere la evaluación clínica sola sobre la evaluación clínica más procalcitonina; y con posible choque no se espera."
+            },
+            {
+              "id": "c",
+              "text": "Iniciar antimicrobianos dentro de las próximas 3 horas, después de completar los estudios.",
+              "correct": false,
+              "feedback": "No. El margen de 3 horas es para la sepsis posible sin choque. Con posible choque, el antimicrobiano va de inmediato, idealmente en la primera hora."
+            },
+            {
+              "id": "d",
+              "text": "Usar qSOFA como única herramienta para decidir si es sepsis antes de tratar.",
+              "correct": false,
+              "feedback": "No. En pacientes hospitalizados se recomienda NEWS, NEWS2, MEWS o SIRS sobre qSOFA como herramienta única de tamizaje."
+            }
+          ],
+          "explanation": "SSC 2026: en choque séptico posible, probable o definido se recomienda (fuerte) administrar antimicrobianos de inmediato, idealmente dentro de la primera hora del reconocimiento. Se recomienda tomar hemocultivos lo antes posible e idealmente antes del antimicrobiano. qSOFA no se recomienda como herramienta única de tamizaje.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "liquidos",
+          "text": "Ya se tomaron hemocultivos y se inició el antimicrobiano. Lactato sérico: 4.6 mmol/L. Sigue hipotensa.",
+          "findings": [
+            "Peso 60 kg",
+            "Sin traumatismo craneoencefálico"
+          ],
+          "question": "¿Cómo inicias la reanimación con líquidos?",
+          "skill": "decisiones",
+          "seconds": 90,
+          "options": [
+            {
+              "id": "a",
+              "text": "Al menos 30 mL/kg de cristaloide IV en las primeras 3 horas (≥1 800 mL), de preferencia cristaloide balanceado.",
+              "correct": true,
+              "feedback": "Correcto. Con hipoperfusión inducida por sepsis o choque séptico se sugiere al menos 30 mL/kg de cristaloide en las primeras 3 horas, y cristaloides balanceados sobre solución salina 0.9 %."
+            },
+            {
+              "id": "b",
+              "text": "Iniciar vasopresor sin dar líquidos.",
+              "correct": false,
+              "feedback": "No. Ante hipotensión inducida por sepsis se sugiere un bolo inicial de cristaloide y añadir vasopresor si la hipotensión persiste."
+            },
+            {
+              "id": "c",
+              "text": "Solución salina 0.9 % como primera elección.",
+              "correct": false,
+              "feedback": "No es la preferida: la guía sugiere cristaloides balanceados sobre salina 0.9 %. La salina se sugiere en sepsis con traumatismo craneoencefálico, que esta paciente no tiene."
+            },
+            {
+              "id": "d",
+              "text": "Un bolo de 500 mL y esperar a ver la respuesta antes de dar más.",
+              "correct": false,
+              "feedback": "Se queda corto: la sugerencia es al menos 30 mL/kg en las primeras 3 horas (en ella, al menos 1 800 mL)."
+            }
+          ],
+          "explanation": "SSC 2026 sugiere (condicional, certeza baja) al menos 30 mL/kg de cristaloide IV en las primeras 3 horas en hipoperfusión inducida por sepsis o choque séptico, y (condicional, certeza moderada) cristaloides balanceados sobre salina 0.9 %. También sugiere medir lactato, usar lactatos seriados para guiar la reanimación y el llenado capilar como complemento.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "vasopresor",
+          "text": "Recibió 1 800 mL de cristaloide balanceado. Persiste la hipotensión.",
+          "findings": [
+            "TA 82/48 mmHg (PAM ≈ 59 mmHg), FC 116 lpm",
+            "Lactato de control: 4.1 mmol/L"
+          ],
+          "question": "¿Qué sigue?",
+          "skill": "decisiones",
+          "seconds": 90,
+          "options": [
+            {
+              "id": "a",
+              "text": "Norepinefrina como vasopresor de primera línea, con una PAM objetivo inicial de 65 mmHg.",
+              "correct": true,
+              "feedback": "Correcto. Se recomienda norepinefrina como primera línea sobre dopamina, epinefrina o selepresina, y una PAM objetivo inicial de 65 mmHg sobre metas más altas."
+            },
+            {
+              "id": "b",
+              "text": "Dopamina como primera línea, con PAM objetivo de 80–85 mmHg.",
+              "correct": false,
+              "feedback": "No. Se recomienda norepinefrina sobre dopamina, y una PAM inicial de 65 mmHg sobre metas más altas."
+            },
+            {
+              "id": "c",
+              "text": "Epinefrina como primera línea.",
+              "correct": false,
+              "feedback": "No. La norepinefrina se recomienda como primera línea sobre la epinefrina."
+            },
+            {
+              "id": "d",
+              "text": "Seguir solo con líquidos, sin vasopresor, hasta normalizar la presión.",
+              "correct": false,
+              "feedback": "No. Si la hipotensión persiste tras el bolo inicial, se sugiere añadir vasopresor."
+            }
+          ],
+          "explanation": "SSC 2026: en choque séptico se recomienda (fuerte) norepinefrina como agente de primera línea sobre dopamina, epinefrina o selepresina, y (fuerte, certeza moderada) una PAM objetivo inicial de 65 mmHg sobre metas más altas.",
+          "refs": [1, 2]
+        }
+      ]
+    },
+    {
+      "id": "guardia-iamcest-01",
+      "version": 1,
+      "mode": "guardia",
+      "title": "Dolor torácico en un hospital sin hemodinamia",
+      "specialty": "Cardiología",
+      "summary": "Hombre de 58 años con dolor torácico de 2 horas en un hospital sin sala de hemodinamia: ECG, aspirina y estrategia de reperfusión.",
+      "updated": "2026-11-30",
+      "references": [
+        {
+          "vancouver": "Rao SV, O'Donoghue ML, Ruel M, Rab T, Tamis-Holland JE, Alexander JH, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI guideline for the management of patients with acute coronary syndromes: a report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2025;151(13):e771-e862. doi:10.1161/CIR.0000000000001309",
+          "url": "https://doi.org/10.1161/CIR.0000000000001309"
+        }
+      ],
+      "steps": [
+        {
+          "id": "ecg",
+          "text": "Paciente ficticio de 58 años. Dolor opresivo retroesternal desde hace 2 horas, con diaforesis. Llega a un hospital general sin sala de hemodinamia.",
+          "findings": [
+            "TA 138/86 mmHg, FC 96 lpm, SpO2 96 %"
+          ],
+          "question": "¿Qué haces primero?",
+          "skill": "decisiones",
+          "seconds": 60,
+          "options": [
+            {
+              "id": "a",
+              "text": "Obtener e interpretar un ECG de 12 derivaciones en los primeros 10 minutos.",
+              "correct": true,
+              "feedback": "Correcto. Ante sospecha de síndrome coronario agudo, el ECG de 12 derivaciones debe adquirirse e interpretarse en 10 minutos."
+            },
+            {
+              "id": "b",
+              "text": "Esperar el resultado de la troponina antes de hacer el ECG.",
+              "correct": false,
+              "feedback": "No. El ECG no espera a la troponina: va en los primeros 10 minutos."
+            },
+            {
+              "id": "c",
+              "text": "Pedir primero una radiografía de tórax.",
+              "correct": false,
+              "feedback": "No. La primera prueba ante sospecha de SCA es el ECG de 12 derivaciones en 10 minutos."
+            },
+            {
+              "id": "d",
+              "text": "Dar analgesia y repetir la valoración en una hora.",
+              "correct": false,
+              "feedback": "No. Retrasar el ECG retrasa el diagnóstico y la reperfusión."
+            }
+          ],
+          "explanation": "Guía ACC/AHA 2025 de SCA (sección 3.1, clase 1): adquirir e interpretar un ECG de 12 derivaciones dentro de los 10 minutos del primer contacto médico o de la llegada.",
+          "refs": [1]
+        },
+        {
+          "id": "aspirina",
+          "text": "El ECG muestra elevación del ST de V1 a V4 (IAM con elevación del ST anterior). No hay contraindicaciones para aspirina.",
+          "findings": [
+            "Inicio de los síntomas: hace 2 horas"
+          ],
+          "question": "¿Qué indicas de aspirina?",
+          "skill": "decisiones",
+          "seconds": 60,
+          "options": [
+            {
+              "id": "a",
+              "text": "Dosis de carga oral de 162–325 mg y después dosis baja diaria.",
+              "correct": true,
+              "feedback": "Correcto. Se recomienda una dosis de carga oral (162–325 mg en el texto de la guía) seguida de dosis baja diaria."
+            },
+            {
+              "id": "b",
+              "text": "Solo dosis baja diaria, sin carga.",
+              "correct": false,
+              "feedback": "No. La guía recomienda iniciar con una dosis de carga."
+            },
+            {
+              "id": "c",
+              "text": "Ninguna antiagregación hasta la angiografía.",
+              "correct": false,
+              "feedback": "No. La aspirina con dosis de carga se recomienda en todos los pacientes con SCA sin contraindicación (clase 1)."
+            },
+            {
+              "id": "d",
+              "text": "Dosis de carga de 1 g.",
+              "correct": false,
+              "feedback": "No. Está fuera del rango de carga que indica la guía (162–325 mg)."
+            }
+          ],
+          "explanation": "Guía ACC/AHA 2025 (sección 4.3.1, clase 1, nivel A): dosis de carga oral de aspirina seguida de dosis baja diaria para reducir muerte y eventos cardiovasculares mayores; el texto de apoyo y la tabla 7 indican 162–325 mg de carga.",
+          "refs": [1]
+        },
+        {
+          "id": "reperfusion",
+          "text": "El centro con intervención coronaria más cercano está lejos: el tiempo estimado del primer contacto a la intervención es de más de 120 minutos.",
+          "findings": [
+            "Síntomas de menos de 12 horas",
+            "Sin contraindicaciones para fibrinólisis"
+          ],
+          "question": "¿Cuál es la estrategia de reperfusión?",
+          "skill": "decisiones",
+          "seconds": 90,
+          "options": [
+            {
+              "id": "a",
+              "text": "Fibrinólisis sin demora y traslado inmediato a un centro con ICP para angiografía entre 2 y 24 horas (o ICP de rescate si la reperfusión falla).",
+              "correct": true,
+              "feedback": "Correcto. Con síntomas de menos de 12 horas y retraso previsto mayor de 120 minutos, se recomienda fibrinólisis si no hay contraindicación; después, traslado inmediato y angiografía temprana entre 2 y 24 horas, o rescate inmediato si falla."
+            },
+            {
+              "id": "b",
+              "text": "Trasladar para ICP primaria aunque el retraso sea mayor de 120 minutos, sin fibrinólisis.",
+              "correct": false,
+              "feedback": "No. El traslado para ICP primaria se recomienda cuando el tiempo estimado es de 120 minutos o menos, o si hay contraindicación para fibrinólisis."
+            },
+            {
+              "id": "c",
+              "text": "Fibrinólisis y quedarse en el hospital sin angiografía posterior.",
+              "correct": false,
+              "feedback": "No. Tras la fibrinólisis se recomienda el traslado inmediato a un centro con ICP."
+            },
+            {
+              "id": "d",
+              "text": "Solo tratamiento médico y valorar reperfusión mañana.",
+              "correct": false,
+              "feedback": "No. En IAMCEST de menos de 12 horas, la reperfusión es la prioridad."
+            }
+          ],
+          "explanation": "Guía ACC/AHA 2025 (sección 5.3): con IAMCEST de menos de 12 horas y retraso previsto a la ICP primaria mayor de 120 minutos desde el primer contacto, se debe administrar fibrinólisis si no hay contraindicación (clase 1, nivel A). Tras la fibrinólisis se recomienda el traslado inmediato a un centro con ICP (clase 1, nivel A), angiografía temprana entre 2 y 24 horas (clase 1, nivel B-R) y angiografía inmediata con ICP de rescate si falla la reperfusión (clase 1, nivel B-R). La ICP primaria sigue siendo la preferida cuando se logra a tiempo (meta de 90 minutos o menos).",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "id": "guardia-hemorragia-posparto-01",
+      "version": 1,
+      "mode": "guardia",
+      "title": "Sangrado después del parto",
+      "specialty": "Obstetricia",
+      "summary": "Mujer de 27 años con sangrado posparto medido de 350 mL y taquicardia: diagnóstico, paquete MOTIVE y ácido tranexámico.",
+      "updated": "2026-11-30",
+      "references": [
+        {
+          "vancouver": "World Health Organization, International Federation of Gynecology and Obstetrics, International Confederation of Midwives. Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage. Geneva: World Health Organization; 2025. ISBN: 978-92-4-011563-7.",
+          "url": "https://www.who.int/publications/i/item/9789240115637"
+        },
+        {
+          "vancouver": "World Health Organization. Global health agencies issue new recommendations to help end deaths from postpartum haemorrhage [Internet]. Geneva: WHO; 2025 Oct 5 [citado 30 nov 2026].",
+          "url": "https://www.who.int/news/item/05-10-2025-global-health-agencies-issue-new-recommendations-to-help-end-deaths-from-postpartum-haemorrhage"
+        },
+        {
+          "vancouver": "World Health Organization. WHO recommendation on tranexamic acid for the treatment of postpartum haemorrhage. Geneva: World Health Organization; 2017. ISBN: 978-92-4-155015-4.",
+          "url": "https://www.who.int/publications/i/item/9789241550154"
+        }
+      ],
+      "steps": [
+        {
+          "id": "diagnostico",
+          "text": "Paciente ficticia de 27 años. Parto vaginal hace 20 minutos. El sangrado se mide con un campo colector calibrado.",
+          "findings": [
+            "Pérdida medida: 350 mL",
+            "FC 112 lpm, TA 92/58 mmHg"
+          ],
+          "question": "¿Cómo lo interpretas y qué haces?",
+          "skill": "decisiones",
+          "seconds": 60,
+          "options": [
+            {
+              "id": "a",
+              "text": "Es hemorragia posparto: ≥300 mL con signos vitales anormales. Inicio de inmediato el paquete de primera respuesta (MOTIVE).",
+              "correct": true,
+              "feedback": "Correcto. Las guías 2025 indican actuar cuando la pérdida llega a 300 mL con cualquier signo vital anormal, y desplegar de inmediato el paquete MOTIVE."
+            },
+            {
+              "id": "b",
+              "text": "Todavía no es hemorragia posparto porque no llega a 500 mL; vigilo.",
+              "correct": false,
+              "feedback": "No. Además del umbral clásico de 500 mL, ahora se indica actuar desde 300 mL si hay algún signo vital anormal, como aquí."
+            },
+            {
+              "id": "c",
+              "text": "Estimar el sangrado a simple vista dentro de 30 minutos y decidir entonces.",
+              "correct": false,
+              "feedback": "No. Las guías promueven medir objetivamente con campos calibrados y actuar al cumplirse los criterios, no esperar."
+            },
+            {
+              "id": "d",
+              "text": "Pasar directamente a cirugía.",
+              "correct": false,
+              "feedback": "No es el primer paso: la cirugía o la transfusión se reservan para el sangrado que continúa pese a la primera respuesta."
+            }
+          ],
+          "explanation": "OMS/FIGO/ICM 2025: además del umbral clásico de 500 mL, se debe actuar cuando la pérdida medida llega a 300 mL con cualquier signo vital anormal; se recomienda medir con campos calibrados y desplegar de inmediato el paquete MOTIVE.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "motive",
+          "text": "Activas la respuesta. El equipo pregunta qué incluye el paquete de primera respuesta.",
+          "question": "¿Qué incluye MOTIVE?",
+          "skill": "razonamiento",
+          "seconds": 60,
+          "options": [
+            {
+              "id": "a",
+              "text": "Masaje uterino, oxitócicos, ácido tranexámico, líquidos IV, exploración de vagina y tracto genital, y escalar la atención si el sangrado persiste.",
+              "correct": true,
+              "feedback": "Correcto: son los seis componentes del paquete."
+            },
+            {
+              "id": "b",
+              "text": "Solo oxitocina y observación durante una hora.",
+              "correct": false,
+              "feedback": "Incompleto. El paquete combina seis acciones simultáneas, no solo el uterotónico."
+            },
+            {
+              "id": "c",
+              "text": "Masaje uterino y esperar a que la pérdida llegue a 1 000 mL antes de dar fármacos.",
+              "correct": false,
+              "feedback": "No. Los fármacos (oxitócicos y ácido tranexámico) forman parte de la primera respuesta, sin esperar."
+            },
+            {
+              "id": "d",
+              "text": "Transfusión inmediata como primera medida en todos los casos.",
+              "correct": false,
+              "feedback": "No. La transfusión se reserva para el sangrado que continúa; la primera respuesta es el paquete MOTIVE."
+            }
+          ],
+          "explanation": "MOTIVE: Masaje uterino; Oxitócicos; ácido Tranexámico; líquidos IntraVenosos; Exploración de vagina y tracto genital; y Escalamiento de la atención si el sangrado persiste.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "tranexamico",
+          "text": "Han pasado 30 minutos desde el nacimiento. Preparas el ácido tranexámico.",
+          "question": "¿Cómo lo administras?",
+          "skill": "decisiones",
+          "seconds": 60,
+          "options": [
+            {
+              "id": "a",
+              "text": "1 g IV (100 mg/mL a 1 mL/min, en unos 10 minutos) lo antes posible y dentro de las 3 horas posteriores al nacimiento; segunda dosis de 1 g IV si el sangrado continúa a los 30 minutos o reaparece en 24 horas.",
+              "correct": true,
+              "feedback": "Correcto: es el esquema de la OMS basado en el ensayo WOMAN."
+            },
+            {
+              "id": "b",
+              "text": "1 g por vía oral.",
+              "correct": false,
+              "feedback": "No. Para tratar la hemorragia posparto se administra por vía intravenosa."
+            },
+            {
+              "id": "c",
+              "text": "Darlo aunque hayan pasado más de 3 horas desde el nacimiento.",
+              "correct": false,
+              "feedback": "No. La OMS no recomienda iniciarlo después de 3 horas del nacimiento: no muestra beneficio."
+            },
+            {
+              "id": "d",
+              "text": "Solo si la pérdida supera 1 000 mL.",
+              "correct": false,
+              "feedback": "No. Se recomienda su uso temprano en toda hemorragia posparto, dentro de las 3 horas del nacimiento."
+            }
+          ],
+          "explanation": "OMS 2025 (recomendación mantenida de 2017): uso temprano de ácido tranexámico IV, dentro de las 3 horas del nacimiento, además de la atención estándar, en hemorragia posparto tras parto vaginal o cesárea. Dosis fija de 1 g (100 mg/mL) IV a 1 mL/min; segunda dosis de 1 g IV si el sangrado continúa después de 30 minutos o reaparece dentro de las 24 horas. No se recomienda iniciarlo después de 3 horas.",
+          "refs": [1, 3]
+        }
+      ]
+    },
+    {
+      "id": "investigacion-cetoacidosis-01",
+      "version": 1,
+      "mode": "investigacion",
+      "title": "Vómito, dolor abdominal y respiración profunda",
+      "specialty": "Endocrinología / Urgencias",
+      "summary": "Mujer de 19 años con diabetes tipo 1: estudios para diagnosticar cetoacidosis, potasio antes de la insulina y criterios de resolución.",
+      "updated": "2026-11-30",
+      "references": [
+        {
+          "vancouver": "Umpierrez GE, Davis GM, ElSayed NA, Fadini GP, Galindo RJ, Hirsch IB, et al. Hyperglycaemic crises in adults with diabetes: a consensus report. Diabetologia. 2024;67(8):1455-79. doi:10.1007/s00125-024-06183-8",
+          "url": "https://doi.org/10.1007/s00125-024-06183-8"
+        }
+      ],
+      "steps": [
+        {
+          "id": "estudios",
+          "type": "orders",
+          "text": "Paciente ficticia de 19 años con diabetes tipo 1. Dos días de vómito y dolor abdominal; respira rápido y profundo. Elige los estudios que necesitas para confirmar o descartar una crisis hiperglucémica.",
+          "findings": [
+            "TA 104/66 mmHg, FC 122 lpm, FR 30 rpm, temperatura 36.9 °C",
+            "Mucosas secas"
+          ],
+          "studies": [
+            { "id": "glucosa", "name": "Glucosa plasmática", "result": "412 mg/dL", "useful": true },
+            { "id": "bhb", "name": "β-hidroxibutirato", "result": "5.2 mmol/L", "useful": true },
+            { "id": "gasometria", "name": "Gasometría venosa", "result": "pH 7.18, bicarbonato 11 mmol/L", "useful": true },
+            { "id": "electrolitos", "name": "Electrolitos séricos", "result": "Potasio 3.2 mmol/L, sodio 133 mmol/L", "useful": true },
+            { "id": "tac", "name": "TAC de abdomen", "result": "Sin hallazgos agudos", "useful": false },
+            { "id": "tiroides", "name": "Perfil tiroideo", "result": "Normal", "useful": false }
+          ],
+          "explanation": "El consenso 2024 se basa en glucosa (o diabetes conocida), cetonas —de preferencia β-hidroxibutirato medido— y acidosis (pH o bicarbonato). El potasio es indispensable antes de la insulina. La brecha aniónica ya no es criterio diagnóstico de primera línea. La TAC y el perfil tiroideo no ayudan a este diagnóstico.",
+          "refs": [1]
+        },
+        {
+          "id": "criterios",
+          "text": "Revisas los resultados.",
+          "question": "¿Cumple criterios de cetoacidosis diabética según el consenso 2024?",
+          "skill": "interpretacion",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sí: glucosa ≥200 mg/dL (o diabetes conocida), β-hidroxibutirato ≥3.0 mmol/L y acidosis (pH <7.3 y/o bicarbonato <18 mmol/L).",
+              "correct": true,
+              "feedback": "Correcto: cumple los tres componentes (D, K y A)."
+            },
+            {
+              "id": "b",
+              "text": "No, porque el pH no está por debajo de 7.0.",
+              "correct": false,
+              "feedback": "No. El criterio de acidosis es pH <7.3 y/o bicarbonato <18 mmol/L; un pH <7.0 indica acidosis grave, no es el umbral diagnóstico."
+            },
+            {
+              "id": "c",
+              "text": "No se puede afirmar sin una brecha aniónica >10.",
+              "correct": false,
+              "feedback": "No. El consenso 2024 retiró la brecha aniónica como criterio diagnóstico."
+            },
+            {
+              "id": "d",
+              "text": "Es un estado hiperglucémico hiperosmolar.",
+              "correct": false,
+              "feedback": "No. El EHH requiere glucosa ≥600 mg/dL, β-hidroxibutirato <3.0 mmol/L y pH ≥7.3, entre otros criterios."
+            }
+          ],
+          "explanation": "Consenso 2024: la CAD requiere los tres componentes: hiperglucemia ≥200 mg/dL o diabetes conocida; β-hidroxibutirato ≥3.0 mmol/L (o cetonuria 2+ o más); y acidosis metabólica con pH <7.3 y/o bicarbonato <18 mmol/L.",
+          "refs": [1]
+        },
+        {
+          "id": "potasio",
+          "text": "Inicias líquidos isotónicos o cristaloide balanceado. El potasio es de 3.2 mmol/L.",
+          "question": "¿Qué haces con la insulina?",
+          "skill": "razonamiento",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reponer potasio y diferir la insulina hasta que el potasio sea >3.5 mmol/L.",
+              "correct": true,
+              "feedback": "Correcto. Con potasio bajo, la insulina se retrasa hasta que supere 3.5 mmol/L."
+            },
+            {
+              "id": "b",
+              "text": "Iniciar ya la infusión de insulina a 0.1 U/kg/h.",
+              "correct": false,
+              "feedback": "No. Con potasio <3.5 mmol/L, la insulina se difiere hasta corregirlo."
+            },
+            {
+              "id": "c",
+              "text": "Bicarbonato IV de rutina para corregir la acidosis.",
+              "correct": false,
+              "feedback": "No. El bicarbonato de rutina no se recomienda; se considera si la acidosis es grave (pH <7.0)."
+            },
+            {
+              "id": "d",
+              "text": "No dar potasio hasta que baje de 3.0 mmol/L.",
+              "correct": false,
+              "feedback": "No. La reposición de potasio se inicia cuando está por debajo de 5.0 mmol/L, con meta de 4–5 mmol/L."
+            }
+          ],
+          "explanation": "Consenso 2024: líquidos con salina isotónica o cristaloide balanceado a 500–1 000 mL/h las primeras 2–4 h (sin compromiso renal o cardiaco). Si el potasio es <3.5 mmol/L, la insulina se retrasa hasta que sea >3.5; la reposición de potasio se inicia por debajo de 5.0 mmol/L (meta 4–5). Después, insulina IV a 0.1 U/kg/h. El bicarbonato de rutina no se recomienda.",
+          "refs": [1]
+        },
+        {
+          "id": "resolucion",
+          "text": "Horas después, con insulina en infusión:",
+          "findings": [
+            "Glucosa 230 mg/dL",
+            "β-hidroxibutirato 1.1 mmol/L, pH venoso 7.29"
+          ],
+          "question": "¿Qué haces?",
+          "skill": "interpretacion",
+          "options": [
+            {
+              "id": "a",
+              "text": "Agregar dextrosa al 5–10 % y bajar la insulina a 0.05 U/kg/h, sin suspenderla: la cetoacidosis aún no se resuelve.",
+              "correct": true,
+              "feedback": "Correcto. Con glucosa <250 mg/dL se añade dextrosa y se reduce la insulina, pero la CAD sigue activa (cetona ≥0.6 mmol/L y pH <7.3)."
+            },
+            {
+              "id": "b",
+              "text": "Suspender la insulina porque la glucosa ya bajó de 250 mg/dL.",
+              "correct": false,
+              "feedback": "No. Bajar la glucosa no resuelve la cetosis: se añade dextrosa para poder seguir con la insulina."
+            },
+            {
+              "id": "c",
+              "text": "Declararla resuelta porque la glucosa bajó.",
+              "correct": false,
+              "feedback": "No. La resolución exige β-hidroxibutirato <0.6 mmol/L y pH venoso ≥7.3 o bicarbonato ≥18 mmol/L."
+            },
+            {
+              "id": "d",
+              "text": "Usar la brecha aniónica para decidir si se resolvió.",
+              "correct": false,
+              "feedback": "No. El consenso 2024 indica no usar la brecha aniónica como criterio de resolución."
+            }
+          ],
+          "explanation": "Consenso 2024: cuando la glucosa baja de 250 mg/dL (13.9 mmol/L) se añade dextrosa al 5–10 % y la infusión baja a 0.05 U/kg/h. La CAD se resuelve con cetonas plasmáticas <0.6 mmol/L y pH venoso ≥7.3 o bicarbonato ≥18 mmol/L; la brecha aniónica no debe usarse como criterio.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "id": "investigacion-tep-01",
+      "version": 1,
+      "mode": "investigacion",
+      "title": "Disnea tras un vuelo largo",
+      "specialty": "Neumología / Urgencias",
+      "summary": "Mujer de 62 años con disnea súbita: dímero D ajustado por edad, angiotomografía y anticoagulación.",
+      "updated": "2026-11-30",
+      "references": [
+        {
+          "vancouver": "Creager MA, Barnes GD, Giri J, Mukherjee D, Jones WS, Burnett AE, et al. 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN guideline for the evaluation and management of acute pulmonary embolism in adults: a report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2026;153(12):e977-e1051. doi:10.1161/CIR.0000000000001415",
+          "url": "https://doi.org/10.1161/CIR.0000000000001415"
+        },
+        {
+          "vancouver": "American Heart Association. First AHA/ACC acute pulmonary embolism guideline: prompt diagnosis and treatment are key [Internet]. Dallas: AHA Newsroom; 2026 Feb 19 [citado 30 nov 2026].",
+          "url": "https://newsroom.heart.org/news/first-ahaacc-acute-pulmonary-embolism-guideline-prompt-diagnosis-and-treatment-are-key"
+        },
+        {
+          "vancouver": "American Heart Association. Top take-home messages for the emergency physician: 2026 guideline for the evaluation and management of acute pulmonary embolism in adults [Internet]. Dallas: AHA; 2026 [citado 30 nov 2026].",
+          "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/t/Top-Take-Home-Messages-for-the-Emergency-Physician-Guideline-APE-in-Adults.pdf"
+        }
+      ],
+      "steps": [
+        {
+          "id": "probabilidad",
+          "text": "Paciente ficticia de 62 años. Disnea súbita y dolor pleurítico dos días después de un vuelo de 12 horas. Tu valoración clínica da una probabilidad baja-intermedia (<50 %) de tromboembolia pulmonar.",
+          "findings": [
+            "TA 128/76 mmHg, FC 104 lpm, FR 22 rpm, SpO2 92 % al aire ambiente"
+          ],
+          "question": "¿Cuál es el primer estudio?",
+          "skill": "razonamiento",
+          "options": [
+            {
+              "id": "a",
+              "text": "Dímero D, interpretado con el umbral ajustado por edad.",
+              "correct": true,
+              "feedback": "Correcto. Con probabilidad baja o intermedia se recomienda el dímero D; con el umbral ajustado por edad, un valor por debajo descarta TEP sin imagen."
+            },
+            {
+              "id": "b",
+              "text": "Angiotomografía pulmonar directa, sin dímero D.",
+              "correct": false,
+              "feedback": "No. La imagen directa se reserva para la probabilidad alta (>50 %) o un dímero D elevado."
+            },
+            {
+              "id": "c",
+              "text": "Gammagrafía de ventilación/perfusión como primera prueba.",
+              "correct": false,
+              "feedback": "No. La gammagrafía V/Q es para quienes no pueden hacerse una angiotomografía."
+            },
+            {
+              "id": "d",
+              "text": "Dímero D con el umbral fijo, sin importar la edad.",
+              "correct": false,
+              "feedback": "No es lo indicado: en probabilidad baja o intermedia, la guía usa el umbral ajustado por edad (edad × 10 µg/L en ensayos FEU)."
+            }
+          ],
+          "explanation": "Guía AHA/ACC 2026: con probabilidad baja o intermedia (<50 %) se recomienda dímero D; un valor por debajo del umbral ajustado por edad (edad × 10 µg/L en ensayos de unidades equivalentes de fibrinógeno) excluye la TEP y la necesidad de imagen. Si el dímero D está elevado o la probabilidad es alta (>50 %), se recomienda imagen.",
+          "refs": [1, 2, 3]
+        },
+        {
+          "id": "estudios",
+          "type": "orders",
+          "text": "Elige los estudios para confirmar o descartar la TEP y valorar su gravedad.",
+          "studies": [
+            { "id": "dimero", "name": "Dímero D (FEU)", "result": "1 400 µg/L. Umbral ajustado por edad: 620 µg/L (62 × 10)", "useful": true },
+            { "id": "angiotc", "name": "Angiotomografía pulmonar", "result": "Defectos de llenado en arterias segmentarias del lóbulo inferior derecho", "useful": true },
+            { "id": "troponina", "name": "Troponina", "result": "Dentro de lo normal", "useful": true },
+            { "id": "vq", "name": "Gammagrafía V/Q", "result": "No se realizó: la angiotomografía estaba disponible", "useful": false },
+            { "id": "tiroides", "name": "Perfil tiroideo", "result": "Normal", "useful": false }
+          ],
+          "explanation": "El dímero D por encima del umbral ajustado por edad obliga a la imagen; la angiotomografía pulmonar es el estudio estándar para diagnosticar o descartar la TEP (la V/Q, si no puede hacerse). Los biomarcadores ayudan a clasificar la gravedad: la categoría C incluye biomarcadores elevados y/o disfunción del ventrículo derecho.",
+          "refs": [1, 2, 3]
+        },
+        {
+          "id": "interpretacion",
+          "text": "Revisas los resultados.",
+          "question": "¿Cómo los interpretas?",
+          "skill": "interpretacion",
+          "options": [
+            {
+              "id": "a",
+              "text": "TEP confirmada: el dímero D superó el umbral ajustado por edad, lo que justificó la angiotomografía, y esta muestra los trombos.",
+              "correct": true,
+              "feedback": "Correcto. 1 400 µg/L supera el umbral de 620 µg/L para 62 años; la angiotomografía confirma el diagnóstico."
+            },
+            {
+              "id": "b",
+              "text": "Dímero D normal para su edad: la TEP queda descartada.",
+              "correct": false,
+              "feedback": "No. 1 400 µg/L está por encima de 620 µg/L (62 × 10)."
+            },
+            {
+              "id": "c",
+              "text": "Hace falta un ecocardiograma para confirmar el diagnóstico.",
+              "correct": false,
+              "feedback": "No. La angiotomografía pulmonar es el estudio estándar para diagnosticar o descartar la TEP."
+            },
+            {
+              "id": "d",
+              "text": "Los hallazgos son inespecíficos; hay que repetir la angiotomografía en 48 horas.",
+              "correct": false,
+              "feedback": "No. Los defectos de llenado arteriales en la angiotomografía confirman la TEP."
+            }
+          ],
+          "explanation": "Umbral ajustado por edad: 62 × 10 = 620 µg/L. Por encima, se indica imagen; la angiotomografía pulmonar es el estándar para el diagnóstico.",
+          "refs": [1, 2, 3]
+        },
+        {
+          "id": "tratamiento",
+          "text": "Está hemodinámicamente estable, con troponina normal. No tiene contraindicaciones para anticoagular.",
+          "question": "¿Cuál es el tratamiento?",
+          "skill": "decisiones",
+          "options": [
+            {
+              "id": "a",
+              "text": "Anticoagulación inmediata; para el tratamiento oral, un anticoagulante oral directo de preferencia sobre warfarina.",
+              "correct": true,
+              "feedback": "Correcto. La anticoagulación debe iniciarse de inmediato si no hay contraindicación absoluta, y los ACOD se recomiendan sobre los antagonistas de la vitamina K."
+            },
+            {
+              "id": "b",
+              "text": "Trombólisis sistémica.",
+              "correct": false,
+              "feedback": "No. Las terapias avanzadas se consideran en las categorías D–E (insuficiencia cardiopulmonar incipiente o establecida); ella está estable y con troponina normal."
+            },
+            {
+              "id": "c",
+              "text": "Esperar 48 horas antes de anticoagular para vigilar el sangrado.",
+              "correct": false,
+              "feedback": "No. Sin contraindicación absoluta, la anticoagulación se inicia de inmediato."
+            },
+            {
+              "id": "d",
+              "text": "Warfarina como primera elección oral.",
+              "correct": false,
+              "feedback": "No. Se recomiendan los anticoagulantes orales directos sobre los antagonistas de la vitamina K."
+            }
+          ],
+          "explanation": "Guía AHA/ACC 2026: iniciar la anticoagulación de inmediato en ausencia de contraindicación absoluta; los anticoagulantes orales directos se recomiendan sobre los antagonistas de la vitamina K (no en el embarazo). Las categorías D–E pueden requerir terapias avanzadas, como trombólisis intravenosa o por catéter.",
+          "refs": [1, 2, 3]
+        }
+      ]
+    }
+  ]
+}

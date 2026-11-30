@@ -46,7 +46,12 @@ class _EmberFieldState extends State<EmberField> with SingleTickerProviderStateM
       child: RepaintBoundary(
         child: CustomPaint(
           size: Size.infinite,
-          painter: _EmberPainter(_c, widget.embers, widget.ash, widget.intensity),
+          painter: _EmberPainter(
+            _c,
+            (widget.embers * MotionScope.graphicsOf(context).particleDensity).round(),
+            (widget.ash * MotionScope.graphicsOf(context).particleDensity).round(),
+            widget.intensity,
+          ),
         ),
       ),
     );

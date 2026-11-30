@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../world/atmosphere_layer.dart';
 import 'district_theme.dart';
 import 'motion.dart';
 import 'particles.dart';
@@ -19,6 +20,7 @@ class CinematicScene extends StatefulWidget {
     this.customImage,
     this.particles = true,
     this.dim = 0,
+    this.atmosphere,
   });
 
   final SceneBackground background;
@@ -29,6 +31,9 @@ class CinematicScene extends StatefulWidget {
 
   /// Oscurecimiento adicional (0–1) para dar contraste al contenido.
   final double dim;
+
+  /// Momento del día y clima (null = sin capa).
+  final Atmosphere? atmosphere;
 
   @override
   State<CinematicScene> createState() => _CinematicSceneState();
@@ -65,6 +70,7 @@ class _CinematicSceneState extends State<CinematicScene> with SingleTickerProvid
         RepaintBoundary(child: CustomPaint(painter: _StaticScenePainter(bg == SceneBackground.custom ? SceneBackground.arena : bg))),
         RepaintBoundary(child: CustomPaint(painter: _LiveScenePainter(bg == SceneBackground.custom ? SceneBackground.arena : bg, _c))),
       ],
+      if (widget.atmosphere case final a?) AtmosphereLayer(atmosphere: a),
       if (widget.particles)
         EmberField(
           embers: bg == SceneBackground.forest ? 10 : 20,

@@ -3,7 +3,7 @@ description: >-
   Repasa: tarjetas de estudio con repetición espaciada (FSRS), offline-first y
   sincronizadas entre dispositivos.
 publish_to: none
-version: 0.7.0+18
+version: 0.9.0+20
 
 environment:
   sdk: ^3.13.0
@@ -44,6 +44,8 @@ flutter:
     - assets/companions/jei.png
     - assets/companions/h.png
     - assets/companions/adam.png
+    # Casos clínicos FICTICIOS con fuentes Vancouver; se usan solo tras tu revisión.
+    - assets/clinical/casos_base.json
   fonts:
     # Cinzel (SIL Open Font License 1.1, ver assets/fonts/Cinzel-OFL.txt).
     - family: Cinzel

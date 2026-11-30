@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 30 nov 2026 · versión 0.7.0 (Entrega 4A escrita, pendiente de la integración continua)
+Última actualización: 30 nov 2026 · versión 0.9.0 (Entregas 4B y 5 escritas, pendientes de la integración continua)
 
 ## Cómo se verificó (y qué NO)
 
@@ -437,3 +437,42 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
   - El §13 original no está en el repositorio: los estados se definieron con datos de FSRS y se documentan en el README.
   - Pruebas nuevas, escritas aquí sin ejecutar: `packages/repasa_core/test/knowledge_test.dart` y una prueba de widgets del mapa.
   - Comprobado aquí: `tools/check_sql.py` (245 consultas, 0 errores) y `tools/check_dart_balance.py`.
+- **2026-11-30 (v0.7.0, ejecución n.º 12)**: la web compiló y se publicó, pero falló 1 de 156 pruebas del núcleo y por eso no corrieron las de la app.
+  - El error estaba en la prueba, no en la app: esperaba un recuerdo medio de 0,77 cuando lo correcto es 0,80, porque las tarjetas nuevas no cuentan en el promedio. Se corrigió la prueba.
+- **2026-11-30 (v0.7.0, verificada)**: la ejecución n.º 13 quedó en verde.
+  - Pruebas: 156 del núcleo y 19 de la app, todas pasaron. El analizador solo muestra los avisos informativos de antes.
+  - En la web publicada, el mapa muestra los mazos reales de la cuenta («Urgencias» en riesgo con recuerdo de 78 %; «Obste» aprendiendo) y se abre el árbol de habilidades de un distrito. No se editó el mapa de la cuenta.
+- **2026-11-30 (v0.8.0)**: Entrega 4B: campamento, perfiles gráficos, momento del día, clima y campaña.
+  - **Núcleo** (`world/`):
+    - `atmosphere.dart`: perfiles gráficos y ajustes de este dispositivo, guardados en `sync_meta` (local, no se sincroniza); momento del día por hora local; clima de estudio calculado con los repasos atrasados y de hoy.
+    - `camp.dart`: plan del día ordenado con datos reales y consejo por reglas.
+    - `campaign.dart`: cinco capítulos que avanzan con el historial real (repasos auténticos, distritos, errores clasificados, combates ganados). Se puede ocultar con el ajuste sincronizado `campaign`.
+  - **App**:
+    - `MotionScope` incorpora el perfil gráfico: «Bajo» detiene escenas y partículas, y la densidad de partículas depende del perfil;
+    - capa de atmósfera dibujada por código sobre las escenas (tinte, estrellas, nubes, lluvia, niebla, relámpagos);
+    - pantallas `/campamento` y `/campana`;
+    - sección «Gráficos de este dispositivo» en Personalización;
+    - acceso al campamento desde Inicio.
+  - El momento del día se recalcula al redibujar, sin temporizadores.
+  - Pruebas nuevas, escritas aquí sin ejecutar: `packages/repasa_core/test/world_test.dart` y tres pruebas de widgets (perfil gráfico, ajustes y campamento con campaña).
+  - Comprobado aquí: `tools/check_sql.py` (248 consultas, 0 errores) y `tools/check_dart_balance.py`.
+- **2026-11-30 (v0.9.0)**: Entrega 5: simulador clínico.
+  - **Núcleo** (`clinical/`):
+    - `clinical_case.dart`: formato JSON de casos (pasos de pregunta y de estudios) con validación estricta: un caso sin referencias https, con dos respuestas correctas, con citas inexistentes o con estudios en Guardia se descarta y se informa;
+    - `clinical_run.dart`: recorrido (respuestas, tiempo agotado, estudios necesarios, innecesarios y faltantes), revisión por versión (`clinical_review:<id>`) y resultados (`clinical:<id>`), ambos en ajustes sincronizados.
+  - **Atributos**: «Toma de decisiones clínicas simuladas» se mide ahora con las decisiones del simulador: 10 como mínimo, sólido desde 85 % y en consolidación desde 70 %.
+  - **Campaña**: capítulo 6, «La guardia».
+  - **App**:
+    - `/simulador` (modos, casos con su estado de revisión, problemas del paquete, resultados);
+    - `/simulador/caso/<id>` (revisión completa con respuestas, explicaciones y referencias; aprobar o marcar con nota);
+    - `/simulador/jugar` (Guardia con temporizador, Investigación con petición de estudios, opciones en orden aleatorio, resumen);
+    - acceso desde Inicio.
+  - **Contenido**: `app/assets/clinical/casos_base.json`, con 5 casos ficticios (3 de Guardia y 2 de Investigación). Cada dato se comprobó en la fuente primaria o en la página oficial de la sociedad el 30 nov 2026:
+    - SSC 2026;
+    - ACC/AHA 2025 de SCA (texto de la guía);
+    - OMS/FIGO/ICM 2025 de hemorragia posparto y recomendación de ácido tranexámico de la OMS 2017;
+    - consenso 2024 de crisis hiperglucémicas;
+    - AHA/ACC 2026 de TEP.
+  - Todos los casos empiezan como «Pendiente de tu revisión».
+  - Pruebas nuevas, escritas aquí sin ejecutar: `packages/repasa_core/test/clinical_test.dart` (incluye la validación del paquete real) y una prueba de widgets del flujo completo. Se ajustaron las pruebas de atributos y de campaña.
+  - Comprobado aquí: `tools/check_sql.py` (250 consultas, 0 errores), `tools/check_dart_balance.py` y la validación del paquete con un script equivalente.

@@ -1,7 +1,10 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:repasa_core/repasa_core.dart';
 
 import 'auth_callback.dart';
+import 'clinical/clinical_run_screen.dart';
+import 'clinical/clinical_screen.dart';
 import 'exams/exams_screen.dart';
 import 'knowledge/district_screen.dart';
 import 'knowledge/map_screen.dart';
@@ -24,6 +27,7 @@ import 'survival/survival_providers.dart';
 import 'survival/survival_run_screen.dart';
 import 'survival/survival_select_screen.dart';
 import 'widgets/app_shell.dart';
+import 'world/camp_screen.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -135,6 +139,34 @@ GoRouter buildRouter() => GoRouter(
           path: '/nota/:id',
           parentNavigatorKey: rootNavigatorKey,
           builder: (_, state) => NoteEditorScreen(noteId: state.pathParameters['id']),
+        ),
+        GoRoute(
+          path: '/simulador',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const ClinicalScreen(),
+        ),
+        GoRoute(
+          path: '/simulador/caso/:id',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, state) => CaseReviewScreen(caseId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/simulador/jugar',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, state) => ClinicalRunScreen(
+            mode: ClinicalMode.fromId(state.uri.queryParameters['modo']) ?? ClinicalMode.guardia,
+            caseId: state.uri.queryParameters['caso'],
+          ),
+        ),
+        GoRoute(
+          path: '/campamento',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const CampScreen(),
+        ),
+        GoRoute(
+          path: '/campana',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const CampaignScreen(),
         ),
         GoRoute(
           path: '/mapa',

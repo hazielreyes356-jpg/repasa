@@ -352,6 +352,79 @@ Desde el menú de un mazo (**Combate contra el jefe**) o desde un plan de examen
 
 Los estados solo leen tu historial: no bloquean nada ni cambian intervalos.
 
+### Campamento, clima y campaña
+
+**Campamento** (Inicio → «Ir al campamento»): la base de cada día.
+- **Plan de hoy** con tus datos reales, en este orden: repasos atrasados, repasos de hoy, distritos en riesgo, examen en los próximos 14 días, recuperación guiada y errores sin clasificar. Si no hay nada pendiente, propone descansar; nunca inventa tareas.
+- **Consejo** de Blair L., Tyler Bell o Adam C. según lo más urgente. Son frases fijas elegidas por reglas, no IA.
+
+**Clima de estudio**: en «Según tu estudio» se calcula con tus repasos, no con el clima real (no se pide ubicación).
+
+| Clima | Cuándo |
+|---|---|
+| Despejado | No tienes repasos pendientes |
+| Nublado | Solo quedan los de hoy |
+| Lluvia | Hay repasos atrasados |
+| Tormenta | Hay 50 o más atrasados |
+
+También puedes fijar un clima o quitarlo. El **momento del día** (amanecer, día, atardecer, noche) sigue tu hora, o lo fijas tú.
+
+**Gráficos de este dispositivo** (Personalización): se guardan solo en ese equipo, no se sincronizan. Siempre gana lo más sobrio entre el perfil, «Animaciones y efectos» y «reducir movimiento» del sistema.
+
+| Perfil | Qué incluye |
+|---|---|
+| Bajo | Escenas fijas, sin partículas ni clima |
+| Medio | Escenas animadas, clima sin movimiento, sin partículas |
+| Alto | Escenas, partículas y clima animados |
+| Cinematográfico | Como Alto, con más partículas, niebla en capas y relámpagos |
+
+**Campaña** (opcional, se puede ocultar): seis capítulos breves con los compañeros de la Academia. Cada uno se completa con algo que ya haces:
+1. Tu primer repaso.
+2. 50 repasos.
+3. Un distrito «En progreso».
+4. Tres errores clasificados.
+5. Ganar un combate.
+6. Terminar un caso del simulador clínico.
+
+No da XP ni cambia tus tarjetas o FSRS.
+
+### Simulador clínico
+
+Ábrelo desde Inicio → «Abrir simulador». Tiene dos modos:
+- **Guardia médica**: hasta 3 casos seguidos, con tiempo límite por decisión. Si se acaba el tiempo, cuenta como fallo.
+- **Investigación**: un caso sin prisa. Pides los estudios que quieres; cada uno revela su resultado. Luego interpretas y decides. Al final ves cuántos necesarios pediste, cuántos sobraron y cuáles faltaron.
+
+**Todo caso es ficticio** y lleva el aviso de SIMULACIÓN. Cada explicación cita sus fuentes en formato Vancouver, con enlace.
+
+**Revisión**: un caso solo se puede usar después de que tú lo abres, lo lees con sus fuentes y pulsas «Aprobar para usar». Si encuentras un error, lo marcas con una nota. Si el caso cambia de versión, la aprobación anterior deja de valer y te pide revisarlo de nuevo. Las revisiones y los resultados se sincronizan con tu cuenta.
+
+Las opciones aparecen en orden aleatorio. Los resultados alimentan el atributo «Toma de decisiones clínicas simuladas»:
+
+| Estado | Condición |
+|---|---|
+| Datos insuficientes | Menos de 10 decisiones en 90 días |
+| Sólido | 85 % o más de aciertos |
+| En consolidación | De 70 % a 84 % |
+| Requiere refuerzo | Menos de 70 % |
+
+**Casos incluidos** (fuentes revisadas el 30 nov 2026):
+
+| Caso | Modo | Fuente principal |
+|---|---|---|
+| Choque séptico | Guardia | Surviving Sepsis Campaign 2026 |
+| IAM con elevación del ST en un hospital sin hemodinamia | Guardia | ACC/AHA 2025 de síndromes coronarios agudos |
+| Hemorragia posparto | Guardia | OMS/FIGO/ICM 2025 (con la recomendación de ácido tranexámico de la OMS 2017, mantenida) |
+| Cetoacidosis diabética | Investigación | Consenso de crisis hiperglucémicas 2024 |
+| Tromboembolia pulmonar | Investigación | AHA/ACC 2026 |
+
+Los casos están en `app/assets/clinical/casos_base.json`. Al abrirse, se valida que cada caso tenga:
+- referencias con enlace https;
+- una sola opción correcta por pregunta;
+- citas que existen en su lista de referencias;
+- en los pasos de estudios, al menos uno útil.
+
+Los casos que no cumplen no se cargan, y el simulador muestra el motivo.
+
 ### Modo supervivencia
 
 Ábrelo desde **Inicio → MODO SUPERVIVENCIA**, desde el menú de un mazo o desde **Ajustes → Gamificación**. Repasas tus tarjetas pendientes de siempre, pero con vidas.

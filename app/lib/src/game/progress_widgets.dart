@@ -566,10 +566,13 @@ class _AttributeTile extends StatelessWidget {
               child: Text(a.status.label, style: TextStyle(fontSize: 11.5, color: c.text)),
             ),
             if (measured)
-              Text('${(a.retention! * 100).round()} % · ${a.reviews} repasos',
+              Text('${(a.retention! * 100).round()} % · ${a.reviews} ${a.spec.simulator ? 'decisiones' : 'repasos'}',
                   style: TextStyle(fontSize: 12, color: c.muted)),
             if (a.status == AttributeStatus.insufficient)
-              Text('${a.reviews}/${AttributesRepository.minReviews} repasos',
+              Text(
+                  a.spec.simulator
+                      ? '${a.reviews}/${AttributesRepository.minDecisions} decisiones'
+                      : '${a.reviews}/${AttributesRepository.minReviews} repasos',
                   style: TextStyle(fontSize: 12, color: c.muted)),
           ]),
           const SizedBox(height: 8),
@@ -578,7 +581,8 @@ class _AttributeTile extends StatelessWidget {
             color: color,
             height: 6,
             semanticsLabel: measured
-                ? '${a.spec.name}: retención observada ${(a.retention! * 100).round()} por ciento'
+                ? '${a.spec.name}: ${a.spec.simulator ? 'aciertos' : 'retención observada'} '
+                    '${(a.retention! * 100).round()} por ciento'
                 : '${a.spec.name}: ${a.status.label}',
           ),
         ]),

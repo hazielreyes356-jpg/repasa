@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../clinical/clinical_run.dart';
 import '../db/schema.dart';
 import '../db/sql_executor.dart';
 import '../domain/note_types.dart';
@@ -15,6 +16,9 @@ import '../learning/error_log.dart';
 import '../util/clock.dart';
 import '../util/ids.dart';
 import '../util/study_day.dart';
+import '../world/atmosphere.dart';
+import '../world/camp.dart';
+import '../world/campaign.dart';
 import 'cards_repository.dart';
 import 'decks_repository.dart';
 import 'local_assets_repository.dart';
@@ -37,6 +41,9 @@ abstract final class Tables {
   static const gameEvents = 'game_events';
   /// Biblioteca local (no sincronizada); no forma parte de [all].
   static const localAssets = 'local_assets';
+  /// Ajustes de este dispositivo (`sync_meta`, no sincronizados); no forma
+  /// parte de [all].
+  static const device = 'device';
   static const all = {
     decks, noteTypes, notes, cards, reviewLogs, settings, media, gameRuns,
     gameEvents,
@@ -119,6 +126,10 @@ class RepasaDatabase {
   late final BossRepository bosses = BossRepository(this);
   late final DistrictMapRepository districts = DistrictMapRepository(this);
   late final SkillTreeRepository skills = SkillTreeRepository(this);
+  late final AtmosphereRepository atmosphere = AtmosphereRepository(this);
+  late final CampRepository camp = CampRepository(this);
+  late final CampaignRepository campaign = CampaignRepository(this);
+  late final ClinicalRepository clinical = ClinicalRepository(this);
   late final LocalAssetsRepository localAssets = LocalAssetsRepository(this);
 
   int nowMs() => clock.nowUtc().millisecondsSinceEpoch;

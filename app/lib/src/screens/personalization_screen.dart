@@ -18,6 +18,7 @@ import '../state/providers.dart';
 import '../survival/gamification_settings.dart';
 import '../survival/heart_bar.dart';
 import '../survival/survival_providers.dart';
+import '../world/graphics_panel.dart';
 
 /// PERSONALIZACIÓN — TU DISTRITO, TU HISTORIA.
 /// Cada cambio se ve al instante y se guarda solo. Nada de lo que hay aquí
@@ -421,6 +422,11 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
               onChanged: (v) => _set((p) => p.copyWith(showGameElements: v)),
             ),
           ]),
+        ),
+        section(
+          'Gráficos de este dispositivo',
+          'Se guardan solo aquí: en un teléfono modesto puedes usar «Bajo» y en la computadora «Cinematográfico».',
+          const GraphicsSettingsPanel(),
         ),
         section(
           'Música y volumen',

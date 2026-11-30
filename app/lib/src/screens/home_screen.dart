@@ -18,6 +18,7 @@ import '../state/providers.dart';
 import '../survival/survival_providers.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../world/world_providers.dart';
 import 'deck_actions.dart';
 import 'deck_dialog.dart';
 import 'extra_study.dart';
@@ -166,7 +167,12 @@ class _Header extends ConsumerWidget {
       height: phone ? 470 : 420,
       child: Stack(fit: StackFit.expand, children: [
         if (c.cinematic)
-          CinematicScene(background: look.background, customImage: customBg, particles: true)
+          CinematicScene(
+            background: look.background,
+            customImage: customBg,
+            particles: true,
+            atmosphere: atmosphereNow(ref),
+          )
         else
           ColoredBox(color: Theme.of(context).colorScheme.primaryContainer),
         // Velo para que el texto se lea sobre la ilustración.
@@ -523,9 +529,42 @@ class _StudyShortcuts extends ConsumerWidget {
         break;
       }
     }
+    final weather = ref.watch(atmosphereProvider).value;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       GlassPanel(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Icon(Icons.local_fire_department_outlined, color: c.gold),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Campamento', style: displayFont(size: 16, color: c.text)),
+                Text(
+                  weather?.reason ?? 'Tu plan de hoy con tus datos reales.',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 12.5, color: c.muted),
+                ),
+              ]),
+            ),
+            const SizedBox(width: 8),
+            OutlinedButton(onPressed: () => context.push('/campamento'), child: const Text('Ir al campamento')),
+          ]),
+          const SizedBox(height: 10),
+          Row(children: [
+            Icon(Icons.local_hospital_outlined, color: c.gold),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Simulador clínico', style: displayFont(size: 16, color: c.text)),
+                Text('Guardia médica e Investigación con casos ficticios que tú revisas.',
+                    maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: c.muted)),
+              ]),
+            ),
+            const SizedBox(width: 8),
+            OutlinedButton(onPressed: () => context.push('/simulador'), child: const Text('Abrir simulador')),
+          ]),
+          const SizedBox(height: 12),
           if (last != null) ...[
             Row(children: [
               Icon(Icons.history_rounded, color: c.gold),
