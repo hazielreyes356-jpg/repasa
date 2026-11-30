@@ -204,9 +204,15 @@ void districtTests() {
     expect(find.text('Aprendiz'), findsWidgets);
     await tester.tap(find.text('Personajes').first);
     await settle(tester);
-    expect(find.text('Lía'), findsWidgets);
-    expect(find.text('Teo'), findsWidgets);
-    expect(find.text('Mara'), findsWidgets);
+    expect(find.text('Blair L.'), findsWidgets);
+    expect(find.text('Tyler Bell'), findsWidgets);
+    expect(find.text('Lía'), findsNothing);
+    expect(find.text('Teo'), findsNothing);
+    expect(find.text('Mara'), findsNothing);
+    expect(find.text('Comandante de la Academia'), findsWidgets);
+    expect(find.text('Líder de la Academia'), findsWidgets);
+    expect(find.text('Adam C.'), findsWidgets);
+    expect(find.text('Subcomandante de la Academia'), findsWidgets);
 
     // Música: las pistas Lo-fi originales están en la biblioteca y se elige una.
     await tester.tap(find.text('Música').first);
@@ -244,8 +250,8 @@ void companionLookTests() {
     final png = base64Decode(
         'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=');
     final m = await db.media.addImage(png, fileName: 'teo.png');
-    await db.settings.savePersonalization(const PersonalizationPreferences(companion: 'teo')
-        .withCompanionLook('teo', CompanionLook(imageId: m.id, name: 'Teodoro')));
+    await db.settings.savePersonalization(const PersonalizationPreferences(companion: 'jei')
+        .withCompanionLook('jei', CompanionLook(imageId: m.id, name: 'Comandante Blair')));
     await tester.pumpWidget(ProviderScope(
       overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
       child: const RepasaApp(),
@@ -254,24 +260,24 @@ void companionLookTests() {
     await tester.tap(find.text('Personajes').first);
     await settle(tester);
     // El nombre propio sustituye al original y se ve la imagen.
-    expect(find.text('Teodoro'), findsWidgets);
-    expect(find.text('Lía'), findsWidgets);
+    expect(find.text('Comandante Blair'), findsWidgets);
+    expect(find.text('Tyler Bell'), findsWidgets);
     expect(find.byType(Image), findsWidgets);
     final edit = find.text('Personalizar');
     expect(edit, findsNWidgets(3));
 
     // El editor permite volver al dibujo y al nombre originales.
-    await tester.ensureVisible(edit.at(1));
-    await tester.tap(edit.at(1));
+    await tester.ensureVisible(edit.first);
+    await tester.tap(edit.first);
     await settle(tester);
-    expect(find.text('Personalizar a Teo'), findsOneWidget);
+    expect(find.text('Personalizar a Blair L.'), findsOneWidget);
     expect(find.text('Usar el dibujo original'), findsOneWidget);
     await tester.tap(find.text('Restablecer original'));
     await settle(tester);
     expect((await db.settings.personalization()).companionLooks, isEmpty);
     await settle(tester);
-    expect(find.text('Teodoro'), findsNothing);
-    expect(find.text('Teo'), findsWidgets);
+    expect(find.text('Comandante Blair'), findsNothing);
+    expect(find.text('Blair L.'), findsWidgets);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 3));

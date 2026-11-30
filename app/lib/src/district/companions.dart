@@ -50,6 +50,8 @@ class CompanionSpec {
     required this.trim,
     required this.cut,
     required this.gear,
+    this.asset,
+    this.faceScale = 2.0,
     this.imageId,
   });
 
@@ -65,8 +67,17 @@ class CompanionSpec {
   final HairCut cut;
   final Gear gear;
 
-  /// Imagen propia elegida por el usuario (tabla `media`); `null` usa el
-  /// dibujo original.
+  /// Ilustración incluida en la app (ruta de asset). Sin ella, el personaje
+  /// se dibuja por código con los colores de arriba.
+  final String? asset;
+
+  /// Cuánto se amplía [asset] para encuadrar la cara en los avatares
+  /// redondos (ancho de la imagen = tamaño del círculo × este valor). Menor
+  /// si la ilustración ya está muy cerca de la cara.
+  final double faceScale;
+
+  /// Imagen propia elegida por el usuario (tabla `media`); tiene prioridad
+  /// sobre [asset] y sobre el dibujo.
   final String? imageId;
 
   /// El mismo personaje con el aspecto propio del usuario aplicado.
@@ -84,55 +95,72 @@ class CompanionSpec {
       trim: trim,
       cut: cut,
       gear: gear,
+      asset: asset,
+      faceScale: faceScale,
       imageId: look.imageId,
     );
   }
 
-  static const lia = CompanionSpec(
-    id: 'lia',
-    name: 'Lía',
-    role: 'Exploradora del bosque',
-    bio: 'Conoce cada sendero del distrito. Cree que la constancia vence al miedo.',
-    skin: Color(0xFFF1C9A5),
-    hair: Color(0xFF6B2F22),
-    eyes: Color(0xFF3F8A5A),
-    outfit: Color(0xFF334A3B),
+  // Ids internos de los primeros nombres ('jei' y 'h'); en pantalla son Blair L.
+  // y Tyler Bell. Cambiar el id haría perder la elección y el aspecto guardados.
+  static const jei = CompanionSpec(
+    id: 'jei',
+    name: 'Blair L.',
+    role: 'Comandante de la Academia',
+    bio: 'Dirige los entrenamientos de la Academia. Exige constancia: un repaso '
+        'diario vale más que diez de último minuto.',
+    skin: Color(0xFFD9A47E),
+    hair: Color(0xFF2A1A12),
+    eyes: Color(0xFF5A3A22),
+    outfit: Color(0xFF5E1A22),
     trim: DistrictPalette.gold,
     cut: HairCut.wavy,
-    gear: Gear.hood,
+    gear: Gear.satchel,
+    asset: 'assets/companions/jei.png',
   );
 
-  static const teo = CompanionSpec(
-    id: 'teo',
-    name: 'Teo',
-    role: 'Médico de campo',
-    bio: 'Atiende a los heridos de la Academia. Repite cada protocolo hasta dominarlo.',
-    skin: Color(0xFFB57A52),
-    hair: Color(0xFF241812),
-    eyes: Color(0xFF6A4424),
-    outfit: Color(0xFF4A4A36),
-    trim: DistrictPalette.crimson,
+  /// Ilustración aportada por el usuario (ver assets/companions/LICENCIA.txt).
+  static const h = CompanionSpec(
+    id: 'h',
+    name: 'Tyler Bell',
+    role: 'Líder de la Academia',
+    bio: 'Fundó la Academia con una sola regla: nadie se queda atrás. Cada tarjeta '
+        'dominada es un paso más hacia la meta.',
+    skin: Color(0xFFC98E62),
+    hair: Color(0xFF2E1E16),
+    eyes: Color(0xFF6B4A2A),
+    outfit: Color(0xFF2E1A1E),
+    trim: DistrictPalette.gold,
     cut: HairCut.curly,
     gear: Gear.satchel,
+    asset: 'assets/companions/h.png',
   );
 
-  static const mara = CompanionSpec(
-    id: 'mara',
-    name: 'Mara',
-    role: 'Mentora de la Academia',
-    bio: 'Sobrevivió a tres temporadas y ahora entrena a los nuevos tributos con paciencia de acero.',
-    skin: Color(0xFFE8BC98),
-    hair: Color(0xFFCFCBC4),
-    eyes: Color(0xFFC0852F),
-    outfit: Color(0xFF262833),
+  /// Lía, Teo y Mara (dibujados por código) se retiraron en la versión 0.4.4.
+  /// Quien los tuviera elegidos pasa a ver al primero de esta lista
+  /// (acompañante) o el emblema (avatar); sus ajustes no se borran.
+  /// Ilustración aportada por el usuario (ver assets/companions/LICENCIA.txt).
+  static const adam = CompanionSpec(
+    id: 'adam',
+    name: 'Adam C.',
+    role: 'Subcomandante de la Academia',
+    bio: 'Mano derecha en los entrenamientos. Celebra cada racha y no deja que un '
+        'error te frene: lo que fallas hoy, lo dominas mañana.',
+    skin: Color(0xFFC48A5E),
+    hair: Color(0xFF8A4A22),
+    eyes: Color(0xFF3F8A6A),
+    outfit: Color(0xFF2A1E1E),
     trim: DistrictPalette.gold,
-    cut: HairCut.bob,
-    gear: Gear.goggles,
+    cut: HairCut.curly,
+    gear: Gear.satchel,
+    asset: 'assets/companions/adam.png',
+    faceScale: 1.6,
   );
 
-  static const all = [lia, teo, mara];
+  static const all = [jei, h, adam];
 
-  static CompanionSpec byId(String id) => all.firstWhere((c) => c.id == id, orElse: () => lia);
+  static CompanionSpec byId(String id) =>
+      all.firstWhere((c) => c.id == id, orElse: () => all.first);
 }
 
 /// Retrato animado del acompañante: respiración y parpadeo en reposo, entrada
@@ -234,17 +262,11 @@ class _CompanionPortraitState extends State<CompanionPortrait> with TickerProvid
         aura: widget.aura,
       ),
     );
-    final imageId = widget.spec.imageId;
-    if (imageId == null) return painted;
-    // Imagen propia: mientras carga (o si aún no se ha descargado) se ve el
-    // dibujo original.
-    return _CompanionPhoto(
-      imageId: imageId,
-      width: w,
-      aura: widget.aura,
-      trim: widget.spec.trim,
-      fallback: painted,
-    );
+    final spec = widget.spec;
+    if (spec.imageId == null && spec.asset == null) return painted;
+    // Imagen propia o ilustración incluida. Mientras carga (o si la imagen
+    // propia aún no se ha descargado) se ve la ilustración o el dibujo.
+    return _CompanionPhoto(spec: spec, width: w, aura: widget.aura, fallback: painted);
   }
 
   @override
@@ -303,28 +325,34 @@ class _CompanionPortraitState extends State<CompanionPortrait> with TickerProvid
   }
 }
 
-/// Imagen propia del acompañante en un marco con el mismo tamaño que el
-/// dibujo (ancho × 1,25). Los GIF se reproducen animados.
+/// Imagen del acompañante (propia del usuario o incluida en la app) en un
+/// marco del mismo tamaño que el dibujo (ancho × 1,25). Los GIF se
+/// reproducen animados.
 class _CompanionPhoto extends ConsumerWidget {
   const _CompanionPhoto({
-    required this.imageId,
+    required this.spec,
     required this.width,
     required this.aura,
-    required this.trim,
     required this.fallback,
   });
 
-  final String imageId;
+  final CompanionSpec spec;
   final double width;
   final bool aura;
-  final Color trim;
   final Widget fallback;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final bytes = ref.watch(storedImageProvider(imageId)).value;
-    if (bytes == null) return fallback;
+    final id = spec.imageId;
+    final bytes = id == null ? null : ref.watch(storedImageProvider(id)).value;
+    final ImageProvider? image = bytes != null
+        ? MemoryImage(bytes)
+        : spec.asset != null
+            ? AssetImage(spec.asset!)
+            : null;
+    if (image == null) return fallback;
     final w = width;
+    final trim = spec.trim;
     final radius = BorderRadius.circular(w * 0.14);
     return Padding(
       padding: EdgeInsets.all(w * 0.04),
@@ -332,6 +360,12 @@ class _CompanionPhoto extends ConsumerWidget {
         decoration: BoxDecoration(
           borderRadius: radius,
           border: Border.all(color: trim, width: math.max(1.5, w * 0.012)),
+          // Fondo para ilustraciones con transparencia.
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [spec.outfit.withValues(alpha: 0.55), const Color(0xF0120D10)],
+          ),
           boxShadow: [
             if (aura) BoxShadow(color: trim.withValues(alpha: 0.35), blurRadius: w * 0.12),
           ],
@@ -339,10 +373,10 @@ class _CompanionPhoto extends ConsumerWidget {
         child: ClipRRect(
           borderRadius: radius,
           child: SizedBox.expand(
-            child: Image.memory(
-              bytes,
+            child: Image(
+              image: image,
               fit: BoxFit.cover,
-              alignment: const Alignment(0, -0.35),
+              alignment: bytes != null ? const Alignment(0, -0.35) : Alignment.topCenter,
               gaplessPlayback: true,
               filterQuality: FilterQuality.medium,
               errorBuilder: (_, _, _) => fallback,
@@ -375,23 +409,38 @@ class CompanionFace extends ConsumerWidget {
     );
     final id = spec.imageId;
     final bytes = id == null ? null : ref.watch(storedImageProvider(id)).value;
-    return SizedBox.square(
-      dimension: size,
-      child: ClipOval(
-        child: bytes == null
-            ? painted
-            : Image.memory(
-                bytes,
-                width: size,
-                height: size,
-                fit: BoxFit.cover,
-                alignment: const Alignment(0, -0.5),
-                gaplessPlayback: true,
-                filterQuality: FilterQuality.medium,
-                errorBuilder: (_, _, _) => painted,
-              ),
-      ),
-    );
+    Widget face = painted;
+    if (bytes != null) {
+      face = Image.memory(
+        bytes,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        alignment: const Alignment(0, -0.5),
+        gaplessPlayback: true,
+        filterQuality: FilterQuality.medium,
+        errorBuilder: (_, _, _) => painted,
+      );
+    } else if (spec.asset != null) {
+      // Ilustración de busto (4:5): se amplía para encuadrar la cara.
+      face = ColoredBox(
+        color: spec.outfit,
+        child: OverflowBox(
+          maxWidth: size * spec.faceScale,
+          maxHeight: size * spec.faceScale * 1.25,
+          alignment: const Alignment(0, -0.87),
+          child: Image.asset(
+            spec.asset!,
+            width: size * spec.faceScale,
+            height: size * spec.faceScale * 1.25,
+            fit: BoxFit.cover,
+            filterQuality: FilterQuality.medium,
+            errorBuilder: (_, _, _) => painted,
+          ),
+        ),
+      );
+    }
+    return SizedBox.square(dimension: size, child: ClipOval(child: face));
   }
 }
 
@@ -566,7 +615,7 @@ class CompanionPainter extends CustomPainter {
 
   void _headGear(Canvas c) {
     if (spec.gear != Gear.goggles) return;
-    // Gafas de latón sobre la cabeza (Mara).
+    // Gafas de latón sobre la cabeza.
     final band = Paint()
       ..color = const Color(0xFF3A2E24)
       ..style = PaintingStyle.stroke

@@ -40,7 +40,7 @@ final companionsProvider = Provider<List<CompanionSpec>>((ref) {
   return [for (final s in CompanionSpec.all) s.withLook(looks[s.id])];
 });
 
-/// Un acompañante por id, con su aspecto propio (Lía si no existe).
+/// Un acompañante por id, con su aspecto propio (el primero si no existe).
 CompanionSpec companionById(List<CompanionSpec> all, String id) =>
     all.firstWhere((c) => c.id == id, orElse: () => all.first);
 

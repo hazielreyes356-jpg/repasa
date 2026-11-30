@@ -47,7 +47,7 @@ class GamificationSettingsCard extends ConsumerWidget {
           SwitchListTile(
             secondary: const Icon(Icons.face_retouching_natural),
             title: const Text('Mostrar personaje guía'),
-            subtitle: const Text('Lía reacciona a cada respuesta con un mensaje'),
+            subtitle: const Text('Tu acompañante reacciona a cada respuesta con un mensaje'),
             value: prefs.showCharacter,
             onChanged: (v) => db.survival.savePreferences(prefs.copyWith(showCharacter: v)),
           ),

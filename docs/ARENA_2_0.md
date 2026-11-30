@@ -6,8 +6,8 @@ Documento de trabajo de la actualización «La Arena del Conocimiento». Parte d
 
 | Entrega | Situación |
 |---|---|
-| 0 | Hecha. Falta el repositorio en GitHub para compilar en integración continua. |
-| 1 | Programada en la versión 0.4.0. Lógica SQL verificada; compilación Flutter pendiente de la integración continua. |
+| 0 | Hecha. Repositorio con integración continua: <https://github.com/hazielreyes356-jpg/repasa>. |
+| 1 | Hecha (0.4.1). Verificada en la integración continua: 126 pruebas del núcleo y 4 de interfaz, compilación web publicada. |
 | 2–8 | Pendientes. |
 
 ---
@@ -25,7 +25,7 @@ Documento de trabajo de la actualización «La Arena del Conocimiento». Parte d
 | **Sincronización** | Offline-first con Supabase: «la última escritura gana» y RLS por usuario. | `sync/`, `supabase/` |
 | **Estudio clásico** | Mazos y submazos, notas, búsqueda, editor, CSV, copias de seguridad, repaso personalizado y «Seguir estudiando» (0.3.4). | `screens/` |
 | **Supervivencia** | 3 dificultades, cuyas reglas coinciden con la tabla del §9.2:<br>• Muy difícil: 2 oportunidades gratis por tarjeta;<br>• Difícil: −½ corazón;<br>• Medio: sin cambios;<br>• Bien: +½ corazón.<br>Además:<br>• copia de las reglas en cada partida;<br>• XP una vez por tarjeta y día, multiplicada por la dificultad;<br>• insignias y estilos de corazón. | `game/survival_*.dart` |
-| **Identidad visual** | Tema «Academia del Distrito», escenas dibujadas por código, partículas, 3 niveles de movimiento, compañeros (Lía, Teo y Mara), música lo-fi original, importación del himno y personalización. | `app/lib/src/district/`, `music/` |
+| **Identidad visual** | Tema «Academia del Distrito», escenas dibujadas por código, partículas, 3 niveles de movimiento, compañeros (Blair L., Tyler Bell y Adam C.), música lo-fi original, importación del himno y personalización. | `app/lib/src/district/`, `music/` |
 
 ### Problemas y limitaciones detectados
 

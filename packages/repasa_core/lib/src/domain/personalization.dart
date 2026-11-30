@@ -218,8 +218,8 @@ class PersonalizationPreferences {
   /// Imágenes de la tabla `media` que usa la personalización. El recolector
   /// de imágenes sin usar no debe borrarlas.
   Set<String> get referencedMediaIds => {
-        if (customAvatarId != null) customAvatarId!,
-        if (customBackgroundId != null) customBackgroundId!,
+        ?customAvatarId,
+        ?customBackgroundId,
         for (final l in companionLooks.values)
           if (l.imageId != null) l.imageId!,
       };

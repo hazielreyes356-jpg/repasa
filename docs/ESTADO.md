@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 29 nov 2026 · versión 0.4.3 (acompañantes y avatar con imagen propia sincronizada)
+Última actualización: 29 nov 2026 · versión 0.4.4 (nuevos acompañantes: Blair L., Tyler Bell y Adam C.)
 
 ## Cómo se verificó (y qué NO)
 
@@ -347,3 +347,18 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
   - Pruebas nuevas, escritas aquí sin ejecutar (las ejecutará la integración continua):
     - núcleo: ida y vuelta y datos inválidos, el recolector de imágenes y la sincronización a otro dispositivo;
     - app: prueba de widgets de Personajes con imagen y nombre propios y vuelta al original.
+- **2026-11-29 (v0.4.3, verificada)**: la ejecución n.º 6 de la integración continua quedó en verde.
+  - Pruebas: 129 del núcleo y 14 de la app, todas pasaron.
+  - En la web publicada aparecen «Personalizar» y su ventana. No se probó subir una imagen, porque el navegador automatizado no puede abrir el selector de archivos.
+- **2026-11-29 (v0.4.4)**: dos acompañantes nuevos, **Blair L.** (Comandante de la Academia) y **Tyler Bell** (Líder de la Academia).
+  - Las ilustraciones (`app/assets/companions/jei.png` y `h.png`, bustos 4:5 recortados de los originales) las aportó el usuario. Según él, las generó desde cero con ChatGPT; procedencia en `app/assets/companions/LICENCIA.txt`.
+  - Tyler Bell (antes «H») cambió de ilustración dos veces antes de publicar. La definitiva sale de su hoja de personaje (armadura negra con filos dorados, capa carmesí y broche de laurel).
+    - Se recortó el busto de la figura de cuerpo entero.
+    - El fondo se quitó automáticamente con `rembg` (modelo `isnet-anime`), usado solo como herramienta: no forma parte de la app.
+  - Blair L. se llamó «Jei» y luego «J», y Tyler Bell se llamó «H». El usuario los renombró antes de publicar; los ids internos siguen siendo `jei` y `h`.
+  - **Teo y Mara se retiraron** a petición del usuario. Después se retiró también **Lía** y se agregó **Adam C.** (Subcomandante de la Academia). Ahora hay tres personajes: Blair L., Tyler Bell y Adam C.
+    - Quien los tuviera elegidos ve a Blair L. (la primera de la lista) como acompañante y el emblema como avatar hasta elegir otro.
+    - No se borra ningún ajuste: un aspecto propio guardado para ellos sigue en la cuenta y su imagen no se elimina.
+  - El retrato muestra la ilustración en su marco, y el avatar en círculo la recorta a la altura de la cara.
+  - Si el usuario le pone una imagen propia con «Personalizar», esa imagen tiene prioridad.
+  - Corregidas las 2 sugerencias del analizador (`use_null_aware_elements`) en `referencedMediaIds`.

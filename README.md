@@ -308,7 +308,7 @@ La práctica se registra en el historial como `cram`: cuenta en tus estadística
 - **Barra del jugador**:
   - corazones con los que empiezas en la dificultad elegida, XP, nivel y avatar;
   - un menú para cambiar la dificultad, que se aplica a la próxima partida.
-- **Personajes**: Lía, Teo y Mara son personajes originales. Reaccionan a cada respuesta sin tapar la tarjeta ni los botones. Se pueden ocultar.
+- **Personajes**: Blair L., Tyler Bell y Adam C. son los personajes de la Academia. Reaccionan a cada respuesta sin tapar la tarjeta ni los botones. Se pueden ocultar.
 - **Música**:
   - **Himno de Panem**: Repasa no lo incluye; importas tu archivo autorizado.
   - **Lo-fi**: cinco pistas originales de Repasa (CC0).
@@ -348,5 +348,5 @@ La práctica se registra en el historial como `cram`: cuenta en tus estadística
 - Dependencias: `fsrs` (MIT), `drift` (MIT), `flutter_riverpod` (MIT), `go_router` (BSD-3), `supabase_flutter` (MIT), `file_picker` (MIT), `flutter_math_fork` (Apache-2.0), `material_ui` (BSD-3), `audioplayers` (MIT), `web` (BSD-3).
 - Fuente **Cinzel** (SIL Open Font License 1.1): `app/assets/fonts/Cinzel-OFL.txt`.
 - Música Lo-fi y efectos: **originales**, generados con `tools/audio/compose_lofi.py` y publicados en CC0 (`app/assets/audio/LICENCIA.txt`).
-- Ilustraciones, emblema y personajes: **originales**, dibujados por código. La temática se inspira en el género de supervivencia distópica, sin usar nombres, logotipos, personajes ni imágenes de ninguna franquicia. El «Himno de Panem» solo existe en tu biblioteca si importas un archivo que tengas derecho a usar. Puedes consultarlas en *Ajustes → Licencias de software*.
+- Ilustraciones, emblema y escenas: **originales**, dibujados por código. Los personajes **Blair L.**, **Tyler Bell** y **Adam C.** son ilustraciones (`app/assets/companions/`): las aportó Haziel Reyes y están generadas con ChatGPT a partir de descripciones propias (ver `app/assets/companions/LICENCIA.txt`). La temática se inspira en el género de supervivencia distópica, sin usar nombres, logotipos, personajes ni imágenes de ninguna franquicia. El «Himno de Panem» solo existe en tu biblioteca si importas un archivo que tengas derecho a usar. Puedes consultarlas en *Ajustes → Licencias de software*.
 - Repasa se inspira en las funciones de Anki, pero no usa su código, marca, interfaz ni recursos.

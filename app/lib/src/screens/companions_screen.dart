@@ -123,9 +123,10 @@ class _CompanionsScreenState extends ConsumerState<CompanionsScreen> {
       ),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 96), children: [
         Text(
-            'Personajes originales de la Academia del Distrito, dibujados para Repasa. '
-            'Con «Personalizar» puedes ponerles tu propia imagen (también GIF animado), '
-            'otro nombre y otra descripción.',
+            'Personajes de la Academia del Distrito. Las ilustraciones de Blair L., '
+            'Tyler Bell y Adam C. se generaron con ChatGPT. Con «Personalizar» '
+            'puedes ponerles tu propia imagen (también GIF animado), otro nombre y otra '
+            'descripción.',
             style: TextStyle(color: c.muted)),
         const SizedBox(height: 14),
         if (wide)

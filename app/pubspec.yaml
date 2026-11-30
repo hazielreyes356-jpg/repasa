@@ -3,7 +3,7 @@ description: >-
   Repasa: tarjetas de estudio con repetición espaciada (FSRS), offline-first y
   sincronizadas entre dispositivos.
 publish_to: none
-version: 0.4.3+12
+version: 0.4.4+13
 
 environment:
   sdk: ^3.13.0
@@ -40,6 +40,10 @@ flutter:
     # Música Lo-fi y efectos originales (CC0), ver assets/audio/LICENCIA.txt.
     - assets/audio/lofi/
     - assets/audio/sfx/
+    # Ilustraciones de Blair L., Tyler Bell y Adam C. (ver assets/companions/LICENCIA.txt).
+    - assets/companions/jei.png
+    - assets/companions/h.png
+    - assets/companions/adam.png
   fonts:
     # Cinzel (SIL Open Font License 1.1, ver assets/fonts/Cinzel-OFL.txt).
     - family: Cinzel
