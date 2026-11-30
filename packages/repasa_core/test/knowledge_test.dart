@@ -62,8 +62,9 @@ void main() {
       expect(s.studied, 2);
       expect(s.newCount, 1);
       expect(s.due, 1);
-      expect(s.recall, closeTo((0.9 + 0.7 + 0.7) / 3, 1e-9));
-      expect(s.meanStabilityDays, closeTo(50 / 3, 1e-9));
+      // Las nuevas no tienen recuerdo ni estabilidad: solo cuentan las 2 vistas.
+      expect(s.recall, closeTo((0.9 + 0.7) / 2, 1e-9));
+      expect(s.meanStabilityDays, closeTo((10 + 30) / 2, 1e-9));
     });
 
     test('temas: primera parte de la etiqueta, sin etiquetas de control', () {
