@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 29 nov 2026 · versión 0.5.0 (Entrega 2: exámenes y sesiones por tiempo)
+Última actualización: 29 nov 2026 · versión 0.5.1 (Entrega 2 verificada)
 
 ## Cómo se verificó (y qué NO)
 
@@ -389,3 +389,9 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
     - `packages/repasa_core/test/exams_test.dart`: datos, planificador, temario, sesión limitada y práctica;
     - prueba de widgets de Exámenes, sesión del examen, continuar y sesión rápida.
   - Comprobado aquí: `tools/check_sql.py` (240 consultas, 0 errores) y `tools/check_dart_balance.py`.
+- **2026-11-29 (v0.5.0, verificada)**: la ejecución n.º 8 de la integración continua quedó en verde.
+  - Pruebas: 138 del núcleo y 15 de la app, todas pasaron; el analizador solo muestra avisos informativos anteriores.
+  - En la web publicada se abren la sección Exámenes y su formulario. No se guardó ningún examen de prueba en la cuenta del usuario.
+- **2026-11-29 (v0.5.1)**: el formulario «Nuevo examen» se abre al instante.
+  - Antes esperaba a cargar mazos y etiquetas: en la web tardaba 2 o 3 s y un segundo toque abría otra ventana.
+  - Ahora los carga dentro, con un indicador de progreso, y «Crear plan» se activa cuando están listos.

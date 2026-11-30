@@ -329,24 +329,16 @@ Future<void> startExamPractice(BuildContext context, WidgetRef ref, ExamPlan pla
   );
 }
 
-/// Crear o editar un examen.
-Future<void> showExamEditor(BuildContext context, WidgetRef ref, {Exam? exam}) async {
-  final db = ref.read(databaseProvider);
-  final tree = await db.decks.tree();
-  final tags = (await db.notes.tagCounts()).keys.toList();
-  if (!context.mounted) return;
-  await showDialog<void>(
-    context: context,
-    builder: (_) => _ExamEditor(exam: exam, tree: tree, tags: tags),
-  );
-}
+/// Crear o editar un examen. La ventana se abre al instante y carga mazos y
+/// etiquetas dentro (en la web la base tarda un poco; así no parece que el
+/// botón no responde ni se abren dos ventanas con dos toques).
+Future<void> showExamEditor(BuildContext context, WidgetRef ref, {Exam? exam}) =>
+    showDialog<void>(context: context, builder: (_) => _ExamEditor(exam: exam));
 
 class _ExamEditor extends ConsumerStatefulWidget {
-  const _ExamEditor({required this.exam, required this.tree, required this.tags});
+  const _ExamEditor({required this.exam});
 
   final Exam? exam;
-  final DeckTree tree;
-  final List<String> tags;
 
   @override
   ConsumerState<_ExamEditor> createState() => _ExamEditorState();
@@ -361,6 +353,30 @@ class _ExamEditorState extends ConsumerState<_ExamEditor> {
   late double _minutes = (widget.exam?.minutesPerDay ?? 30).clamp(5, 180).toDouble();
   String? _error;
   bool _saving = false;
+  DeckTree? _tree;
+  List<String> _allTags = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final db = ref.read(databaseProvider);
+    try {
+      final tree = await db.decks.tree();
+      final tags = (await db.notes.tagCounts()).keys.toList();
+      if (mounted) {
+        setState(() {
+          _tree = tree;
+          _allTags = tags;
+        });
+      }
+    } on Object catch (e) {
+      if (mounted) setState(() => _error = 'No se pudieron cargar los mazos: $e');
+    }
+  }
 
   @override
   void dispose() {
@@ -430,7 +446,8 @@ class _ExamEditorState extends ConsumerState<_ExamEditor> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final nodes = widget.tree.flatten().where((n) => !n.deck.archived).toList();
+    final tree = _tree;
+    final nodes = tree == null ? const <DeckNode>[] : tree.flatten().where((n) => !n.deck.archived).toList();
     final date = _date;
     final practiceStart = switch (_priority) {
       ExamPriority.high => 'una semana antes',
@@ -456,7 +473,12 @@ class _ExamEditorState extends ConsumerState<_ExamEditor> {
             const SizedBox(height: 16),
             Text('Temario: mazos', style: theme.textTheme.titleSmall),
             const SizedBox(height: 4),
-            if (nodes.isEmpty)
+            if (tree == null)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 8),
+                child: Center(child: SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))),
+              )
+            else if (nodes.isEmpty)
               const Text('Aún no tienes mazos.')
             else
               ConstrainedBox(
@@ -482,14 +504,16 @@ class _ExamEditorState extends ConsumerState<_ExamEditor> {
             const SizedBox(height: 12),
             Text('Temario: etiquetas (incluye sus subetiquetas)', style: theme.textTheme.titleSmall),
             const SizedBox(height: 4),
-            if (widget.tags.isEmpty)
+            if (tree == null)
+              const SizedBox.shrink()
+            else if (_allTags.isEmpty)
               const Text('Aún no tienes etiquetas.')
             else
               ConstrainedBox(
                 constraints: const BoxConstraints(maxHeight: 150),
                 child: SingleChildScrollView(
                   child: Wrap(spacing: 6, runSpacing: 6, children: [
-                    for (final t in widget.tags)
+                    for (final t in _allTags)
                       FilterChip(
                         label: Text(t),
                         selected: _tags.contains(t),
@@ -535,7 +559,10 @@ class _ExamEditorState extends ConsumerState<_ExamEditor> {
       ),
       actions: [
         TextButton(onPressed: _saving ? null : () => Navigator.of(context).pop(), child: const Text('Cancelar')),
-        FilledButton(onPressed: _saving ? null : _save, child: Text(widget.exam == null ? 'Crear plan' : 'Guardar')),
+        FilledButton(
+          onPressed: _saving || tree == null ? null : _save,
+          child: Text(widget.exam == null ? 'Crear plan' : 'Guardar'),
+        ),
       ],
     );
   }

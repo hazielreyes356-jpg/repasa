@@ -3,7 +3,7 @@ description: >-
   Repasa: tarjetas de estudio con repetición espaciada (FSRS), offline-first y
   sincronizadas entre dispositivos.
 publish_to: none
-version: 0.5.0+14
+version: 0.5.1+15
 
 environment:
   sdk: ^3.13.0
