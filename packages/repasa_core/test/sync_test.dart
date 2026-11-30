@@ -312,6 +312,23 @@ void main() {
     expect(await b.db.media.bytes(m.id), png);
   });
 
+  test('la imagen y el nombre propios de un acompañante llegan al otro dispositivo', () async {
+    final gif = Uint8List.fromList([0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 1, 2, 3, 4]);
+    final m = await a.db.media.addImage(gif, fileName: 'teo.gif');
+    expect(m.mime, 'image/gif');
+    await a.db.settings.savePersonalization(const PersonalizationPreferences(companion: 'teo')
+        .withCompanionLook('teo', CompanionLook(imageId: m.id, name: 'Teo')));
+    await sync(a);
+    expect(server.files[m.id], gif);
+    await sync(b);
+    final look = (await b.db.settings.personalization()).companionLooks['teo'];
+    expect(look, CompanionLook(imageId: m.id, name: 'Teo'));
+    expect(await b.db.media.bytes(m.id), gif);
+    // Limpiar imágenes en B no borra la del acompañante.
+    expect(await b.db.media.collectGarbage(), 0);
+    expect(await b.db.media.bytes(m.id), gif);
+  });
+
   test('supervivencia: preferencia, partidas y XP se sincronizan sin duplicarse', () async {
     final (deck, _, _) = await seedOnA();
     await a.db.survival.setDifficulty(SurvivalDifficulty.quell);

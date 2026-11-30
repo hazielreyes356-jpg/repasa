@@ -12,6 +12,7 @@ import 'components.dart';
 import 'district_providers.dart';
 import 'district_theme.dart';
 import 'emblem.dart';
+import 'stored_image.dart';
 
 /// Avatar del tributo: emblema, retrato de un acompañante o imagen propia.
 class TributeAvatar extends ConsumerWidget {
@@ -25,23 +26,16 @@ class TributeAvatar extends ConsumerWidget {
     final p = personalizationOf(ref);
     final c = DistrictColors.of(context);
     Widget inner;
+    final companions = ref.watch(companionsProvider);
     if (p.avatar == 'custom' && p.customAvatarId != null) {
-      final bytes = ref.watch(localImageProvider(p.customAvatarId!)).value;
+      // En `media` (se sincroniza) o, si se eligió en una versión anterior,
+      // en la biblioteca local de este dispositivo.
+      final bytes = ref.watch(storedImageProvider(p.customAvatarId!)).value;
       inner = bytes == null
           ? DistrictEmblem(size: size, glow: false)
           : Image.memory(bytes, width: size, height: size, fit: BoxFit.cover, gaplessPlayback: true);
-    } else if (CompanionSpec.all.any((s) => s.id == p.avatar)) {
-      final spec = CompanionSpec.byId(p.avatar);
-      // Encuadre de la cabeza del retrato.
-      inner = OverflowBox(
-        maxWidth: size * 2.1,
-        maxHeight: size * 2.6,
-        alignment: const Alignment(0, -0.18),
-        child: CustomPaint(
-          size: Size(size * 2.1, size * 2.6),
-          painter: CompanionPainter(spec: spec, expression: CompanionExpression.neutral, aura: false),
-        ),
-      );
+    } else if (companions.any((s) => s.id == p.avatar)) {
+      inner = CompanionFace(spec: companionById(companions, p.avatar), size: size);
     } else {
       inner = Padding(padding: EdgeInsets.all(size * 0.08), child: DistrictEmblem(size: size, glow: false));
     }

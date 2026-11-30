@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../district/companion_editor.dart';
 import '../district/companions.dart';
 import '../district/components.dart';
 import '../district/district_providers.dart';
@@ -266,32 +267,20 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
               onTap: () => _set((p) => p.copyWith(avatar: 'emblem')),
               child: const SizedBox.square(dimension: 64, child: DistrictEmblem(size: 64)),
             ),
-            for (final s in CompanionSpec.all)
+            for (final s in ref.watch(companionsProvider))
               option(
                 selected: look.avatar == s.id,
                 label: s.name,
                 onTap: () => _set((p) => p.copyWith(avatar: s.id)),
-                child: ClipOval(
-                  child: SizedBox.square(
-                    dimension: 64,
-                    child: OverflowBox(
-                      maxWidth: 140,
-                      maxHeight: 175,
-                      alignment: const Alignment(0, -0.18),
-                      child: CustomPaint(
-                        size: const Size(140, 175),
-                        painter: CompanionPainter(spec: s, expression: CompanionExpression.neutral, aura: false),
-                      ),
-                    ),
-                  ),
-                ),
+                child: CompanionFace(spec: s, size: 64),
               ),
             option(
               selected: look.avatar == 'custom',
               label: 'Imagen propia',
               onTap: () async {
-                final a = await importImage(context, ref, category: 'avatar');
-                if (a != null) await _set((p) => p.copyWith(avatar: 'custom', customAvatarId: a.id));
+                // Se guarda en `media`: se sincroniza con la cuenta.
+                final m = await pickSyncedImage(context, ref);
+                if (m != null) await _set((p) => p.copyWith(avatar: 'custom', customAvatarId: m.id));
               },
               child: const SizedBox.square(dimension: 64, child: Icon(Icons.add_a_photo_outlined)),
             ),
@@ -301,7 +290,7 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
           'Personaje acompañante',
           null,
           Wrap(spacing: 10, runSpacing: 10, children: [
-            for (final s in CompanionSpec.all)
+            for (final s in ref.watch(companionsProvider))
               option(
                 selected: look.companion == s.id,
                 label: '${s.name} · ${s.role}',
@@ -309,6 +298,10 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
                 child: Column(children: [
                   CompanionPortrait(spec: s, expression: CompanionExpression.neutral, size: 90, aura: false),
                   Text(s.name),
+                  TextButton(
+                    onPressed: () => showCompanionEditor(context, s.id),
+                    child: const Text('Personalizar'),
+                  ),
                 ]),
               ),
             SizedBox(

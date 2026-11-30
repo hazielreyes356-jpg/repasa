@@ -88,6 +88,66 @@ enum AccentColor {
   final int argb;
 }
 
+/// Aspecto propio de un acompañante, elegido por el usuario. Todo es
+/// opcional: lo que falte usa el diseño original de la app.
+///
+/// La imagen se guarda en la tabla `media`, que se sincroniza con la cuenta,
+/// así que se ve en todos los dispositivos. Nunca se incluye en el código.
+class CompanionLook {
+  const CompanionLook({this.imageId, this.name, this.role, this.bio});
+
+  /// Imagen (PNG, JPEG, GIF animado, WebP o BMP) en la tabla `media`.
+  final String? imageId;
+  final String? name;
+  final String? role;
+  final String? bio;
+
+  static const maxName = 40;
+  static const maxRole = 60;
+  static const maxBio = 300;
+
+  bool get isEmpty => imageId == null && name == null && role == null && bio == null;
+
+  /// Copia con otra imagen (`null` vuelve al dibujo original).
+  CompanionLook withImage(String? id) =>
+      CompanionLook(imageId: id, name: name, role: role, bio: bio);
+
+  Map<String, Object?> toJson() => {
+        if (imageId != null) 'imageId': imageId,
+        if (name != null) 'name': name,
+        if (role != null) 'role': role,
+        if (bio != null) 'bio': bio,
+      };
+
+  /// Lee un valor guardado; `null` si no es válido o está vacío.
+  static CompanionLook? fromJson(Object? j) {
+    if (j is! Map) return null;
+    String? text(Object? v, int max) {
+      final t = _optString(v, max: max)?.trim();
+      return (t == null || t.isEmpty) ? null : t;
+    }
+
+    final look = CompanionLook(
+      imageId: _optString(j['imageId'], max: 64),
+      name: text(j['name'], maxName),
+      role: text(j['role'], maxRole),
+      bio: text(j['bio'], maxBio),
+    );
+    return look.isEmpty ? null : look;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is CompanionLook &&
+      other.imageId == imageId &&
+      other.name == name &&
+      other.role == role &&
+      other.bio == bio;
+
+  @override
+  int get hashCode => Object.hash(imageId, name, role, bio);
+}
+
 class PersonalizationPreferences {
   const PersonalizationPreferences({
     this.visualTheme = VisualTheme.district,
@@ -104,6 +164,7 @@ class PersonalizationPreferences {
     this.sidebarCollapsed = false,
     this.tributeName = 'Tributo',
     this.showGameElements = true,
+    this.companionLooks = const {},
   });
 
   final VisualTheme visualTheme;
@@ -136,6 +197,33 @@ class PersonalizationPreferences {
   /// (el historial y FSRS no cambian en ningún caso).
   final bool showGameElements;
 
+  /// Aspecto propio de cada acompañante, por id (`lia`, `teo`, `mara`).
+  final Map<String, CompanionLook> companionLooks;
+
+  /// Máximo de acompañantes con aspecto propio que se leen de un ajuste.
+  static const maxCompanionLooks = 20;
+
+  /// Copia con el aspecto de [companionId] cambiado; `null` o vacío vuelve
+  /// al diseño original.
+  PersonalizationPreferences withCompanionLook(String companionId, CompanionLook? look) {
+    final looks = Map<String, CompanionLook>.of(companionLooks);
+    if (look == null || look.isEmpty) {
+      looks.remove(companionId);
+    } else {
+      looks[companionId] = look;
+    }
+    return copyWith(companionLooks: Map.unmodifiable(looks));
+  }
+
+  /// Imágenes de la tabla `media` que usa la personalización. El recolector
+  /// de imágenes sin usar no debe borrarlas.
+  Set<String> get referencedMediaIds => {
+        if (customAvatarId != null) customAvatarId!,
+        if (customBackgroundId != null) customBackgroundId!,
+        for (final l in companionLooks.values)
+          if (l.imageId != null) l.imageId!,
+      };
+
   PersonalizationPreferences copyWith({
     VisualTheme? visualTheme,
     SceneBackground? background,
@@ -151,6 +239,7 @@ class PersonalizationPreferences {
     bool? sidebarCollapsed,
     String? tributeName,
     bool? showGameElements,
+    Map<String, CompanionLook>? companionLooks,
   }) =>
       PersonalizationPreferences(
         visualTheme: visualTheme ?? this.visualTheme,
@@ -167,6 +256,7 @@ class PersonalizationPreferences {
         sidebarCollapsed: sidebarCollapsed ?? this.sidebarCollapsed,
         tributeName: tributeName ?? this.tributeName,
         showGameElements: showGameElements ?? this.showGameElements,
+        companionLooks: companionLooks ?? this.companionLooks,
       );
 
   Map<String, Object?> toJson() => {
@@ -184,6 +274,10 @@ class PersonalizationPreferences {
         'sidebarCollapsed': sidebarCollapsed,
         'tributeName': tributeName,
         'showGameElements': showGameElements,
+        if (companionLooks.isNotEmpty)
+          'companionLooks': {
+            for (final e in companionLooks.entries) e.key: e.value.toJson(),
+          },
       };
 
   @override
@@ -202,12 +296,25 @@ class PersonalizationPreferences {
       other.cardStyle == cardStyle &&
       other.sidebarCollapsed == sidebarCollapsed &&
       other.tributeName == tributeName &&
-      other.showGameElements == showGameElements;
+      other.showGameElements == showGameElements &&
+      _sameLooks(other.companionLooks, companionLooks);
+
+  static bool _sameLooks(Map<String, CompanionLook> a, Map<String, CompanionLook> b) {
+    if (identical(a, b)) return true;
+    if (a.length != b.length) return false;
+    for (final e in a.entries) {
+      if (b[e.key] != e.value) return false;
+    }
+    return true;
+  }
 
   @override
-  int get hashCode => Object.hash(visualTheme, background, customBackgroundId, avatar,
-      customAvatarId, companion, accent, heartStyle, motion, particles, cardStyle,
-      sidebarCollapsed, tributeName, showGameElements);
+  int get hashCode => Object.hash(
+      visualTheme, background, customBackgroundId, avatar, customAvatarId, companion,
+      accent, heartStyle, motion, particles, cardStyle, sidebarCollapsed, tributeName,
+      showGameElements,
+      Object.hashAllUnordered(
+          companionLooks.entries.map((e) => Object.hash(e.key, e.value))));
 
   static PersonalizationPreferences fromJson(Map<String, Object?> j) {
     const d = PersonalizationPreferences();
@@ -229,7 +336,21 @@ class PersonalizationPreferences {
       tributeName: (name == null || name.isEmpty) ? d.tributeName : name,
       showGameElements:
           j['showGameElements'] is bool ? j['showGameElements']! as bool : d.showGameElements,
+      companionLooks: _readLooks(j['companionLooks']),
     );
+  }
+
+  static Map<String, CompanionLook> _readLooks(Object? raw) {
+    if (raw is! Map) return const {};
+    final out = <String, CompanionLook>{};
+    for (final e in raw.entries) {
+      if (out.length >= maxCompanionLooks) break;
+      final key = e.key;
+      if (key is! String || key.isEmpty || key.length > 40) continue;
+      final look = CompanionLook.fromJson(e.value);
+      if (look != null) out[key] = look;
+    }
+    return Map.unmodifiable(out);
   }
 }
 

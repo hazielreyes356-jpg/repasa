@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 29 nov 2026 · versión 0.4.2 (sincronización con Supabase activada en la web publicada)
+Última actualización: 29 nov 2026 · versión 0.4.3 (acompañantes y avatar con imagen propia sincronizada)
 
 ## Cómo se verificó (y qué NO)
 
@@ -333,3 +333,17 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
     - Nuevo botón «Reenviar correo de confirmación».
     - Las direcciones desconocidas muestran una página en español con «Ir al inicio».
   - Pruebas nuevas en `app/test/auth_callback_test.dart`. Escritas aquí sin ejecutar: las ejecutará la integración continua.
+- **2026-11-29 (v0.4.3)**: acompañantes y avatar con imagen propia.
+  - En Personajes (y en Personalización), «Personalizar» permite cambiar a Lía, Teo o Mara:
+    - la imagen: PNG, JPEG, **GIF animado**, WebP o BMP, hasta 8 MB;
+    - el nombre, el papel y la descripción;
+    - «Usar el dibujo original» y «Restablecer original» vuelven al diseño de la app.
+  - La imagen se guarda en la tabla `media`, que se sincroniza con la cuenta (Supabase Storage, solo visible para su dueño). Nunca entra en el código ni en el repositorio público.
+  - El avatar «Imagen propia» también se guarda ahora en `media`, así que se ve en todos los dispositivos.
+    - Los avatares elegidos antes siguen funcionando desde la biblioteca local del dispositivo.
+  - «Limpiar imágenes sin usar» ya no borra las imágenes del avatar ni las de los acompañantes.
+  - Con imagen propia, el retrato conserva sus gestos (entrada, saltos, giros), pero no cambia de expresión ni parpadea.
+  - Nada de esto toca tarjetas, historial ni FSRS.
+  - Pruebas nuevas, escritas aquí sin ejecutar (las ejecutará la integración continua):
+    - núcleo: ida y vuelta y datos inválidos, el recolector de imágenes y la sincronización a otro dispositivo;
+    - app: prueba de widgets de Personajes con imagen y nombre propios y vuelta al original.

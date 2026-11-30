@@ -44,6 +44,47 @@ void main() {
       expect(bad.tributeName, 'Tributo');
     });
 
+    test('acompañantes con aspecto propio: ida y vuelta, límites y datos inválidos', () {
+      const d = PersonalizationPreferences();
+      expect(d.companionLooks, isEmpty);
+      expect(d.toJson().containsKey('companionLooks'), isFalse);
+      final p = d
+          .withCompanionLook('teo', const CompanionLook(imageId: 'img-1', name: 'Teo'))
+          .withCompanionLook('lia', const CompanionLook(bio: 'Mi guía'));
+      final back = PersonalizationPreferences.fromJson(p.toJson());
+      expect(back, p);
+      expect(back.hashCode, p.hashCode);
+      expect(back.companionLooks['teo']!.imageId, 'img-1');
+      expect(back.companionLooks['lia']!.bio, 'Mi guía');
+      expect(back == d, isFalse);
+      expect(p.referencedMediaIds, {'img-1'});
+      expect(
+        p.copyWith(customAvatarId: 'avatar-1').referencedMediaIds,
+        {'img-1', 'avatar-1'},
+      );
+      // Quitar la imagen conserva el resto; un aspecto vacío se elimina.
+      final noImage = p.withCompanionLook('teo', p.companionLooks['teo']!.withImage(null));
+      expect(noImage.companionLooks['teo'], const CompanionLook(name: 'Teo'));
+      expect(noImage.referencedMediaIds, isEmpty);
+      expect(p.withCompanionLook('lia', const CompanionLook()).companionLooks.keys, ['teo']);
+      expect(p.withCompanionLook('teo', null).companionLooks.keys, ['lia']);
+      // Datos inválidos o demasiado largos.
+      final bad = PersonalizationPreferences.fromJson({
+        'companionLooks': {
+          'teo': {'name': 'x' * 100, 'imageId': 5, 'bio': '   '},
+          'mara': 'basura',
+          'lia': {'name': '  '},
+          7: {'name': 'clave no válida'},
+        },
+      });
+      expect(bad.companionLooks.keys, ['teo']);
+      expect(bad.companionLooks['teo']!.name, 'x' * CompanionLook.maxName);
+      expect(bad.companionLooks['teo']!.imageId, isNull);
+      expect(bad.companionLooks['teo']!.bio, isNull);
+      expect(PersonalizationPreferences.fromJson({'companionLooks': [1, 2]}).companionLooks,
+          isEmpty);
+    });
+
     test('materias: se deducen del nombre y se pueden cambiar', () {
       expect(DeckSubject.guess('URGENCIAS'), DeckSubject.urgencias);
       expect(DeckSubject.guess('Cardiología II'), DeckSubject.cardiologia);
@@ -141,6 +182,19 @@ void main() {
       await d.db.localAssets.delete(a.id);
       expect(await d.db.localAssets.byId(a.id), isNull);
       expect(await d.db.localAssets.list(), hasLength(1));
+    });
+
+    test('limpiar imágenes sin usar respeta el avatar y los acompañantes', () async {
+      final teo = await d.db.media.addImage(_png(), fileName: 'teo.gif');
+      final avatar = await d.db.media.addImage(_png(), fileName: 'yo.png');
+      final unused = await d.db.media.addImage(_png(), fileName: 'suelta.png');
+      await d.db.settings.savePersonalization(const PersonalizationPreferences()
+          .copyWith(avatar: 'custom', customAvatarId: avatar.id)
+          .withCompanionLook('teo', CompanionLook(imageId: teo.id)));
+      expect(await d.db.media.collectGarbage(), 1);
+      expect(await d.db.media.bytes(teo.id), _png());
+      expect(await d.db.media.bytes(avatar.id), _png());
+      expect(await d.db.media.byId(unused.id), isNull);
     });
 
     test('la biblioteca local no entra en la sincronización ni en las copias', () async {

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -116,6 +118,7 @@ void main() {
 
   survivalTests();
   districtTests();
+  companionLookTests();
 }
 
 void survivalTests() {
@@ -224,6 +227,51 @@ void districtTests() {
     await tester.tap(find.text('Clásico'));
     await settle(tester);
     expect((await db.settings.personalization()).visualTheme, VisualTheme.classic);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 3));
+  });
+}
+
+void companionLookTests() {
+  testWidgets('Personajes: imagen y nombre propios de un acompañante, y volver al original',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    // PNG válido de 1×1 píxeles.
+    final png = base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=');
+    final m = await db.media.addImage(png, fileName: 'teo.png');
+    await db.settings.savePersonalization(const PersonalizationPreferences(companion: 'teo')
+        .withCompanionLook('teo', CompanionLook(imageId: m.id, name: 'Teodoro')));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    await tester.tap(find.text('Personajes').first);
+    await settle(tester);
+    // El nombre propio sustituye al original y se ve la imagen.
+    expect(find.text('Teodoro'), findsWidgets);
+    expect(find.text('Lía'), findsWidgets);
+    expect(find.byType(Image), findsWidgets);
+    final edit = find.text('Personalizar');
+    expect(edit, findsNWidgets(3));
+
+    // El editor permite volver al dibujo y al nombre originales.
+    await tester.ensureVisible(edit.at(1));
+    await tester.tap(edit.at(1));
+    await settle(tester);
+    expect(find.text('Personalizar a Teo'), findsOneWidget);
+    expect(find.text('Usar el dibujo original'), findsOneWidget);
+    await tester.tap(find.text('Restablecer original'));
+    await settle(tester);
+    expect((await db.settings.personalization()).companionLooks, isEmpty);
+    await settle(tester);
+    expect(find.text('Teodoro'), findsNothing);
+    expect(find.text('Teo'), findsWidgets);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 3));

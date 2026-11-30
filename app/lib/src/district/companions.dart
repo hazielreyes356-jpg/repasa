@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
 import 'district_theme.dart';
 import 'motion.dart';
+import 'stored_image.dart';
 
 /// Expresiones y gestos de los acompañantes.
 enum CompanionExpression { welcome, happy, neutral, encouraging, serious, victory, defeat }
@@ -48,6 +50,7 @@ class CompanionSpec {
     required this.trim,
     required this.cut,
     required this.gear,
+    this.imageId,
   });
 
   final String id;
@@ -61,6 +64,29 @@ class CompanionSpec {
   final Color trim;
   final HairCut cut;
   final Gear gear;
+
+  /// Imagen propia elegida por el usuario (tabla `media`); `null` usa el
+  /// dibujo original.
+  final String? imageId;
+
+  /// El mismo personaje con el aspecto propio del usuario aplicado.
+  CompanionSpec withLook(CompanionLook? look) {
+    if (look == null || look.isEmpty) return this;
+    return CompanionSpec(
+      id: id,
+      name: look.name ?? name,
+      role: look.role ?? role,
+      bio: look.bio ?? bio,
+      skin: skin,
+      hair: hair,
+      eyes: eyes,
+      outfit: outfit,
+      trim: trim,
+      cut: cut,
+      gear: gear,
+      imageId: look.imageId,
+    );
+  }
 
   static const lia = CompanionSpec(
     id: 'lia',
@@ -197,6 +223,30 @@ class _CompanionPortraitState extends State<CompanionPortrait> with TickerProvid
     super.dispose();
   }
 
+  Widget _drawing(double idle, double w) {
+    final painted = CustomPaint(
+      size: Size(w, w * 1.25),
+      painter: CompanionPainter(
+        spec: widget.spec,
+        expression: widget.expression,
+        blink: _blink.value,
+        breath: idle,
+        aura: widget.aura,
+      ),
+    );
+    final imageId = widget.spec.imageId;
+    if (imageId == null) return painted;
+    // Imagen propia: mientras carga (o si aún no se ha descargado) se ve el
+    // dibujo original.
+    return _CompanionPhoto(
+      imageId: imageId,
+      width: w,
+      aura: widget.aura,
+      trim: widget.spec.trim,
+      fallback: painted,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final w = widget.size;
@@ -241,22 +291,105 @@ class _CompanionPortraitState extends State<CompanionPortrait> with TickerProvid
                   child: Transform.scale(
                     scale: scale,
                     alignment: Alignment.bottomCenter,
-                    child: CustomPaint(
-                      size: Size(w, w * 1.25),
-                      painter: CompanionPainter(
-                        spec: widget.spec,
-                        expression: widget.expression,
-                        blink: _blink.value,
-                        breath: idle,
-                        aura: widget.aura,
-                      ),
-                    ),
+                    child: _drawing(idle, w),
                   ),
                 ),
               ),
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+/// Imagen propia del acompañante en un marco con el mismo tamaño que el
+/// dibujo (ancho × 1,25). Los GIF se reproducen animados.
+class _CompanionPhoto extends ConsumerWidget {
+  const _CompanionPhoto({
+    required this.imageId,
+    required this.width,
+    required this.aura,
+    required this.trim,
+    required this.fallback,
+  });
+
+  final String imageId;
+  final double width;
+  final bool aura;
+  final Color trim;
+  final Widget fallback;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bytes = ref.watch(storedImageProvider(imageId)).value;
+    if (bytes == null) return fallback;
+    final w = width;
+    final radius = BorderRadius.circular(w * 0.14);
+    return Padding(
+      padding: EdgeInsets.all(w * 0.04),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          border: Border.all(color: trim, width: math.max(1.5, w * 0.012)),
+          boxShadow: [
+            if (aura) BoxShadow(color: trim.withValues(alpha: 0.35), blurRadius: w * 0.12),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: radius,
+          child: SizedBox.expand(
+            child: Image.memory(
+              bytes,
+              fit: BoxFit.cover,
+              alignment: const Alignment(0, -0.35),
+              gaplessPlayback: true,
+              filterQuality: FilterQuality.medium,
+              errorBuilder: (_, _, _) => fallback,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Cara del acompañante recortada en círculo (avatares y selectores): su
+/// imagen propia o el encuadre de la cabeza del dibujo.
+class CompanionFace extends ConsumerWidget {
+  const CompanionFace({super.key, required this.spec, required this.size});
+
+  final CompanionSpec spec;
+  final double size;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final painted = OverflowBox(
+      maxWidth: size * 2.1,
+      maxHeight: size * 2.6,
+      alignment: const Alignment(0, -0.18),
+      child: CustomPaint(
+        size: Size(size * 2.1, size * 2.6),
+        painter: CompanionPainter(spec: spec, expression: CompanionExpression.neutral, aura: false),
+      ),
+    );
+    final id = spec.imageId;
+    final bytes = id == null ? null : ref.watch(storedImageProvider(id)).value;
+    return SizedBox.square(
+      dimension: size,
+      child: ClipOval(
+        child: bytes == null
+            ? painted
+            : Image.memory(
+                bytes,
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+                alignment: const Alignment(0, -0.5),
+                gaplessPlayback: true,
+                filterQuality: FilterQuality.medium,
+                errorBuilder: (_, _, _) => painted,
+              ),
       ),
     );
   }

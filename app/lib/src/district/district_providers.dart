@@ -32,10 +32,22 @@ final deckVisualsProvider = FutureProvider<DeckVisuals>((ref) {
   return ref.watch(databaseProvider).settings.deckVisuals();
 });
 
+/// Los acompañantes con el aspecto propio del usuario (imagen, nombre,
+/// papel y descripción) aplicado.
+final companionsProvider = Provider<List<CompanionSpec>>((ref) {
+  final looks = ref.watch(
+      personalizationProvider.select((p) => p.value?.companionLooks ?? const <String, CompanionLook>{}));
+  return [for (final s in CompanionSpec.all) s.withLook(looks[s.id])];
+});
+
+/// Un acompañante por id, con su aspecto propio (Lía si no existe).
+CompanionSpec companionById(List<CompanionSpec> all, String id) =>
+    all.firstWhere((c) => c.id == id, orElse: () => all.first);
+
 /// Acompañante elegido.
 final companionProvider = Provider<CompanionSpec>((ref) {
   final id = ref.watch(personalizationProvider.select((p) => p.value?.companion ?? 'lia'));
-  return CompanionSpec.byId(id);
+  return companionById(ref.watch(companionsProvider), id);
 });
 
 /// Bytes de una imagen de la biblioteca local (fondo o avatar propios).

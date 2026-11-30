@@ -132,7 +132,8 @@ class MediaRepository {
     return [for (final r in rows) r.str('id')];
   }
 
-  /// Borra lógicamente las imágenes que ninguna nota viva referencia.
+  /// Borra lógicamente las imágenes que no usa ninguna nota viva ni la
+  /// personalización (avatar e imágenes propias de los acompañantes).
   Future<int> collectGarbage() async {
     final used = <String>{};
     final notes =
@@ -140,6 +141,7 @@ class MediaRepository {
     for (final n in notes) {
       used.addAll(Markup.mediaIds(n.str('fields')));
     }
+    used.addAll((await _db.settings.personalization()).referencedMediaIds);
     final all = await _x.select('SELECT id FROM media WHERE deleted = 0');
     final unused = [
       for (final r in all)

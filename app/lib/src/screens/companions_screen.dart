@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../district/companion_editor.dart';
 import '../district/companions.dart';
 import '../district/components.dart';
 import '../district/district_providers.dart';
@@ -31,6 +32,7 @@ class _CompanionsScreenState extends ConsumerState<CompanionsScreen> {
   @override
   Widget build(BuildContext context) {
     final current = ref.watch(companionProvider);
+    final companions = ref.watch(companionsProvider);
     final look = personalizationOf(ref);
     final game = ref.watch(gamePrefsProvider).value ?? const GamePreferences();
     final c = DistrictColors.of(context);
@@ -81,7 +83,7 @@ class _CompanionsScreenState extends ConsumerState<CompanionsScreen> {
       ]),
     );
     final cards = Wrap(spacing: 14, runSpacing: 14, children: [
-      for (final s in CompanionSpec.all)
+      for (final s in companions)
         SizedBox(
           width: 250,
           child: HoverLift(
@@ -102,6 +104,12 @@ class _CompanionsScreenState extends ConsumerState<CompanionsScreen> {
                       : () => updatePersonalization(ref, (p) => p.copyWith(companion: s.id)),
                   child: Text(s.id == current.id ? 'Acompañante actual' : 'Elegir a ${s.name}'),
                 ),
+                const SizedBox(height: 6),
+                OutlinedButton.icon(
+                  onPressed: () => showCompanionEditor(context, s.id),
+                  icon: const Icon(Icons.edit_outlined, size: 18),
+                  label: const Text('Personalizar'),
+                ),
               ]),
             ),
           ),
@@ -114,7 +122,10 @@ class _CompanionsScreenState extends ConsumerState<CompanionsScreen> {
         actions: const [PlayerStatusBar(compact: true), SizedBox(width: 12)],
       ),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 96), children: [
-        Text('Personajes originales de la Academia del Distrito, dibujados para Repasa.',
+        Text(
+            'Personajes originales de la Academia del Distrito, dibujados para Repasa. '
+            'Con «Personalizar» puedes ponerles tu propia imagen (también GIF animado), '
+            'otro nombre y otra descripción.',
             style: TextStyle(color: c.muted)),
         const SizedBox(height: 14),
         if (wide)
