@@ -10,6 +10,8 @@ import '../district/district_theme.dart';
 import '../district/player_status.dart';
 import '../district/scenes.dart';
 import '../district/subject_art.dart';
+import '../exams/exam_providers.dart';
+import '../exams/exams_screen.dart';
 import '../game/progress_widgets.dart';
 import '../music/music_widgets.dart';
 import '../state/providers.dart';
@@ -32,17 +34,17 @@ class HomeScreen extends ConsumerWidget {
     return 'Buenas noches';
   }
 
-  void _study(BuildContext context, WidgetRef ref, List<DeckOverview> decks, int dueNow) {
+  void _study(BuildContext context, WidgetRef ref, List<DeckOverview> decks, int dueNow, {int? minutes}) {
     if (dueNow == 0) {
       // Todo al día: ofrecer cómo seguir estudiando en lugar de un aviso.
       showExtraStudySheet(context, ref);
       return;
     }
-    final roots = decks
-        .where((d) => d.node.depth == 0 && d.counts.dueTotal > 0)
-        .map((d) => 'deck=${Uri.encodeQueryComponent(d.node.deck.id)}')
-        .join('&');
-    context.push('/estudiar?$roots');
+    final roots = [
+      for (final d in decks)
+        if (d.node.depth == 0 && d.counts.dueTotal > 0) d.node.deck.id,
+    ];
+    context.push(studyLocation(roots, minutes: minutes));
   }
 
   @override
@@ -81,6 +83,11 @@ class HomeScreen extends ConsumerWidget {
                   const SizedBox(height: 16),
                   const LevelUpBanner(),
                   _Indicators(summary: s, prefs: prefs),
+                  const SizedBox(height: 16),
+                  _StudyShortcuts(
+                    dueNow: dueNow,
+                    onQuick: (m) => _study(context, ref, list, dueNow, minutes: m),
+                  ),
                   const SizedBox(height: 16),
                   const MissionsPanel(compact: true),
                   const SizedBox(height: 22),
@@ -448,5 +455,107 @@ class DeckCard extends ConsumerWidget {
         ]),
       ),
     );
+  }
+}
+
+/// Continuar la última sesión, sesión rápida por tiempo y el examen más
+/// cercano, a un clic desde Inicio.
+class _StudyShortcuts extends ConsumerWidget {
+  const _StudyShortcuts({required this.dueNow, required this.onQuick});
+
+  final int dueNow;
+  final void Function(int minutes) onQuick;
+
+  static const _presets = [5, 10, 15, 25, 45];
+
+  Future<void> _custom(BuildContext context) async {
+    var minutes = 20.0;
+    final chosen = await showDialog<int>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setState) => AlertDialog(
+          title: const Text('Sesión por tiempo'),
+          content: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text('${minutes.round()} minutos'),
+            Slider(
+              value: minutes,
+              min: 5,
+              max: 120,
+              divisions: 23,
+              label: '${minutes.round()} min',
+              onChanged: (v) => setState(() => minutes = v),
+            ),
+          ]),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancelar')),
+            FilledButton(onPressed: () => Navigator.pop(ctx, minutes.round()), child: const Text('Empezar')),
+          ],
+        ),
+      ),
+    );
+    if (chosen != null) onQuick(chosen);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = DistrictColors.of(context);
+    final last = ref.watch(lastSessionProvider).value;
+    final plans = ref.watch(examPlansProvider).value ?? const <ExamPlan>[];
+    ExamPlan? nextExam;
+    for (final p in plans) {
+      if (p.daysLeft >= 0) {
+        nextExam = p;
+        break;
+      }
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      GlassPanel(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (last != null) ...[
+            Row(children: [
+              Icon(Icons.history_rounded, color: c.gold),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text('Continuar donde lo dejaste: ${last.label}',
+                    maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.text)),
+              ),
+              const SizedBox(width: 8),
+              FilledButton(onPressed: () => context.push(last.location), child: const Text('Continuar')),
+            ]),
+            const SizedBox(height: 12),
+          ],
+          Row(children: [
+            Icon(Icons.timer_outlined, color: c.gold),
+            const SizedBox(width: 8),
+            Expanded(child: Text('Sesión rápida', style: displayFont(size: 16, color: c.text))),
+          ]),
+          const SizedBox(height: 4),
+          Text(
+            dueNow == 0
+                ? 'No tienes pendientes ahora: al elegir un tiempo verás cómo seguir estudiando.'
+                : 'Estudia tus pendientes con un tiempo fijo; al terminarse, ves el resumen.',
+            style: TextStyle(fontSize: 12.5, color: c.muted),
+          ),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final m in _presets)
+              ActionChip(
+                avatar: const Icon(Icons.play_arrow_rounded, size: 18),
+                label: Text('$m min'),
+                onPressed: () => onQuick(m),
+              ),
+            ActionChip(
+              avatar: const Icon(Icons.tune_rounded, size: 18),
+              label: const Text('Otro…'),
+              onPressed: () => _custom(context),
+            ),
+          ]),
+        ]),
+      ),
+      if (nextExam != null) ...[
+        const SizedBox(height: 16),
+        ExamPlanCard(plan: nextExam, compact: true),
+      ],
+    ]);
   }
 }

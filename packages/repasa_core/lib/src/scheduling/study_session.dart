@@ -4,6 +4,7 @@ import '../data/review_repository.dart';
 import '../db/sql_executor.dart';
 import '../domain/models.dart';
 import '../domain/preferences.dart';
+import 'card_scope.dart';
 import 'fsrs_scheduler.dart';
 
 /// Cola de la que proviene una tarjeta durante la sesión.
@@ -103,6 +104,23 @@ class StudySession {
     return s;
   }
 
+  /// Sesión normal (FSRS, aprendizaje con sus pasos) limitada a un
+  /// [scope] de mazos y/o etiquetas, con límites propios: hasta [newLimit]
+  /// nuevas y [reviewLimit] repasos vencidos. La usa el plan de exámenes;
+  /// las respuestas cuentan para FSRS como en cualquier sesión normal.
+  static Future<StudySession> scoped({
+    required RepasaDatabase db,
+    required CardScope scope,
+    required StudyPreferences prefs,
+    required int newLimit,
+    required int reviewLimit,
+  }) async {
+    final s = StudySession._(db, prefs, RepasaScheduler(prefs.scheduler), const {},
+        customMode: false, customReschedules: false);
+    await s._loadScoped(scope, newLimit < 0 ? 0 : newLimit, reviewLimit < 0 ? 0 : reviewLimit);
+    return s;
+  }
+
   /// Repaso personalizado: estudia las tarjetas indicadas sin alterar sus
   /// intervalos (salvo que [reschedule] sea true).
   static Future<StudySession> custom({
@@ -165,6 +183,38 @@ class StudySession {
         'SELECT c.id, c.due $base AND c.state = 0 AND c.deck_id IN ($ph) '
         'ORDER BY c.position, c.ord LIMIT ?',
         [...ids, newLeft],
+      );
+      _new.addAll(fresh.map((r) => _Queued(r.str('id'), QueueKind.newCard, 0)));
+    }
+    _initialNew = _new.length;
+    _initialReviews = _reviews.length;
+  }
+
+  Future<void> _loadScoped(CardScope scope, int newLeft, int revLeft) async {
+    final now = _db.clock.nowUtc();
+    _dayEndMs = _db.dayCalculator(prefs.dayStartHour).endOfStudyDay(now).millisecondsSinceEpoch;
+    if (scope.isEmpty) return;
+    final cond = scope.condition;
+    final scopeSql = cond.sql;
+    const base = 'FROM cards c JOIN notes n ON n.id = c.note_id JOIN decks k ON k.id = c.deck_id '
+        'WHERE c.deleted = 0 AND n.deleted = 0 AND c.suspended = 0 AND k.deleted = 0 ';
+    final learn = await _db.executor.select(
+      'SELECT c.id, c.due $base AND c.state IN (1, 3) AND c.due < ? AND $scopeSql ORDER BY c.due',
+      [_dayEndMs, ...cond.args],
+    );
+    _learning.addAll(learn.map((r) => _Queued(r.str('id'), QueueKind.learning, r.int_('due'))));
+    if (revLeft > 0) {
+      final rev = await _db.executor.select(
+        'SELECT c.id, c.due $base AND c.state = 2 AND c.due < ? AND $scopeSql '
+        'ORDER BY c.due, c.id LIMIT ?',
+        [_dayEndMs, ...cond.args, revLeft],
+      );
+      _reviews.addAll(rev.map((r) => _Queued(r.str('id'), QueueKind.review, r.int_('due'))));
+    }
+    if (newLeft > 0) {
+      final fresh = await _db.executor.select(
+        'SELECT c.id $base AND c.state = 0 AND $scopeSql ORDER BY c.position, c.ord, c.id LIMIT ?',
+        [...cond.args, newLeft],
       );
       _new.addAll(fresh.map((r) => _Queued(r.str('id'), QueueKind.newCard, 0)));
     }

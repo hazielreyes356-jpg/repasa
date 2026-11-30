@@ -114,6 +114,8 @@ SUBST = {
     "base": "FROM cards c JOIN notes n ON n.id = c.note_id WHERE c.deleted = 0 AND n.deleted = 0 AND c.suspended = 0 ",
     "setClause": "suspended = ?",
     "sets": "name = ?",
+    # Temario de un examen (CardScope.condition): mazos y etiquetas.
+    "scopeSql": "(c.deck_id IN (?) OR c.note_id IN (SELECT note_id FROM note_tags WHERE (tag = ? OR substr(tag, 1, ?) = ?)))",
 }
 
 TABLE_LOOP = ["decks", "notes", "cards", "media", "note_types"]

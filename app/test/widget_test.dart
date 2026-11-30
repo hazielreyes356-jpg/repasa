@@ -119,6 +119,7 @@ void main() {
   survivalTests();
   districtTests();
   companionLookTests();
+  examTests();
 }
 
 void survivalTests() {
@@ -281,5 +282,66 @@ void companionLookTests() {
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 3));
+  });
+}
+
+void examTests() {
+  testWidgets('Exámenes: plan del día, sesión del examen, continuar y sesión rápida', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    final deck = await db.decks.create(name: 'Cardiología');
+    for (var i = 0; i < 3; i++) {
+      await db.notes.create(
+        noteTypeId: BuiltinNoteTypes.basicId,
+        fields: {'front': 'Pregunta $i', 'back': 'Respuesta $i'},
+        deckId: deck.id,
+      );
+    }
+    final when = DateTime.now().add(const Duration(days: 4));
+    await db.exams.save(Exam(
+      id: '',
+      subject: 'Final de cardiología',
+      date: DateTime.utc(when.year, when.month, when.day),
+      deckIds: [deck.id],
+    ));
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    // Inicio: el examen más cercano y la sesión rápida.
+    expect(find.text('Examen: Final de cardiología'), findsOneWidget);
+    expect(find.text('Sesión rápida'), findsOneWidget);
+
+    // Plan del examen: 3 nuevas en 3-4 días de estudio → 1 al día.
+    await tester.tap(find.text('Exámenes').first);
+    await settle(tester);
+    expect(find.text('Final de cardiología'), findsOneWidget);
+    expect(find.text('Aprende 1 tarjeta nueva'), findsOneWidget);
+
+    // La sesión del examen solo usa su temario y sus objetivos.
+    await tester.tap(find.text('Estudiar para el examen'));
+    await settle(tester);
+    expect(find.text('Examen · Final de cardiología'), findsOneWidget);
+    expect(find.text('Plan de examen · FSRS'), findsOneWidget);
+    expect(find.textContaining('Pregunta', findRichText: true), findsOneWidget);
+
+    // Salir sin terminar: Inicio ofrece continuar.
+    await tester.tap(find.byTooltip('Salir (Esc)'));
+    await settle(tester);
+    await tester.tap(find.text('Inicio').first);
+    await settle(tester);
+    expect(find.textContaining('Continuar donde lo dejaste'), findsOneWidget);
+
+    // Sesión rápida de 10 minutos.
+    await tester.tap(find.text('10 min'));
+    await settle(tester);
+    expect(find.textContaining('Sesión de 10 min'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
   });
 }

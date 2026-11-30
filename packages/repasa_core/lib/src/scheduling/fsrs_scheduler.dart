@@ -234,9 +234,12 @@ class RepasaScheduler {
     if (s.state == CardState.newCard || s.stability == null || s.lastReviewMs == null) {
       return null;
     }
-    return fsrs.Scheduler(parameters: settings.parameters)
-        .getCardRetrievability(_toFsrs(s, nowUtc), currentDateTime: nowUtc.toUtc());
+    return _plain.getCardRetrievability(_toFsrs(s, nowUtc), currentDateTime: nowUtc.toUtc());
   }
+
+  /// Motor sin aleatoriedad, reutilizado para calcular la retención de
+  /// muchas tarjetas (p. ej. el plan de un examen).
+  late final fsrs.Scheduler _plain = fsrs.Scheduler(parameters: settings.parameters);
 
   /// Orden canónico del historial: instante y, en empate, ID.
   static int compareLogs(ReviewLogRecord a, ReviewLogRecord b) {

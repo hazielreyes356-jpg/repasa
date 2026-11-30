@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 29 nov 2026 · versión 0.4.4 (nuevos acompañantes: Blair L., Tyler Bell y Adam C.)
+Última actualización: 29 nov 2026 · versión 0.5.0 (Entrega 2: exámenes y sesiones por tiempo)
 
 ## Cómo se verificó (y qué NO)
 
@@ -362,3 +362,30 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
   - El retrato muestra la ilustración en su marco, y el avatar en círculo la recorta a la altura de la cara.
   - Si el usuario le pone una imagen propia con «Personalizar», esa imagen tiene prioridad.
   - Corregidas las 2 sugerencias del analizador (`use_null_aware_elements`) en `referencedMediaIds`.
+- **2026-11-29 (v0.4.4, verificada)**: la ejecución n.º 7 de la integración continua quedó en verde.
+  - Pruebas: 129 del núcleo y 14 de la app, todas pasaron.
+  - En la web publicada aparecen Blair L., Tyler Bell y Adam C.
+- **2026-11-29 (v0.5.0)**: Entrega 2 de «The Arena of Knowledge 2.0».
+  - **Exámenes** (núcleo):
+    - `game/exams.dart` (`Exam`, `ExamsRepository`, `ExamPlanner`) y `scheduling/card_scope.dart` (temario por mazos con submazos y etiquetas con subetiquetas, sin LIKE).
+    - Se guardan en el ajuste sincronizado `exams`.
+    - El plan del día es una función pura de datos reales:
+      - las nuevas se reparten hasta la víspera;
+      - se repasan los vencidos de hoy;
+      - la práctica de débiles (≥2 olvidos o recuerdo FSRS < 70 %) empieza según la prioridad;
+      - el tiempo estimado sale del ritmo medio de 30 días.
+    - `StudySession.scoped` es una sesión normal (FSRS y pasos de aprendizaje) limitada al temario y a los objetivos de hoy.
+    - La práctica usa repaso personalizado (`cram`), que no cambia FSRS.
+  - **App**:
+    - sección «Exámenes» (crear, editar y borrar solo el plan; tareas con progreso; avisos de tiempo y de tarjetas sin ver);
+    - el examen más cercano aparece en Inicio.
+  - **Sesiones por tiempo** (`/estudiar?minutos=N`):
+    - la barra muestra el tiempo y la pausa detiene el reloj;
+    - al cumplirse, termina la tarjeta en pantalla y aparece el resumen, con objetivo, ritmo, tarjetas restantes y «Seguir 5 minutos más»;
+    - «Sesión rápida» en Inicio ofrece 5, 10, 15, 25, 45 minutos u otro tiempo.
+  - **Continuar donde lo dejaste**: se guarda la ruta de la última sesión sin terminar del día (ajuste `last_session`, validado para que solo lleve a `/estudiar`).
+  - `RepasaScheduler` reutiliza un único motor para calcular la retención de muchas tarjetas.
+  - Pruebas nuevas, escritas aquí sin ejecutar (las ejecutará la integración continua):
+    - `packages/repasa_core/test/exams_test.dart`: datos, planificador, temario, sesión limitada y práctica;
+    - prueba de widgets de Exámenes, sesión del examen, continuar y sesión rápida.
+  - Comprobado aquí: `tools/check_sql.py` (240 consultas, 0 errores) y `tools/check_dart_balance.py`.

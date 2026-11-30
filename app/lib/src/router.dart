@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'auth_callback.dart';
+import 'exams/exams_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/browse_screen.dart';
 import 'screens/companions_screen.dart';
@@ -47,6 +48,9 @@ GoRouter buildRouter() => GoRouter(
             ]),
             StatefulShellBranch(routes: [
               GoRoute(path: '/mazos', builder: (_, _) => const DecksScreen()),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(path: '/examenes', builder: (_, _) => const ExamsScreen()),
             ]),
             StatefulShellBranch(routes: [
               GoRoute(
@@ -95,6 +99,11 @@ GoRouter buildRouter() => GoRouter(
             custom: state.extra is CustomStudyRequest ? state.extra! as CustomStudyRequest : null,
             extraNew: (int.tryParse(state.uri.queryParameters['nuevas'] ?? '') ?? 0).clamp(0, 1000).toInt(),
             extraReviews: (int.tryParse(state.uri.queryParameters['repasos'] ?? '') ?? 0).clamp(0, 1000).toInt(),
+            examId: state.uri.queryParameters['examen'],
+            timeLimitMinutes: switch (int.tryParse(state.uri.queryParameters['minutos'] ?? '')) {
+              final int m when m > 0 => m.clamp(1, 240).toInt(),
+              _ => null,
+            },
           ),
         ),
         GoRoute(

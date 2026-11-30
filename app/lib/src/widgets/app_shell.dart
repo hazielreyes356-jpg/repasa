@@ -22,6 +22,7 @@ class _Dest {
 const _destinations = [
   _Dest('Inicio', Icons.home_outlined, Icons.home_rounded, 'Panel principal'),
   _Dest('Mazos', Icons.style_outlined, Icons.style_rounded, 'Mazos y submazos'),
+  _Dest('Exámenes', Icons.event_note_outlined, Icons.event_note_rounded, 'Plan diario por examen'),
   _Dest('Explorar', Icons.explore_outlined, Icons.explore_rounded, 'Buscar y editar tarjetas'),
   _Dest('Estadísticas', Icons.insights_outlined, Icons.insights_rounded, 'Tu progreso real'),
   _Dest('Progreso', Icons.military_tech_outlined, Icons.military_tech_rounded, 'Rango, misiones y atributos'),
@@ -39,16 +40,17 @@ const _digits = [
   LogicalKeyboardKey.digit6,
   LogicalKeyboardKey.digit7,
   LogicalKeyboardKey.digit8,
+  LogicalKeyboardKey.digit9,
 ];
 
 /// En el teléfono, la barra inferior muestra estas secciones; el resto va en "Más".
-const _phonePrimary = [0, 1, 2, 6];
+const _phonePrimary = [0, 1, 3, 7];
 
 /// Estructura principal adaptable:
 ///  * < 600 px (teléfonos): barra inferior con "Más";
 ///  * 600–1099 px (tabletas): menú lateral contraído (solo iconos);
 ///  * ≥ 1100 px (escritorio/web): menú lateral completo y contraíble.
-/// Atajos: Ctrl/⌘+N nueva tarjeta, Ctrl/⌘+1…8 cambiar de sección.
+/// Atajos: Ctrl/⌘+N nueva tarjeta, Ctrl/⌘+1…9 cambiar de sección.
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key, required this.navigationShell});
 

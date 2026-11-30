@@ -226,7 +226,7 @@ El texto **nunca** se interpreta como HTML. Si importas HTML (por ejemplo, un CS
 | Dónde | Atajo | Acción |
 |---|---|---|
 | Global | Ctrl/⌘+N | Nueva tarjeta |
-| Global | Ctrl/⌘+1…8 | Ir a una sección (Inicio, Mazos, Explorar, Estadísticas, Recompensas, Personajes, Música, Ajustes) |
+| Global | Ctrl/⌘+1…9 | Ir a una sección (Inicio, Mazos, Exámenes, Explorar, Estadísticas, Progreso, Personajes, Música, Ajustes) |
 | Estudio | Espacio / Intro | Mostrar respuesta; después, «Medio» |
 | Estudio | 1 / 2 / 3 / 4 | Muy difícil / Difícil / Medio / Bien (FSRS: Otra vez / Difícil / Bien / Fácil) |
 | Estudio | Ctrl+Z o U · P · E · Esc | Deshacer · Pausa · Editar nota · Salir |
@@ -271,6 +271,36 @@ Al terminar lo de hoy, la pantalla de resumen, **Estudiar ahora**, la tarjeta de
 | **Práctica libre al azar** entre las ya estudiadas | No (práctica) |
 
 La práctica se registra en el historial como `cram`: cuenta en tus estadísticas de actividad, pero no en la programación. El **Repaso personalizado** (filtros por mazo, etiqueta y estado) sigue disponible desde el mismo panel.
+
+### Exámenes y sesiones por tiempo
+
+**Exámenes.** En la sección **Exámenes** registras cada examen:
+- materia y fecha;
+- temario: mazos (con sus submazos) y/o etiquetas (con sus subetiquetas);
+- prioridad y minutos disponibles al día.
+
+Con eso, Repasa arma el plan de cada día:
+
+| Tarea | Cómo se calcula | ¿Cambia FSRS? |
+|---|---|---|
+| **Aprende N nuevas** | Las nuevas del temario se reparten para terminarlas la víspera del examen | Sí, como cualquier tarjeta nueva |
+| **Repasa las pendientes** | Repasos que FSRS programó para hoy en ese temario | Sí |
+| **Practica puntos débiles** | Tarjetas con 2 o más olvidos o con recuerdo estimado menor de 70 %. Empieza una semana, 3 días o el mismo día antes, según la prioridad | No (práctica) |
+
+El progreso de cada tarea sale del historial real. El plan muestra también:
+- qué parte del temario ya viste;
+- el recuerdo medio estimado por FSRS;
+- si el tiempo que tienes alcanza, calculado con tu ritmo medio de los últimos 30 días.
+
+«Estudiar para el examen» abre una sesión normal limitada a ese temario y a los objetivos de hoy. Borrar un examen borra solo el plan: tarjetas e historial no cambian. Los exámenes se sincronizan con tu cuenta.
+
+**Sesiones por tiempo.** En Inicio, **Sesión rápida** ofrece 5, 10, 15, 25 o 45 minutos, u otro tiempo. Funciona así:
+- La barra superior muestra el tiempo.
+- Al cumplirse, terminas la tarjeta en pantalla y ves el resumen: tiempo, aciertos, ritmo y lo que quedó pendiente.
+- Desde el resumen puedes **seguir 5 minutos más**.
+- La pausa detiene el reloj.
+
+**Continuar donde lo dejaste.** Si sales de una sesión sin terminarla, Inicio ofrece retomarla ese mismo día.
 
 ### Modo supervivencia
 

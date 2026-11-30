@@ -10,11 +10,14 @@ import 'study_screen.dart';
 
 /// Ruta de una sesión normal sobre [deckIds], opcionalmente con más nuevas o
 /// más repasos que el límite diario (solo para esa sesión).
-String studyLocation(List<String> deckIds, {int extraNew = 0, int extraReviews = 0}) {
+String studyLocation(List<String> deckIds,
+    {int extraNew = 0, int extraReviews = 0, String? examId, int? minutes}) {
   final q = [
     for (final id in deckIds) 'deck=${Uri.encodeQueryComponent(id)}',
     if (extraNew > 0) 'nuevas=$extraNew',
     if (extraReviews > 0) 'repasos=$extraReviews',
+    if (examId != null) 'examen=${Uri.encodeQueryComponent(examId)}',
+    if (minutes != null && minutes > 0) 'minutos=$minutes',
   ];
   return q.isEmpty ? '/estudiar' : '/estudiar?${q.join('&')}';
 }

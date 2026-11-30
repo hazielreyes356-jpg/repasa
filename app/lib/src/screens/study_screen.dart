@@ -13,6 +13,7 @@ import '../district/district_theme.dart';
 import '../district/flashcard_surface.dart';
 import '../district/motion.dart';
 import '../district/scenes.dart';
+import '../exams/exam_providers.dart';
 import '../game/progress_providers.dart';
 import '../game/progress_widgets.dart';
 import '../music/music_controller.dart';
@@ -49,10 +50,20 @@ class StudyScreen extends ConsumerStatefulWidget {
     this.custom,
     this.extraNew = 0,
     this.extraReviews = 0,
+    this.examId,
+    this.timeLimitMinutes,
   });
 
   final List<String> deckIds;
   final CustomStudyRequest? custom;
+
+  /// Sesión del plan de un examen: solo tarjetas de su temario, con los
+  /// objetivos de hoy.
+  final String? examId;
+
+  /// Sesión por tiempo: al cumplirse, se termina la tarjeta en pantalla y
+  /// se muestra el resumen.
+  final int? timeLimitMinutes;
 
   /// "Seguir estudiando": nuevas y repasos por encima del límite diario,
   /// solo en esta sesión.
@@ -82,11 +93,33 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   int _reactSerial = 0;
   Timer? _reactTimer;
 
+  /// Límite de la sesión por tiempo (null = sin límite).
+  Duration? _limit;
+
+  /// La sesión terminó porque se cumplió el tiempo (puede quedar trabajo).
+  bool _endedByTime = false;
+
+  /// Mazos para "seguir estudiando" en el resumen.
+  List<String> _summaryDecks = const [];
+
+  bool get _timeUp => _limit != null && _sessionWatch.elapsed >= _limit!;
+
   @override
   void initState() {
     super.initState();
+    final minutes = widget.timeLimitMinutes;
+    _limit = minutes == null || minutes <= 0 ? null : Duration(minutes: minutes);
+    _summaryDecks = widget.custom?.deckIds ?? widget.deckIds;
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted && !_paused) setState(() {});
+      if (!mounted || _paused) return;
+      // Si el tiempo se cumple sin una tarjeta en pantalla (p. ej. esperando
+      // a las de aprendizaje), la sesión termina ya.
+      if (_timeUp && !_endedByTime && _session != null && _status != SessionStatus.card &&
+          _status != SessionStatus.finished) {
+        _endByTime();
+      } else {
+        setState(() {});
+      }
     });
     unawaited(_start());
   }
@@ -106,7 +139,21 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       final prefs = await db.settings.study();
       final StudySession session;
       final custom = widget.custom;
-      if (custom != null) {
+      final examId = widget.examId;
+      if (custom == null && examId != null) {
+        final exam = await db.exams.byId(examId);
+        if (exam == null) throw StateError('Ese examen ya no existe.');
+        final plan = await db.exams.plan(exam, prefs: prefs);
+        _title = 'Examen · ${exam.subject}';
+        _summaryDecks = exam.deckIds;
+        session = await StudySession.scoped(
+          db: db,
+          scope: await db.exams.scopeOf(exam),
+          prefs: prefs,
+          newLimit: plan.task(ExamTaskKind.learnNew)?.remaining ?? 0,
+          reviewLimit: plan.task(ExamTaskKind.review)?.remaining ?? 0,
+        );
+      } else if (custom != null) {
         _title = custom.title;
         session = await StudySession.custom(
           db: db,
@@ -129,6 +176,15 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         );
       }
       _session = session;
+      // "Continuar donde lo dejaste": solo sesiones que se pueden reabrir
+      // con su ruta (no las de una lista de tarjetas concreta). Se reabren
+      // sin límite de tiempo.
+      if (custom == null) {
+        unawaited(rememberSession(db,
+            location: studyLocation(widget.deckIds,
+                extraNew: widget.extraNew, extraReviews: widget.extraReviews, examId: examId),
+            label: _title));
+      }
       // XP al empezar, para mostrar en el resumen la ganada en esta sesión.
       try {
         _xpAtStart = (await db.progression.progression(prefs: prefs)).totalXp;
@@ -157,7 +213,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       ..reset()
       ..start();
     // En el resumen el tiempo de la sesión deja de correr.
-    if (status == SessionStatus.finished) _sessionWatch.stop();
+    if (status == SessionStatus.finished) {
+      _sessionWatch.stop();
+      // Terminada de verdad: ya no hay nada que continuar.
+      if (widget.custom == null) unawaited(forgetSession(ref.read(databaseProvider)));
+    }
     if (status == SessionStatus.waitingForLearning) {
       final due = s.nextLearningDueMs ?? DateTime.now().millisecondsSinceEpoch;
       final wait = math.max(1000, math.min(30000, due - DateTime.now().millisecondsSinceEpoch));
@@ -167,7 +227,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   }
 
   void _reveal() {
-    if (_status != SessionStatus.card || _showBack || _paused) return;
+    if (_status != SessionStatus.card || _showBack || _paused || _endedByTime) return;
     setState(() {
       _showBack = true;
       _preview = _session?.previewCurrent();
@@ -176,17 +236,45 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   Future<void> _answer(ReviewRating rating) async {
     final s = _session;
-    if (s == null || !_showBack || _busy || _paused) return;
+    if (s == null || !_showBack || _busy || _paused || _endedByTime) return;
     setState(() => _busy = true);
     try {
       await s.answer(rating, durationMs: _cardWatch.elapsedMilliseconds);
       _react(rating);
-      await _next();
+      if (_timeUp) {
+        _endByTime();
+      } else {
+        await _next();
+      }
     } on Object catch (e) {
       if (mounted) showMessage(context, 'No se pudo guardar la respuesta: $e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Se cumplió el tiempo: resumen, aunque queden tarjetas.
+  void _endByTime() {
+    _waitTimer?.cancel();
+    _sessionWatch.stop();
+    _cardWatch.stop();
+    setState(() {
+      _endedByTime = true;
+      _showBack = false;
+      _preview = null;
+    });
+  }
+
+  /// "Seguir 5 minutos más" desde el resumen.
+  Future<void> _extendTime() async {
+    final limit = _limit;
+    if (limit == null) return;
+    setState(() {
+      _endedByTime = false;
+      _limit = limit + const Duration(minutes: 5);
+    });
+    _sessionWatch.start();
+    await _next();
   }
 
   /// El acompañante reacciona a la calificación (solo visual).
@@ -209,6 +297,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     setState(() => _busy = true);
     final ok = await s.undo();
     if (!mounted) return;
+    if (ok && _endedByTime) {
+      // Deshacer tras cumplirse el tiempo vuelve a esa tarjeta.
+      _endedByTime = false;
+      _sessionWatch.start();
+    }
     setState(() {
       _busy = false;
       _status = ok ? SessionStatus.card : _status;
@@ -318,6 +411,18 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     return '$m:${s.toString().padLeft(2, '0')}';
   }
 
+  String _subtitle() {
+    final base = widget.custom != null
+        ? 'Repaso personalizado'
+        : widget.examId != null
+            ? 'Plan de examen · FSRS'
+            : 'Estudio libre · sin vidas · FSRS';
+    final limit = _limit;
+    if (limit == null || _endedByTime) return base;
+    if (_timeUp) return 'Tiempo cumplido · responde esta tarjeta';
+    return 'Sesión de ${limit.inMinutes} min · quedan ${_clock(limit - _sessionWatch.elapsed)}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final appearance = ref.watch(appearanceProvider).value ?? const AppearancePreferences();
@@ -343,8 +448,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: colors.cinematic ? displayFont(size: 19, color: colors.text) : null),
-            Text(widget.custom == null ? 'Estudio libre · sin vidas · FSRS' : 'Repaso personalizado',
-                style: TextStyle(fontSize: 11.5, color: colors.muted)),
+            Text(_subtitle(), style: TextStyle(fontSize: 11.5, color: colors.muted)),
           ]),
           actions: [
             if (musicLoaded)
@@ -353,7 +457,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 icon: Icon(musicPlaying ? Icons.music_note_rounded : Icons.music_off_rounded),
                 onPressed: ref.read(musicControllerProvider.notifier).toggle,
               ),
-            if (s != null && _status != SessionStatus.finished) ...[
+            if (s != null && _status != SessionStatus.finished && !_endedByTime) ...[
               Semantics(
                 label: 'Restantes: ${s.remaining.newCount} nuevas, '
                     '${s.remaining.learning} en aprendizaje, ${s.remaining.review} repasos',
@@ -378,7 +482,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
             IconButton(
               tooltip: _paused ? 'Reanudar (P)' : 'Pausar (P)',
               icon: Icon(_paused ? Icons.play_arrow : Icons.pause),
-              onPressed: _status == SessionStatus.card ? _togglePause : null,
+              onPressed: _status == SessionStatus.card && !_endedByTime ? _togglePause : null,
             ),
             PopupMenuButton<String>(
               tooltip: 'Más',
@@ -395,7 +499,12 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(4),
             child: LinearProgressIndicator(
-              value: s == null ? null : s.progress,
+              // En una sesión por tiempo, la barra muestra el tiempo.
+              value: s == null
+                  ? null
+                  : _limit != null
+                      ? (_sessionWatch.elapsed.inMilliseconds / _limit!.inMilliseconds).clamp(0.0, 1.0)
+                      : s.progress,
               minHeight: 4,
               semanticsLabel: 'Progreso de la sesión',
             ),
@@ -416,13 +525,26 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     }
     final s = _session;
     if (s == null || _status == null) return const Center(child: CircularProgressIndicator());
+    if (_endedByTime) {
+      return _Summary(
+        summary: s.summary,
+        elapsed: _sessionWatch.elapsed,
+        deckIds: _summaryDecks,
+        xpAtStart: _xpAtStart,
+        timeLimit: _limit,
+        endedByTime: true,
+        remaining: s.remaining.dueTotal,
+        onExtend: _extendTime,
+      );
+    }
     switch (_status!) {
       case SessionStatus.finished:
         return _Summary(
           summary: s.summary,
           elapsed: _sessionWatch.elapsed,
-          deckIds: widget.custom?.deckIds ?? widget.deckIds,
+          deckIds: _summaryDecks,
           xpAtStart: _xpAtStart,
+          timeLimit: _limit,
         );
       case SessionStatus.waitingForLearning:
         final due = s.nextLearningDueMs;
@@ -654,9 +776,30 @@ class _RatingButton extends StatelessWidget {
 }
 
 class _Summary extends ConsumerWidget {
-  const _Summary({required this.summary, required this.elapsed, required this.deckIds, this.xpAtStart});
+  const _Summary({
+    required this.summary,
+    required this.elapsed,
+    required this.deckIds,
+    this.xpAtStart,
+    this.timeLimit,
+    this.endedByTime = false,
+    this.remaining = 0,
+    this.onExtend,
+  });
   final SessionSummary summary;
   final Duration elapsed;
+
+  /// Objetivo de una sesión por tiempo (null = sin límite).
+  final Duration? timeLimit;
+
+  /// Terminó porque se cumplió el tiempo.
+  final bool endedByTime;
+
+  /// Tarjetas que quedaban en la sesión.
+  final int remaining;
+
+  /// "Seguir 5 minutos más".
+  final Future<void> Function()? onExtend;
 
   /// XP total al empezar la sesión (para "+N XP en esta sesión").
   final int? xpAtStart;
@@ -680,9 +823,22 @@ class _Summary extends ConsumerWidget {
             Icon(Icons.celebration_outlined, size: 64, color: scheme.primary),
             const SizedBox(height: 12),
             Text(
-              summary.answered == 0 ? 'Todo al día por hoy' : '¡Sesión terminada!',
+              endedByTime
+                  ? '¡Tiempo cumplido!'
+                  : summary.answered == 0
+                      ? 'Todo al día por hoy'
+                      : '¡Sesión terminada!',
               style: Theme.of(context).textTheme.headlineSmall,
             ),
+            if (timeLimit != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                endedByTime
+                    ? 'Objetivo de ${timeLimit!.inMinutes} min cumplido.'
+                    : 'Terminaste antes de los ${timeLimit!.inMinutes} min: no quedaban tarjetas.',
+                textAlign: TextAlign.center,
+              ),
+            ],
             const SizedBox(height: 20),
             if (summary.answered > 0) ...[
               Card(
@@ -695,6 +851,9 @@ class _Summary extends ConsumerWidget {
                     _line('En aprendizaje', '${summary.learningSeen}'),
                     _line('Tiempo', '${elapsed.inMinutes} min ${elapsed.inSeconds % 60} s'),
                     _line('Aciertos', rate == null ? '—' : '${(rate * 100).round()} %'),
+                    if (elapsed.inSeconds >= 30)
+                      _line('Ritmo',
+                          '${(summary.answered * 60 / elapsed.inSeconds).toStringAsFixed(1)} tarjetas/min'),
                     const SizedBox(height: 12),
                     StackedBar(parts: [
                       ('Muy difícil', summary.ratings[0], DistrictPalette.veryHard),
@@ -717,6 +876,30 @@ class _Summary extends ConsumerWidget {
               const SizedBox(height: 16),
               const LevelUpBanner(),
               const SizedBox(height: 4),
+            ],
+            if (endedByTime && remaining > 0) ...[
+              Text(
+                'Te ${remaining == 1 ? 'queda 1 tarjeta' : 'quedan $remaining tarjetas'} de esta sesión. '
+                'Puedes seguir ahora o más tarde con «Continuar» en Inicio.',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+            ],
+            if (rate != null && summary.answered >= 10 && rate < 0.7) ...[
+              const Text(
+                'Hoy fallaste bastantes: en «Seguir estudiando» puedes repasar las falladas '
+                'sin afectar a FSRS.',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+            ],
+            if (onExtend != null && remaining > 0) ...[
+              FilledButton.icon(
+                onPressed: onExtend,
+                icon: const Icon(Icons.more_time_rounded),
+                label: const Text('Seguir 5 minutos más'),
+              ),
+              const SizedBox(height: 12),
             ],
             Card(
               child: Padding(
