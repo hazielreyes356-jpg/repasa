@@ -3,15 +3,20 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../auth_callback.dart';
 import '../config/env.dart';
 import '../widgets/common.dart';
 
 /// Inicio de sesión, registro, recuperación y cambio de contraseña.
 class AuthScreen extends ConsumerStatefulWidget {
-  const AuthScreen({super.key, this.recovery = false});
+  const AuthScreen({super.key, this.recovery = false, this.notice});
 
   /// `true` al llegar desde el enlace de recuperación de contraseña.
   final bool recovery;
+
+  /// Aviso al volver de un enlace de correo que falló
+  /// ([kAuthNoticeLink] o [kAuthNoticeError]); ver `auth_callback.dart`.
+  final String? notice;
 
   @override
   ConsumerState<AuthScreen> createState() => _AuthScreenState();
@@ -27,7 +32,37 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   String? _error;
   String? _info;
 
+  /// Muestra «Reenviar correo de confirmación».
+  bool _showResend = false;
+
   GoTrueClient get _auth => Supabase.instance.client.auth;
+
+  @override
+  void initState() {
+    super.initState();
+    switch (widget.notice) {
+      case kAuthNoticeLink:
+        _info = 'Ese enlace del correo ya se usó o caducó. Si ya confirmaste tu '
+            'cuenta, solo inicia sesión. Si no, escribe tu correo y pulsa '
+            '«Reenviar correo de confirmación».';
+        _showResend = true;
+      case kAuthNoticeError:
+        _error = 'No se pudo completar el enlace del correo. Inicia sesión o '
+            'pide un enlace nuevo.';
+        _showResend = true;
+    }
+  }
+
+  /// Sale de la pantalla. Si se llegó por un enlace (sin pantalla debajo),
+  /// va al inicio en vez de intentar volver atrás.
+  void _leave() {
+    if (!mounted) return;
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/');
+    }
+  }
 
   @override
   void dispose() {
@@ -60,6 +95,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     if (m.contains('already registered')) return 'Ese correo ya tiene una cuenta.';
     if (m.contains('email not confirmed')) return 'Confirma tu correo antes de iniciar sesión.';
     if (m.contains('password should be')) return 'La contraseña es demasiado débil.';
+    if (m.contains('rate limit') || m.contains('for security purposes')) {
+      return 'Se pidieron demasiados correos seguidos. Espera un rato y vuelve a intentarlo.';
+    }
     return msg;
   }
 
@@ -69,7 +107,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
           await _auth.updateUser(UserAttributes(password: _password.text));
           if (mounted) {
             showMessage(context, 'Contraseña actualizada');
-            context.pop();
+            _leave();
           }
           return;
         }
@@ -80,15 +118,55 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             emailRedirectTo: Env.authRedirectUrl,
           );
           if (res.session == null) {
-            setState(() => _info = 'Te enviamos un correo para confirmar la cuenta. '
-                'Después vuelve aquí e inicia sesión.');
+            setState(() {
+              _info = 'Te enviamos un correo para confirmar la cuenta. Abre el '
+                  'enlace una sola vez y después inicia sesión aquí.';
+              _register = false;
+              _showResend = true;
+            });
             return;
           }
         } else {
-          await _auth.signInWithPassword(email: email, password: _password.text);
+          try {
+            await _auth.signInWithPassword(email: email, password: _password.text);
+          } on AuthException catch (e) {
+            if (e.message.toLowerCase().contains('email not confirmed')) {
+              setState(() => _showResend = true);
+            }
+            rethrow;
+          }
         }
-        if (mounted) context.pop();
+        _leave();
       });
+
+  /// Vuelve a enviar el correo de confirmación de la cuenta.
+  Future<void> _resend() async {
+    final email = _email.text.trim();
+    if (!email.contains('@')) {
+      setState(() => _error = 'Escribe tu correo para reenviarte el enlace.');
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+      _info = null;
+    });
+    try {
+      await _auth.resend(
+        type: OtpType.signup,
+        email: email,
+        emailRedirectTo: Env.authRedirectUrl,
+      );
+      setState(() => _info = 'Si la cuenta existe y aún no está confirmada, te llegará '
+          'un correo nuevo. Abre el enlace una sola vez.');
+    } on AuthException catch (e) {
+      setState(() => _error = _translate(e.message));
+    } on Object catch (e) {
+      setState(() => _error = 'No se pudo enviar: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   Future<void> _forgot() async {
     final email = _email.text.trim();
@@ -110,6 +188,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final user =
+        widget.notice != null && Env.hasBackend ? _auth.currentUser : null;
+    if (!widget.recovery && user != null) {
+      return _AlreadySignedIn(email: user.email ?? '', onContinue: _leave);
+    }
     final title = widget.recovery
         ? 'Nueva contraseña'
         : (_register ? 'Crear cuenta' : 'Iniciar sesión');
@@ -188,10 +271,59 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         onPressed: _busy ? null : _forgot,
                         child: const Text('¿Olvidaste tu contraseña?'),
                       ),
+                    if (_showResend)
+                      TextButton(
+                        onPressed: _busy ? null : _resend,
+                        child: const Text('Reenviar correo de confirmación'),
+                      ),
                   ],
                 ]),
               ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Al volver de un enlace de correo que ya se había usado, pero con la
+/// sesión ya iniciada: no hay nada que arreglar.
+class _AlreadySignedIn extends StatelessWidget {
+  const _AlreadySignedIn({required this.email, required this.onContinue});
+
+  final String email;
+  final VoidCallback onContinue;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Cuenta')),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Icon(Icons.verified_user_outlined, size: 56, color: scheme.primary),
+              const SizedBox(height: 12),
+              Text(
+                email.isEmpty
+                    ? 'Ya tienes la sesión iniciada.'
+                    : 'Ya tienes la sesión iniciada como $email.',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Ese enlace del correo ya se había usado, así que ya no sirve. '
+                'No necesitas abrirlo otra vez: tu cuenta está lista.',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 20),
+              FilledButton(onPressed: onContinue, child: const Text('Continuar')),
+            ]),
           ),
         ),
       ),

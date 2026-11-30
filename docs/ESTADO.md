@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 29 nov 2026 · versión 0.4.1 (integración continua en GitHub funcionando)
+Última actualización: 29 nov 2026 · versión 0.4.2 (sincronización con Supabase activada en la web publicada)
 
 ## Cómo se verificó (y qué NO)
 
@@ -311,7 +311,25 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
     - los ListTile dentro de `GlassPanel` sin Material propio (ahora tiene uno transparente);
     - la prueba del cloze leía la etiqueta para lectores de pantalla en lugar del texto visible;
     - la prueba de supervivencia buscaba los nombres de modo sin mayúsculas.
+  - **Integración continua tras las correcciones (ejecución n.º 3, commit `abb3915`)**: todo en verde.
+    - Núcleo: 126 pruebas superadas.
+    - App: 4 de 4 pruebas superadas.
+    - La web compiló y se publicó.
   - **Scripts de Windows**:
     - `4_SUBIR_A_GITHUB.bat` se niega a subir desde una carpeta de parche;
     - comprimir los registros ya no falla si el servidor tiene uno abierto;
     - `APLICAR_ESTE_PARCHE.bat` no copia `.git` ni los registros y ofrece subir a GitHub.
+- **2026-11-29 (v0.4.2)**: sincronización activada en la web publicada.
+  - **Servidor de Supabase** del usuario (proyecto `fxcfzwgxvugizbjomady`):
+    - `supabase/INSTALAR_TODO.sql` ejecutado; las 9 tablas tienen RLS;
+    - la dirección del sitio y las de retorno (`…github.io/repasa/**` y `http://localhost:8642/**`) quedaron guardadas.
+  - **GitHub**: variables `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`, solo la clave pública. La ejecución n.º 4 compiló y publicó en verde.
+    - Comprobado en el sitio: lleva la dirección del proyecto y la clave pública, ninguna clave secreta, y la pantalla de cuenta muestra el formulario real.
+  - **Cuenta del usuario**: creada y confirmada (visto en el panel de Supabase).
+  - **Corregido**: abrir por segunda vez el enlace de confirmación mostraba «Page Not Found» con `GoException`.
+    - Supabase devuelve el error en el fragmento (`#error=…&error_code=otp_expired`), y con URLs por hash go_router lo tomaba por una ruta.
+    - Ahora `auth_callback.dart` lo detecta y lleva a la pantalla de cuenta, que lo explica.
+    - Si la sesión ya está iniciada, solo dice que la cuenta está lista.
+    - Nuevo botón «Reenviar correo de confirmación».
+    - Las direcciones desconocidas muestran una página en español con «Ir al inicio».
+  - Pruebas nuevas en `app/test/auth_callback_test.dart`. Escritas aquí sin ejecutar: las ejecutará la integración continua.

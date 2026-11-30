@@ -99,6 +99,9 @@ class SyncController extends Notifier<SyncStatus> {
         default:
           break;
       }
+    }, onError: (Object _) {
+      // Error de un enlace de correo (caducado o ya usado): no afecta a la
+      // sincronización; la pantalla de cuenta lo explica.
     });
     final changesSub = db.changes.listen((_) => _scheduleSoon());
     _periodic = Timer.periodic(const Duration(minutes: 5), (_) => unawaited(syncNow()));

@@ -37,11 +37,16 @@ class _RepasaAppState extends ConsumerState<RepasaApp> {
     );
     if (Env.hasBackend) {
       // Enlace de "recuperar contraseña": abrir el formulario de nueva clave.
-      _recoverySub = Supabase.instance.client.auth.onAuthStateChange.listen((s) {
-        if (s.event == AuthChangeEvent.passwordRecovery) {
-          _router.push('/cuenta?recovery=1');
-        }
-      });
+      _recoverySub = Supabase.instance.client.auth.onAuthStateChange.listen(
+        (s) {
+          if (s.event == AuthChangeEvent.passwordRecovery) {
+            _router.push('/cuenta?recovery=1');
+          }
+        },
+        // Un enlace de correo caducado o ya usado llega aquí como error. El
+        // router ya lleva a la pantalla de cuenta con el aviso; no es un fallo.
+        onError: (Object _) {},
+      );
     }
   }
 

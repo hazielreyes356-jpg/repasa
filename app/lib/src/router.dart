@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'auth_callback.dart';
 import 'screens/auth_screen.dart';
 import 'screens/browse_screen.dart';
 import 'screens/companions_screen.dart';
@@ -27,6 +28,16 @@ final rootNavigatorKey = GlobalKey<NavigatorState>();
 GoRouter buildRouter() => GoRouter(
       navigatorKey: rootNavigatorKey,
       initialLocation: '/',
+      // Retorno de un enlace de correo de Supabase (p. ej. «el enlace ya se
+      // usó»): en vez de «página no encontrada», la pantalla de cuenta lo
+      // explica.
+      redirect: (_, state) => authCallbackRedirect(state.uri),
+      // Por si una versión de go_router no aplicara la redirección a una
+      // ruta inexistente, se repite aquí.
+      errorBuilder: (_, state) {
+        final target = authCallbackRedirect(state.uri);
+        return target == null ? const _NotFoundScreen() : _GoTo(target);
+      },
       routes: [
         StatefulShellRoute.indexedStack(
           builder: (context, state, shell) => AppShell(navigationShell: shell),
@@ -120,8 +131,62 @@ GoRouter buildRouter() => GoRouter(
         GoRoute(
           path: '/cuenta',
           parentNavigatorKey: rootNavigatorKey,
-          builder: (_, state) =>
-              AuthScreen(recovery: state.uri.queryParameters['recovery'] == '1'),
+          builder: (_, state) => AuthScreen(
+            recovery: state.uri.queryParameters['recovery'] == '1',
+            notice: state.uri.queryParameters['aviso'],
+          ),
         ),
       ],
     );
+
+/// Dirección que no corresponde a ninguna pantalla (enlace viejo o mal
+/// copiado).
+class _NotFoundScreen extends StatelessWidget {
+  const _NotFoundScreen();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Página no encontrada')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const Text(
+                'Esa dirección no lleva a ninguna parte de Repasa. '
+                'Tus mazos y tu progreso no se ven afectados.',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => context.go('/'),
+                child: const Text('Ir al inicio'),
+              ),
+            ]),
+          ),
+        ),
+      );
+}
+
+/// Lleva a [location] en cuanto se dibuja (sin dejar esta pantalla atrás).
+class _GoTo extends StatefulWidget {
+  const _GoTo(this.location);
+
+  final String location;
+
+  @override
+  State<_GoTo> createState() => _GoToState();
+}
+
+class _GoToState extends State<_GoTo> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.go(widget.location);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      const Scaffold(body: Center(child: CircularProgressIndicator()));
+}
