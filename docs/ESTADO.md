@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 30 nov 2026 · versión 0.6.0 (Entrega 3 escrita, pendiente de la integración continua)
+Última actualización: 30 nov 2026 · versión 0.6.1 (Entrega 3 escrita, pendiente de la integración continua)
 
 ## Cómo se verificó (y qué NO)
 
@@ -414,3 +414,8 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
     - `packages/repasa_core/test/errors_bosses_test.dart`;
     - pruebas de widgets del combate y del registro con recuperación guiada.
   - Comprobado aquí: `tools/check_sql.py` (243 consultas, 0 errores) y `tools/check_dart_balance.py`.
+- **2026-11-30 (v0.6.0, ejecución n.º 10)**: la web compiló y se publicó. Pruebas: 147 del núcleo pasaron; en la app pasaron 16 y fallaron 2 (las de combate y registro de errores).
+  - Causa (error real de la interfaz, no solo de la prueba): al clasificar un error aparecía un aviso abajo que tapaba durante unos segundos los botones de respuesta y el botón «Siguiente».
+- **2026-11-30 (v0.6.1)**: sin avisos que tapen botones.
+  - La franja «¿Por qué fallaste?» confirma dentro de ella misma («Anotado: …») y se cierra sola.
+  - En el registro, el combate y la recuperación guiada, el cambio se ve en el chip; solo se avisa si algo falla.

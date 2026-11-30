@@ -23,20 +23,19 @@ String agoLabel(int ms) {
   };
 }
 
-/// Clasifica el error de una nota y lo confirma con un aviso. Toma la base y
-/// el aviso antes de esperar, así funciona aunque quien lo llama desaparezca
-/// (p. ej. la franja «¿Por qué fallaste?» al cerrarse).
+/// Clasifica el error de una nota. Solo avisa si falla: el cambio ya se ve
+/// en la etiqueta o el chip, y un aviso abajo taparía los botones de
+/// respuesta o «Siguiente» durante unos segundos. Toma la base y el aviso
+/// antes de esperar, así funciona aunque quien lo llama desaparezca.
 Future<void> classifyError(BuildContext context, WidgetRef ref, String noteId, ErrorType? type) async {
   final db = ref.read(databaseProvider);
   final messenger = ScaffoldMessenger.maybeOf(context);
-  void say(String text) => messenger
-    ?..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(text)));
   try {
     await db.errors.classify(noteId: noteId, type: type);
-    say(type == null ? 'Clasificación quitada' : 'Anotado: ${type.label}');
   } on Object catch (e) {
-    say('No se pudo guardar: $e');
+    messenger
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text('No se pudo guardar la clasificación: $e')));
   }
 }
 
@@ -210,47 +209,73 @@ class _ErrorTile extends ConsumerWidget {
 }
 
 /// Franja «¿Por qué fallaste?» tras un «Muy difícil». No bloquea: la
-/// siguiente tarjeta ya está en pantalla.
-class ErrorReasonStrip extends ConsumerWidget {
+/// siguiente tarjeta ya está en pantalla. Al elegir, confirma en la propia
+/// franja (sin avisos que tapen los botones) y se cierra sola.
+class ErrorReasonStrip extends ConsumerStatefulWidget {
   const ErrorReasonStrip({super.key, required this.noteId, required this.onDone});
 
   final String noteId;
   final VoidCallback onDone;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ErrorReasonStrip> createState() => _ErrorReasonStripState();
+}
+
+class _ErrorReasonStripState extends ConsumerState<ErrorReasonStrip> {
+  ErrorType? _saved;
+  Timer? _close;
+
+  @override
+  void dispose() {
+    _close?.cancel();
+    super.dispose();
+  }
+
+  void _pick(ErrorType t) {
+    if (_saved != null) return;
+    unawaited(classifyError(context, ref, widget.noteId, t));
+    setState(() => _saved = t);
+    _close = Timer(const Duration(milliseconds: 1200), () {
+      if (mounted) widget.onDone();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final c = DistrictColors.of(context);
+    final saved = _saved;
     return Material(
       color: Theme.of(context).colorScheme.surfaceContainerHigh,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Icon(Icons.psychology_alt_outlined, size: 20, color: c.gold),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('¿Por qué fallaste la anterior?', style: TextStyle(fontWeight: FontWeight.w600, color: c.text)),
-              const SizedBox(height: 6),
-              Wrap(spacing: 6, runSpacing: 6, children: [
-                for (final t in ErrorType.values)
-                  Tooltip(
-                    message: t.hint,
-                    child: ActionChip(
-                      label: Text(t.label),
-                      onPressed: () {
-                        unawaited(classifyError(context, ref, noteId, t));
-                        onDone();
-                      },
-                    ),
-                  ),
+        child: saved != null
+            ? Row(children: [
+                Icon(Icons.check_circle_outline, size: 20, color: c.gold),
+                const SizedBox(width: 8),
+                Expanded(child: Text('Anotado: ${saved.label}', style: TextStyle(color: c.text))),
+              ])
+            : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Icon(Icons.psychology_alt_outlined, size: 20, color: c.gold),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('¿Por qué fallaste la anterior?',
+                        style: TextStyle(fontWeight: FontWeight.w600, color: c.text)),
+                    const SizedBox(height: 6),
+                    Wrap(spacing: 6, runSpacing: 6, children: [
+                      for (final t in ErrorType.values)
+                        Tooltip(
+                          message: t.hint,
+                          child: ActionChip(label: Text(t.label), onPressed: () => _pick(t)),
+                        ),
+                    ]),
+                  ]),
+                ),
+                IconButton(tooltip: 'Omitir', onPressed: widget.onDone, icon: const Icon(Icons.close)),
               ]),
-            ]),
-          ),
-          IconButton(tooltip: 'Omitir', onPressed: onDone, icon: const Icon(Icons.close)),
-        ]),
       ),
     );
   }

@@ -408,8 +408,11 @@ void errorsBossTests() {
     expect(find.text('Sin daño'), findsOneWidget);
     expect(find.text('¿Por qué fallaste la anterior?'), findsOneWidget);
     await tester.tap(find.text('Confusión'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Anotado: Confusión'), findsOneWidget);
     await settle(tester);
     expect(find.text('¿Por qué fallaste la anterior?'), findsNothing);
+    expect(find.text('Anotado: Confusión'), findsNothing);
     expect((await db.notes.tagCounts())['error::confusion'], 1);
 
     // Cinco aciertos con «Bien» (2 de daño cada uno) derrotan al jefe (9).

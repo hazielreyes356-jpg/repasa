@@ -140,7 +140,6 @@ class _RecoveryScreenState extends ConsumerState<RecoveryScreen> {
         if (_altKind != _AltKind.sibling) _alt = _item;
         _wordsSaved = true;
       });
-      showMessage(context, 'Añadido a la explicación de la nota');
     } on Object catch (e) {
       if (mounted) showMessage(context, 'No se pudo guardar: $e');
     } finally {
