@@ -6,6 +6,8 @@ import 'package:repasa_core/repasa_core.dart';
 import '../district/district_providers.dart';
 import '../district/district_theme.dart';
 import '../district/flashcard_surface.dart';
+import '../mentor/mentor_providers.dart';
+import '../mentor/mentor_widgets.dart';
 import '../screens/study_screen.dart';
 import '../state/providers.dart';
 import '../widgets/card_view.dart';
@@ -59,6 +61,9 @@ class _RecoveryScreenState extends ConsumerState<RecoveryScreen> {
   StudyItem? _alt;
   bool _altRevealed = false;
   ReviewRating? _selfGrade;
+
+  /// Comentario del mentor según cómo fue la pregunta distinta.
+  MentorLine? _mentorLine;
 
   @override
   void initState() {
@@ -152,7 +157,13 @@ class _RecoveryScreenState extends ConsumerState<RecoveryScreen> {
     if (alt == null || _selfGrade != null) return;
     try {
       await ref.read(databaseProvider).reviews.recordCram(cardId: alt.card.id, rating: r);
-      if (mounted) setState(() => _selfGrade = r);
+      final settings = ref.read(mentorSettingsProvider).value ?? const MentorSettings();
+      if (mounted) {
+        setState(() {
+          _selfGrade = r;
+          _mentorLine = Mentor.onRecoveryCheck(r, settings);
+        });
+      }
     } on Object catch (e) {
       if (mounted) showMessage(context, 'No se pudo guardar: $e');
     }
@@ -176,6 +187,7 @@ class _RecoveryScreenState extends ConsumerState<RecoveryScreen> {
   @override
   Widget build(BuildContext context) {
     final c = DistrictColors.of(context);
+    ref.watch(mentorSettingsProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Recuperación guiada')),
       body: _loading
@@ -356,6 +368,7 @@ class _RecoveryScreenState extends ConsumerState<RecoveryScreen> {
     final current = ErrorType.fromTags(item.note.tags);
     final due = item.card.schedule.dueMs;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (_mentorLine case final m?) ...[MentorNote(line: m, speak: true), const SizedBox(height: 12)],
       Card(
         child: Padding(
           padding: const EdgeInsets.all(16),

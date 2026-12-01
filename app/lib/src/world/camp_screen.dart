@@ -17,7 +17,7 @@ import 'world_providers.dart';
 class CampScreen extends ConsumerWidget {
   const CampScreen({super.key});
 
-  static IconData _icon(CampActionKind k) => switch (k) {
+  static IconData actionIcon(CampActionKind k) => switch (k) {
         CampActionKind.overdue => Icons.history_toggle_off_rounded,
         CampActionKind.today => Icons.today_rounded,
         CampActionKind.riskDistrict => Icons.warning_amber_rounded,
@@ -27,7 +27,7 @@ class CampScreen extends ConsumerWidget {
         CampActionKind.rest => Icons.nights_stay_outlined,
       };
 
-  static void _go(BuildContext context, CampAction a) {
+  static void openAction(BuildContext context, CampAction a) {
     switch (a.kind) {
       case CampActionKind.overdue || CampActionKind.today:
         context.push('/estudiar');
@@ -42,7 +42,7 @@ class CampScreen extends ConsumerWidget {
     }
   }
 
-  static String _button(CampActionKind k) => switch (k) {
+  static String actionLabel(CampActionKind k) => switch (k) {
         CampActionKind.overdue || CampActionKind.today => 'Estudiar',
         CampActionKind.riskDistrict => 'Ver distrito',
         CampActionKind.exam => 'Ver plan',
@@ -110,10 +110,10 @@ class CampScreen extends ConsumerWidget {
                   Card(
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
-                      leading: Icon(_icon(a.kind), color: c.gold),
+                      leading: Icon(actionIcon(a.kind), color: c.gold),
                       title: Text(a.title),
                       subtitle: Text(a.detail),
-                      trailing: TextButton(onPressed: () => _go(context, a), child: Text(_button(a.kind))),
+                      trailing: TextButton(onPressed: () => openAction(context, a), child: Text(actionLabel(a.kind))),
                     ),
                   ),
                 const SizedBox(height: 20),

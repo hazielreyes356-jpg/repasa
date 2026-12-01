@@ -94,6 +94,8 @@ jobs:
           cache: true
       - name: Servidor al día (supabase/INSTALAR_TODO.sql)
         run: python3 tools/combine_migrations.py --check
+      - name: Seguridad de datos (claves, contraseñas y RLS)
+        run: python3 tools/check_security.py
       - name: SQL de progresión, misiones y atributos (prueba semántica)
         run: python3 tools/test_progression_sql.py
       - name: Núcleo (FSRS, sincronización, supervivencia…)

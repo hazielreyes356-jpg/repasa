@@ -34,6 +34,44 @@ enum ExamPriority {
 /// se sincroniza. No modifica tarjetas ni la programación de FSRS: solo
 /// organiza qué estudiar cada día.
 @immutable
+/// Calificación real obtenida en un examen (la registra el estudiante).
+@immutable
+class ExamResult {
+  const ExamResult({required this.score, this.outOf = 10});
+
+  final double score;
+
+  /// Escala de la calificación (10, 100…).
+  final double outOf;
+
+  double get fraction => outOf <= 0 ? 0 : score / outOf;
+
+  String get text {
+    String n(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1);
+    return '${n(score)} de ${n(outOf)}';
+  }
+
+  /// Null si los valores no tienen sentido.
+  static ExamResult? tryCreate(double score, double outOf) =>
+      outOf > 0 && outOf <= 1000 && score >= 0 && score <= outOf ? ExamResult(score: score, outOf: outOf) : null;
+
+  Map<String, Object?> toJson() => {'score': score, 'outOf': outOf};
+
+  static ExamResult? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final score = j['score'];
+    final outOf = j['outOf'];
+    if (score is! num || outOf is! num) return null;
+    return tryCreate(score.toDouble(), outOf.toDouble());
+  }
+
+  @override
+  bool operator ==(Object other) => other is ExamResult && other.score == score && other.outOf == outOf;
+
+  @override
+  int get hashCode => Object.hash(score, outOf);
+}
+
 class Exam {
   const Exam({
     required this.id,
@@ -44,6 +82,7 @@ class Exam {
     this.priority = ExamPriority.medium,
     this.minutesPerDay = 30,
     this.createdAtMs = 0,
+    this.result,
   });
 
   static const maxSubject = 80;
@@ -67,6 +106,9 @@ class Exam {
   /// Tiempo que el estudiante puede dedicarle cada día.
   final int minutesPerDay;
   final int createdAtMs;
+
+  /// Calificación real, si el estudiante la registró después del examen.
+  final ExamResult? result;
 
   /// Clave de día (días desde 1970-01-01), comparable con
   /// [StudyDayCalculator.dayKey].
@@ -98,6 +140,20 @@ class Exam {
         priority: priority ?? this.priority,
         minutesPerDay: minutesPerDay ?? this.minutesPerDay,
         createdAtMs: createdAtMs,
+        result: result,
+      );
+
+  /// Copia con otra calificación (null = sin calificación).
+  Exam withResult(ExamResult? r) => Exam(
+        id: id,
+        subject: subject,
+        date: date,
+        deckIds: deckIds,
+        tags: tags,
+        priority: priority,
+        minutesPerDay: minutesPerDay,
+        createdAtMs: createdAtMs,
+        result: r,
       );
 
   Map<String, Object?> toJson() => {
@@ -109,6 +165,7 @@ class Exam {
         'priority': priority.id,
         'minutes': minutesPerDay,
         'created': createdAtMs,
+        if (result case final r?) 'result': r.toJson(),
       };
 
   /// Lee un examen guardado; `null` si los datos no son válidos.
@@ -137,6 +194,7 @@ class Exam {
       priority: ExamPriority.fromId(j['priority']),
       minutesPerDay: minutes is num ? minutes.toInt().clamp(minMinutes, maxMinutes).toInt() : 30,
       createdAtMs: created is num ? created.toInt() : 0,
+      result: ExamResult.fromJson(j['result']),
     );
   }
 
@@ -164,7 +222,8 @@ class Exam {
       _sameList(other.tags, tags) &&
       other.priority == priority &&
       other.minutesPerDay == minutesPerDay &&
-      other.createdAtMs == createdAtMs;
+      other.createdAtMs == createdAtMs &&
+      other.result == result;
 
   static bool _sameList(List<String> a, List<String> b) {
     if (a.length != b.length) return false;
@@ -176,7 +235,7 @@ class Exam {
 
   @override
   int get hashCode => Object.hash(id, subject, dateText, Object.hashAll(deckIds),
-      Object.hashAll(tags), priority, minutesPerDay, createdAtMs);
+      Object.hashAll(tags), priority, minutesPerDay, createdAtMs, result);
 }
 
 /// Datos reales del temario de un examen, medidos hoy.
@@ -444,6 +503,17 @@ class ExamsRepository {
       saved,
     ];
     await _write(next);
+    return saved;
+  }
+
+  /// Registra (o quita, con null) la calificación real de un examen.
+  Future<Exam?> saveResult(String id, ExamResult? result) async {
+    final list = await all();
+    Exam? saved;
+    await _write([
+      for (final e in list)
+        if (e.id == id) saved = e.withResult(result) else e,
+    ]);
     return saved;
   }
 

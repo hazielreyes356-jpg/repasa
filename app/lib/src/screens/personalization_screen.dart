@@ -307,11 +307,18 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
               ),
             SizedBox(
               width: 260,
-              child: SwitchListTile(
-                title: const Text('Mostrar apariciones'),
-                value: game.showCharacter,
-                onChanged: (v) => db.survival.savePreferences(game.copyWith(showCharacter: v)),
-              ),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                SwitchListTile(
+                  title: const Text('Mostrar apariciones'),
+                  value: game.showCharacter,
+                  onChanged: (v) => db.survival.savePreferences(game.copyWith(showCharacter: v)),
+                ),
+                TextButton.icon(
+                  onPressed: () => context.push('/mentor'),
+                  icon: const Icon(Icons.school_outlined),
+                  label: const Text('Mentor: cuándo habla'),
+                ),
+              ]),
             ),
           ]),
         ),

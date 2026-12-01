@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
@@ -56,6 +57,17 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                         DropdownMenuItem(value: n.deck.id, child: Text('${'   ' * n.depth}${n.deck.name}')),
                     ],
                     onChanged: (v) => setState(() => _deckId = v),
+                  ),
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: FilledButton.tonalIcon(
+                      onPressed: () => context.push(
+                        _deckId == null ? '/analisis' : '/analisis?mazo=${Uri.encodeComponent(_deckId!)}',
+                      ),
+                      icon: const Icon(Icons.insights_outlined),
+                      label: const Text('Análisis avanzado'),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   _overview(context, s),

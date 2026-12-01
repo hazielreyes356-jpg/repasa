@@ -33,6 +33,8 @@ export 'src/io/csv_import.dart';
 export 'src/knowledge/district_map.dart';
 export 'src/knowledge/skill_tree.dart';
 export 'src/learning/error_log.dart';
+export 'src/mentor/mentor.dart';
+export 'src/stats/learning_analysis.dart';
 export 'src/scheduling/card_scope.dart';
 export 'src/scheduling/extra_study.dart';
 export 'src/scheduling/fsrs_scheduler.dart';

@@ -10,6 +10,9 @@ import 'knowledge/district_screen.dart';
 import 'knowledge/map_screen.dart';
 import 'learning/errors_screen.dart';
 import 'learning/recovery_screen.dart';
+import 'mentor/feynman_screen.dart';
+import 'mentor/mentor_screen.dart';
+import 'stats/analysis_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/browse_screen.dart';
 import 'screens/companions_screen.dart';
@@ -189,6 +192,23 @@ GoRouter buildRouter() => GoRouter(
           // Sin tarjeta (enlace incompleto) se va al registro de errores.
           redirect: (_, state) => (state.uri.queryParameters['carta'] ?? '').isEmpty ? '/errores' : null,
           builder: (_, state) => RecoveryScreen(cardId: state.uri.queryParameters['carta']!),
+        ),
+        GoRoute(
+          path: '/analisis',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, state) => AnalysisScreen(initialDeckId: state.uri.queryParameters['mazo']),
+        ),
+        GoRoute(
+          path: '/mentor',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const MentorScreen(),
+        ),
+        GoRoute(
+          path: '/mentor/feynman',
+          parentNavigatorKey: rootNavigatorKey,
+          // Sin tarjeta (enlace incompleto) se vuelve a la pantalla del mentor.
+          redirect: (_, state) => (state.uri.queryParameters['carta'] ?? '').isEmpty ? '/mentor' : null,
+          builder: (_, state) => FeynmanScreen(cardId: state.uri.queryParameters['carta']!),
         ),
         GoRoute(
           path: '/importar',

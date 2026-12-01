@@ -7,6 +7,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
 import '../district/district_theme.dart';
+import '../mentor/mentor_providers.dart';
+import '../mentor/mentor_voice.dart';
+import '../mentor/mentor_widgets.dart';
 import '../state/providers.dart';
 import '../widgets/common.dart';
 import 'clinical_providers.dart';
@@ -39,6 +42,10 @@ class _ClinicalRunScreenState extends ConsumerState<ClinicalRunScreen> {
   // Paso actual
   ClinicalAnswer? _answer;
   ClinicalOrders? _orders;
+
+  /// Comentario del mentor sobre la última decisión (null = calla).
+  MentorLine? _mentorLine;
+  final _mentorMemory = MentorMemory();
   final Set<String> _selected = {};
   final Set<String> _requested = {};
   List<ClinicalOption> _shuffled = const [];
@@ -55,6 +62,7 @@ class _ClinicalRunScreenState extends ConsumerState<ClinicalRunScreen> {
   @override
   void dispose() {
     _ticker?.cancel();
+    stopMentorVoice();
     super.dispose();
   }
 
@@ -84,6 +92,7 @@ class _ClinicalRunScreenState extends ConsumerState<ClinicalRunScreen> {
     _ticker?.cancel();
     _answer = null;
     _orders = null;
+    _mentorLine = null;
     _selected.clear();
     _requested.clear();
     final step = run.currentStep;
@@ -108,7 +117,14 @@ class _ClinicalRunScreenState extends ConsumerState<ClinicalRunScreen> {
     if (run == null || _answer != null) return;
     _ticker?.cancel();
     _watch.stop();
-    setState(() => _answer = run.answer(optionId, ms: _watch.elapsedMilliseconds));
+    final a = run.answer(optionId, ms: _watch.elapsedMilliseconds);
+    final settings = ref.read(mentorSettingsProvider).value ?? const MentorSettings();
+    final line = Mentor.onClinical(a, settings, _mentorMemory);
+    if (line != null && settings.voice) speakMentor(line.text);
+    setState(() {
+      _answer = a;
+      _mentorLine = line;
+    });
   }
 
   void _confirmOrders() {
@@ -140,6 +156,8 @@ class _ClinicalRunScreenState extends ConsumerState<ClinicalRunScreen> {
   @override
   Widget build(BuildContext context) {
     final run = _run;
+    // Ajustes del mentor listos para la primera decisión.
+    ref.watch(mentorSettingsProvider);
     return Scaffold(
       appBar: AppBar(title: Text(widget.mode.label)),
       body: _error != null
@@ -247,6 +265,10 @@ class _ClinicalRunScreenState extends ConsumerState<ClinicalRunScreen> {
         Text(step.explanation),
         const SizedBox(height: 8),
         CaseReferences(clinicalCase: run.currentCase, only: step.refs),
+        if (_mentorLine case final m?) ...[
+          const SizedBox(height: 8),
+          MentorNote(key: ValueKey('${run.caseIndex}-${run.stepIndex}'), line: m),
+        ],
         const SizedBox(height: 8),
         FilledButton(onPressed: _next, child: const Text('Siguiente')),
       ]);

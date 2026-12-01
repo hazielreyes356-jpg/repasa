@@ -13,6 +13,8 @@ import '../game/survival_repository.dart';
 import '../knowledge/district_map.dart';
 import '../knowledge/skill_tree.dart';
 import '../learning/error_log.dart';
+import '../mentor/mentor.dart';
+import '../stats/learning_analysis.dart';
 import '../util/clock.dart';
 import '../util/ids.dart';
 import '../util/study_day.dart';
@@ -130,6 +132,8 @@ class RepasaDatabase {
   late final CampRepository camp = CampRepository(this);
   late final CampaignRepository campaign = CampaignRepository(this);
   late final ClinicalRepository clinical = ClinicalRepository(this);
+  late final MentorRepository mentor = MentorRepository(this);
+  late final LearningAnalysisRepository analysis = LearningAnalysisRepository(this);
   late final LocalAssetsRepository localAssets = LocalAssetsRepository(this);
 
   int nowMs() => clock.nowUtc().millisecondsSinceEpoch;

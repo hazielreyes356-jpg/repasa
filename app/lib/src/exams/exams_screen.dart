@@ -132,11 +132,17 @@ class ExamPlanCard extends ConsumerWidget {
               tooltip: 'Opciones del examen',
               onSelected: (v) async {
                 if (v == 'edit') await showExamEditor(context, ref, exam: e);
+                if (v == 'result' && context.mounted) await showExamResultDialog(context, ref, e);
                 if (v == 'delete' && context.mounted) await _delete(context, ref, e);
               },
-              itemBuilder: (_) => const [
-                PopupMenuItem(value: 'edit', child: Text('Editar')),
-                PopupMenuItem(value: 'delete', child: Text('Borrar plan')),
+              itemBuilder: (_) => [
+                const PopupMenuItem(value: 'edit', child: Text('Editar')),
+                if (plan.daysLeft <= 0)
+                  PopupMenuItem(
+                    value: 'result',
+                    child: Text(e.result == null ? 'Registrar calificación' : 'Cambiar calificación'),
+                  ),
+                const PopupMenuItem(value: 'delete', child: Text('Borrar plan')),
               ],
             ),
         ]),
@@ -145,6 +151,10 @@ class ExamPlanCard extends ConsumerWidget {
           '${examDateLabel(e.date)} · ${daysLeftLabel(plan.daysLeft)} · prioridad ${e.priority.label.toLowerCase()}',
           style: TextStyle(color: c.muted, fontSize: 12.5),
         ),
+        if (e.result case final r?) ...[
+          const SizedBox(height: 4),
+          Text('Calificación: ${r.text}', style: TextStyle(color: c.text, fontWeight: FontWeight.w600)),
+        ],
         if (!finished) ...[
           const SizedBox(height: 10),
           if (f.total == 0)
@@ -575,3 +585,97 @@ class _ExamEditorState extends ConsumerState<_ExamEditor> {
     );
   }
 }
+
+/// Pide la calificación real de un examen (o la quita).
+Future<void> showExamResultDialog(BuildContext context, WidgetRef ref, Exam exam) async {
+  final out = await showDialog<(bool, ExamResult?)>(
+    context: context,
+    builder: (_) => _ExamResultDialog(exam: exam),
+  );
+  if (out == null || !out.$1) return;
+  try {
+    await ref.read(databaseProvider).exams.saveResult(exam.id, out.$2);
+    if (context.mounted) showMessage(context, out.$2 == null ? 'Calificación quitada' : 'Calificación guardada');
+  } on Object catch (err) {
+    if (context.mounted) showMessage(context, 'No se pudo guardar: $err');
+  }
+}
+
+class _ExamResultDialog extends StatefulWidget {
+  const _ExamResultDialog({required this.exam});
+  final Exam exam;
+
+  @override
+  State<_ExamResultDialog> createState() => _ExamResultDialogState();
+}
+
+class _ExamResultDialogState extends State<_ExamResultDialog> {
+  late final _score = TextEditingController(text: _fmt(widget.exam.result?.score));
+  late final _outOf = TextEditingController(text: _fmt(widget.exam.result?.outOf ?? 10.0));
+  String? _error;
+
+  static String _fmt(double? v) =>
+      v == null ? '' : (v == v.roundToDouble() ? v.toInt().toString() : v.toString());
+
+  static double? _parse(String s) => double.tryParse(s.trim().replaceAll(',', '.'));
+
+  @override
+  void dispose() {
+    _score.dispose();
+    _outOf.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final score = _parse(_score.text);
+    final outOf = _parse(_outOf.text);
+    final r = score == null || outOf == null ? null : ExamResult.tryCreate(score, outOf);
+    if (r == null) {
+      setState(() => _error = 'Escribe una calificación entre 0 y la escala (por ejemplo, 8.5 de 10).');
+      return;
+    }
+    Navigator.of(context).pop((true, r));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text('Calificación de «${widget.exam.subject}»'),
+      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        const Text('La que obtuviste en el examen real. Solo se usa en tus estadísticas.'),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(
+            child: TextField(
+              controller: _score,
+              autofocus: true,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: const InputDecoration(labelText: 'Obtuve'),
+              onSubmitted: (_) => _save(),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: TextField(
+              controller: _outOf,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: const InputDecoration(labelText: 'De (escala)'),
+              onSubmitted: (_) => _save(),
+            ),
+          ),
+        ]),
+        if (_error case final e?) ...[
+          const SizedBox(height: 8),
+          Text(e, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+        ],
+      ]),
+      actions: [
+        if (widget.exam.result != null)
+          TextButton(onPressed: () => Navigator.of(context).pop((true, null)), child: const Text('Quitar')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        FilledButton(onPressed: _save, child: const Text('Guardar')),
+      ],
+    );
+  }
+}
+

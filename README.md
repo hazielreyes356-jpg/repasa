@@ -49,6 +49,23 @@ La forma recomendada de usar Repasa en el iPhone, el iPad, Android u otra comput
 
 Paso a paso, con los límites de los planes gratuitos: **[PUBLICAR_GRATIS.md](PUBLICAR_GRATIS.md)**.
 
+### Descargar la app para Windows o Android
+
+Con cada subida, `.github/workflows/compilar.yml` compila también Windows y Android, gratis en repositorios públicos. Para descargarla:
+
+1. En tu repositorio de GitHub, abre **Actions → «Repasa Windows y Android»** y entra en la última ejecución en verde. Hace falta haber iniciado sesión.
+2. En **Artifacts**, descarga:
+   - **Repasa-Windows**: descomprímelo y abre `repasa.exe`. Deja juntos todos los archivos de la carpeta.
+   - **Repasa-Android**: descomprímelo e instala `app-release.apk`. Android pedirá permitir instalar apps de esta fuente.
+3. Los archivos se guardan 14 días. Si ya caducaron, vuelve a lanzar el flujo con «Run workflow».
+
+Límites:
+- La APK está firmada con una clave de depuración que cambia en cada compilación. Para instalar una versión nueva hay que desinstalar la anterior antes.
+  - Si usas sincronización, tus datos vuelven al iniciar sesión.
+  - Sin sincronización, se pierden los datos guardados en ese teléfono.
+- Para publicar en Google Play hace falta tu propia clave de firma (ver «Compilar y distribuir»).
+- Windows puede mostrar «Windows protegió tu PC» porque el ejecutable no está firmado. Pulsa «Más información → Ejecutar de todas formas».
+
 ## Windows en dos clics
 
 1. Extrae el ZIP.
@@ -201,9 +218,18 @@ python3 tools/test_supabase_local.py
 python3 tools/combine_migrations.py --check
 # Lógica SQL de XP, misiones y atributos con datos de ejemplo
 python3 tools/test_progression_sql.py
+# Seguridad de datos: claves secretas, contraseñas guardadas y RLS en el servidor
+python3 tools/check_security.py
 ```
 
-En GitHub, cada subida ejecuta además «Análisis y pruebas (informativo)» de `.github/workflows/web.yml`: `dart analyze`, `dart test`, `flutter analyze` y `flutter test`.
+En GitHub, cada subida ejecuta además:
+- «Análisis y pruebas (informativo)» de `.github/workflows/web.yml`: la revisión de seguridad, `dart analyze`, `dart test`, `flutter analyze` y `flutter test`. Entre las pruebas están:
+  - la de aceptación (`acceptance_test.dart`): recorrido completo, cerrar y abrir, sincronizar y deshacer;
+  - la de rendimiento (`performance_test.dart`), con 1200 tarjetas y 7200 repasos;
+  - la de validación de la app (`validation_test.dart`): recursos y todas las pantallas en teléfono y escritorio.
+- `.github/workflows/compilar.yml`: compilación para Windows y Android.
+
+El informe de validación con cada criterio del §29 está en [docs/VALIDACION.md](docs/VALIDACION.md).
 
 ## Uso
 
@@ -294,6 +320,8 @@ El progreso de cada tarea sale del historial real. El plan muestra también:
 
 «Estudiar para el examen» abre una sesión normal limitada a ese temario y a los objetivos de hoy. Borrar un examen borra solo el plan: tarjetas e historial no cambian. Los exámenes se sincronizan con tu cuenta.
 
+El día del examen o después, el menú del examen ofrece «Registrar calificación»: escribes la nota real y su escala (por ejemplo, 8.5 de 10). Solo se usa en el análisis del aprendizaje.
+
 **Sesiones por tiempo.** En Inicio, **Sesión rápida** ofrece 5, 10, 15, 25 o 45 minutos, u otro tiempo. Funciona así:
 - La barra superior muestra el tiempo.
 - Al cumplirse, terminas la tarjeta en pantalla y ves el resumen: tiempo, aciertos, ritmo y lo que quedó pendiente.
@@ -301,6 +329,31 @@ El progreso de cada tarea sale del historial real. El plan muestra también:
 - La pausa detiene el reloj.
 
 **Continuar donde lo dejaste.** Si sales de una sesión sin terminarla, Inicio ofrece retomarla ese mismo día.
+
+### Análisis del aprendizaje
+
+En Estadísticas → «Análisis avanzado». Todo sale de tu historial real y separa siempre dos cosas:
+- **Observado**: lo que pasó en tus repasos. Recordar es cualquier calificación salvo «Otra vez».
+- **Estimado (FSRS)**: lo que calcula el modelo. Para cada repaso pasado, Repasa reproduce el historial de la tarjeta y obtiene la probabilidad de recordarla que FSRS calculaba en ese momento (con tus parámetros actuales).
+
+Los porcentajes de retención solo aparecen con 10 repasos o más (5 decisiones en el simulador); con menos dice «pocos datos».
+
+Filtros: ámbito (todos los mazos o uno con sus submazos) y periodo (30 días, 90 días, 1 año o todo). Con un periodo fijo, cada cifra se compara con el periodo anterior de la misma duración.
+
+| Sección | Qué muestra |
+|---|---|
+| Resumen | Tarjetas estudiadas, repasos, tiempo, pendientes de hoy, retención observada, retención esperada por FSRS y recuerdo estimado hoy. |
+| Observado frente a FSRS | Diferencia en el periodo y gráfico de los últimos 12 meses (toca un mes para ver sus cifras). |
+| Recuperación después de 7, 15, 30 y 90 días | Repasos agrupados por los días sin repasar (hasta 7, 8–15, 16–30, 31–90 y más de 90), observado y estimado; y la proyección de FSRS si no repasaras desde hoy. |
+| Por materia | Cada distrito del mapa: retención observada y esperada, recuerdo estimado hoy y estado. |
+| Por tema | Primera parte de las etiquetas (si etiquetas por patología, es el rendimiento por patología); conceptos consolidados y que requieren refuerzo. |
+| Por actividad | Repaso FSRS, práctica libre, supervivencia, combates, simulador y modo Feynman. |
+| Simulador clínico | Decisiones correctas por modo y por habilidad, incluida la precisión en diagnóstico diferencial, y estudios pedidos. |
+| Exámenes | Calificaciones registradas y su promedio. |
+| Errores frecuentes | Tipos de error y las tarjetas que más fallas. |
+| Progreso de habilidades | Materias y temas por estado del árbol de habilidades. |
+
+Analizar no escribe nada: ni en FSRS ni en el historial.
 
 ### Registro de errores y recuperación guiada
 
@@ -424,6 +477,42 @@ Los casos están en `app/assets/clinical/casos_base.json`. Al abrirse, se valida
 - en los pasos de estudios, al menos uno útil.
 
 Los casos que no cumplen no se cargan, y el simulador muestra el motivo.
+
+### Mentor
+
+Ábrelo desde Inicio → «Abrir mentor». Habla por el compañero que elegiste en Personalización y funciona con **reglas fijas y tus datos reales**: no usa IA, no necesita internet y no inventa información médica.
+
+- **Para hoy**: las tres primeras acciones del plan del campamento.
+- **Tus lagunas**, solo cuando hay datos suficientes:
+  - tarjetas que olvidas una y otra vez;
+  - tu tipo de error más frecuente (con 3 o más errores clasificados y al menos el 40 % de ellos), con una sugerencia de método;
+  - distritos en riesgo;
+  - el criterio que más te falla en el modo Feynman;
+  - decisiones del simulador por debajo del 60 %.
+- **Modo Feynman**: eliges una tarjeta que fallaste, la explicas sin mirar (con dos preguntas socráticas como guía), la comparas con la tarjeta y te evalúas en seis criterios: precisión conceptual, relaciones causales, terminología, omisiones, errores y capacidad de explicación. La calificación es tuya; la app no puntúa por palabras que coincidan. Después reescribes tu explicación y, si quieres, se añade a la explicación de la nota. Solo se guardan tus marcas (sincronizadas); no cambia la programación de FSRS.
+
+**Cuándo habla** (se elige en su pantalla; se sincroniza):
+
+| Opción | Qué hace |
+|---|---|
+| Nunca | No aparece al estudiar ni en los resúmenes. |
+| Solo al terminar | Un comentario en el resumen de la sesión. |
+| En momentos clave (por defecto) | Cuando hay algo que decir y 1 de cada 5 respuestas. |
+| En cada respuesta | Reacciona a cada calificación. |
+
+Sus mensajes nunca bloquean el estudio: aparecen en una franja propia y se van solos. Conserva «¡Lo has hecho excelente!» y «Puedes hacerlo mejor», y solo dice las frases contextuales cuando los datos las respaldan:
+
+| Frase | Cuándo |
+|---|---|
+| «Hoy resolviste algo que antes te resultaba difícil.» | Recuerdas en un repaso una tarjeta que habías olvidado 2 veces o más. |
+| «Intenta reconstruir el mecanismo desde sus fundamentos.» | Vuelves a fallar una tarjeta olvidada 2 veces o más; la pregunta distinta de la recuperación guiada te cuesta; o marcas que te faltaron las relaciones causales en el modo Feynman. |
+| «No basta con recordar el diagnóstico. Comprende por qué ocurre.» | Aciertas una decisión de diagnóstico diferencial o de razonamiento en el simulador (una vez por guardia), o terminas una sesión de 10 respuestas o más con 90 % de aciertos o más. |
+| «Tu razonamiento está mejorando.» | Tus últimas 10 decisiones del simulador tienen al menos 2 aciertos más que las 10 anteriores. |
+| «Reconocer un error también forma parte de aprender.» | Terminas una sesión con algún fallo, o marcas criterios por mejorar en el modo Feynman. |
+| «Has comprendido el concepto. Ahora aplícalo.» | Respondes bien la pregunta distinta de la recuperación guiada, o te das «Bien» en los seis criterios Feynman. |
+| «El conocimiento que conservas es más importante que la velocidad con la que avanzas.» | Terminas una sesión de 10 respuestas o más a 6 tarjetas por minuto o más con menos de 70 % de aciertos, o abres el mentor con repasos atrasados. |
+
+Cada comentario dice en qué dato se basa. En la web puede leer sus mensajes en voz alta con las voces del navegador; está apagado por defecto y algunas voces (como las de Google en Chrome) funcionan por internet.
 
 ### Modo supervivencia
 

@@ -12,7 +12,9 @@ Documento de trabajo de la actualización «La Arena del Conocimiento». Parte d
 | 3 | Hecha (0.6.1). Registro de errores con clasificación, recuperación guiada en 4 pasos y combates contra jefes por fases. Verificada en la integración continua: 147 pruebas del núcleo y 18 de interfaz, compilación web publicada. |
 | 4 | Hecha. 4A (0.7.0): mapa de distritos editable y árbol de habilidades. 4B (0.8.0): campamento, perfiles gráficos, momento del día, clima de estudio y campaña. Verificadas en la integración continua junto con la Entrega 5 (171 pruebas del núcleo y 23 de interfaz). |
 | 5 | Hecha (0.9.0): simulador clínico (Guardia médica e Investigación) con 5 casos ficticios con fuentes Vancouver, que se usan solo tras la revisión del estudiante. Verificada en la integración continua (171 pruebas del núcleo y 23 de interfaz). Los casos siguen pendientes de la revisión del estudiante. |
-| 6–8 | Pendientes. |
+| 6 | 6A escrita (0.10.0), pendiente de verificar en la integración continua: mentor por reglas con frecuencia configurable y modo Feynman con autoevaluación. 6B (IA opcional) pendiente. |
+| 7 | Escrita (0.11.0), pendiente de verificar en la integración continua: análisis del aprendizaje con retención observada frente a FSRS, recuperación a 7, 15, 30 y 90 días, rendimiento por materia, tema y actividad, simulador, exámenes, errores y habilidades. |
+| 8 | Escrita (0.12.0), pendiente de la integración continua: prueba de aceptación de punta a punta, rendimiento, validación de recursos y pantallas, revisión de seguridad y compilación de Windows y Android. Informe en `docs/VALIDACION.md`. |
 
 ---
 

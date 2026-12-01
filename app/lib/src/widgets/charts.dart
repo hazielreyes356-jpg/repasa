@@ -193,3 +193,116 @@ class StackedBar extends StatelessWidget {
     ]);
   }
 }
+
+/// Barras por pares (OBSERVADO frente a ESTIMADO) en escala de 0 a 100 %.
+/// Al tocar un grupo se muestra su detalle debajo. Un valor null (sin datos
+/// suficientes) no dibuja barra.
+class ComparisonBarChart extends StatefulWidget {
+  const ComparisonBarChart({
+    super.key,
+    required this.labels,
+    required this.observed,
+    required this.estimated,
+    required this.details,
+    this.observedLabel = 'Observada',
+    this.estimatedLabel = 'Esperada por FSRS',
+    this.height = 150,
+    this.semanticLabel,
+  });
+
+  final List<String> labels;
+  final List<double?> observed;
+  final List<double?> estimated;
+
+  /// Texto que se muestra al elegir cada grupo.
+  final List<String> details;
+  final String observedLabel;
+  final String estimatedLabel;
+  final double height;
+  final String? semanticLabel;
+
+  @override
+  State<ComparisonBarChart> createState() => _ComparisonBarChartState();
+}
+
+class _ComparisonBarChartState extends State<ComparisonBarChart> {
+  int? _selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final obsColor = scheme.primary;
+    final estColor = scheme.tertiary;
+    final n = widget.labels.length;
+    final selected = _selected;
+    Widget bar(double? v, Color color, bool dim) => Expanded(
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: v == null
+                ? Container(height: 2, color: scheme.outlineVariant)
+                : Container(
+                    height: math.max(2, widget.height * v.clamp(0.0, 1.0)),
+                    decoration: BoxDecoration(
+                      color: dim ? color.withValues(alpha: 0.35) : color,
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(3)),
+                    ),
+                  ),
+          ),
+        );
+    return Semantics(
+      label: widget.semanticLabel,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Wrap(spacing: 16, runSpacing: 4, children: [
+          for (final (label, color) in [(widget.observedLabel, obsColor), (widget.estimatedLabel, estColor)])
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Container(width: 10, height: 10, color: color),
+              const SizedBox(width: 6),
+              Text(label, style: const TextStyle(fontSize: 12.5)),
+            ]),
+        ]),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: widget.height,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            for (var i = 0; i < n; i++)
+              Expanded(
+                child: InkWell(
+                  key: ValueKey('comparison-group-$i'),
+                  onTap: () => setState(() => _selected = _selected == i ? null : i),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                      bar(widget.observed[i], obsColor, selected != null && selected != i),
+                      const SizedBox(width: 2),
+                      bar(widget.estimated[i], estColor, selected != null && selected != i),
+                    ]),
+                  ),
+                ),
+              ),
+          ]),
+        ),
+        const SizedBox(height: 4),
+        Row(children: [
+          for (var i = 0; i < n; i++)
+            Expanded(
+              child: Text(
+                widget.labels[i],
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: selected == i ? FontWeight.w700 : FontWeight.w400,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+        ]),
+        const SizedBox(height: 8),
+        Text(
+          selected == null ? 'Toca un grupo para ver sus cifras.' : widget.details[selected],
+          style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant),
+        ),
+      ]),
+    );
+  }
+}

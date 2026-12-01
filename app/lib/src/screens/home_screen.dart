@@ -564,6 +564,20 @@ class _StudyShortcuts extends ConsumerWidget {
             const SizedBox(width: 8),
             OutlinedButton(onPressed: () => context.push('/simulador'), child: const Text('Abrir simulador')),
           ]),
+          const SizedBox(height: 10),
+          Row(children: [
+            Icon(Icons.school_outlined, color: c.gold),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Mentor', style: displayFont(size: 16, color: c.text)),
+                Text('Tus lagunas, el plan de hoy y el modo Feynman. Por reglas, sin IA.',
+                    maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: c.muted)),
+              ]),
+            ),
+            const SizedBox(width: 8),
+            OutlinedButton(onPressed: () => context.push('/mentor'), child: const Text('Abrir mentor')),
+          ]),
           const SizedBox(height: 12),
           if (last != null) ...[
             Row(children: [

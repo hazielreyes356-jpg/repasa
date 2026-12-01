@@ -127,6 +127,8 @@ void main() {
   mapTests();
   worldTests();
   clinicalTests();
+  mentorTests();
+  analysisTests();
 }
 
 void survivalTests() {
@@ -798,3 +800,250 @@ void clinicalTests() {
     await tester.pump(const Duration(seconds: 1));
   });
 }
+
+void mentorTests() {
+  testWidgets('Mentor: sin datos no inventa lagunas y guarda la frecuencia', (tester) async {
+    tester.view.physicalSize = const Size(1400, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    final open = find.text('Abrir mentor');
+    await tester.ensureVisible(open);
+    await tester.tap(open);
+    await settle(tester);
+
+    expect(find.text('Vas por buen camino'), findsOneWidget);
+    expect(find.text('Todo al día'), findsOneWidget);
+    expect(find.textContaining('Aún no hay datos suficientes'), findsOneWidget);
+    expect(find.text('Cuando falles alguna tarjeta, aparecerá aquí para explicarla.'), findsOneWidget);
+
+    await tester.tap(find.text('Nunca'));
+    await settle(tester);
+    expect((await db.mentor.settings()).frequency, MentorFrequency.off);
+    expect(find.text(MentorFrequency.off.hint), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('Mentor: reacciona a cada respuesta si se elige y comenta el resumen', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    await db.mentor.saveSettings(const MentorSettings(frequency: MentorFrequency.always));
+    final deck = await db.decks.create(name: 'Farmacología');
+    for (var i = 0; i < 2; i++) {
+      await db.notes.create(
+        noteTypeId: BuiltinNoteTypes.basicId,
+        fields: {'front': 'Pregunta $i', 'back': 'Respuesta $i'},
+        deckId: deck.id,
+      );
+    }
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Estudiar Farmacología'));
+    await settle(tester);
+
+    await tester.tap(find.textContaining('Mostrar respuesta'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Bien · FSRS Fácil (tecla 4)'));
+    await tester.pump(const Duration(milliseconds: 300));
+    // El mensaje de siempre para «Bien».
+    expect(find.text('¡Lo has hecho excelente!'), findsOneWidget);
+    await settle(tester);
+
+    await tester.tap(find.textContaining('Mostrar respuesta'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Bien · FSRS Fácil (tecla 4)'));
+    await settle(tester);
+    expect(find.textContaining('Sesión terminada'), findsOneWidget);
+    expect(find.text('«¡Lo has hecho excelente!»'), findsOneWidget);
+    expect(find.text('100 % de aciertos.'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('Modo Feynman: explicar, autoevaluarse y añadirlo a la nota', (tester) async {
+    tester.view.physicalSize = const Size(1400, 6000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    final deck = await db.decks.create(name: 'Fisiología');
+    final res = await db.notes.create(
+      noteTypeId: BuiltinNoteTypes.basicId,
+      fields: {'front': '¿Qué determina el gasto cardiaco?', 'back': 'Frecuencia por volumen sistólico'},
+      deckId: deck.id,
+    );
+    final cardId = (await db.cards.forNote(res.note.id)).single.id;
+    final sched = RepasaScheduler(const StudyPreferences().scheduler);
+    await db.reviews.answer(cardId: cardId, rating: ReviewRating.again, scheduler: sched);
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    final open = find.text('Abrir mentor');
+    await tester.ensureVisible(open);
+    await tester.tap(open);
+    await settle(tester);
+    expect(find.text('¿Qué determina el gasto cardiaco?'), findsOneWidget);
+    await tester.tap(find.text('Explicar'));
+    await settle(tester);
+
+    expect(find.text('Modo Feynman'), findsOneWidget);
+    expect(find.textContaining('gasto cardiaco', findRichText: true), findsOneWidget);
+    await tester.tap(find.text('Siguiente'));
+    await settle(tester);
+    await tester.enterText(find.byType(TextField), 'Lo que bombea el corazón por minuto.');
+    await settle(tester);
+    await tester.tap(find.text('Siguiente'));
+    await settle(tester);
+
+    expect(find.textContaining('Frecuencia por volumen', findRichText: true), findsOneWidget);
+    final good = find.widgetWithText(ChoiceChip, 'Bien');
+    expect(good, findsNWidgets(FeynmanCriterion.values.length));
+    for (var i = 0; i < FeynmanCriterion.values.length; i++) {
+      await tester.tap(good.at(i));
+      await tester.pump();
+    }
+    await tester.tap(find.text('Siguiente'));
+    await settle(tester);
+
+    expect(find.text('«Has comprendido el concepto. Ahora aplícalo.»'), findsOneWidget);
+    await tester.tap(find.text('Terminar'));
+    await settle(tester);
+
+    final history = await db.mentor.feynmanHistory();
+    expect(history.single.cardId, cardId);
+    expect(history.single.marks.values.toSet(), {FeynmanMark.good});
+    final note = await db.notes.byId(res.note.id);
+    expect(note!.field('explanation'), contains('*Explicación Feynman:* Lo que bombea el corazón por minuto.'));
+    expect(find.text('1 explicación evaluada.'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}
+
+void analysisTests() {
+  Future<void> openAnalysis(WidgetTester tester, RepasaDatabase db) async {
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    await tester.tap(find.text('Estadísticas').first);
+    await settle(tester);
+    await tester.tap(find.text('Análisis avanzado'));
+    await settle(tester);
+    expect(find.text('Análisis del aprendizaje'), findsOneWidget);
+  }
+
+  testWidgets('Análisis avanzado: sin historial muestra un estado vacío', (tester) async {
+    tester.view.physicalSize = const Size(1400, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    await openAnalysis(tester, db);
+    expect(find.text('Todavía no hay historial'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('Análisis avanzado: observado frente a FSRS, intervalos y exámenes', (tester) async {
+    tester.view.physicalSize = const Size(1400, 7000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    final sched = RepasaScheduler(const StudyPreferences().scheduler);
+    final deck = await db.decks.create(name: 'Cardiología');
+    final now = DateTime.now().toUtc();
+    for (var i = 0; i < 12; i++) {
+      final r = await db.notes.create(
+        noteTypeId: BuiltinNoteTypes.basicId,
+        fields: {'front': 'Pregunta $i', 'back': 'Respuesta $i'},
+        deckId: deck.id,
+        tags: ['cardio'],
+      );
+      final id = (await db.cards.forNote(r.note.id)).single.id;
+      await db.reviews.answer(
+          cardId: id, rating: ReviewRating.easy, scheduler: sched, nowUtc: now.subtract(const Duration(days: 55)));
+      await db.reviews.answer(
+        cardId: id,
+        rating: i < 10 ? ReviewRating.good : ReviewRating.again,
+        scheduler: sched,
+        nowUtc: now.subtract(const Duration(days: 20)),
+      );
+    }
+    final exam = await db.exams.save(Exam(
+      id: '',
+      subject: 'Parcial de cardiología',
+      date: DateTime.utc(now.year, now.month, now.day).subtract(const Duration(days: 10)),
+      deckIds: [deck.id],
+    ));
+    await db.exams.saveResult(exam.id, const ExamResult(score: 8.5));
+
+    await openAnalysis(tester, db);
+    expect(find.text('Retención observada frente a la estimada por FSRS'), findsOneWidget);
+    // 10 de 12 recordadas, 35 días después del repaso anterior.
+    expect(find.text('83 % (12)'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('comparison-group-3')).at(1));
+    await tester.pump();
+    expect(find.textContaining('31 a 90 días: recordaste 10 de 12'), findsOneWidget);
+    expect(find.text('Cardiología'), findsWidgets);
+    expect(find.text('8.5 de 10 (85 %)'), findsOneWidget);
+    expect(find.text('Aún no has jugado casos en este periodo.'), findsOneWidget);
+
+    // Con 30 días cambia el periodo y aparece la comparación con el anterior.
+    await tester.tap(find.text('30 días'));
+    await settle(tester);
+    expect(find.textContaining('frente a los 30 días anteriores'), findsWidgets);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('Exámenes: registrar la calificación de un examen pasado', (tester) async {
+    tester.view.physicalSize = const Size(1400, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    final now = DateTime.now();
+    await db.exams.save(Exam(
+      id: '',
+      subject: 'Final de fisiología',
+      date: DateTime.utc(now.year, now.month, now.day).subtract(const Duration(days: 3)),
+    ));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    await tester.tap(find.text('Exámenes').first);
+    await settle(tester);
+    await tester.tap(find.byTooltip('Opciones del examen'));
+    await settle(tester);
+    await tester.tap(find.text('Registrar calificación'));
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextField, 'Obtuve'), '9,2');
+    await tester.tap(find.text('Guardar'));
+    await settle(tester);
+    expect(find.text('Calificación: 9.2 de 10'), findsOneWidget);
+    expect((await db.exams.all()).single.result, const ExamResult(score: 9.2));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}
+

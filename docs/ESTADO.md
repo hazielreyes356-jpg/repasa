@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 30 nov 2026 · versión 0.9.0 (Entregas 4B y 5 verificadas; casos clínicos pendientes de tu revisión)
+Última actualización: 30 nov 2026 · versión 0.12.0 (Entregas 6A, 7 y 8 escritas, pendientes de la integración continua; casos clínicos pendientes de tu revisión)
 
 ## Cómo se verificó (y qué NO)
 
@@ -483,3 +483,41 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
     - el campamento muestra datos reales de la cuenta (18 atrasados, 2 de hoy, Urgencias en riesgo, examen de Obstetricia en 10 días, 3 para recuperación guiada) con clima de lluvia.
   - No se aprobó ningún caso ni se cambió nada en la cuenta.
   - Pendiente de subir: se corrigieron las observaciones nuevas del analizador (una importación sin uso, un `Map` sin tipos, dos `?` en colecciones y algunos `const`).
+- **2026-11-30 (v0.10.0)**: Entrega 6A: mentor por reglas (sin IA).
+  - **Núcleo** (`mentor/mentor.dart`):
+    - frecuencia sincronizada (`mentor`): Nunca, Solo al terminar, En momentos clave (por defecto) y En cada respuesta;
+    - frases del §17 con la condición de datos que las respalda y memoria por sesión para no repetirse; se conservan «¡Lo has hecho excelente!» y «Puedes hacerlo mejor»;
+    - informe de lagunas: tarjetas para recuperación, tipo de error dominante, distritos en riesgo, criterio Feynman flojo y decisiones del simulador;
+    - modo Feynman: seis criterios del §9.9 con autoevaluación; se guardan solo las marcas (`feynman:<id>`, sincronizado).
+  - **App**:
+    - pantallas `/mentor` y `/mentor/feynman`;
+    - el mentor reacciona al estudiar según la frecuencia (antes reaccionaba a cada respuesta; ahora por defecto solo en momentos clave), comenta el resumen, el simulador y la recuperación guiada;
+    - voz opcional solo en la web (Web Speech API del navegador), apagada por defecto;
+    - acceso desde Inicio y desde Personalización.
+  - FSRS no cambia: el mentor solo lee el historial.
+  - Pruebas nuevas, escritas aquí sin ejecutar: `packages/repasa_core/test/mentor_test.dart` y tres pruebas de widgets (pantalla sin datos y frecuencia, reacciones y resumen, modo Feynman completo).
+  - Comprobado aquí: `tools/check_sql.py` (252 consultas, 0 errores) y `tools/check_dart_balance.py`.
+  - Pendiente (6B): IA opcional mediante una Edge Function de Supabase.
+- **2026-11-30 (v0.11.0)**: Entrega 7: estadísticas avanzadas.
+  - **Núcleo** (`stats/learning_analysis.dart`):
+    - retención observada frente a la esperada por FSRS: para cada repaso de una tarjeta en repaso se reproduce su historial y se toma la recuperabilidad que FSRS calculaba en ese instante;
+    - grupos por días sin repasar (7, 15, 30, 90 y más), proyección a 7, 15, 30 y 90 días, últimos 12 meses;
+    - rendimiento por materia (distritos), por tema (etiquetas), por actividad, simulador, exámenes, errores y estados de habilidades;
+    - periodo anterior de la misma duración para comparar; con menos de 10 repasos no se calcula porcentaje.
+  - `RepasaScheduler.replay` acepta un observador de solo lectura (`onReview`); la programación resultante no cambia.
+  - **Exámenes**: calificación real opcional (`result` dentro de cada examen, sincronizada) y «Registrar calificación» en el menú del examen.
+  - **App**: pantalla `/analisis` (botón «Análisis avanzado» en Estadísticas) con filtros de ámbito y periodo, y gráfico de barras comparativo que muestra las cifras al tocarlo.
+  - Pruebas nuevas, escritas aquí sin ejecutar: `packages/repasa_core/test/learning_analysis_test.dart` y tres pruebas de widgets (estado vacío, análisis con datos, calificación de un examen).
+  - Comprobado aquí: `tools/check_sql.py` (255 consultas, 0 errores) y `tools/check_dart_balance.py`.
+- **2026-11-30 (v0.12.0)**: Entrega 8: validación.
+  - Pruebas nuevas, escritas aquí sin ejecutar:
+    - `acceptance_test.dart`: recorrido completo con base en archivo, cierre y apertura, dos dispositivos sincronizados y deshacer, comprobando FSRS, historial, mazos y XP en cada paso;
+    - `performance_test.dart`: 1200 tarjetas y 7200 repasos, con límites de tiempo;
+    - `app/test/validation_test.dart`: recursos de `pubspec.yaml` con su formato, 23 pantallas en teléfono y escritorio sin errores, y estudio con y sin elementos de juego.
+  - El servidor simulado de sincronización pasó a `test/support/fake_server.dart` para compartirlo.
+  - `tools/check_security.py` (en cada subida): claves secretas, tokens `service_role`, contraseñas en ajustes y RLS de las 9 tablas del servidor. Probado aquí, incluso plantando una clave falsa.
+  - `.github/workflows/compilar.yml`: compila Windows y Android en GitHub (gratis en repositorios públicos) y deja los archivos 14 días en «Artifacts».
+  - `tools/apply_android_overrides.py`: permiso de internet, nombre «Repasa» y enlace de recuperación de contraseña. Probado aquí sobre un manifiesto de ejemplo, dos veces sin duplicar.
+  - Informe con cada criterio del §29: `docs/VALIDACION.md`.
+  - Comprobado aquí: `tools/check_sql.py`, `tools/check_dart_balance.py`, `tools/check_security.py` y la sintaxis YAML de los flujos.
+

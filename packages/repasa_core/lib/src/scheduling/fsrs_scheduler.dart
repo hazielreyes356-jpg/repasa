@@ -253,7 +253,14 @@ class RepasaScheduler {
   /// conexión en varios dispositivos: como el resultado depende solo del
   /// historial (y la semilla del fuzz es determinista), todos los
   /// dispositivos llegan al mismo estado.
-  CardSchedule replay(String cardId, Iterable<ReviewLogRecord> logs) {
+  ///
+  /// [onReview], si se da, recibe cada repaso con el estado que tenía la
+  /// tarjeta justo antes (solo lectura: sirve para las estadísticas).
+  CardSchedule replay(
+    String cardId,
+    Iterable<ReviewLogRecord> logs, {
+    void Function(ReviewLogRecord log, CardSchedule before)? onReview,
+  }) {
     final ordered = logs.where((l) => !l.undone).toList()..sort(compareLogs);
     var s = const CardSchedule.newCard();
     for (final l in ordered) {
@@ -261,6 +268,7 @@ class RepasaScheduler {
         case ReviewKind.review:
           final rating = l.rating;
           if (rating == null) continue;
+          onReview?.call(l, s);
           s = review(
             cardId,
             s,

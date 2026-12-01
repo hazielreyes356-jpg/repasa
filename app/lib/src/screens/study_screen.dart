@@ -19,6 +19,9 @@ import '../game/progress_providers.dart';
 import '../game/progress_widgets.dart';
 import '../learning/error_providers.dart';
 import '../learning/errors_screen.dart';
+import '../mentor/mentor_providers.dart';
+import '../mentor/mentor_voice.dart';
+import '../mentor/mentor_widgets.dart';
 import '../music/music_controller.dart';
 import '../state/providers.dart';
 import '../survival/survival_providers.dart';
@@ -97,9 +100,14 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   Timer? _ticker;
   Timer? _waitTimer;
   final _focus = FocusNode(debugLabel: 'study');
-  CharacterMood? _mood;
+  /// Lo que dice el mentor tras la última respuesta (null = calla).
+  MentorLine? _mentorLine;
   int _reactSerial = 0;
   Timer? _reactTimer;
+  final _mentorMemory = MentorMemory();
+
+  /// Tarjetas olvidadas varias veces que esta sesión recordaste.
+  int _hardRecovered = 0;
 
   /// Límite de la sesión por tiempo (null = sin límite).
   Duration? _limit;
@@ -151,6 +159,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     _ticker?.cancel();
     _waitTimer?.cancel();
     _reactTimer?.cancel();
+    stopMentorVoice();
     _focus.dispose();
     super.dispose();
   }
@@ -268,8 +277,15 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     setState(() => _busy = true);
     try {
       final item = s.current;
+      final facts = item == null
+          ? null
+          : AnswerFacts(
+              rating: rating,
+              lapsesBefore: item.card.schedule.lapses,
+              stateBefore: item.card.schedule.state,
+            );
       await s.answer(rating, durationMs: _cardWatch.elapsedMilliseconds);
-      _react(rating);
+      if (facts != null) _react(facts);
       final ask = ref.read(askErrorReasonProvider).value ?? true;
       _askNoteId = rating == ReviewRating.again && ask ? item?.note.id : null;
       final battle = _battle;
@@ -339,19 +355,36 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     await _next();
   }
 
-  /// El acompañante reacciona a la calificación (solo visual).
-  void _react(ReviewRating rating) {
+  /// El mentor reacciona a la calificación según su frecuencia (solo
+  /// visual: no cambia nada de FSRS).
+  void _react(AnswerFacts facts) {
+    if (Mentor.isHardRecovered(facts)) _hardRecovered++;
     final game = ref.read(gamePrefsProvider).value ?? const GamePreferences();
     if (!game.showCharacter || !mounted) return;
+    final settings = ref.read(mentorSettingsProvider).value ?? const MentorSettings();
+    final line = Mentor.onAnswer(facts, settings, _mentorMemory);
+    if (line == null) return;
+    if (settings.voice) speakMentor(line.text);
     setState(() {
-      _mood = CharacterMood.forGrade(GameGrade.fromRating(rating));
+      _mentorLine = line;
       _reactSerial++;
     });
     _reactTimer?.cancel();
-    _reactTimer = Timer(const Duration(milliseconds: 2600), () {
-      if (mounted) setState(() => _mood = null);
+    _reactTimer = Timer(Duration(milliseconds: line.detail == null ? 2600 : 4000), () {
+      if (mounted) setState(() => _mentorLine = null);
     });
   }
+
+  /// Comentario del mentor para el resumen.
+  MentorLine? _closingLine(StudySession s) => Mentor.onSessionEnd(
+        SessionFacts(
+          answered: s.summary.answered,
+          ratings: s.summary.ratings,
+          elapsed: _sessionWatch.elapsed,
+          hardRecovered: _hardRecovered,
+        ),
+        mentorSettingsOf(ref),
+      );
 
   /// En un combate no se deshace (cada respuesta ya cambió el marcador).
   bool get _canUndo => _battle == null && (_session?.canUndo ?? false);
@@ -504,6 +537,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final musicPlaying = ref.watch(musicControllerProvider.select((m) => m.playing));
     // Se observa para tenerlo listo al responder «Muy difícil».
     ref.watch(askErrorReasonProvider);
+    // Igual con los ajustes del mentor, para la primera respuesta.
+    ref.watch(mentorSettingsProvider);
     return Focus(
       focusNode: _focus,
       autofocus: true,
@@ -612,6 +647,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         endedByTime: true,
         remaining: s.remaining.dueTotal,
         onExtend: _extendTime,
+        mentor: _closingLine(s),
       );
     }
     switch (_status!) {
@@ -622,6 +658,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           deckIds: _summaryDecks,
           xpAtStart: _xpAtStart,
           timeLimit: _limit,
+          mentor: _closingLine(s),
         );
       case SessionStatus.waitingForLearning:
         final due = s.nextLearningDueMs;
@@ -652,13 +689,14 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         final look = personalizationOf(ref);
         final spec = ref.watch(companionProvider);
         final wide = MediaQuery.sizeOf(context).width >= 1100;
-        final mood = _mood;
-        final reaction = mood == null
+        final mentorLine = _mentorLine;
+        final reaction = mentorLine == null
             ? null
             : CompanionCallout(
                 spec: spec,
-                expression: mood.expression,
-                message: mood.message,
+                expression: mentorExpression(mentorLine),
+                message: mentorLine.text,
+                detail: mentorLine.detail,
                 serial: _reactSerial,
                 size: wide ? 150 : 64,
                 bubbleMaxWidth: wide ? 200 : 260,
@@ -870,8 +908,12 @@ class _Summary extends ConsumerWidget {
     this.endedByTime = false,
     this.remaining = 0,
     this.onExtend,
+    this.mentor,
   });
   final SessionSummary summary;
+
+  /// Comentario del mentor (null = sin comentario).
+  final MentorLine? mentor;
   final Duration elapsed;
 
   /// Objetivo de una sesión por tiempo (null = sin límite).
@@ -958,6 +1000,10 @@ class _Summary extends ConsumerWidget {
                   ]),
                 ),
               ),
+              if (mentor case final m?) ...[
+                const SizedBox(height: 12),
+                MentorNote(line: m, speak: true),
+              ],
               const SizedBox(height: 16),
               const LevelUpBanner(),
               const SizedBox(height: 4),
