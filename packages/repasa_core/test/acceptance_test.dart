@@ -5,6 +5,7 @@ import 'package:test/test.dart';
 
 import 'support/fake_server.dart';
 import 'support/fixtures.dart';
+import 'support/sqlite_executor.dart';
 
 /// Entrega 8 · prueba de integración de los criterios del §29: un recorrido
 /// completo en un dispositivo que se cierra y se vuelve a abrir, se

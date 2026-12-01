@@ -101,9 +101,18 @@ jobs:
       - name: Núcleo (FSRS, sincronización, supervivencia…)
         working-directory: packages/repasa_core
         run: |
+          set -o pipefail
           dart pub get
           dart analyze --no-fatal-warnings
-          dart test
+          # GitHub a veces rechaza la descarga de SQLite que hacen las pruebas
+          # («618 jwt:expired»). Solo en ese caso se repite, hasta 3 veces.
+          for intento in 1 2 3; do
+            if dart test 2>&1 | tee pruebas.log; then exit 0; fi
+            grep -q "jwt:expired" pruebas.log || exit 1
+            echo "::warning::GitHub rechazó la descarga de SQLite; reintento $intento"
+            sleep 20
+          done
+          exit 1
       - name: App
         working-directory: app
         run: |
@@ -112,4 +121,11 @@ jobs:
           fi
           flutter pub get
           flutter analyze --no-fatal-infos --no-fatal-warnings
-          flutter test
+          set -o pipefail
+          for intento in 1 2 3; do
+            if flutter test 2>&1 | tee pruebas.log; then exit 0; fi
+            grep -q "jwt:expired" pruebas.log || exit 1
+            echo "::warning::GitHub rechazó la descarga de SQLite; reintento $intento"
+            sleep 20
+          done
+          exit 1

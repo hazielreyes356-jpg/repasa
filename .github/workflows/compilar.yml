@@ -52,9 +52,22 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          flutter build windows --release \
-            --dart-define=SUPABASE_URL="${SUPABASE_URL}" \
-            --dart-define=SUPABASE_PUBLISHABLE_KEY="${SUPABASE_PUBLISHABLE_KEY}"
+          set -o pipefail
+          # GitHub a veces rechaza la descarga de SQLite («618 jwt:expired»).
+          # Solo en ese caso se repite, hasta 3 veces.
+          ok=0
+          for intento in 1 2 3; do
+            if flutter build windows --release \
+                --dart-define=SUPABASE_URL="${SUPABASE_URL}" \
+                --dart-define=SUPABASE_PUBLISHABLE_KEY="${SUPABASE_PUBLISHABLE_KEY}" 2>&1 | tee compilar.log; then
+              ok=1
+              break
+            fi
+            grep -q "jwt:expired" compilar.log || break
+            echo "::warning::GitHub rechazó la descarga de SQLite; reintento $intento"
+            sleep 20
+          done
+          [ "$ok" = 1 ]
           ls build/windows/x64/runner/Release
           echo "### Windows: compilado (Artifacts → Repasa-Windows)" >> "$GITHUB_STEP_SUMMARY"
 
@@ -96,9 +109,20 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          flutter build apk --release \
-            --dart-define=SUPABASE_URL="${SUPABASE_URL}" \
-            --dart-define=SUPABASE_PUBLISHABLE_KEY="${SUPABASE_PUBLISHABLE_KEY}"
+          set -o pipefail
+          ok=0
+          for intento in 1 2 3; do
+            if flutter build apk --release \
+                --dart-define=SUPABASE_URL="${SUPABASE_URL}" \
+                --dart-define=SUPABASE_PUBLISHABLE_KEY="${SUPABASE_PUBLISHABLE_KEY}" 2>&1 | tee compilar.log; then
+              ok=1
+              break
+            fi
+            grep -q "jwt:expired" compilar.log || break
+            echo "::warning::GitHub rechazó la descarga de SQLite; reintento $intento"
+            sleep 20
+          done
+          [ "$ok" = 1 ]
           ls -l build/app/outputs/flutter-apk/
           echo "### Android: compilado (Artifacts → Repasa-Android)" >> "$GITHUB_STEP_SUMMARY"
 

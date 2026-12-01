@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -329,10 +327,10 @@ class _FeynmanScreenState extends ConsumerState<FeynmanScreen> {
                   : () async {
                       await _saveToNote();
                       if (!context.mounted) return;
-                      unawaited(context.pushReplacement(
+                      context.pushReplacement(
                         '/estudiar',
                         extra: CustomStudyRequest(cardIds: [item.card.id], title: 'Práctica de una tarjeta'),
-                      ));
+                      );
                     },
               icon: const Icon(Icons.fitness_center_rounded),
               label: const Text('Practicarla ahora sin afectar a FSRS'),

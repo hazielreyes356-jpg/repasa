@@ -90,7 +90,7 @@ void main() {
         for (final k in keys) {
           try {
             final data = await rootBundle.load(k);
-            final problem = formatProblem(k, data.buffer.asUint8List());
+            final problem = formatProblem(k, data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
             if (problem != null) problems.add('$k: $problem');
           } on Object catch (e) {
             problems.add('$k: no se pudo cargar ($e)');

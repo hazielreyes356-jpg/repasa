@@ -520,4 +520,13 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
   - `tools/apply_android_overrides.py`: permiso de internet, nombre «Repasa» y enlace de recuperación de contraseña. Probado aquí sobre un manifiesto de ejemplo, dos veces sin duplicar.
   - Informe con cada criterio del §29: `docs/VALIDACION.md`.
   - Comprobado aquí: `tools/check_sql.py`, `tools/check_dart_balance.py`, `tools/check_security.py` y la sintaxis YAML de los flujos.
+- **2026-11-30 (v0.12.0, ejecuciones n.º 16 de la web y n.º 1 de Windows y Android)**: primera subida de las Entregas 6A, 7 y 8.
+  - Paso bien la revisión de seguridad nueva.
+  - Errores encontrados y corregidos:
+    - `feynman_screen.dart`: `context.pushReplacement` no devuelve nada en esta versión de go_router y estaba envuelto en `unawaited`. Esto impidió compilar la web, Windows y Android;
+    - `acceptance_test.dart`: faltaba importar `support/sqlite_executor.dart`;
+    - `validation_test.dart`: los bytes de cada recurso ahora se leen con su desplazamiento exacto.
+  - Windows llegó hasta compilar el código Dart: la preparación de la plataforma y Visual Studio funcionaron.
+  - Android, además del error anterior, chocó con el error temporal de GitHub al descargar SQLite («618 jwt:expired»). Los flujos ahora repiten hasta 3 veces solo cuando aparece ese error, en las pruebas y en las compilaciones.
+  - Las pruebas aún no han corrido.
 
