@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
@@ -171,7 +170,9 @@ void main() {
         var current = '/';
         final previous = FlutterError.onError;
         FlutterError.onError = (details) {
-          errors.add('$current: ${details.exceptionAsString().split('\n').first}');
+          // Archivo y línea del widget que causó el error, para corregirlo.
+          final where = RegExp(r'lib/src/[\w/]+\.dart:\d+:\d+').firstMatch(details.toString())?.group(0);
+          errors.add('$current: ${details.exceptionAsString().split('\n').first}${where == null ? '' : ' ($where)'}');
         };
         try {
           await tester.pumpWidget(ProviderScope(

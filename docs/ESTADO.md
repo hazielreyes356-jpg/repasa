@@ -529,4 +529,23 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
   - Windows llegó hasta compilar el código Dart: la preparación de la plataforma y Visual Studio funcionaron.
   - Android, además del error anterior, chocó con el error temporal de GitHub al descargar SQLite («618 jwt:expired»). Los flujos ahora repiten hasta 3 veces solo cuando aparece ese error, en las pruebas y en las compilaciones.
   - Las pruebas aún no han corrido.
+- **2026-11-30 (v0.12.0, ejecuciones n.º 17 de la web y n.º 2 de Windows y Android)**:
+  - La web compiló y se publicó.
+  - Windows y Android compilaron por primera vez y dejaron sus archivos en «Artifacts». Android necesitó los reintentos: GitHub rechazó dos veces la descarga de SQLite y a la tercera funcionó.
+  - Núcleo: pasaron las 202 pruebas, incluidas la de aceptación y la de rendimiento. Tiempos con 1200 tarjetas y 7200 repasos:
+    - estadísticas: 39 ms;
+    - análisis de todo el historial: 115 ms;
+    - mapa: 5 ms;
+    - mentor: 10 ms;
+    - cola de estudio: 1 ms;
+    - consistencia de FSRS: 52 ms;
+    - preparar los datos: 926 ms.
+  - App: pasaron 34 de 35 pruebas. Falló la de navegación en teléfono (390 px), que detectó desbordes reales en Mazos, Supervivencia y Análisis.
+  - Correcciones:
+    - Mazos: en pantallas estrechas, «archivados» e «importar» pasan a un menú;
+    - Supervivencia: el botón «Entrar» y los textos de corazones y riesgo se ajustan al ancho;
+    - Análisis: materias y exámenes sin elementos de ancho fijo;
+    - leyendas de los gráficos que se ajustan;
+    - barras del gráfico comparativo, que tenían ancho cero y no se veían.
+  - La prueba de navegación ahora dice el archivo y la línea de cada desborde.
 

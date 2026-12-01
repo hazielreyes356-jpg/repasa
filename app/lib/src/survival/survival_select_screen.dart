@@ -149,15 +149,24 @@ class _SurvivalSelectScreenState extends ConsumerState<SurvivalSelectScreen> {
               child: SizedBox(
                 width: double.infinity,
                 height: 58,
-                child: FilledButton.icon(
+                child: FilledButton(
                   style: FilledButton.styleFrom(
                     backgroundColor: ModeStyle.of(selected).accent,
                     foregroundColor: ModeStyle.of(selected).onAccent,
                     textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                   ),
                   onPressed: () => _enter(selected),
-                  icon: const Icon(Icons.local_fire_department),
-                  label: Text('Entrar · modo ${selected.label} (${formatHalfHearts(selected.rules.startHalfHearts)} ♥)'),
+                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    const Icon(Icons.local_fire_department),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        'Entrar · modo ${selected.label} (${formatHalfHearts(selected.rules.startHalfHearts)} ♥)',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ]),
                 ),
               ),
             ),
@@ -255,8 +264,10 @@ class _ModeCard extends StatelessWidget {
                       size: 20,
                     ),
                     const SizedBox(width: 8),
-                    Text('${formatHalfHearts(rules.startHalfHearts)} corazones',
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    Flexible(
+                      child: Text('${formatHalfHearts(rules.startHalfHearts)} corazones',
+                          style: const TextStyle(fontWeight: FontWeight.w700)),
+                    ),
                   ]),
                   const SizedBox(height: 10),
                   Text(style.description, style: const TextStyle(height: 1.35)),
@@ -318,7 +329,7 @@ class _RiskMeter extends StatelessWidget {
             ),
           ),
         const SizedBox(width: 6),
-        Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+        Flexible(child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600))),
       ]);
 }
 

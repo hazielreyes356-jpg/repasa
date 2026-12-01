@@ -396,16 +396,17 @@ class _Subjects extends StatelessWidget {
           ? const _Muted('No hay materias con tarjetas en este ámbito.')
           : Column(children: [
               for (final s in a.subjects)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(s.name),
-                  subtitle: Text(
-                    'Observada: ${s.period.enough ? _pct(s.period.observed) : 'pocos datos'} '
-                    '(${s.period.reviews}) · estimada al repasar: ${_pct(s.period.expected)} · '
-                    'recuerdo estimado hoy: ${_pct(s.now.recall)} · ${s.reviews} repasos en el periodo',
-                    style: TextStyle(color: muted),
-                  ),
-                  trailing: Chip(label: Text(s.now.state.label)),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('${s.name} · ${s.now.state.label}', style: Theme.of(context).textTheme.titleSmall),
+                    Text(
+                      'Observada: ${s.period.enough ? _pct(s.period.observed) : 'pocos datos'} '
+                      '(${s.period.reviews}) · estimada al repasar: ${_pct(s.period.expected)} · '
+                      'recuerdo estimado hoy: ${_pct(s.now.recall)} · ${s.reviews} repasos en el periodo',
+                      style: TextStyle(color: muted),
+                    ),
+                  ]),
                 ),
             ]),
     );
@@ -552,11 +553,18 @@ class _Exams extends StatelessWidget {
                 Text('Promedio: ${_pct(mean)} en ${graded.length} '
                     '${graded.length == 1 ? 'examen' : 'exámenes'} con calificación.'),
               for (final e in a.exams)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(e.subject),
-                  subtitle: Text(e.dateText),
-                  trailing: Text(e.result == null ? 'Sin calificación' : '${e.result!.text} (${_pct(e.result!.fraction)})'),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(children: [
+                    Expanded(child: Text('${e.subject} · ${e.dateText}')),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        e.result == null ? 'Sin calificación' : '${e.result!.text} (${_pct(e.result!.fraction)})',
+                        textAlign: TextAlign.end,
+                      ),
+                    ),
+                  ]),
                 ),
               Align(
                 alignment: Alignment.centerLeft,

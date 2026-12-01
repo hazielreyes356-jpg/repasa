@@ -1001,7 +1001,7 @@ void analysisTests() {
     await tester.tap(find.byKey(const ValueKey('comparison-group-3')).at(1));
     await tester.pump();
     expect(find.textContaining('31 a 90 días: recordaste 10 de 12'), findsOneWidget);
-    expect(find.text('Cardiología'), findsWidgets);
+    expect(find.textContaining('Cardiología ·'), findsOneWidget);
     expect(find.text('8.5 de 10 (85 %)'), findsOneWidget);
     expect(find.text('Aún no has jugado casos en este periodo.'), findsOneWidget);
 

@@ -186,8 +186,10 @@ class StackedBar extends StatelessWidget {
           Row(mainAxisSize: MainAxisSize.min, children: [
             Container(width: 10, height: 10, decoration: BoxDecoration(color: p.$3, shape: BoxShape.circle)),
             const SizedBox(width: 6),
-            Text('${p.$1}: ${p.$2}'
-                '${total == 0 ? '' : ' (${(p.$2 * 100 / total).round()} %)'}'),
+            Flexible(
+              child: Text('${p.$1}: ${p.$2}'
+                  '${total == 0 ? '' : ' (${(p.$2 * 100 / total).round()} %)'}'),
+            ),
           ]),
       ]),
     ]);
@@ -239,8 +241,9 @@ class _ComparisonBarChartState extends State<ComparisonBarChart> {
           child: Align(
             alignment: Alignment.bottomCenter,
             child: v == null
-                ? Container(height: 2, color: scheme.outlineVariant)
+                ? Container(width: double.infinity, height: 2, color: scheme.outlineVariant)
                 : Container(
+                    width: double.infinity,
                     height: math.max(2, widget.height * v.clamp(0.0, 1.0)),
                     decoration: BoxDecoration(
                       color: dim ? color.withValues(alpha: 0.35) : color,
@@ -257,7 +260,7 @@ class _ComparisonBarChartState extends State<ComparisonBarChart> {
             Row(mainAxisSize: MainAxisSize.min, children: [
               Container(width: 10, height: 10, color: color),
               const SizedBox(width: 6),
-              Text(label, style: const TextStyle(fontSize: 12.5)),
+              Flexible(child: Text(label, style: const TextStyle(fontSize: 12.5))),
             ]),
         ]),
         const SizedBox(height: 8),

@@ -54,27 +54,53 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
             )
           : AppBar(
               title: const Text('Mazos'),
-              actions: [
-                IconButton(
-                  tooltip: 'Mapa de la Academia',
-                  icon: const Icon(Icons.map_outlined),
-                  onPressed: () => context.push('/mapa'),
-                ),
-                IconButton(
-                  tooltip: _showArchived ? 'Ocultar archivados' : 'Mostrar archivados',
-                  icon: Icon(_showArchived ? Icons.inventory_2 : Icons.inventory_2_outlined),
-                  onPressed: () => setState(() => _showArchived = !_showArchived),
-                ),
-                IconButton(
-                  tooltip: 'Importar CSV',
-                  icon: const Icon(Icons.upload_file_outlined),
-                  onPressed: () => context.push('/importar'),
-                ),
-                const SyncBadge(),
-                const SizedBox(width: 8),
-                const PlayerStatusBar(compact: true),
-                const SizedBox(width: 12),
-              ],
+              // En pantallas estrechas no caben todos los botones: archivados
+              // e importar pasan a un menú.
+              actions: MediaQuery.sizeOf(context).width < 600
+                  ? [
+                      IconButton(
+                        tooltip: 'Mapa de la Academia',
+                        icon: const Icon(Icons.map_outlined),
+                        onPressed: () => context.push('/mapa'),
+                      ),
+                      PopupMenuButton<String>(
+                        tooltip: 'Más opciones de mazos',
+                        onSelected: (v) {
+                          if (v == 'archivados') setState(() => _showArchived = !_showArchived);
+                          if (v == 'importar') context.push('/importar');
+                        },
+                        itemBuilder: (_) => [
+                          PopupMenuItem(
+                            value: 'archivados',
+                            child: Text(_showArchived ? 'Ocultar archivados' : 'Mostrar archivados'),
+                          ),
+                          const PopupMenuItem(value: 'importar', child: Text('Importar CSV')),
+                        ],
+                      ),
+                      const SyncBadge(),
+                      const SizedBox(width: 8),
+                    ]
+                  : [
+                      IconButton(
+                        tooltip: 'Mapa de la Academia',
+                        icon: const Icon(Icons.map_outlined),
+                        onPressed: () => context.push('/mapa'),
+                      ),
+                      IconButton(
+                        tooltip: _showArchived ? 'Ocultar archivados' : 'Mostrar archivados',
+                        icon: Icon(_showArchived ? Icons.inventory_2 : Icons.inventory_2_outlined),
+                        onPressed: () => setState(() => _showArchived = !_showArchived),
+                      ),
+                      IconButton(
+                        tooltip: 'Importar CSV',
+                        icon: const Icon(Icons.upload_file_outlined),
+                        onPressed: () => context.push('/importar'),
+                      ),
+                      const SyncBadge(),
+                      const SizedBox(width: 8),
+                      const PlayerStatusBar(compact: true),
+                      const SizedBox(width: 12),
+                    ],
             ),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'decks-fab',
