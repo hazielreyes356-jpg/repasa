@@ -215,7 +215,7 @@ class ClinicalPack {
     );
   }
 
-  static String _str(Map m, String k) => m[k] is String ? (m[k] as String).trim() : '';
+  static String _str(Map<dynamic, dynamic> m, String k) => m[k] is String ? (m[k] as String).trim() : '';
 
   static ClinicalCase? _case(Object? c, String where, List<String> problems) {
     if (c is! Map) {

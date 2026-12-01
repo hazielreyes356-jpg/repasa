@@ -166,9 +166,9 @@ class _AtmospherePainter extends CustomPainter {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                Color.fromRGBO(210, 215, 225, 0),
+                const Color.fromRGBO(210, 215, 225, 0),
                 Color.fromRGBO(210, 215, 225, strength / layers),
-                Color.fromRGBO(210, 215, 225, 0),
+                const Color.fromRGBO(210, 215, 225, 0),
               ],
             ).createShader(band),
         );

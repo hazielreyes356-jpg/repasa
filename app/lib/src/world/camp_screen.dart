@@ -9,7 +9,6 @@ import '../district/district_providers.dart';
 import '../district/district_theme.dart';
 import '../district/scenes.dart';
 import '../state/providers.dart';
-import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'world_providers.dart';
 

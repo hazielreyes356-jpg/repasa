@@ -197,12 +197,12 @@ class ClinicalResult {
       answers: [
         if (j['answers'] is List)
           for (final a in j['answers'] as List)
-            if (ClinicalAnswer.fromJson(a) case final x?) x,
+            ?ClinicalAnswer.fromJson(a),
       ],
       orders: [
         if (j['orders'] is List)
           for (final o in j['orders'] as List)
-            if (ClinicalOrders.fromJson(o) case final x?) x,
+            ?ClinicalOrders.fromJson(o),
       ],
       atMs: j['at'] as int,
     );

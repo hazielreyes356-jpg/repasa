@@ -23,10 +23,10 @@ class SimulationBanner extends StatelessWidget {
           border: Border.all(color: DistrictPalette.veryHard.withValues(alpha: 0.6)),
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.science_outlined, size: 18),
-          const SizedBox(width: 8),
-          const Expanded(child: Text(kSimulationNotice, style: TextStyle(fontSize: 12.5))),
+        child: const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(Icons.science_outlined, size: 18),
+          SizedBox(width: 8),
+          Expanded(child: Text(kSimulationNotice, style: TextStyle(fontSize: 12.5))),
         ]),
       );
 }
@@ -64,7 +64,7 @@ class ClinicalScreen extends ConsumerWidget {
             ),
             if (pack.problems.isNotEmpty) ...[
               const SizedBox(height: 10),
-              Text('Problemas en el paquete (los casos afectados no se cargaron):',
+              const Text('Problemas en el paquete (los casos afectados no se cargaron):',
                   style: TextStyle(color: DistrictPalette.veryHard, fontWeight: FontWeight.w600)),
               for (final p in pack.problems) Text('• $p', style: const TextStyle(fontSize: 12.5)),
             ],

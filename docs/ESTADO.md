@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 30 nov 2026 · versión 0.9.0 (Entregas 4B y 5 escritas, pendientes de la integración continua)
+Última actualización: 30 nov 2026 · versión 0.9.0 (Entregas 4B y 5 verificadas; casos clínicos pendientes de tu revisión)
 
 ## Cómo se verificó (y qué NO)
 
@@ -476,3 +476,10 @@ Todo 🟡: escrito pero **sin compilar ni ejecutar**, salvo lo marcado ✅.
   - Todos los casos empiezan como «Pendiente de tu revisión».
   - Pruebas nuevas, escritas aquí sin ejecutar: `packages/repasa_core/test/clinical_test.dart` (incluye la validación del paquete real) y una prueba de widgets del flujo completo. Se ajustaron las pruebas de atributos y de campaña.
   - Comprobado aquí: `tools/check_sql.py` (250 consultas, 0 errores), `tools/check_dart_balance.py` y la validación del paquete con un script equivalente.
+- **2026-11-30 (v0.9.0, ejecución n.º 14)**: la web compiló y se publicó.
+  - El primer intento de las pruebas falló antes de empezar: GitHub no dejó descargar la biblioteca SQLite («618 jwt:expired»), un error temporal ajeno al código. Al relanzar el trabajo fallido, todas las pruebas pasaron: 171 del núcleo y 23 de la app.
+  - En la web publicada:
+    - el simulador carga los 5 casos sin problemas de validación, todos «Pendiente de tu revisión»;
+    - el campamento muestra datos reales de la cuenta (18 atrasados, 2 de hoy, Urgencias en riesgo, examen de Obstetricia en 10 días, 3 para recuperación guiada) con clima de lluvia.
+  - No se aprobó ningún caso ni se cambió nada en la cuenta.
+  - Pendiente de subir: se corrigieron las observaciones nuevas del analizador (una importación sin uso, un `Map` sin tipos, dos `?` en colecciones y algunos `const`).
