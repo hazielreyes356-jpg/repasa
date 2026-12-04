@@ -6,10 +6,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../media/image_intake.dart';
+import '../media/image_processor.dart';
+import '../media/paste_drop.dart';
 import '../state/providers.dart';
 import '../util/file_io.dart';
 import '../widgets/card_view.dart';
 import '../widgets/common.dart';
+import 'editor_images.dart';
 
 class NoteEditorScreen extends ConsumerStatefulWidget {
   const NoteEditorScreen({super.key, this.noteId, this.initialDeckId});
@@ -41,6 +45,15 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
   List<String> _problems = [];
   Timer? _autosave;
 
+  // Imágenes: alta definición para las siguientes, progreso real y cola (se
+  // procesan de una en una aunque se peguen varias seguidas).
+  bool _hd = false;
+  String? _imageStatus;
+  double? _imageProgress;
+  Future<void> _imageQueue = Future.value();
+  void Function()? _stopListening;
+  late final ImageIntake _intake = ImageIntake(_db);
+
   bool get _isNew => widget.noteId == null;
 
   /// Se captura al iniciar para poder guardar también desde dispose().
@@ -51,10 +64,15 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
     super.initState();
     _db = ref.read(databaseProvider);
     unawaited(_load());
+    // Web: Ctrl+V con una captura o soltar imágenes sobre la página.
+    _stopListening = listenForPastedImages((files) {
+      if (!_loading) unawaited(_addImages(files));
+    });
   }
 
   @override
   void dispose() {
+    _stopListening?.call();
     _autosave?.cancel();
     if (!_isNew && _dirty) unawaited(_save(silent: true));
     for (final c in _controllers.values) {
@@ -256,17 +274,148 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
     _changed();
   }
 
-  Future<void> _insertImage() async {
-    final field = _activeField;
+  // ------------------------------------------------------------- imágenes
+
+  String _fieldLabel(String key) => _type.fieldDef(key)?.label ?? key;
+
+  /// Texto alternativo inicial a partir del nombre del archivo (las capturas
+  /// pegadas no tienen un nombre útil).
+  static String _altFromName(String name) {
+    final base = name.replaceAll(RegExp(r'\.[A-Za-z0-9]{1,5}$'), '').trim();
+    final generic = RegExp(r'^(image|imagen|pegada|captura|screenshot)([-_ ]?\d*)?$', caseSensitive: false);
+    return generic.hasMatch(base) ? '' : base;
+  }
+
+  Future<void> _addImages(List<IncomingFile> files, {String? field, int? replaceIndex}) {
+    final target = field ?? _activeField ?? _type.fields.first.key;
+    _imageQueue = _imageQueue
+        .then((_) => _processImages(files, target, replaceIndex))
+        .catchError((Object _) {});
+    return _imageQueue;
+  }
+
+  Future<void> _processImages(List<IncomingFile> files, String field, int? replaceIndex) async {
+    var added = 0;
+    for (var i = 0; i < files.length; i++) {
+      if (!mounted) return;
+      final f = files[i];
+      void stage(ImageStage s) {
+        if (!mounted) return;
+        setState(() {
+          final prefix = files.length > 1 ? 'Imagen ${i + 1} de ${files.length} · ' : '';
+          _imageStatus = '$prefix${s.label}…';
+          _imageProgress = (i + (s.index + 1) / ImageStage.values.length) / files.length;
+        });
+      }
+
+      try {
+        final rec = await _intake.add(f.bytes, fileName: f.name, hd: _hd, onStage: stage);
+        final c = _controllers[field];
+        if (c == null || !mounted) continue;
+        if (replaceIndex != null && i == 0) {
+          c.text = Markup.replaceImageAt(c.text, replaceIndex, mediaId: rec.id);
+        } else {
+          c.text = Markup.appendImage(c.text, Markup.imageRef(rec.id, alt: _altFromName(f.name)));
+        }
+        added++;
+        _changed();
+      } on MediaValidationException catch (e) {
+        if (mounted) showMessage(context, e.message);
+      } on Object {
+        if (mounted) showMessage(context, 'No se pudo agregar la imagen.');
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _imageStatus = null;
+      _imageProgress = null;
+    });
+    if (added > 0 && replaceIndex == null) {
+      final label = _fieldLabel(field);
+      showMessage(context, added == 1 ? 'Imagen agregada a «$label»' : '$added imágenes agregadas a «$label»');
+    }
+  }
+
+  Future<void> _pickImage({String? field, int? replaceIndex}) async {
+    final target = field ?? _activeField;
     final file = await pickFile(image: true);
-    if (file == null || field == null) return;
+    if (file == null) return;
+    await _addImages([IncomingFile(file.name, file.bytes)], field: target, replaceIndex: replaceIndex);
+  }
+
+  Future<void> _pasteImage() async {
+    final target = _activeField;
     try {
-      final rec = await _db.media.addImage(file.bytes, fileName: file.name);
-      _activeField = field;
-      final alt = file.name.replaceAll(RegExp(r'\.[A-Za-z0-9]+$'), '');
-      _insert('${Markup.imageRef(rec.id, alt: alt)}\n');
-    } on MediaValidationException catch (e) {
-      if (mounted) showMessage(context, e.message);
+      final files = await readClipboardImages();
+      if (files.isEmpty) {
+        if (mounted) showMessage(context, 'No hay una imagen en el portapapeles.');
+        return;
+      }
+      await _addImages(files, field: target);
+    } on Object {
+      if (mounted) {
+        showMessage(context,
+            'El navegador no dejó leer el portapapeles con el botón. Usa Ctrl+V (en el teléfono, mantén pulsado un campo y elige «Pegar»).');
+      }
+    }
+  }
+
+  Future<void> _imageAction(String field, int index, FieldImageAction action) async {
+    final c = _controllers[field];
+    if (c == null) return;
+    final images = Markup.images(c.text);
+    if (index < 0 || index >= images.length) return;
+    switch (action) {
+      case FieldImageAction.view:
+        viewFieldImages(context, c.text, index);
+        return;
+      case FieldImageAction.left:
+        c.text = Markup.swapImages(c.text, index, index - 1);
+      case FieldImageAction.right:
+        c.text = Markup.swapImages(c.text, index, index + 1);
+      case FieldImageAction.text:
+        final res = await editImageTexts(context, alt: images[index].alt, caption: images[index].caption);
+        if (res == null || !mounted) return;
+        c.text = Markup.replaceImageAt(c.text, index, alt: res.alt, caption: res.caption);
+      case FieldImageAction.replace:
+        await _pickImage(field: field, replaceIndex: index);
+        return;
+      case FieldImageAction.delete:
+        final ok = await confirmDialog(
+          context,
+          title: 'Quitar imagen',
+          message: 'La imagen ${index + 1} se quitará de «${_fieldLabel(field)}».',
+          confirmLabel: 'Quitar',
+          destructive: true,
+        );
+        if (!ok || !mounted) return;
+        c.text = Markup.removeImageAt(c.text, index);
+    }
+    _changed();
+  }
+
+  Future<void> _resetProgress() async {
+    final note = _note;
+    if (note == null) return;
+    final cards = await _db.cards.forNote(note.id);
+    if (!mounted) return;
+    final ok = await confirmDialog(
+      context,
+      title: 'Reiniciar progreso',
+      message: cards.length == 1
+          ? 'La tarjeta volverá a ser nueva: se pierden su intervalo, estabilidad, dificultad, '
+              'repeticiones, fallos y la fecha del próximo repaso. El historial de repasos se '
+              'conserva. Guardar la nota nunca hace esto.'
+          : 'Las ${cards.length} tarjetas de esta nota volverán a ser nuevas: se pierden su '
+              'intervalo, estabilidad, dificultad, repeticiones, fallos y la fecha del próximo '
+              'repaso. El historial de repasos se conserva. Guardar la nota nunca hace esto.',
+      confirmLabel: 'Reiniciar',
+      destructive: true,
+    );
+    if (!ok) return;
+    final n = await _db.reviews.resetToNew([for (final c in cards) c.id]);
+    if (mounted) {
+      showMessage(context, n == 0 ? 'Las tarjetas ya eran nuevas.' : 'Progreso reiniciado ($n).');
     }
   }
 
@@ -309,14 +458,30 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
     final editor = _editor(context);
     final preview = _previewPane(context);
     return PopScope(
-      canPop: !_isNew || !_dirty,
+      canPop: !_dirty,
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
+        if (!_isNew) {
+          // Una nota existente se guarda al salir; solo se avisa si no se pudo
+          // guardar (por ejemplo, si quedó vacío un campo obligatorio).
+          while (_saving) {
+            await Future<void>.delayed(const Duration(milliseconds: 50));
+          }
+          _autosave?.cancel();
+          final saved = !_dirty || await _save(silent: true);
+          if (!context.mounted) return;
+          if (saved) {
+            Navigator.of(context).pop();
+            return;
+          }
+        }
         final discard = await confirmDialog(
           context,
-          title: '¿Descartar la tarjeta?',
-          message: 'No se ha guardado.',
-          confirmLabel: 'Descartar',
+          title: _isNew ? '¿Descartar la tarjeta?' : '¿Salir sin guardar?',
+          message: _isNew
+              ? 'No se ha guardado.'
+              : 'Los cambios no se pudieron guardar${_problems.isEmpty ? '.' : ': ${_problems.join(' ')}'}',
+          confirmLabel: _isNew ? 'Descartar' : 'Salir sin guardar',
           destructive: true,
         );
         if (discard && context.mounted) {
@@ -354,10 +519,12 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
                 PopupMenuButton<String>(
                   onSelected: (v) {
                     if (v == 'dup') unawaited(_duplicate());
+                    if (v == 'reset') unawaited(_resetProgress());
                     if (v == 'del') unawaited(_delete());
                   },
                   itemBuilder: (_) => const [
                     PopupMenuItem(value: 'dup', child: Text('Duplicar')),
+                    PopupMenuItem(value: 'reset', child: Text('Reiniciar progreso…')),
                     PopupMenuItem(value: 'del', child: Text('Eliminar')),
                   ],
                 ),
@@ -447,8 +614,30 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
           onInsert: _insert,
           onCloze: _cloze,
           onList: _bulletList,
-          onImage: _insertImage,
+          imagesBusy: _imageStatus != null,
+          hd: _hd,
+          onImageFile: () => unawaited(_pickImage()),
+          onImagePaste: pasteAndDropSupported ? () => unawaited(_pasteImage()) : null,
+          onToggleHd: () => setState(() => _hd = !_hd),
         ),
+        if (pasteAndDropSupported)
+          Padding(
+            padding: const EdgeInsets.only(top: 4, left: 4),
+            child: Text(
+              'Pega (Ctrl+V) o arrastra imágenes: se agregan a «${_fieldLabel(_activeField ?? _type.fields.first.key)}»'
+              '${_hd ? ' en alta definición' : ''}.',
+              style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+            ),
+          ),
+        if (_imageStatus != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              LinearProgressIndicator(value: _imageProgress),
+              const SizedBox(height: 4),
+              Text(_imageStatus!, style: const TextStyle(fontSize: 12)),
+            ]),
+          ),
         const SizedBox(height: 8),
         for (final f in _type.fields) ...[
           TextField(
@@ -464,6 +653,11 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
               alignLabelWithHint: true,
             ),
             onChanged: (_) => _changed(),
+          ),
+          FieldImageStrip(
+            text: _controllers[f.key]?.text ?? '',
+            enabled: _imageStatus == null,
+            onAction: (i, a) => unawaited(_imageAction(f.key, i, a)),
           ),
           const SizedBox(height: 14),
         ],
@@ -554,7 +748,11 @@ class _Toolbar extends StatelessWidget {
     required this.onInsert,
     required this.onCloze,
     required this.onList,
-    required this.onImage,
+    required this.imagesBusy,
+    required this.hd,
+    required this.onImageFile,
+    required this.onImagePaste,
+    required this.onToggleHd,
   });
 
   final bool isCloze;
@@ -563,7 +761,11 @@ class _Toolbar extends StatelessWidget {
   final void Function(String) onInsert;
   final VoidCallback onCloze;
   final VoidCallback onList;
-  final VoidCallback onImage;
+  final bool imagesBusy;
+  final bool hd;
+  final VoidCallback onImageFile;
+  final VoidCallback? onImagePaste;
+  final VoidCallback onToggleHd;
 
   static const _symbols = [
     'α', 'β', 'γ', 'δ', 'μ', 'π', 'Δ', '±', '×', '÷', '≈', '≠', '≤', '≥',
@@ -588,7 +790,25 @@ class _Toolbar extends StatelessWidget {
           b(Icons.format_list_bulleted, 'Lista', onList),
           b(Icons.functions, 'Fórmula LaTeX', () => onWrap(r'$', r'$', placeholder: r'\frac{a}{b}')),
           b(Icons.table_chart_outlined, 'Tabla', () => onInsert('\n| Columna 1 | Columna 2 |\n|---|---|\n| | |\n')),
-          b(Icons.image_outlined, 'Insertar imagen', onImage),
+          PopupMenuButton<String>(
+            tooltip: 'Imagen',
+            enabled: !imagesBusy,
+            icon: Icon(hd ? Icons.hd_outlined : Icons.image_outlined),
+            onSelected: (v) {
+              if (v == 'file') onImageFile();
+              if (v == 'paste') onImagePaste?.call();
+              if (v == 'hd') onToggleHd();
+            },
+            itemBuilder: (_) => [
+              const PopupMenuItem(value: 'file', child: Text('Agregar desde archivo o galería…')),
+              if (onImagePaste != null) const PopupMenuItem(value: 'paste', child: Text('Pegar imagen')),
+              CheckedPopupMenuItem(
+                value: 'hd',
+                checked: hd,
+                child: const Text('Alta definición (hasta 3200 px)'),
+              ),
+            ],
+          ),
           if (isCloze)
             TextButton.icon(
               onPressed: onCloze,

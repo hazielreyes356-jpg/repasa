@@ -17,6 +17,7 @@ import glob
 import json
 import os
 import pathlib
+import shlex
 import shutil
 import subprocess
 import sys
@@ -34,8 +35,10 @@ USER_B = "22222222-2222-4222-8222-222222222222"
 
 
 def run_as_postgres(cmd):
+    # Como root (contenedor local) PostgreSQL debe correr con otro usuario;
+    # en GitHub Actions ya se corre como un usuario normal.
     if os.geteuid() == 0:
-        cmd = ["su", "postgres", "-s", "/bin/sh", "-c", " ".join(cmd)]
+        cmd = ["su", "postgres", "-s", "/bin/sh", "-c", shlex.join(cmd)]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
 
 
@@ -64,7 +67,7 @@ def main():
     print(f"PostgreSQL: {PG_BIN}")
     run_as_postgres([f"{PG_BIN}/initdb", "-D", data, "--auth=trust", "-U", "postgres", "-E", "UTF8"])
     run_as_postgres([f"{PG_BIN}/pg_ctl", "-D", data, "-w", "-l", f"{tmp}/log",
-                     "-o", f"'-p {PORT} -k {SOCK} -c listen_addresses='''''", "start"])
+                     "-o", f"-p {PORT} -k {SOCK} -c listen_addresses=''", "start"])
     try:
         admin = psycopg2.connect(host=SOCK, port=PORT, user="postgres", dbname="postgres")
         admin.autocommit = True

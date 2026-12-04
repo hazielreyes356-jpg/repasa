@@ -49,6 +49,55 @@ void main() {
       expect(imgs.single.mediaId, id);
       expect(Markup.mediaIds('![a](media:$id)'), {id});
     });
+
+    test('pie de imagen: ![alt::pie](media:ID) sin romper el formato anterior', () {
+      const id = '0190c1a2-0000-7000-8000-000000000abc';
+      final img = inl('![ECG de prueba::Derivación II de prueba](media:$id)').whereType<ImageNode>().single;
+      expect((img.mediaId, img.alt, img.caption), (id, 'ECG de prueba', 'Derivación II de prueba'));
+      final old = inl('![Corte](media:$id)').whereType<ImageNode>().single;
+      expect((old.alt, old.caption), ('Corte', ''));
+      // La recolección de imágenes sin usar sigue encontrándola.
+      expect(Markup.mediaIds('Texto\n![a::b](media:$id)'), {id});
+      expect(Markup.toPlainText('![a::b](media:$id)'), 'a b');
+      expect(Markup.isBlank('![::](media:$id)'), isFalse);
+    });
+
+    test('referencias de imagen: limpieza de corchetes, saltos y ::', () {
+      const id = '0190c1a2-0000-7000-8000-000000000abc';
+      expect(Markup.imageRef(id), '![](media:$id)');
+      expect(Markup.imageRef(id, alt: 'a]b'), '![ab](media:$id)');
+      expect(Markup.imageRef(id, alt: 'x::y', caption: 'línea 1\nlínea 2'),
+          '![x:y::línea 1 línea 2](media:$id)');
+      expect(Markup.imageRef(id, alt: 'x:', caption: 'c'), '![x::c](media:$id)');
+    });
+
+    test('editar las imágenes de un campo sin tocar el resto del texto', () {
+      const a = '0190c1a2-0000-7000-8000-00000000000a';
+      const b = '0190c1a2-0000-7000-8000-00000000000b';
+      const c = '0190c1a2-0000-7000-8000-00000000000c';
+      var t = 'Pregunta de prueba 1';
+      t = Markup.appendImage(t, Markup.imageRef(a, alt: 'A'));
+      t = Markup.appendImage(t, Markup.imageRef(b, alt: 'B'));
+      expect(t, 'Pregunta de prueba 1\n![A](media:$a)\n![B](media:$b)');
+      expect(Markup.images(t).map((m) => m.mediaId), [a, b]);
+
+      t = Markup.swapImages(t, 0, 1);
+      expect(t, 'Pregunta de prueba 1\n![B](media:$b)\n![A](media:$a)');
+
+      t = Markup.replaceImageAt(t, 1, mediaId: c);
+      expect(Markup.images(t).map((m) => m.mediaId), [b, c]);
+      expect(Markup.images(t)[1].alt, 'A');
+
+      t = Markup.replaceImageAt(t, 0, caption: 'Pie de prueba');
+      expect(Markup.images(t)[0].caption, 'Pie de prueba');
+
+      t = Markup.removeImageAt(t, 0);
+      expect(t, 'Pregunta de prueba 1\n![A](media:$c)');
+      t = Markup.removeImageAt(t, 0);
+      expect(t, 'Pregunta de prueba 1');
+      expect(Markup.appendImage('', '![](media:$a)'), '![](media:$a)');
+      expect(Markup.swapImages(t, 0, 3), t);
+    });
   });
 
   group('Cloze', () {

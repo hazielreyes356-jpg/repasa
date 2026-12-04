@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import '../db/sql_executor.dart';
 import '../domain/models.dart';
+import '../media/image_header.dart';
+import '../media/image_policy.dart';
 import '../text/markup.dart';
 import 'database.dart';
 
@@ -35,23 +37,51 @@ class MediaRepository {
   };
 
   /// Detecta el tipo real por la firma del archivo (no por la extensión).
-  static String? sniffMime(Uint8List b) {
-    bool starts(List<int> sig, [int offset = 0]) {
-      if (b.length < offset + sig.length) return false;
-      for (var i = 0; i < sig.length; i++) {
-        if (b[offset + i] != sig[i]) return false;
-      }
-      return true;
-    }
+  static String? sniffMime(Uint8List b) => ImageHeader.sniffMime(b);
 
-    if (starts([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])) return 'image/png';
-    if (starts([0xFF, 0xD8, 0xFF])) return 'image/jpeg';
-    if (starts([0x47, 0x49, 0x46, 0x38])) return 'image/gif';
-    if (starts([0x52, 0x49, 0x46, 0x46]) && starts([0x57, 0x45, 0x42, 0x50], 8)) {
-      return 'image/webp';
+  /// Tipos que se aceptan como ORIGINAL para procesarlos (el resultado
+  /// guardado siempre es PNG, JPEG, WebP o GIF).
+  static const processableMimes = {
+    'image/png',
+    'image/jpeg',
+    'image/gif',
+    'image/webp',
+    'image/bmp',
+    'image/heic',
+  };
+
+  /// Revisa un archivo antes de procesarlo: tipo real por sus bytes, peso
+  /// máximo configurable y megapíxeles. Devuelve su cabecera.
+  static ImageHeader validateInput(Uint8List bytes, {required int maxInputBytes}) {
+    if (bytes.isEmpty) {
+      throw const MediaValidationException('El archivo está vacío.');
     }
-    if (starts([0x42, 0x4D])) return 'image/bmp';
-    return null;
+    final header = ImageHeader.read(bytes);
+    if (header == null || !processableMimes.contains(header.mime)) {
+      throw const MediaValidationException(
+          'Formato no admitido. Usa PNG, JPEG, WebP, GIF, BMP o HEIC.');
+    }
+    if (bytes.length > maxInputBytes) {
+      throw MediaValidationException(
+          'La imagen pesa ${_mb(bytes.length)} MB y el máximo para agregar es '
+          '${_mb(maxInputBytes)} MB. Puedes cambiarlo en Ajustes.');
+    }
+    final mp = header.megapixels;
+    if (mp != null && mp > ImagePolicy.maxMegapixels) {
+      throw MediaValidationException(
+          'La imagen es demasiado grande (${mp.toStringAsFixed(0)} megapíxeles; '
+          'el máximo es ${ImagePolicy.maxMegapixels.toStringAsFixed(0)}).');
+    }
+    if (ImagePolicy.keepsOriginal(header.mime) && bytes.length > maxBytes) {
+      throw const MediaValidationException(
+          'Los GIF se guardan sin cambios y no pueden pesar más de 8 MB.');
+    }
+    return header;
+  }
+
+  static String _mb(int bytes) {
+    final mb = bytes / (1024 * 1024);
+    return mb >= 10 ? mb.toStringAsFixed(0) : mb.toStringAsFixed(1);
   }
 
   /// Guarda una imagen y devuelve su registro. Valida tipo y tamaño.

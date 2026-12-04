@@ -3,6 +3,7 @@ import 'dart:convert';
 import '../db/sql_executor.dart';
 import '../domain/personalization.dart';
 import '../domain/preferences.dart';
+import '../media/image_policy.dart';
 import '../util/clock.dart';
 import 'database.dart';
 
@@ -17,6 +18,7 @@ class SettingsRepository {
   static const personalizationKey = 'personalization';
   static const deckVisualsKey = 'deck_visuals';
   static const musicKey = 'music';
+  static const mediaKey = 'media';
 
   Future<Map<String, Object?>?> getJson(String key) async {
     final rows =
@@ -91,4 +93,11 @@ class SettingsRepository {
   }
 
   Future<void> saveMusic(MusicPreferences prefs) => setJson(musicKey, prefs.toJson());
+
+  Future<MediaPreferences> media() async {
+    final j = await getJson(mediaKey);
+    return j == null ? const MediaPreferences() : MediaPreferences.fromJson(j);
+  }
+
+  Future<void> saveMedia(MediaPreferences prefs) => setJson(mediaKey, prefs.toJson());
 }

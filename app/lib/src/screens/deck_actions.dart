@@ -24,7 +24,7 @@ List<PopupMenuEntry<String>> deckMenuEntries(Deck d) => [
           value: 'boss',
           child: ListTile(leading: Icon(Icons.local_fire_department_rounded), title: Text('Combate contra el jefe'))),
       const PopupMenuItem(value: 'add', child: ListTile(leading: Icon(Icons.add_card), title: Text('Añadir tarjeta'))),
-      const PopupMenuItem(value: 'browse', child: ListTile(leading: Icon(Icons.search), title: Text('Ver tarjetas'))),
+      const PopupMenuItem(value: 'browse', child: ListTile(leading: Icon(Icons.search), title: Text('Ver y editar tarjetas'))),
       const PopupMenuItem(value: 'stats', child: ListTile(leading: Icon(Icons.insights), title: Text('Estadísticas'))),
       const PopupMenuDivider(),
       const PopupMenuItem(

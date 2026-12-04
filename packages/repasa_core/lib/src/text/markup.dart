@@ -11,6 +11,9 @@ import 'package:meta/meta.dart';
 ///   `**negrita**`  `*cursiva*`  `__subrayado__`  `==resaltado==`
 ///   `^superíndice^`  `~subíndice~`  `$x^2$` (LaTeX en línea)
 ///   `$$\frac{a}{b}$$` (LaTeX en bloque)  `![texto](media:ID)` (imagen)
+///   `![texto::pie de imagen](media:ID)` (imagen con pie; las versiones
+///   anteriores de la app muestran la imagen y tratan todo como texto
+///   alternativo, sin perderla)
 ///   `{{c1::respuesta::pista}}` (omisión)  `\*` (carácter literal)
 /// Bloques (por línea):
 ///   `- elemento` / `* elemento` (viñeta; sangría de 2 espacios = subnivel)
@@ -102,12 +105,35 @@ final class MathNode extends InlineNode {
 }
 
 final class ImageNode extends InlineNode {
-  const ImageNode(this.mediaId, this.alt);
+  const ImageNode(this.mediaId, this.alt, {this.caption = ''});
   final String mediaId;
+
+  /// Texto alternativo (lectores de pantalla).
   final String alt;
+
+  /// Pie de imagen visible debajo de ella.
+  final String caption;
 
   @override
   String toString() => 'Image($mediaId)';
+}
+
+/// Una imagen dentro del texto de un campo (ver [Markup.images]).
+@immutable
+class ImageRefMatch {
+  const ImageRefMatch({
+    required this.start,
+    required this.end,
+    required this.mediaId,
+    required this.alt,
+    required this.caption,
+  });
+
+  final int start;
+  final int end;
+  final String mediaId;
+  final String alt;
+  final String caption;
 }
 
 final class ClozeNode extends InlineNode {
@@ -159,7 +185,8 @@ class Markup {
   static final _numbered = RegExp(r'^( *)(\d{1,3})[.)]\s+(.*)$');
   static final _tableSeparator =
       RegExp(r'^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$');
-  static final _media = RegExp(r'!\[[^\]\n]*\]\(media:([0-9a-fA-F-]{36})\)');
+  static final _media =
+      RegExp(r'!\[([^\]\n]*)\]\(\s*media:([0-9a-fA-F-]{36})\s*\)');
 
   /// Convierte texto marcado en bloques.
   static List<MarkupBlock> parse(String source) {
@@ -290,8 +317,9 @@ class Markup {
           sb.write(text);
         case MathNode(:final tex):
           sb.write(tex);
-        case ImageNode(:final alt):
+        case ImageNode(:final alt, :final caption):
           if (alt.isNotEmpty) sb.write(alt);
+          if (caption.isNotEmpty) sb.write(alt.isEmpty ? caption : ' $caption');
         case ClozeNode(:final children):
           _plain(children, sb);
       }
@@ -304,11 +332,90 @@ class Markup {
 
   /// IDs de archivos multimedia referenciados.
   static Set<String> mediaIds(String source) =>
-      {for (final m in _media.allMatches(source)) m.group(1)!.toLowerCase()};
+      {for (final m in _media.allMatches(source)) m.group(2)!.toLowerCase()};
 
   /// Referencia de imagen lista para insertar en un campo.
-  static String imageRef(String mediaId, {String alt = ''}) =>
-      '![${alt.replaceAll(']', '')}](media:$mediaId)';
+  static String imageRef(String mediaId, {String alt = '', String caption = ''}) {
+    String clean(String s) =>
+        s.replaceAll(']', '').replaceAll('\n', ' ').replaceAll('\r', ' ').trim();
+    final c = clean(caption);
+    var a = clean(alt).replaceAll('::', ':');
+    if (c.isNotEmpty) a = a.replaceAll(RegExp(r':+$'), '');
+    return c.isEmpty ? '![$a](media:$mediaId)' : '![$a::$c](media:$mediaId)';
+  }
+
+  /// Separa el texto entre corchetes en texto alternativo y pie de imagen.
+  static ({String alt, String caption}) splitAltCaption(String raw) {
+    final i = raw.indexOf('::');
+    if (i < 0) return (alt: raw.trim(), caption: '');
+    return (alt: raw.substring(0, i).trim(), caption: raw.substring(i + 2).trim());
+  }
+
+  /// Imágenes de un campo, en orden, con su posición en el texto.
+  static List<ImageRefMatch> images(String source) {
+    final out = <ImageRefMatch>[];
+    for (final m in _media.allMatches(source)) {
+      final parts = splitAltCaption(m.group(1)!);
+      out.add(ImageRefMatch(
+        start: m.start,
+        end: m.end,
+        mediaId: m.group(2)!.toLowerCase(),
+        alt: parts.alt,
+        caption: parts.caption,
+      ));
+    }
+    return out;
+  }
+
+  /// Agrega una imagen al final del campo, en su propia línea.
+  static String appendImage(String source, String ref) {
+    if (source.trim().isEmpty) return ref;
+    return source.endsWith('\n') ? '$source$ref' : '$source\n$ref';
+  }
+
+  /// Sustituye la imagen número [index] (y, si se indican, su texto
+  /// alternativo o su pie). El resto del texto no cambia.
+  static String replaceImageAt(String source, int index,
+      {String? mediaId, String? alt, String? caption}) {
+    final list = images(source);
+    if (index < 0 || index >= list.length) return source;
+    final m = list[index];
+    final ref = imageRef(mediaId ?? m.mediaId,
+        alt: alt ?? m.alt, caption: caption ?? m.caption);
+    return source.replaceRange(m.start, m.end, ref);
+  }
+
+  /// Quita la imagen número [index] y el salto de línea que la acompaña.
+  static String removeImageAt(String source, int index) {
+    final list = images(source);
+    if (index < 0 || index >= list.length) return source;
+    final m = list[index];
+    var start = m.start;
+    var end = m.end;
+    if (end < source.length && source[end] == '\n') {
+      end++;
+    } else if (start > 0 && source[start - 1] == '\n') {
+      start--;
+    }
+    return source.replaceRange(start, end, '');
+  }
+
+  /// Intercambia de lugar las imágenes [a] y [b] (para reordenar).
+  static String swapImages(String source, int a, int b) {
+    final list = images(source);
+    if (a == b || a < 0 || b < 0 || a >= list.length || b >= list.length) {
+      return source;
+    }
+    final first = list[a < b ? a : b];
+    final second = list[a < b ? b : a];
+    final t1 = source.substring(first.start, first.end);
+    final t2 = source.substring(second.start, second.end);
+    return source.substring(0, first.start) +
+        t2 +
+        source.substring(first.end, second.start) +
+        t1 +
+        source.substring(second.end);
+  }
 
   /// Normalización para búsqueda: minúsculas y sin diacríticos, de modo que
   /// "pancreatitis" encuentre "Pancreatítis" y "nino" encuentre "niño".
@@ -419,9 +526,11 @@ class _InlineParser {
             final target = s.substring(altEnd + 2, close).trim();
             if (target.startsWith('media:')) {
               flush();
+              final parts = splitAltCaption(s.substring(i + 2, altEnd));
               out.add(ImageNode(
-                target.substring(6).toLowerCase(),
-                s.substring(i + 2, altEnd),
+                target.substring(6).trim().toLowerCase(),
+                parts.alt,
+                caption: parts.caption,
               ));
               i = close + 1;
               continue;

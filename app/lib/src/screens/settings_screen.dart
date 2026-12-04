@@ -521,6 +521,22 @@ class _DataCard extends ConsumerWidget {
           onTap: () => _restore(context, db),
         ),
         ListTile(
+          leading: const Icon(Icons.photo_size_select_large_outlined),
+          title: const Text('Peso máximo de una imagen al agregarla'),
+          subtitle: const Text('Se reduce y comprime al guardarla; esto limita el archivo original.'),
+          trailing: DropdownButton<int>(
+            value: ref.watch(mediaPrefsProvider).value?.maxInputMb ?? MediaPreferences.defaultMaxInputMb,
+            items: [
+              for (final mb in MediaPreferences.choices)
+                DropdownMenuItem(value: mb, child: Text('$mb MB')),
+            ],
+            onChanged: (mb) async {
+              if (mb == null) return;
+              await db.settings.saveMedia(MediaPreferences(maxInputMb: mb));
+            },
+          ),
+        ),
+        ListTile(
           leading: const Icon(Icons.cleaning_services_outlined),
           title: const Text('Limpiar imágenes sin usar'),
           onTap: () async {

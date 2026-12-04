@@ -181,8 +181,8 @@ class BuiltinNoteTypes {
     FieldDef('explanation', 'Explicación',
         hint: 'Por qué la respuesta es correcta'),
     FieldDef('extra', 'Información complementaria'),
-    FieldDef('source', 'Fuente bibliográfica',
-        hint: 'Referencia añadida por ti (autor, año, página…)'),
+    FieldDef('source', 'Referencias',
+        hint: 'Fuentes que tú añades (autor, año, página…)'),
   ];
 
   static const basic = NoteType(

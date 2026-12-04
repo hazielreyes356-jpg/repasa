@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import 'image_viewer.dart';
 import 'markup_view.dart';
+import 'media_image.dart';
 
 /// Contenido de una tarjeta (frente o frente + reverso) según su plantilla.
 class CardFace extends StatelessWidget {
@@ -63,6 +65,7 @@ class CardFace extends StatelessWidget {
       if (extras.isNotEmpty) children.add(const SizedBox(height: 24));
       for (final key in extras) {
         children.add(_ExtraSection(
+          key: ValueKey('${note.id}:$key'),
           label: type.fieldDef(key)?.label ?? key,
           icon: switch (key) {
             'explanation' => Icons.lightbulb_outline,
@@ -77,24 +80,78 @@ class CardFace extends StatelessWidget {
       }
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: children,
+    return ImageGalleryScope(
+      images: visibleImages(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: children,
+      ),
     );
+  }
+
+  /// Imágenes que se ven ahora, en orden (para el visor). Las del reverso y
+  /// la explicación no aparecen antes de revelar la respuesta.
+  List<ViewerImage> visibleImages() {
+    final texts = <String>[];
+    if (type.kind == NoteKind.cloze) {
+      final text = note.field(type.clozeField ?? 'text');
+      texts.add(showBack ? text : withoutCloze(text, card.ord + 1));
+    } else {
+      final template = card.ord < type.templates.length
+          ? type.templates[card.ord]
+          : type.templates.first;
+      texts.addAll(template.front.map(note.field));
+      if (showBack) texts.addAll(template.back.map(note.field));
+    }
+    if (showBack) texts.addAll(type.extraFields.map(note.field));
+    final seen = <String>{};
+    return [
+      for (final t in texts)
+        for (final m in Markup.images(t))
+          if (seen.add(m.mediaId)) ViewerImage(m.mediaId, alt: m.alt, caption: m.caption),
+    ];
+  }
+
+  /// Texto de un cloze sin el contenido de la omisión activa (que está oculta).
+  static String withoutCloze(String text, int active) {
+    final open = '{{c$active::';
+    final sb = StringBuffer();
+    var i = 0;
+    while (true) {
+      final start = text.indexOf(open, i);
+      if (start < 0) break;
+      final end = text.indexOf('}}', start + open.length);
+      if (end < 0) break;
+      sb.write(text.substring(i, start));
+      i = end + 2;
+    }
+    sb.write(text.substring(i));
+    return sb.toString();
   }
 }
 
-class _ExtraSection extends StatelessWidget {
-  const _ExtraSection({required this.label, required this.icon, required this.child});
+/// Sección plegable del reverso (explicación, información, referencias).
+/// Empieza abierta, como antes; un toque la pliega.
+class _ExtraSection extends StatefulWidget {
+  const _ExtraSection({super.key, required this.label, required this.icon, required this.child});
 
   final String label;
   final IconData icon;
   final Widget child;
 
   @override
+  State<_ExtraSection> createState() => _ExtraSectionState();
+}
+
+class _ExtraSectionState extends State<_ExtraSection> {
+  bool _open = true;
+
+  @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final label = widget.label;
+    final icon = widget.icon;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: DecoratedBox(
@@ -107,17 +164,31 @@ class _ExtraSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(children: [
-                Icon(icon, size: 18, color: scheme.primary),
-                const SizedBox(width: 6),
-                Text(label,
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelLarge
-                        ?.copyWith(color: scheme.primary)),
-              ]),
-              const SizedBox(height: 6),
-              child,
+              Semantics(
+                button: true,
+                expanded: _open,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () => setState(() => _open = !_open),
+                  child: Row(children: [
+                    Icon(icon, size: 18, color: scheme.primary),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(label,
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelLarge
+                              ?.copyWith(color: scheme.primary)),
+                    ),
+                    Icon(_open ? Icons.expand_less : Icons.expand_more,
+                        size: 20, color: scheme.primary, semanticLabel: _open ? 'Plegar' : 'Desplegar'),
+                  ]),
+                ),
+              ),
+              if (_open) ...[
+                const SizedBox(height: 6),
+                widget.child,
+              ],
             ],
           ),
         ),

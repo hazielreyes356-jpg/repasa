@@ -330,7 +330,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
         PopupMenuItem(value: 'move', child: Text('Mover a mazo…')),
         PopupMenuItem(value: 'copy', child: Text('Copiar a mazo…')),
         PopupMenuItem(value: 'postpone', child: Text('Posponer…')),
-        PopupMenuItem(value: 'reset', child: Text('Olvidar (volver a nuevas)')),
+        PopupMenuItem(value: 'reset', child: Text('Reiniciar progreso…')),
         PopupMenuDivider(),
         PopupMenuItem(value: 'delete', child: Text('Eliminar notas')),
       ],
@@ -390,10 +390,12 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
         if (context.mounted) showMessage(context, '$n tarjetas pospuestas (las nuevas no cambian)');
       case 'reset':
         if (!await confirmDialog(context,
-            title: 'Olvidar tarjetas',
-            message: 'Las ${ids.length} tarjetas volverán a ser nuevas. '
-                'Su historial se conserva para las estadísticas.',
-            confirmLabel: 'Olvidar')) {
+            title: 'Reiniciar progreso',
+            message: 'Las ${ids.length} tarjetas volverán a ser nuevas: se pierden su intervalo, '
+                'estabilidad, dificultad, repeticiones, fallos y la fecha del próximo repaso. '
+                'El historial de repasos se conserva para las estadísticas.',
+            confirmLabel: 'Reiniciar',
+            destructive: true)) {
           return;
         }
         await db.reviews.resetToNew(ids);

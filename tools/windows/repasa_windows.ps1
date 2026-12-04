@@ -465,13 +465,10 @@ function Subir-GitHub {
     if ($c -ne 0) {
       $log = Get-Content (Join-Path $Registro '22_git_push.txt') -Raw -Encoding UTF8
       if ($log -match 'fetch first|non-fast-forward|rejected') {
+        # Nunca se fuerza la subida: borraría de GitHub lo que esta carpeta no
+        # tiene (por ejemplo, una fase subida con su propio archivo .bat).
         Aviso 'GitHub rechazó la subida: el repositorio tiene cambios que esta carpeta no tiene.'
-        Aviso 'Si ese repositorio es solo para Repasa, puedo reemplazar su contenido por el de esta carpeta.'
-        Aviso '(Tus tarjetas no están en GitHub: no se pierden. Solo se reemplaza el código.)'
-        $r = Read-Host 'Escribe REEMPLAZAR para hacerlo (cualquier otra cosa cancela)'
-        if ($r -eq 'REEMPLAZAR') {
-          $c = Ejecutar 'Subiendo (reemplazando el contenido del repositorio)' '23_git_push_force.txt' 'git push -u --force origin main' $Raiz
-        }
+        Aviso 'No subo nada para no borrarlos. Avísale a Claude y envíale el archivo de registro.'
       } elseif ($log -match 'not found') {
         Fallo "GitHub dice que $url no existe. Revisa el nombre o créalo primero (PUBLICAR_GRATIS.md, paso 2)."
       } elseif ($log -match 'Authentication failed|403|denied') {

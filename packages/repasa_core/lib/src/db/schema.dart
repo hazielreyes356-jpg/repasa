@@ -18,6 +18,15 @@ import 'sql_executor.dart';
 class Schema {
   static const latestVersion = 3;
 
+  /// Clave de `sync_meta` con la versión mínima de la app que puede abrir la
+  /// base tal como quedó.
+  static const minReaderKey = 'schema_min_reader';
+
+  /// Para las migraciones que solo agregan columnas o tablas nuevas: la
+  /// versión de esquema más antigua que puede seguir usando la base. Si una
+  /// versión no aparece aquí, solo la abre una app que la conozca.
+  static const Map<int, int> minReaderFor = {};
+
   static const createMetaTable = '''
 CREATE TABLE IF NOT EXISTS sync_meta (
   key TEXT PRIMARY KEY NOT NULL,
@@ -235,6 +244,16 @@ CREATE TABLE local_assets (
     final current =
         rows.isEmpty ? 0 : int.tryParse(rows.first['value'] as String? ?? '') ?? 0;
     if (current > latestVersion) {
+      // Una versión más nueva de la app migró la base. Si declaró que sus
+      // cambios solo agregan (columnas o tablas que esta versión ignora),
+      // esta versión puede seguir usándola: así se puede volver atrás.
+      final minRows = await db.select(
+        "SELECT value FROM sync_meta WHERE key = '$minReaderKey'",
+      );
+      final minReader = minRows.isEmpty
+          ? null
+          : int.tryParse(minRows.first['value'] as String? ?? '');
+      if (minReader != null && minReader <= latestVersion) return;
       throw StateError(
         'La base local tiene la versión de esquema $current, más nueva que '
         'la que entiende esta app ($latestVersion). Actualiza la aplicación.',
@@ -250,6 +269,11 @@ CREATE TABLE local_assets (
           "INSERT INTO sync_meta (key, value) VALUES ('schema_version', ?) "
           'ON CONFLICT (key) DO UPDATE SET value = excluded.value',
           ['$v'],
+        );
+        await db.execute(
+          "INSERT INTO sync_meta (key, value) VALUES ('$minReaderKey', ?) "
+          'ON CONFLICT (key) DO UPDATE SET value = excluded.value',
+          ['${minReaderFor[v] ?? v}'],
         );
       });
     }

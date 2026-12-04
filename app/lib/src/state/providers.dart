@@ -43,6 +43,11 @@ final appearanceProvider = FutureProvider<AppearancePreferences>((ref) {
   return ref.watch(databaseProvider).settings.appearance();
 });
 
+final mediaPrefsProvider = FutureProvider<MediaPreferences>((ref) {
+  ref.watch(dbRevisionProvider);
+  return ref.watch(databaseProvider).settings.media();
+});
+
 final deckTreeProvider = FutureProvider<DeckTree>((ref) {
   ref.watch(dbRevisionProvider);
   return ref.watch(databaseProvider).decks.tree();

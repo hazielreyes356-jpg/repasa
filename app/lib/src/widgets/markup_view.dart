@@ -142,10 +142,10 @@ class MarkupView extends StatelessWidget {
               ),
             ),
           ));
-        case ImageNode(:final mediaId, :final alt):
+        case ImageNode(:final mediaId, :final alt, :final caption):
           out.add(WidgetSpan(
             alignment: PlaceholderAlignment.middle,
-            child: MediaImage(mediaId: mediaId, alt: alt),
+            child: MediaImage(mediaId: mediaId, alt: alt, caption: caption),
           ));
         case ClozeNode(:final number, :final children, :final hint):
           final c = cloze;
