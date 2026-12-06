@@ -173,9 +173,9 @@ void main() {
       await setMeta(Schema.minReaderKey, '${Schema.latestVersion}');
       await Schema.migrate(x); // compatible: no falla
       await setMeta(Schema.minReaderKey, newer);
-      expect(() => Schema.migrate(x), throwsStateError);
+      await expectLater(Schema.migrate(x), throwsStateError);
       await setMeta(Schema.minReaderKey, null);
-      expect(() => Schema.migrate(x), throwsStateError);
+      await expectLater(Schema.migrate(x), throwsStateError);
     });
   });
 }

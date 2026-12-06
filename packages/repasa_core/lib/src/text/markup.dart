@@ -526,7 +526,7 @@ class _InlineParser {
             final target = s.substring(altEnd + 2, close).trim();
             if (target.startsWith('media:')) {
               flush();
-              final parts = splitAltCaption(s.substring(i + 2, altEnd));
+              final parts = Markup.splitAltCaption(s.substring(i + 2, altEnd));
               out.add(ImageNode(
                 target.substring(6).trim().toLowerCase(),
                 parts.alt,
