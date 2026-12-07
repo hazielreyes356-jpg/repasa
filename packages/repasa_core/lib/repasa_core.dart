@@ -24,6 +24,7 @@ export 'src/evaluation/card_questions.dart';
 export 'src/evaluation/config.dart';
 export 'src/evaluation/evaluation_repository.dart';
 export 'src/evaluation/import_format.dart';
+export 'src/evaluation/insights.dart';
 export 'src/evaluation/question.dart';
 export 'src/evaluation/session.dart';
 export 'src/evaluation/to_cards.dart';

@@ -43,6 +43,13 @@ final bankCountProvider = FutureProvider.autoDispose<int>((ref) {
   return ref.watch(databaseProvider).evaluation.countQuestions(const QuestionQuery());
 });
 
+/// Informe de rendimiento y archivo de errores (Fase 4). Se recalcula con
+/// cada cambio de la base (exámenes, notas o el mínimo de muestra).
+final insightsReportProvider = FutureProvider.autoDispose<PerformanceReport>((ref) {
+  ref.watch(dbRevisionProvider);
+  return ref.watch(databaseProvider).insights.report();
+});
+
 /// Datos para abrir la pantalla de configuración con valores ya puestos
 /// (plantilla, repetir configuración…).
 class EvalSetupRequest {

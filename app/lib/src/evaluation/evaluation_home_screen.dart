@@ -30,6 +30,11 @@ class EvaluationHomeScreen extends ConsumerWidget {
         title: const Text('Centro de Evaluación'),
         actions: [
           IconButton(
+            tooltip: 'Informe de rendimiento',
+            icon: const Icon(Icons.query_stats_rounded),
+            onPressed: () => context.push('/evaluacion/informe'),
+          ),
+          IconButton(
             tooltip: 'Historial',
             icon: const Icon(Icons.history_rounded),
             onPressed: () => context.push('/evaluacion/historial'),
@@ -160,6 +165,27 @@ class EvaluationHomeScreen extends ConsumerWidget {
                   _Stat(label: 'Promedio', value: formatScore(stats.averageScore)),
                   if (stats.abandoned > 0) _Stat(label: 'Abandonados (no cuentan)', value: '${stats.abandoned}'),
                 ]),
+              const SizedBox(height: 22),
+              const SectionHeader('Inteligencia académica', icon: Icons.query_stats_rounded),
+              const SizedBox(height: 8),
+              Text(
+                'Tu rendimiento por área, confianza frente a precisión, comparaciones y recomendaciones con '
+                'reglas visibles. El archivo de errores guarda cada pregunta fallada con tus notas.',
+                style: TextStyle(color: c.muted),
+              ),
+              const SizedBox(height: 10),
+              Wrap(spacing: 10, runSpacing: 10, children: [
+                FilledButton.tonalIcon(
+                  onPressed: () => context.push('/evaluacion/informe'),
+                  icon: const Icon(Icons.query_stats_rounded),
+                  label: const Text('Informe de rendimiento'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => context.push('/evaluacion/errores'),
+                  icon: const Icon(Icons.assignment_late_outlined),
+                  label: const Text('Archivo de errores'),
+                ),
+              ]),
             ]),
           ),
         ],

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:drift/native.dart';
@@ -139,6 +140,7 @@ void main() {
   evaluationTests();
   accountAndMediaTests();
   packageTests();
+  insightsTests();
 }
 
 void survivalTests() {
@@ -1296,6 +1298,74 @@ void packageTests() {
     await settle(tester);
     expect(find.textContaining('No es un paquete'), findsOneWidget);
     expect(find.text('Importar'), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}
+
+/// Fase 4: informe de rendimiento y archivo de errores.
+void insightsTests() {
+  testWidgets('informe con recomendación explicada y nota guardada en el archivo de errores', (tester) async {
+    tester.view.physicalSize = const Size(600, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    final ev = db.evaluation;
+    // Datos de prueba que se notan falsos.
+    for (var i = 1; i <= 2; i++) {
+      await ev.saveQuestion(BankQuestion(
+        id: '',
+        stem: 'Pregunta de prueba $i',
+        options: [for (final k in ['A', 'B', 'C', 'D']) QuestionOption(k, 'Opción $k de prueba $i')],
+        answer: 'B',
+        specialty: 'Especialidad de prueba',
+      ));
+    }
+    final config = EvalMode.simulation.defaults.copyWith(count: 2);
+    final pool = await ev.candidates(config);
+    final plan = ExamBuilder.build(pool.candidates, config, random: math.Random(1));
+    final s = await ev.start(name: 'Examen de prueba', config: config, items: plan.items);
+    await ev.select(s.id, 0, 'A', confidence: EvalConfidence.certain);
+    await ev.select(s.id, 1, 'B', confidence: EvalConfidence.doubtful);
+    await ev.submit(s.id);
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+    router.go('/evaluacion/informe');
+    await settle(tester);
+    expect(find.text('Informe de rendimiento'), findsWidgets);
+    // La recomendación dice por qué aparece y con cuántos datos.
+    expect(find.text('Posible concepto erróneo'), findsOneWidget);
+    expect(find.textContaining('1 pregunta cuya última respuesta fue incorrecta'), findsOneWidget);
+    // Con 2 preguntas (mínimo 10) no se da el porcentaje como dato.
+    expect(find.textContaining('muestra insuficiente'), findsWidgets);
+
+    router.go('/evaluacion/errores');
+    await settle(tester);
+    expect(find.text('Pendiente (1)'), findsOneWidget);
+    await tester.tap(find.textContaining('Pregunta de prueba').first);
+    await settle(tester);
+    expect(find.text('Tus notas'), findsOneWidget);
+    await tester.tap(find.text('Sin elegir'));
+    await settle(tester);
+    await tester.tap(find.text('Confusión de conceptos').last);
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextField, 'Nota'), 'Nota de prueba');
+    await tester.tap(find.text('Guardar nota'));
+    await settle(tester);
+    final notes = await db.insights.errorNotes();
+    expect(notes.values.single.type, ExamErrorType.confusion);
+    expect(notes.values.single.note, 'Nota de prueba');
+    expect(find.text('Tus notas'), findsNothing);
+    expect(find.textContaining('Confusión de conceptos · Nota de prueba'), findsOneWidget);
+    // Nada de esto escribe en FSRS.
+    final logs = await db.executor.select('SELECT COUNT(*) AS n FROM review_logs');
+    expect(logs.first['n'], 0);
+
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));
   });

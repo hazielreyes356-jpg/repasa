@@ -13,6 +13,7 @@ import '../game/survival_repository.dart';
 import '../knowledge/district_map.dart';
 import '../knowledge/skill_tree.dart';
 import '../evaluation/evaluation_repository.dart';
+import '../evaluation/insights.dart';
 import '../learning/error_log.dart';
 import '../mentor/mentor.dart';
 import '../stats/learning_analysis.dart';
@@ -48,6 +49,8 @@ abstract final class Tables {
   static const examSessions = 'exam_sessions';
   static const examAnswers = 'exam_answers';
   static const examTemplates = 'exam_templates';
+  /// Notas del archivo de errores (Fase 4, sincronizada).
+  static const examErrorNotes = 'exam_error_notes';
   /// Biblioteca local (no sincronizada); no forma parte de [all].
   static const localAssets = 'local_assets';
   /// Ajustes de este dispositivo (`sync_meta`, no sincronizados); no forma
@@ -56,7 +59,7 @@ abstract final class Tables {
   static const all = {
     decks, noteTypes, notes, cards, reviewLogs, settings, media, gameRuns,
     gameEvents, examCases, examQuestions, examSessions, examAnswers,
-    examTemplates,
+    examTemplates, examErrorNotes,
   };
 }
 
@@ -148,6 +151,11 @@ class RepasaDatabase {
   /// escribe en FSRS ni en el modo supervivencia.
   late final EvaluationRepository evaluation = EvaluationRepository(this);
 
+  /// Informe de rendimiento, archivo de errores y recomendaciones del Centro
+  /// de Evaluación (Fase 4). Solo LEE los exámenes; escribe únicamente las
+  /// notas del archivo de errores.
+  late final InsightsRepository insights = InsightsRepository(this);
+
   int nowMs() => clock.nowUtc().millisecondsSinceEpoch;
 
   Future<T> transaction<T>(Future<T> Function() action) =>
@@ -190,6 +198,7 @@ class RepasaDatabase {
   Future<void> wipeAllData() async {
     await executor.transaction(() async {
       for (final t in [
+        'exam_error_notes',
         'exam_answers',
         'exam_sessions',
         'exam_templates',

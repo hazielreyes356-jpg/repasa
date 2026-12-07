@@ -16,7 +16,7 @@ import 'sql_executor.dart';
 /// integridad se mantiene en los repositorios (borrado lógico en cascada) y
 /// las consultas usan JOIN, que ignora huérfanos temporales.
 class Schema {
-  static const latestVersion = 5;
+  static const latestVersion = 6;
 
   /// Clave de `sync_meta` con la versión mínima de la app que puede abrir la
   /// base tal como quedó.
@@ -32,6 +32,9 @@ class Schema {
     // v5 solo agrega columnas locales en `media`: la versión 3 sigue abriendo
     // la base.
     5: 3,
+    // v6 solo agrega la tabla de notas del archivo de errores: la versión 3
+    // sigue abriendo la base.
+    6: 3,
   };
 
   static const createMetaTable = '''
@@ -374,6 +377,34 @@ CREATE TABLE exam_templates (
       'ALTER TABLE media ADD COLUMN upload_error TEXT',
       'ALTER TABLE media ADD COLUMN upload_attempts INTEGER NOT NULL DEFAULT 0',
       'ALTER TABLE media ADD COLUMN storage_removed_at INTEGER',
+    ],
+    // v6: Fase 4 (inteligencia académica). Tabla NUEVA con las notas y el
+    // tipo de error que el estudiante escribe en el archivo de errores. Una
+    // fila por pregunta (o tarjeta): el id se deriva de ella. El resto del
+    // análisis se calcula de los exámenes ya guardados. No toca FSRS.
+    6: [
+      '''
+CREATE TABLE exam_error_notes (
+  id TEXT PRIMARY KEY NOT NULL,
+  question_id TEXT,
+  card_id TEXT,
+  error_type TEXT NOT NULL DEFAULT '',
+  note TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      'CREATE INDEX idx_exam_error_notes_question ON exam_error_notes (question_id)',
+      'CREATE INDEX idx_exam_error_notes_card ON exam_error_notes (card_id)',
+      'CREATE INDEX idx_exam_error_notes_dirty ON exam_error_notes (dirty) WHERE dirty = 1',
+      // Una versión anterior que sincronizó con un servidor ya migrado
+      // ignoró las filas de tablas que no conocía, pero avanzó el cursor:
+      // sin esto, nunca las recibiría. Se vuelve a pedir todo UNA vez; lo
+      // que ya está igual se ignora (última escritura gana) y no se borra
+      // nada. Clave = SyncEngine.cursorKey.
+      "DELETE FROM sync_meta WHERE key = 'pull_cursor'",
     ],
   };
 

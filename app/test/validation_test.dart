@@ -137,6 +137,8 @@ void main() {
       '/evaluacion/nuevo?modo=exam_simulation',
       '/evaluacion/nuevo?modo=exam_enarm_style',
       '/evaluacion/historial',
+      '/evaluacion/informe',
+      '/evaluacion/errores',
       '/evaluacion/archivo',
       '/evaluacion/pregunta/nueva',
       '/evaluacion/casos',

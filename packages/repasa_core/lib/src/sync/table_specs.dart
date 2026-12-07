@@ -259,11 +259,23 @@ abstract final class SyncTables {
     serverMayLack: true,
   );
 
+  /// Notas y tipo de error del archivo de errores (Fase 4). Una por pregunta
+  /// o tarjeta; el id se deriva de ella, así dos dispositivos no duplican.
+  static const examErrorNotes = SyncTableSpec(
+    name: 'exam_error_notes',
+    columns: [
+      'id', 'question_id', 'card_id', 'error_type', 'note', 'created_at',
+      'updated_at', 'deleted', 'device_id',
+    ],
+    nullableRefs: {'question_id', 'card_id'},
+    serverMayLack: true,
+  );
+
   /// Orden de envío: padres antes que hijos.
   static const ordered = [
     settings, decks, noteTypes, notes, cards, reviewLogs, media, gameRuns,
     gameEvents, examCases, examQuestions, examSessions, examAnswers,
-    examTemplates,
+    examTemplates, examErrorNotes,
   ];
 
   static SyncTableSpec? byName(String name) {
