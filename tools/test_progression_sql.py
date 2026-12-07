@@ -51,7 +51,7 @@ def find(groups, start):
 def schema_db():
     db = sqlite3.connect(":memory:")
     for text in sql_groups(CORE / "src/db/schema.dart"):
-        if text.strip().upper().startswith("CREATE"):
+        if text.strip().upper().startswith(("CREATE", "ALTER")):
             db.execute(text)
     return db
 
