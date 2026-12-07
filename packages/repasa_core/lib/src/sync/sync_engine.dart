@@ -67,6 +67,10 @@ class SyncReport {
   int mediaUploaded = 0;
   int mediaDownloaded = 0;
   final List<String> warnings = [];
+
+  /// Tablas nuevas que el servidor aún no conoce (falta ejecutar su
+  /// migración). Sus filas siguen pendientes en este dispositivo.
+  final Set<String> deferredTables = {};
   late DateTime finishedAt;
 
   @override
@@ -110,6 +114,11 @@ class SyncEngine {
   bool _running = false;
 
   bool get isRunning => _running;
+
+  /// `true` si el servidor rechazó la tabla por desconocida (la función
+  /// `sync_push` responde «Tabla desconocida: …» con el código 22023).
+  static bool isUnknownTableError(Object e) =>
+      e.toString().contains('Tabla desconocida');
 
   static const cursorKey = 'pull_cursor';
   static const boundUserKey = 'bound_user_id';
@@ -170,11 +179,26 @@ class SyncEngine {
           [lastPk, pushBatchSize],
         );
         if (rows.isEmpty) break;
-        await transport.push(
-          deviceId: db.deviceId,
-          table: spec.name,
-          rows: [for (final r in rows) spec.toWire(r)],
-        );
+        try {
+          await transport.push(
+            deviceId: db.deviceId,
+            table: spec.name,
+            rows: [for (final r in rows) spec.toWire(r)],
+          );
+        } on Object catch (e) {
+          if (spec.serverMayLack && isUnknownTableError(e)) {
+            // Servidor sin la migración de esta tabla: los datos se quedan
+            // aquí (pendientes) y se enviarán cuando el servidor la tenga.
+            if (report.deferredTables.add(spec.name)) {
+              report.warnings.add(
+                  'El servidor aún no tiene la tabla ${spec.name}: '
+                  'esos datos se guardan en este dispositivo hasta que se '
+                  'ejecute su migración.');
+            }
+            break;
+          }
+          rethrow;
+        }
         await _x.transaction(() async {
           for (final r in rows) {
             await _x.execute(
@@ -204,6 +228,7 @@ class SyncEngine {
       final merger = RowMerger(db);
       final affectedCards = <String>{};
       final affectedNotes = <String>{};
+      final affectedQuestions = <String>{};
 
       await _x.transaction(() async {
         for (final change in page.changes) {
@@ -237,11 +262,14 @@ class SyncEngine {
               touchedDecks = true;
             case 'note_types':
               db.notes.invalidateTypeCache();
+            case 'exam_questions':
+              affectedQuestions.add(change.row['id']! as String);
           }
         }
         for (final id in affectedNotes) {
           await db.notes.reindex(id);
         }
+        await db.evaluation.reindexQuestions(affectedQuestions);
         await db.reviews.replayCards(affectedCards, scheduler);
         if (page.changes.isNotEmpty || page.cursor > cursor) {
           await db.setMeta(cursorKey, '${page.cursor}');

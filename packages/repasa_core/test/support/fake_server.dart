@@ -18,6 +18,14 @@ class FakeServer implements SyncTransport, MediaTransport {
   bool loseResponse = false;
   int pushCalls = 0;
 
+  /// Tablas que este servidor aún no tiene (migración sin ejecutar): las
+  /// rechaza como `sync_push` («Tabla desconocida»).
+  final Set<String> unknownTables = {};
+
+  /// Columnas que este servidor no tiene, por tabla (se descartan al
+  /// guardar, como hace `jsonb_populate_recordset`).
+  final Map<String, Set<String>> missingColumns = {};
+
   static bool _truthy(Object? v) => v == true || (v is num && v != 0);
 
   @override
@@ -31,9 +39,15 @@ class FakeServer implements SyncTransport, MediaTransport {
       failBeforeApply = false;
       throw Exception('Sin conexión');
     }
+    if (unknownTables.contains(table)) {
+      throw Exception(
+          'PostgrestException(message: Tabla desconocida: $table, code: 22023)');
+    }
     final spec = SyncTables.byName(table)!;
     final t = tables.putIfAbsent(table, () => {});
-    for (final r in rows) {
+    final drop = missingColumns[table] ?? const <String>{};
+    for (final raw in rows) {
+      final r = {...raw}..removeWhere((k, _) => drop.contains(k));
       final pk = r[spec.pk]! as String;
       final existing = t[pk];
       if (existing == null) {

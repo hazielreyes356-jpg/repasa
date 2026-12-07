@@ -131,11 +131,14 @@ void main() {
     late TestDevice d;
     setUp(() async => d = await TestDevice.open());
 
-    test('el esquema llega a la versión 3 y conserva los datos anteriores', () async {
-      expect(Schema.latestVersion, 3);
+    test('el esquema llega a la versión 4 y una app con el esquema 3 aún la abre', () async {
+      expect(Schema.latestVersion, 4);
       final rows = await d.executor.select(
           "SELECT value FROM sync_meta WHERE key = 'schema_version'");
-      expect(rows.single['value'], '3');
+      expect(rows.single['value'], '4');
+      final min = await d.executor.select(
+          "SELECT value FROM sync_meta WHERE key = '${Schema.minReaderKey}'");
+      expect(min.single['value'], '3');
     });
 
     test('personalización, música y mazos se guardan y se restauran', () async {

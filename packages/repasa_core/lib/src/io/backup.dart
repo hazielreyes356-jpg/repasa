@@ -136,6 +136,7 @@ class BackupService {
     final merger = RowMerger(_db);
     final touchedCards = <String>{};
     final touchedNotes = <String>{};
+    final touchedQuestions = <String>{};
 
     await _x.transaction(() async {
       int? forcedVersion;
@@ -175,6 +176,8 @@ class BackupService {
                 touchedCards.add(row['id']! as String);
               case 'review_logs':
                 touchedCards.add(row['card_id']! as String);
+              case 'exam_questions':
+                touchedQuestions.add(row['id']! as String);
             }
           }
           if (spec.name == 'media' && row['data'] is String) {
@@ -194,6 +197,7 @@ class BackupService {
       for (final id in touchedNotes) {
         await _db.notes.reindex(id);
       }
+      await _db.evaluation.reindexQuestions(touchedQuestions);
       final prefs = await _db.settings.study();
       await _db.reviews.replayCards(touchedCards, RepasaScheduler(prefs.scheduler));
     });

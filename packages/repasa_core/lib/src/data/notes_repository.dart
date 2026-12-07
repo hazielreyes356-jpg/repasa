@@ -217,6 +217,7 @@ class NotesRepository {
     required Map<String, String> fields,
     required String deckId,
     List<String> tags = const [],
+    String? sourceQuestionId,
   }) async {
     final type = await noteType(noteTypeId);
     final clean = _cleanFields(type, fields);
@@ -239,12 +240,13 @@ class NotesRepository {
       );
       await _x.execute(
         'INSERT INTO notes (id, note_type_id, fields, tags, sort_field, '
-        'search_text, created_at, updated_at, deleted, device_id, dirty) '
-        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, 1)',
+        'search_text, created_at, updated_at, deleted, device_id, dirty, '
+        'source_question_id) '
+        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, 1, ?)',
         [
           note.id, note.noteTypeId, jsonEncode(clean), joinTagsForStorage(normTags),
           _sortField(type, clean), _searchText(clean, normTags), now, now,
-          _db.deviceId,
+          _db.deviceId, sourceQuestionId,
         ],
       );
       await _indexTags(note.id, normTags, live: true);

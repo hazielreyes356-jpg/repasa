@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:repasa/src/app.dart';
 import 'package:repasa/src/data/drift_executor.dart';
 import 'package:repasa/src/district/motion.dart';
+import 'package:repasa/src/evaluation/exam_results_screen.dart';
 import 'package:repasa/src/learning/recovery_screen.dart';
 import 'package:repasa/src/music/music_controller.dart';
 import 'package:repasa/src/state/providers.dart';
@@ -129,6 +130,7 @@ void main() {
   clinicalTests();
   mentorTests();
   analysisTests();
+  evaluationTests();
 }
 
 void survivalTests() {
@@ -1047,3 +1049,71 @@ void analysisTests() {
   });
 }
 
+void evaluationTests() {
+  testWidgets('Centro de Evaluación: configurar, responder, entregar y revisar sin tocar FSRS', (tester) async {
+    tester.view.physicalSize = const Size(1400, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    // Datos de prueba que se notan falsos.
+    for (var i = 1; i <= 2; i++) {
+      await db.evaluation.saveQuestion(BankQuestion(
+        id: '',
+        stem: 'Pregunta de prueba $i',
+        options: [for (final k in ['A', 'B', 'C', 'D']) QuestionOption(k, 'Opción $k de prueba $i')],
+        answer: 'B',
+      ));
+    }
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    await tester.tap(find.text('Exámenes').first);
+    await settle(tester);
+    await tester.tap(find.text('Centro de Evaluación'));
+    await settle(tester);
+    expect(find.text('Tienes 2 preguntas en el banco.'), findsOneWidget);
+
+    // Configuración: solo hay 2 preguntas; el examen no se rellena.
+    await tester.tap(find.text('Examen del Consejo'));
+    await settle(tester);
+    expect(find.textContaining('el examen tendrá 2'), findsOneWidget);
+    await tester.tap(find.text('Empezar'));
+    await settle(tester);
+    expect(find.text('Hay menos preguntas de las pedidas'), findsOneWidget);
+    await tester.tap(find.text('Empezar con 2'));
+    await settle(tester);
+
+    // Examen: una correcta (B) y una incorrecta (A).
+    expect(find.text('Pregunta 1 de 2'), findsOneWidget);
+    await tester.tap(find.textContaining('Opción B de prueba', findRichText: true).first);
+    await settle(tester);
+    await tester.tap(find.text('Siguiente'));
+    await settle(tester);
+    expect(find.text('Pregunta 2 de 2'), findsOneWidget);
+    await tester.tap(find.textContaining('Opción A de prueba', findRichText: true).first);
+    await settle(tester);
+    await tester.tap(find.text('Entregar'));
+    await settle(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Entregar'));
+    await settle(tester);
+
+    // Resultados y revisión desde la instantánea.
+    expect(find.text('Resultados'), findsOneWidget);
+    expect(find.text('50 %'), findsOneWidget);
+    await tester.tap(find.text('Incorrectas (1)'));
+    await settle(tester);
+    expect(find.byType(ReviewItem), findsOneWidget);
+
+    final s = (await db.evaluation.history()).single;
+    expect(s.status, EvalStatus.finished);
+    expect((s.correctCount, s.incorrectCount, s.blankCount), (1, 1, 0));
+    // El examen no escribe en FSRS.
+    final logs = await db.executor.select('SELECT COUNT(*) AS n FROM review_logs');
+    expect(logs.first['n'], 0);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}

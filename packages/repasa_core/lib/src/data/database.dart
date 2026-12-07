@@ -12,6 +12,7 @@ import '../game/progression.dart';
 import '../game/survival_repository.dart';
 import '../knowledge/district_map.dart';
 import '../knowledge/skill_tree.dart';
+import '../evaluation/evaluation_repository.dart';
 import '../learning/error_log.dart';
 import '../mentor/mentor.dart';
 import '../stats/learning_analysis.dart';
@@ -41,6 +42,12 @@ abstract final class Tables {
   static const media = 'media';
   static const gameRuns = 'game_runs';
   static const gameEvents = 'game_events';
+  /// Centro de Evaluación (sincronizadas).
+  static const examCases = 'exam_cases';
+  static const examQuestions = 'exam_questions';
+  static const examSessions = 'exam_sessions';
+  static const examAnswers = 'exam_answers';
+  static const examTemplates = 'exam_templates';
   /// Biblioteca local (no sincronizada); no forma parte de [all].
   static const localAssets = 'local_assets';
   /// Ajustes de este dispositivo (`sync_meta`, no sincronizados); no forma
@@ -48,7 +55,8 @@ abstract final class Tables {
   static const device = 'device';
   static const all = {
     decks, noteTypes, notes, cards, reviewLogs, settings, media, gameRuns,
-    gameEvents,
+    gameEvents, examCases, examQuestions, examSessions, examAnswers,
+    examTemplates,
   };
 }
 
@@ -136,6 +144,10 @@ class RepasaDatabase {
   late final LearningAnalysisRepository analysis = LearningAnalysisRepository(this);
   late final LocalAssetsRepository localAssets = LocalAssetsRepository(this);
 
+  /// Centro de Evaluación: banco de preguntas, exámenes e historial. No
+  /// escribe en FSRS ni en el modo supervivencia.
+  late final EvaluationRepository evaluation = EvaluationRepository(this);
+
   int nowMs() => clock.nowUtc().millisecondsSinceEpoch;
 
   Future<T> transaction<T>(Future<T> Function() action) =>
@@ -178,6 +190,11 @@ class RepasaDatabase {
   Future<void> wipeAllData() async {
     await executor.transaction(() async {
       for (final t in [
+        'exam_answers',
+        'exam_sessions',
+        'exam_templates',
+        'exam_questions',
+        'exam_cases',
         'game_events',
         'game_runs',
         'review_logs',

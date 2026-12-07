@@ -5,6 +5,17 @@ import 'package:repasa_core/repasa_core.dart';
 import 'auth_callback.dart';
 import 'clinical/clinical_run_screen.dart';
 import 'clinical/clinical_screen.dart';
+import 'evaluation/cases_screen.dart';
+import 'evaluation/convert_cards_screen.dart';
+import 'evaluation/eval_providers.dart';
+import 'evaluation/evaluation_home_screen.dart';
+import 'evaluation/exam_history_screen.dart';
+import 'evaluation/exam_results_screen.dart';
+import 'evaluation/exam_run_screen.dart';
+import 'evaluation/exam_setup_screen.dart';
+import 'evaluation/question_bank_screen.dart';
+import 'evaluation/question_editor_screen.dart';
+import 'evaluation/question_import_screen.dart';
 import 'exams/exams_screen.dart';
 import 'knowledge/district_screen.dart';
 import 'knowledge/map_screen.dart';
@@ -159,6 +170,84 @@ GoRouter buildRouter() => GoRouter(
           builder: (_, state) => ClinicalRunScreen(
             mode: ClinicalMode.fromId(state.uri.queryParameters['modo']) ?? ClinicalMode.guardia,
             caseId: state.uri.queryParameters['caso'],
+          ),
+        ),
+        // ------------------------------------------- Centro de Evaluación
+        GoRoute(
+          path: '/evaluacion',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const EvaluationHomeScreen(),
+        ),
+        GoRoute(
+          path: '/evaluacion/nuevo',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, state) {
+            final extra = state.extra;
+            final mode = EvalMode.fromId(state.uri.queryParameters['modo']) ?? EvalMode.custom;
+            return ExamSetupScreen(
+              initial: extra is EvalSetupRequest ? extra : EvalSetupRequest(config: mode.defaults),
+            );
+          },
+        ),
+        GoRoute(
+          path: '/evaluacion/examen/:id',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, state) => ExamRunScreen(sessionId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/evaluacion/resultado/:id',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, state) => ExamResultsScreen(sessionId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/evaluacion/historial',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const ExamHistoryScreen(),
+        ),
+        GoRoute(
+          path: '/evaluacion/archivo',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const QuestionBankScreen(),
+        ),
+        GoRoute(
+          path: '/evaluacion/pregunta/nueva',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, state) => QuestionEditorScreen(initialCaseId: state.uri.queryParameters['caso']),
+        ),
+        GoRoute(
+          path: '/evaluacion/pregunta/:id',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, state) => QuestionEditorScreen(questionId: state.pathParameters['id']),
+        ),
+        GoRoute(
+          path: '/evaluacion/casos',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const QuestionCasesScreen(),
+        ),
+        GoRoute(
+          path: '/evaluacion/caso/nuevo',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const CaseEditorScreen(),
+        ),
+        GoRoute(
+          path: '/evaluacion/caso/:id',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, state) => CaseEditorScreen(caseId: state.pathParameters['id']),
+        ),
+        GoRoute(
+          path: '/evaluacion/importar',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const QuestionImportScreen(),
+        ),
+        GoRoute(
+          path: '/evaluacion/convertir',
+          parentNavigatorKey: rootNavigatorKey,
+          // Sin examen (enlace incompleto) se va al historial.
+          redirect: (_, state) =>
+              (state.uri.queryParameters['sesion'] ?? '').isEmpty ? '/evaluacion/historial' : null,
+          builder: (_, state) => ConvertCardsScreen(
+            sessionId: state.uri.queryParameters['sesion']!,
+            position: int.tryParse(state.uri.queryParameters['pos'] ?? ''),
           ),
         ),
         GoRoute(

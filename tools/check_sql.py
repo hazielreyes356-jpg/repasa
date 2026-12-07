@@ -101,7 +101,7 @@ def unescape(s, raw):
             .replace("\\\\", "\\").replace("\\$", "$"))
 
 
-SQL_START = re.compile(r"^\s*(SELECT|INSERT|UPDATE|DELETE|CREATE|WITH)\b", re.I)
+SQL_START = re.compile(r"^\s*(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|WITH)\b", re.I)
 
 # Sustituciones de interpolaciones conocidas (valores representativos).
 SUBST = {
@@ -178,18 +178,18 @@ def main():
     schema_sql = []
     for g in groups:
         text = "".join(unescape(s[3], s[2]) for s in g[2])
-        if SQL_START.match(text) and text.strip().upper().startswith("CREATE"):
+        if SQL_START.match(text) and text.strip().upper().startswith(("CREATE", "ALTER")):
             schema_sql.append(text)
     for s in schema_sql:
         db.execute(s)
-    print(f"Esquema: {len(schema_sql)} sentencias CREATE ejecutadas")
+    print(f"Esquema: {len(schema_sql)} sentencias CREATE/ALTER ejecutadas")
 
     checked = skipped = failed = 0
     for f in files:
         src = f.read_text()
         for g in join_adjacent(src, dart_strings(src)):
             text = "".join(unescape(s[3], s[2]) for s in g[2])
-            if not SQL_START.match(text) or text.strip().upper().startswith("CREATE"):
+            if not SQL_START.match(text) or text.strip().upper().startswith(("CREATE", "ALTER")):
                 continue
             sql, unresolved = substitute(text, consts)
             variants = [sql]
@@ -208,6 +208,8 @@ def main():
                         "review_logs": ("id", "id, card_id, updated_at, device_id"),
                         "game_runs": ("id", "id, outcome, updated_at, device_id"),
                         "game_events": ("id", "id, card_id, updated_at, device_id"),
+                        "exam_questions": ("id", "id, stem, updated_at, device_id"),
+                        "exam_sessions": ("id", "id, name, updated_at, device_id"),
                     }
                     for t, (pk, cols) in specs.items():
                         v = (sql.replace("${spec.name}", t).replace("$table", t).replace("$t", t)

@@ -53,8 +53,15 @@ class RowMerger {
     if (pk is! String || pk.isEmpty || pk.length > 200) return 'clave inválida';
     if (spec.pk == 'id' && !_uuid.hasMatch(pk)) return 'id no es UUID';
     if (wire['updated_at'] is! num) return 'updated_at inválido';
-    for (final c in const ['note_id', 'deck_id', 'card_id', 'note_type_id']) {
-      if (spec.columns.contains(c) && wire[c] is! String) return '$c inválido';
+    for (final c in const [
+      'note_id', 'deck_id', 'card_id', 'note_type_id', 'session_id',
+      'question_id', 'case_id', 'source_card_id',
+    ]) {
+      if (!spec.columns.contains(c)) continue;
+      final v = wire[c];
+      if (v is String) continue;
+      if (v == null && spec.nullableRefs.contains(c)) continue;
+      return '$c inválido';
     }
     return null;
   }
@@ -115,10 +122,20 @@ class RowMerger {
     if (!remoteWins) {
       return localDirty ? MergeOutcome.keptLocal : MergeOutcome.unchanged;
     }
-    final sets = [for (final c in spec.columns) '$c = ?'].join(', ');
+    // Columnas que la fila recibida no trae (servidor o copia sin esa
+    // columna): se conserva el valor local.
+    final values = spec.fromWire(wire);
+    final cols = <String>[];
+    final args = <Object?>[];
+    for (var i = 0; i < spec.columns.length; i++) {
+      final c = spec.columns[i];
+      if (spec.keepLocalIfAbsent.contains(c) && !wire.containsKey(c)) continue;
+      cols.add('$c = ?');
+      args.add(values[i]);
+    }
     await _x.execute(
-      'UPDATE ${spec.name} SET $sets, dirty = ? WHERE ${spec.pk} = ?',
-      [...spec.fromWire(wire), dirtyValue, pk],
+      'UPDATE ${spec.name} SET ${cols.join(', ')}, dirty = ? WHERE ${spec.pk} = ?',
+      [...args, dirtyValue, pk],
     );
     return MergeOutcome.updated;
   }

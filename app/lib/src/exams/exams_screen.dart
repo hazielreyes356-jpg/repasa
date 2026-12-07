@@ -63,6 +63,8 @@ class ExamsScreen extends ConsumerWidget {
                 style: TextStyle(color: c.muted),
               ),
               const SizedBox(height: 16),
+              const EvaluationCenterCard(),
+              const SizedBox(height: 16),
               if (list.isEmpty)
                 EmptyState(
                   icon: Icons.event_available_outlined,
@@ -90,6 +92,45 @@ class ExamsScreen extends ConsumerWidget {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// Acceso al Centro de Evaluación (exámenes de opción múltiple).
+class EvaluationCenterCard extends StatelessWidget {
+  const EvaluationCenterCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = DistrictColors.of(context);
+    return HoverLift(
+      child: GlassPanel(
+        highlighted: true,
+        padding: EdgeInsets.zero,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: () => context.push('/evaluacion'),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(children: [
+              Icon(Icons.quiz_rounded, color: c.gold, size: 32),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('Centro de Evaluación', style: displayFont(size: 17, color: c.text)),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Simulacros, práctica guiada, casos clínicos y tu banco de preguntas. '
+                    'No cambia tus tarjetas ni quita vidas.',
+                    style: TextStyle(color: c.muted, fontSize: 13),
+                  ),
+                ]),
+              ),
+              Icon(Icons.chevron_right_rounded, color: c.muted),
+            ]),
+          ),
+        ),
       ),
     );
   }

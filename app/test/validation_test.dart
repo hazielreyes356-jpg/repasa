@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
@@ -131,6 +132,15 @@ void main() {
       '/importar',
       '/cuenta',
       '/estudiar',
+      '/evaluacion',
+      '/evaluacion/nuevo?modo=exam_simulation',
+      '/evaluacion/nuevo?modo=exam_enarm_style',
+      '/evaluacion/historial',
+      '/evaluacion/archivo',
+      '/evaluacion/pregunta/nueva',
+      '/evaluacion/casos',
+      '/evaluacion/caso/nuevo',
+      '/evaluacion/importar',
     ];
 
     Future<RepasaDatabase> seeded() async {
@@ -157,7 +167,56 @@ void main() {
         date: DateTime.utc(when.year, when.month, when.day),
         deckIds: [deck.id],
       ));
+      // Centro de Evaluación: un caso, preguntas de prueba, un examen
+      // terminado y otro abierto.
+      final ev = db.evaluation;
+      final caso = await ev.saveCase(const QuestionCase(id: '', title: 'Caso de prueba 1', description: 'Texto de prueba'));
+      for (var i = 1; i <= 3; i++) {
+        await ev.saveQuestion(BankQuestion(
+          id: '',
+          caseId: i == 1 ? caso.id : null,
+          deckId: deck.id,
+          stem: 'Pregunta de prueba con un enunciado bastante largo para comprobar el ajuste de línea $i',
+          options: [
+            for (final k in ['A', 'B', 'C', 'D'])
+              QuestionOption(k, 'Opción $k de prueba $i con un texto largo que tiene que ajustarse al ancho'),
+          ],
+          answer: 'C',
+          explanation: 'Explicación de prueba',
+          specialty: 'Especialidad de prueba',
+          topic: 'Tema de prueba $i',
+          tags: ['etiqueta-de-prueba'],
+        ));
+      }
+      final config = EvalMode.simulation.defaults.copyWith(count: 3);
+      Future<EvalSession> start(String name) async {
+        final pool = await ev.candidates(config);
+        final plan = ExamBuilder.build(pool.candidates, config, random: math.Random(1));
+        return ev.start(name: name, config: config, items: plan.items);
+      }
+
+      final done = await start('Examen de prueba terminado');
+      await ev.select(done.id, 0, 'C', confidence: EvalConfidence.sure);
+      await ev.select(done.id, 1, 'A', confidence: EvalConfidence.certain);
+      await ev.submit(done.id);
+      await start('Examen de prueba abierto');
       return db;
+    }
+
+    /// Rutas con identificadores de los datos sembrados.
+    Future<List<String>> dynamicRoutes(RepasaDatabase db) async {
+      final ev = db.evaluation;
+      final done = (await ev.history()).first.id;
+      final open = (await ev.openSessions()).first.id;
+      final question = (await ev.questions(const QuestionQuery())).first.id;
+      final caso = (await ev.cases()).first.id;
+      return [
+        '/evaluacion/resultado/$done',
+        '/evaluacion/convertir?sesion=$done',
+        '/evaluacion/pregunta/$question',
+        '/evaluacion/caso/$caso',
+        '/evaluacion/examen/$open',
+      ];
     }
 
     for (final (name, size) in const [('teléfono', Size(390, 844)), ('escritorio', Size(1280, 800))]) {
@@ -166,6 +225,7 @@ void main() {
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
         final db = await seeded();
+        final extra = await dynamicRoutes(db);
         final errors = <String>[];
         var current = '/';
         final previous = FlutterError.onError;
@@ -186,7 +246,7 @@ void main() {
             await tester.pump(const Duration(milliseconds: 100));
           }
           final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
-          for (final r in routes) {
+          for (final r in [...routes, ...extra]) {
             current = r;
             router.go(r);
             for (var i = 0; i < 20; i++) {

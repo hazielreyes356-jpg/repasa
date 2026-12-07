@@ -13,6 +13,9 @@ class SyncTableSpec {
     this.appendOnly = false,
     this.localFilter = '',
     this.insertDefaults = const {},
+    this.nullableRefs = const {},
+    this.keepLocalIfAbsent = const {},
+    this.serverMayLack = false,
   });
 
   final String name;
@@ -35,6 +38,19 @@ class SyncTableSpec {
   /// Valores para columnas locales no sincronizadas al insertar una fila
   /// recibida (p. ej. el estado FSRS inicial de una tarjeta).
   final Map<String, Object?> insertDefaults;
+
+  /// Referencias (`deck_id`, `card_id`…) que en esta tabla pueden ser nulas.
+  /// Las demás se exigen como texto al recibir una fila.
+  final Set<String> nullableRefs;
+
+  /// Columnas que un servidor sin migrar no conoce: si la fila recibida no
+  /// trae la clave, se conserva el valor local en vez de borrarlo.
+  final Set<String> keepLocalIfAbsent;
+
+  /// Tabla nueva que el servidor quizá aún no tiene (migración pendiente):
+  /// si la rechaza como desconocida, sus filas se quedan pendientes en el
+  /// dispositivo y el resto de la sincronización sigue.
+  final bool serverMayLack;
 
   String get selectColumns => columns.join(', ');
 
@@ -77,6 +93,10 @@ class SyncTableSpec {
     'started_at', 'ended_at', 'half_hearts', 'max_half_hearts', 'answers', 'xp',
     'damage_taken', 'best_streak', 'grade', 'heart_delta', 'half_hearts_after',
     'free_chance', 'xp_base', 'xp_multiplier_pct', 'xp_awarded',
+    'archived_at', 'revision', 'difficulty', 'cognitive_level', 'expires_at',
+    'finished_at', 'current_position', 'total', 'correct_count',
+    'incorrect_count', 'blank_count', 'total_time_ms', 'is_correct', 'flagged',
+    'confidence', 'time_spent_ms', 'answered_at',
   };
 }
 
@@ -113,9 +133,10 @@ abstract final class SyncTables {
     name: 'notes',
     columns: [
       'id', 'note_type_id', 'fields', 'tags', 'created_at', 'updated_at',
-      'deleted', 'device_id',
+      'deleted', 'device_id', 'source_question_id',
     ],
     jsonColumns: {'fields'},
+    keepLocalIfAbsent: {'source_question_id'},
   );
 
   static const cards = SyncTableSpec(
@@ -172,10 +193,77 @@ abstract final class SyncTables {
     appendOnly: true,
   );
 
+  // ------------------------------------------------ Centro de Evaluación
+
+  /// Casos clínicos del banco (datos flexibles en `content`).
+  static const examCases = SyncTableSpec(
+    name: 'exam_cases',
+    columns: [
+      'id', 'title', 'content', 'specialty', 'topic', 'archived_at',
+      'revision', 'created_at', 'updated_at', 'deleted', 'device_id',
+    ],
+    jsonColumns: {'content'},
+    serverMayLack: true,
+  );
+
+  /// Banco de preguntas («Archivo del Distrito»).
+  static const examQuestions = SyncTableSpec(
+    name: 'exam_questions',
+    columns: [
+      'id', 'case_id', 'deck_id', 'stem', 'options', 'answer', 'explanation',
+      'details', 'specialty', 'subject', 'topic', 'subtopic', 'tags',
+      'difficulty', 'cognitive_level', 'review_status', 'origin',
+      'source_card_id', 'content_hash', 'archived_at', 'revision',
+      'created_at', 'updated_at', 'deleted', 'device_id',
+    ],
+    jsonColumns: {'options', 'details'},
+    nullableRefs: {'deck_id', 'case_id', 'source_card_id'},
+    serverMayLack: true,
+  );
+
+  /// Sesiones de examen (copia de la configuración usada).
+  static const examSessions = SyncTableSpec(
+    name: 'exam_sessions',
+    columns: [
+      'id', 'name', 'mode', 'config', 'status', 'started_at', 'expires_at',
+      'finished_at', 'current_position', 'total', 'correct_count',
+      'incorrect_count', 'blank_count', 'score', 'total_time_ms', 'revision',
+      'created_at', 'updated_at', 'deleted', 'device_id',
+    ],
+    jsonColumns: {'config'},
+    serverMayLack: true,
+  );
+
+  /// Respuestas, con la instantánea de la pregunta tal como se presentó.
+  static const examAnswers = SyncTableSpec(
+    name: 'exam_answers',
+    columns: [
+      'id', 'session_id', 'position', 'question_id', 'card_id', 'snapshot',
+      'options_order', 'selected_key', 'first_selected_key', 'is_correct',
+      'flagged', 'confidence', 'time_spent_ms', 'answered_at', 'created_at',
+      'updated_at', 'deleted', 'device_id',
+    ],
+    jsonColumns: {'snapshot', 'options_order'},
+    nullableRefs: {'question_id', 'card_id'},
+    serverMayLack: true,
+  );
+
+  /// Configuraciones de examen guardadas.
+  static const examTemplates = SyncTableSpec(
+    name: 'exam_templates',
+    columns: [
+      'id', 'name', 'mode', 'config', 'created_at', 'updated_at', 'deleted',
+      'device_id',
+    ],
+    jsonColumns: {'config'},
+    serverMayLack: true,
+  );
+
   /// Orden de envío: padres antes que hijos.
   static const ordered = [
     settings, decks, noteTypes, notes, cards, reviewLogs, media, gameRuns,
-    gameEvents,
+    gameEvents, examCases, examQuestions, examSessions, examAnswers,
+    examTemplates,
   ];
 
   static SyncTableSpec? byName(String name) {

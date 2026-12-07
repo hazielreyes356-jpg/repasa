@@ -162,8 +162,9 @@ class MediaRepository {
     return [for (final r in rows) r.str('id')];
   }
 
-  /// Borra lógicamente las imágenes que no usa ninguna nota viva ni la
-  /// personalización (avatar e imágenes propias de los acompañantes).
+  /// Borra lógicamente las imágenes que no usa ninguna nota viva, la
+  /// personalización (avatar e imágenes propias de los acompañantes) ni el
+  /// Centro de Evaluación.
   Future<int> collectGarbage() async {
     final used = <String>{};
     final notes =
@@ -172,6 +173,10 @@ class MediaRepository {
       used.addAll(Markup.mediaIds(n.str('fields')));
     }
     used.addAll((await _db.settings.personalization()).referencedMediaIds);
+    // Centro de Evaluación: preguntas y casos vivos, y las instantáneas de
+    // los exámenes guardados (el historial no pierde sus imágenes aunque la
+    // pregunta original se edite o se borre).
+    used.addAll(await _db.evaluation.referencedMediaIds());
     final all = await _x.select('SELECT id FROM media WHERE deleted = 0');
     final unused = [
       for (final r in all)

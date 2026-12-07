@@ -16,7 +16,7 @@ import 'sql_executor.dart';
 /// integridad se mantiene en los repositorios (borrado lógico en cascada) y
 /// las consultas usan JOIN, que ignora huérfanos temporales.
 class Schema {
-  static const latestVersion = 3;
+  static const latestVersion = 4;
 
   /// Clave de `sync_meta` con la versión mínima de la app que puede abrir la
   /// base tal como quedó.
@@ -25,7 +25,11 @@ class Schema {
   /// Para las migraciones que solo agregan columnas o tablas nuevas: la
   /// versión de esquema más antigua que puede seguir usando la base. Si una
   /// versión no aparece aquí, solo la abre una app que la conozca.
-  static const Map<int, int> minReaderFor = {};
+  static const Map<int, int> minReaderFor = {
+    // v4 solo agrega tablas del Centro de Evaluación y una columna opcional
+    // en notas: una app con el esquema 3 puede seguir abriendo la base.
+    4: 3,
+  };
 
   static const createMetaTable = '''
 CREATE TABLE IF NOT EXISTS sync_meta (
@@ -232,6 +236,133 @@ CREATE TABLE local_assets (
   updated_at INTEGER NOT NULL
 )''',
       'CREATE INDEX idx_local_assets_kind ON local_assets (kind, category, created_at)',
+    ],
+    // v4: Centro de Evaluación. Tablas NUEVAS (banco de preguntas, casos,
+    // sesiones de examen, respuestas y plantillas) y una columna opcional en
+    // notas para enlazar la tarjeta creada desde una pregunta. No modifica ni
+    // borra datos existentes, y ninguna tabla nueva toca FSRS.
+    4: [
+      '''
+CREATE TABLE exam_cases (
+  id TEXT PRIMARY KEY NOT NULL,
+  title TEXT NOT NULL,
+  content TEXT NOT NULL DEFAULT '{}',
+  specialty TEXT NOT NULL DEFAULT '',
+  topic TEXT NOT NULL DEFAULT '',
+  archived_at INTEGER,
+  revision INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      'CREATE INDEX idx_exam_cases_dirty ON exam_cases (dirty) WHERE dirty = 1',
+      '''
+CREATE TABLE exam_questions (
+  id TEXT PRIMARY KEY NOT NULL,
+  case_id TEXT,
+  deck_id TEXT,
+  stem TEXT NOT NULL,
+  options TEXT NOT NULL,
+  answer TEXT NOT NULL,
+  explanation TEXT NOT NULL DEFAULT '',
+  details TEXT NOT NULL DEFAULT '{}',
+  specialty TEXT NOT NULL DEFAULT '',
+  subject TEXT NOT NULL DEFAULT '',
+  topic TEXT NOT NULL DEFAULT '',
+  subtopic TEXT NOT NULL DEFAULT '',
+  tags TEXT NOT NULL DEFAULT '',
+  difficulty INTEGER CHECK (difficulty IS NULL OR difficulty BETWEEN 1 AND 5),
+  cognitive_level INTEGER CHECK (cognitive_level IS NULL OR cognitive_level BETWEEN 1 AND 5),
+  review_status TEXT NOT NULL DEFAULT 'pending',
+  origin TEXT NOT NULL DEFAULT 'manual',
+  source_card_id TEXT,
+  content_hash TEXT NOT NULL DEFAULT '',
+  archived_at INTEGER,
+  revision INTEGER NOT NULL DEFAULT 1,
+  search_text TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      'CREATE INDEX idx_exam_questions_live ON exam_questions (deleted, archived_at, created_at)',
+      'CREATE INDEX idx_exam_questions_deck ON exam_questions (deck_id)',
+      'CREATE INDEX idx_exam_questions_topic ON exam_questions (specialty, topic)',
+      'CREATE INDEX idx_exam_questions_case ON exam_questions (case_id)',
+      'CREATE INDEX idx_exam_questions_hash ON exam_questions (content_hash)',
+      'CREATE INDEX idx_exam_questions_dirty ON exam_questions (dirty) WHERE dirty = 1',
+      '''
+CREATE TABLE exam_sessions (
+  id TEXT PRIMARY KEY NOT NULL,
+  name TEXT NOT NULL DEFAULT '',
+  mode TEXT NOT NULL,
+  config TEXT NOT NULL DEFAULT '{}',
+  status TEXT NOT NULL DEFAULT 'in_progress',
+  started_at INTEGER NOT NULL,
+  expires_at INTEGER,
+  finished_at INTEGER,
+  current_position INTEGER NOT NULL DEFAULT 0,
+  total INTEGER NOT NULL DEFAULT 0,
+  correct_count INTEGER NOT NULL DEFAULT 0,
+  incorrect_count INTEGER NOT NULL DEFAULT 0,
+  blank_count INTEGER NOT NULL DEFAULT 0,
+  score REAL,
+  total_time_ms INTEGER NOT NULL DEFAULT 0,
+  revision INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      'CREATE INDEX idx_exam_sessions_status ON exam_sessions (status, started_at)',
+      'CREATE INDEX idx_exam_sessions_dirty ON exam_sessions (dirty) WHERE dirty = 1',
+      '''
+CREATE TABLE exam_answers (
+  id TEXT PRIMARY KEY NOT NULL,
+  session_id TEXT NOT NULL,
+  position INTEGER NOT NULL CHECK (position >= 0),
+  question_id TEXT,
+  card_id TEXT,
+  snapshot TEXT NOT NULL,
+  options_order TEXT NOT NULL DEFAULT '[]',
+  selected_key TEXT,
+  first_selected_key TEXT,
+  is_correct INTEGER CHECK (is_correct IS NULL OR is_correct IN (0, 1)),
+  flagged INTEGER NOT NULL DEFAULT 0 CHECK (flagged IN (0, 1)),
+  confidence INTEGER CHECK (confidence IS NULL OR confidence BETWEEN 1 AND 4),
+  time_spent_ms INTEGER NOT NULL DEFAULT 0 CHECK (time_spent_ms >= 0),
+  answered_at INTEGER,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1)),
+  UNIQUE (session_id, position)
+)''',
+      'CREATE INDEX idx_exam_answers_question ON exam_answers (question_id)',
+      'CREATE INDEX idx_exam_answers_card ON exam_answers (card_id)',
+      'CREATE INDEX idx_exam_answers_dirty ON exam_answers (dirty) WHERE dirty = 1',
+      '''
+CREATE TABLE exam_templates (
+  id TEXT PRIMARY KEY NOT NULL,
+  name TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  config TEXT NOT NULL DEFAULT '{}',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      'CREATE INDEX idx_exam_templates_dirty ON exam_templates (dirty) WHERE dirty = 1',
+      // Tarjeta creada desde una pregunta del banco (evita duplicados).
+      'ALTER TABLE notes ADD COLUMN source_question_id TEXT',
+      'CREATE INDEX idx_notes_source_question ON notes (source_question_id) '
+          'WHERE source_question_id IS NOT NULL',
     ],
   };
 
