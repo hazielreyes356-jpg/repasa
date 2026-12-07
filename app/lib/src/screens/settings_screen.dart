@@ -18,6 +18,7 @@ import '../theme/app_theme.dart';
 import '../util/file_io.dart';
 import '../widgets/common.dart';
 import '../widgets/media_sync_badge.dart';
+import 'package_import_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -496,6 +497,18 @@ class _DataCard extends ConsumerWidget {
           onTap: () => context.push('/importar'),
         ),
         ListTile(
+          leading: const Icon(Icons.folder_zip_outlined),
+          title: const Text('Importar paquete (.zip)'),
+          subtitle: const Text('Tarjetas, preguntas e imágenes que alguien compartió contigo'),
+          onTap: () => context.push('/importar/paquete'),
+        ),
+        ListTile(
+          leading: const Icon(Icons.ios_share_outlined),
+          title: const Text('Exportar todo el contenido como paquete (.zip)'),
+          subtitle: const Text('Para compartir: tarjetas, preguntas e imágenes, sin tu progreso'),
+          onTap: () => exportContentPackage(context, ref, title: 'Repasa - contenido'),
+        ),
+        ListTile(
           leading: const Icon(Icons.table_view_outlined),
           title: const Text('Exportar todas las notas a CSV'),
           onTap: () async {
@@ -506,8 +519,9 @@ class _DataCard extends ConsumerWidget {
         ),
         ListTile(
           leading: const Icon(Icons.backup_outlined),
-          title: const Text('Crear copia de seguridad'),
-          subtitle: const Text('Archivo .json con mazos, notas, historial, preferencias e imágenes'),
+          title: const Text('Crear copia de seguridad completa (con progreso)'),
+          subtitle: const Text('Para ti: archivo .json con mazos, notas, tu progreso e historial, '
+              'preferencias e imágenes. No es para compartir.'),
           onTap: () async {
             final bytes = await BackupService(db).exportBytes();
             final now = DateTime.now();
@@ -519,7 +533,7 @@ class _DataCard extends ConsumerWidget {
         ),
         ListTile(
           leading: const Icon(Icons.restore_outlined),
-          title: const Text('Restaurar copia de seguridad'),
+          title: const Text('Restaurar copia de seguridad (con progreso)'),
           onTap: () => _restore(context, db),
         ),
         ListTile(

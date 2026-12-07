@@ -15,6 +15,9 @@ dependencies:
   fsrs: ^2.0.1
   # SHA-256 para derivar IDs deterministas de tarjetas (nota + ordinal).
   crypto: ^3.0.6
+  # ZIP de los paquetes de contenido (Fase 5). Dart puro (Android, iOS,
+  # Windows y web), MIT; ya entraba en la app a través de `image`.
+  archive: ^4.5.0
   meta: ^1.15.0
 
 dev_dependencies:

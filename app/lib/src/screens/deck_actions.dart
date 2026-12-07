@@ -11,6 +11,7 @@ import '../util/file_io.dart';
 import '../widgets/common.dart';
 import 'deck_dialog.dart';
 import 'extra_study.dart';
+import 'package_import_screen.dart';
 import 'study_screen.dart';
 
 /// Opciones del menú contextual de un mazo (compartido por Inicio y Mazos).
@@ -32,6 +33,9 @@ List<PopupMenuEntry<String>> deckMenuEntries(Deck d) => [
       const PopupMenuItem(value: 'edit', child: ListTile(leading: Icon(Icons.edit), title: Text('Editar'))),
       const PopupMenuItem(value: 'sub', child: ListTile(leading: Icon(Icons.create_new_folder), title: Text('Nuevo submazo'))),
       const PopupMenuItem(value: 'dup', child: ListTile(leading: Icon(Icons.copy_all), title: Text('Duplicar'))),
+      const PopupMenuItem(
+          value: 'share',
+          child: ListTile(leading: Icon(Icons.folder_zip_outlined), title: Text('Compartir como paquete (.zip)'))),
       const PopupMenuItem(value: 'export', child: ListTile(leading: Icon(Icons.download), title: Text('Exportar CSV'))),
       PopupMenuItem(
         value: 'archive',
@@ -77,6 +81,9 @@ Future<void> runDeckAction(BuildContext context, WidgetRef ref, DeckOverview o, 
     case 'dup':
       final copy = await db.decks.duplicate(d.id);
       if (context.mounted) showMessage(context, 'Creado "${copy.name}"');
+    case 'share':
+      // Tarjetas, preguntas e imágenes del mazo y sus submazos; sin progreso.
+      await exportContentPackage(context, ref, deckIds: {d.id}, title: d.name);
     case 'export':
       final tree = await db.decks.tree();
       final csv = await CsvExporter(db).export(deckIds: tree.subtreeIds(d.id));

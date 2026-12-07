@@ -122,6 +122,17 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                     trailing: FilledButton(onPressed: _pick, child: const Text('Elegir')),
                   ),
                 ),
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.folder_zip_outlined),
+                    title: const Text('¿Es un paquete .zip de Repasa?'),
+                    subtitle: const Text('Trae tarjetas, preguntas e imágenes, y crea sus mazos solo.'),
+                    trailing: TextButton(
+                      onPressed: () => context.push('/importar/paquete'),
+                      child: const Text('Importar paquete'),
+                    ),
+                  ),
+                ),
                 if (_encodingWarning != null) _warning(context, _encodingWarning!),
                 if (p != null) ...[
                   const SizedBox(height: 16),

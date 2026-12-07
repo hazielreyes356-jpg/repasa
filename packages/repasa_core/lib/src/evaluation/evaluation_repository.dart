@@ -386,6 +386,23 @@ class EvaluationRepository {
     return rows.map(questionFromRow).toList();
   }
 
+  /// Preguntas vivas y no archivadas para un paquete (Fase 5): las de
+  /// [deckIds] o, sin filtro, todas (también las que no tienen mazo).
+  Future<List<BankQuestion>> questionsForPackage({Set<String>? deckIds}) async {
+    if (deckIds != null && deckIds.isEmpty) return const [];
+    final rows = deckIds == null
+        ? await _x.select(
+            'SELECT $_qCols FROM exam_questions WHERE deleted = 0 AND archived_at IS NULL '
+            'ORDER BY created_at, id',
+          )
+        : await _x.select(
+            'SELECT $_qCols FROM exam_questions WHERE deleted = 0 AND archived_at IS NULL '
+            'AND deck_id IN (${placeholders(deckIds.length)}) ORDER BY created_at, id',
+            deckIds.toList(),
+          );
+    return rows.map(questionFromRow).toList();
+  }
+
   Future<int> countQuestions(QuestionQuery q) async {
     final (cond, args) = _where(q);
     final rows = await _x.select('SELECT COUNT(*) AS n FROM exam_questions WHERE $cond', args);

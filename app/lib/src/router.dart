@@ -31,6 +31,7 @@ import 'screens/decks_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/import_screen.dart';
 import 'screens/lock_screen.dart';
+import 'screens/package_import_screen.dart';
 import 'screens/music_screen.dart';
 import 'screens/note_editor_screen.dart';
 import 'screens/personalization_screen.dart';
@@ -311,6 +312,11 @@ GoRouter buildRouter({AccountLock? lock}) => GoRouter(
           path: '/importar',
           parentNavigatorKey: rootNavigatorKey,
           builder: (_, state) => ImportScreen(initialDeckId: state.uri.queryParameters['deck']),
+        ),
+        GoRoute(
+          path: '/importar/paquete',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const PackageImportScreen(),
         ),
         GoRoute(
           path: lockPath,

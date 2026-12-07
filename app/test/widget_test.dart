@@ -12,6 +12,7 @@ import 'package:repasa/src/district/motion.dart';
 import 'package:repasa/src/evaluation/exam_results_screen.dart';
 import 'package:repasa/src/learning/recovery_screen.dart';
 import 'package:repasa/src/music/music_controller.dart';
+import 'package:repasa/src/screens/package_import_screen.dart';
 import 'package:repasa/src/state/providers.dart';
 import 'package:repasa/src/sync/account_lock.dart';
 import 'package:repasa/src/sync/sync_controller.dart';
@@ -137,6 +138,7 @@ void main() {
   analysisTests();
   evaluationTests();
   accountAndMediaTests();
+  packageTests();
 }
 
 void survivalTests() {
@@ -1251,6 +1253,49 @@ void accountAndMediaTests() {
     expect(await db.decks.byId(deck.id), isNull);
     expect(lock.locked, isFalse);
 
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}
+
+/// Fase 5: importar un paquete .zip con vista previa.
+void packageTests() {
+  testWidgets('importar paquete: vista previa, importa y las tarjetas llegan nuevas', (tester) async {
+    final a = await memoryDb();
+    final deck = await a.decks.create(name: 'Microbiología');
+    await a.notes.create(
+      noteTypeId: BuiltinNoteTypes.basicId,
+      fields: {'front': 'Pregunta de prueba 1', 'back': 'Respuesta de prueba 1'},
+      deckId: deck.id,
+    );
+    final bytes = (await ContentPackageExporter(a).export(deckIds: {deck.id}, title: 'Microbiología')).bytes;
+    final b = await memoryDb();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(b)],
+      child: wrap(PackageImportScreen(initialBytes: bytes)),
+    ));
+    await settle(tester);
+    expect(find.textContaining('1 tarjeta nueva'), findsOneWidget);
+    expect(find.textContaining('1 mazo nuevo: Microbiología'), findsOneWidget);
+    await tester.tap(find.text('Importar'));
+    await settle(tester);
+    expect(find.text('Importación terminada'), findsOneWidget);
+    expect(find.text('Tarjetas nuevas: 1'), findsOneWidget);
+    final cards = await b.executor.select('SELECT reps FROM cards WHERE deleted = 0');
+    expect(cards.single['reps'], 0);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('importar paquete: un archivo que no es paquete muestra el motivo', (tester) async {
+    final db = await memoryDb();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db)],
+      child: wrap(PackageImportScreen(initialBytes: Uint8List.fromList([1, 2, 3]))),
+    ));
+    await settle(tester);
+    expect(find.textContaining('No es un paquete'), findsOneWidget);
+    expect(find.text('Importar'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));
   });

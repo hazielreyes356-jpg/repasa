@@ -131,6 +131,7 @@ void main() {
       '/mentor',
       '/importar',
       '/cuenta',
+      '/importar/paquete',
       '/estudiar',
       '/evaluacion',
       '/evaluacion/nuevo?modo=exam_simulation',
