@@ -33,20 +33,16 @@ String? lockRedirect(String path, {required bool locked}) {
 }
 
 class AccountLock extends ChangeNotifier {
-  AccountLock({
-    required RepasaDatabase db,
+  AccountLock(
+    this._db, {
     required this.cloudEnabled,
-    String? Function()? currentUserId,
-    String? Function()? currentUserEmail,
-    Future<void> Function()? signOut,
+    this.readUserId,
+    this.readUserEmail,
+    this.signOutAction,
     Stream<Object?>? authChanges,
     String? initialBoundUserId,
     bool knownBound = false,
-  })  : _db = db,
-        _currentUserId = currentUserId,
-        _currentUserEmail = currentUserEmail,
-        _signOut = signOut,
-        _bound = initialBoundUserId {
+  }) : _bound = initialBoundUserId {
     _sub = authChanges?.listen((_) => unawaited(refresh()), onError: (Object _) {});
     if (!knownBound) unawaited(refresh());
   }
@@ -57,14 +53,14 @@ class AccountLock extends ChangeNotifier {
     String? initialBoundUserId,
     bool knownBound = false,
   }) {
-    if (!Env.hasBackend) return AccountLock(db: db, cloudEnabled: false, knownBound: true);
+    if (!Env.hasBackend) return AccountLock(db, cloudEnabled: false, knownBound: true);
     final auth = Supabase.instance.client.auth;
     return AccountLock(
-      db: db,
+      db,
       cloudEnabled: true,
-      currentUserId: () => auth.currentUser?.id,
-      currentUserEmail: () => auth.currentUser?.email,
-      signOut: auth.signOut,
+      readUserId: () => auth.currentUser?.id,
+      readUserEmail: () => auth.currentUser?.email,
+      signOutAction: auth.signOut,
       authChanges: auth.onAuthStateChange,
       initialBoundUserId: initialBoundUserId,
       knownBound: knownBound,
@@ -73,15 +69,17 @@ class AccountLock extends ChangeNotifier {
 
   final RepasaDatabase _db;
   final bool cloudEnabled;
-  final String? Function()? _currentUserId;
-  final String? Function()? _currentUserEmail;
-  final Future<void> Function()? _signOut;
+
+  /// Cuenta con la sesión abierta (sin nube o sin sesión: `null`).
+  final String? Function()? readUserId;
+  final String? Function()? readUserEmail;
+  final Future<void> Function()? signOutAction;
   StreamSubscription<Object?>? _sub;
   String? _bound;
   bool _disposed = false;
 
-  String? get userId => _currentUserId?.call();
-  String? get userEmail => _currentUserEmail?.call();
+  String? get userId => readUserId?.call();
+  String? get userEmail => readUserEmail?.call();
   bool get signedIn => userId != null;
 
   bool get locked => accountLocked(cloudEnabled: cloudEnabled, userId: userId, boundUserId: _bound);
@@ -105,7 +103,7 @@ class AccountLock extends ChangeNotifier {
   }
 
   Future<void> signOut() async {
-    await _signOut?.call();
+    await signOutAction?.call();
     await refresh();
   }
 

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -1165,9 +1166,9 @@ void accountAndMediaTests() {
     await db.setMeta(SyncEngine.boundUserKey, 'u-1');
     String? user;
     final lock = AccountLock(
-      db: db,
+      db,
       cloudEnabled: true,
-      currentUserId: () => user,
+      readUserId: () => user,
       initialBoundUserId: 'u-1',
       knownBound: true,
     );
