@@ -46,10 +46,20 @@ class PercentBarRow extends StatelessWidget {
     final body = Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        // Los dos textos se ajustan de línea: en un teléfono angosto (o con
+        // letra grande) «muestra insuficiente · 12 de 345» no cabe junto a
+        // una etiqueta larga.
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600))),
+          Expanded(flex: 3, child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600))),
           const SizedBox(width: 10),
-          Text(value, style: TextStyle(color: sufficient ? c.text : c.muted, fontSize: 12.5)),
+          Flexible(
+            flex: 2,
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: TextStyle(color: sufficient ? c.text : c.muted, fontSize: 12.5),
+            ),
+          ),
         ]),
         const SizedBox(height: 5),
         ClipRRect(
@@ -97,9 +107,11 @@ class CountBarRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis)),
+          Expanded(flex: 3, child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis)),
           const SizedBox(width: 10),
-          Text('$count $unit', style: TextStyle(color: c.muted, fontSize: 12.5)),
+          Flexible(
+            child: Text('$count $unit', textAlign: TextAlign.end, style: TextStyle(color: c.muted, fontSize: 12.5)),
+          ),
         ]),
         const SizedBox(height: 5),
         ClipRRect(
