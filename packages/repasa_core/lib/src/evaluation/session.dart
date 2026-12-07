@@ -154,11 +154,13 @@ class EvalAnswer {
 
 /// Estado de una casilla del navegador (cada uno con forma o icono propio,
 /// no solo color). Nunca revela si la respuesta es correcta.
-enum EvalNavState { current, answered, flagged, skipped, unseen }
+/// Estados del navegador de preguntas. «Respondida y marcada» se distingue
+/// de «marcada» (sin responder).
+enum EvalNavState { current, answered, flagged, answeredFlagged, skipped, unseen }
 
 EvalNavState navStateOf(EvalAnswer a, {required bool isCurrent}) {
   if (isCurrent) return EvalNavState.current;
-  if (a.flagged) return EvalNavState.flagged;
+  if (a.flagged) return a.answered ? EvalNavState.answeredFlagged : EvalNavState.flagged;
   if (a.answered) return EvalNavState.answered;
   if (a.visited) return EvalNavState.skipped;
   return EvalNavState.unseen;

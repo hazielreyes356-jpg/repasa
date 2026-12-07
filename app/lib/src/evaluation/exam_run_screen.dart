@@ -616,7 +616,8 @@ class _NavCell extends StatelessWidget {
     final c = DistrictColors.of(context);
     final (IconData? icon, String label) = navLook(state);
     final current = state == EvalNavState.current;
-    final answered = state == EvalNavState.answered;
+    final answered = state == EvalNavState.answered || state == EvalNavState.answeredFlagged;
+    final flagged = state == EvalNavState.flagged || state == EvalNavState.answeredFlagged;
     return Semantics(
       button: true,
       label: 'Pregunta $number, $label',
@@ -639,7 +640,7 @@ class _NavCell extends StatelessWidget {
               ),
             ),
             if (icon != null)
-              Positioned(right: 2, top: 2, child: Icon(icon, size: 12, color: state == EvalNavState.flagged ? c.gold : c.muted)),
+              Positioned(right: 2, top: 2, child: Icon(icon, size: 12, color: flagged ? c.gold : c.muted)),
           ]),
         ),
       ),
@@ -651,7 +652,8 @@ class _NavCell extends StatelessWidget {
 (IconData?, String) navLook(EvalNavState s) => switch (s) {
       EvalNavState.current => (Icons.my_location_rounded, 'actual'),
       EvalNavState.answered => (Icons.check_rounded, 'respondida'),
-      EvalNavState.flagged => (Icons.flag_rounded, 'marcada'),
+      EvalNavState.flagged => (Icons.outlined_flag_rounded, 'marcada sin responder'),
+      EvalNavState.answeredFlagged => (Icons.flag_rounded, 'respondida y marcada'),
       EvalNavState.skipped => (Icons.remove_rounded, 'vista sin responder'),
       EvalNavState.unseen => (null, 'sin ver'),
     };

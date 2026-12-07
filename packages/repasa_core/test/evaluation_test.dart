@@ -288,6 +288,8 @@ void main() {
       final s = await startExam(cfg(EvalMode.simulation, count: 5));
       await ev().select(s.id, 0, 'A', confidence: EvalConfidence.doubtful);
       await ev().setFlag(s.id, 2, true);
+      await ev().select(s.id, 1, 'A');
+      await ev().setFlag(s.id, 1, true);
       await ev().setPosition(s.id, 3);
       await ev().addTime(s.id, 3, 5000);
       // Se "cierra" la app: nueva instancia sobre la misma base.
@@ -300,6 +302,10 @@ void main() {
       expect(list[0].confidence, EvalConfidence.doubtful);
       expect(list[2].flagged, isTrue);
       expect(list[3].timeSpentMs, 5000);
+      expect(navStateOf(list[0], isCurrent: false), EvalNavState.answered);
+      expect(navStateOf(list[1], isCurrent: false), EvalNavState.answeredFlagged);
+      expect(navStateOf(list[2], isCurrent: false), EvalNavState.flagged);
+      expect(navStateOf(list[3], isCurrent: true), EvalNavState.current);
       expect(navStateOf(list[3], isCurrent: false), EvalNavState.skipped);
       expect(navStateOf(list[4], isCurrent: false), EvalNavState.unseen);
     });
