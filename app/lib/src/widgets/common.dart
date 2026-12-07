@@ -108,8 +108,8 @@ class LabeledDropdown<T> extends StatelessWidget {
   }
 }
 
-/// Diálogo de confirmación. Para acciones destructivas, [confirmText] puede
-/// exigir escribir un texto (p. ej. el nombre del mazo).
+/// Diálogo de confirmación. Para acciones destructivas, [typeToConfirm]
+/// puede exigir escribir un texto (p. ej. «BORRAR» o el nombre del mazo).
 Future<bool> confirmDialog(
   BuildContext context, {
   required String title,
@@ -118,44 +118,82 @@ Future<bool> confirmDialog(
   bool destructive = false,
   String? typeToConfirm,
 }) async {
-  final controller = TextEditingController();
   final ok = await showDialog<bool>(
     context: context,
-    builder: (ctx) {
-      final scheme = Theme.of(ctx).colorScheme;
-      return StatefulBuilder(builder: (ctx, setState) {
-        final canConfirm = typeToConfirm == null || controller.text.trim() == typeToConfirm;
-        return AlertDialog(
-          title: Text(title),
-          content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(message),
-            if (typeToConfirm != null) ...[
-              const SizedBox(height: 16),
-              Text('Escribe "$typeToConfirm" para confirmar:'),
-              const SizedBox(height: 8),
-              TextField(
-                controller: controller,
-                autofocus: true,
-                onChanged: (_) => setState(() {}),
-              ),
-            ],
-          ]),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancelar')),
-            FilledButton(
-              style: destructive
-                  ? FilledButton.styleFrom(backgroundColor: scheme.error, foregroundColor: scheme.onError)
-                  : null,
-              onPressed: canConfirm ? () => Navigator.pop(ctx, true) : null,
-              child: Text(confirmLabel),
-            ),
-          ],
-        );
-      });
-    },
+    builder: (_) => _ConfirmDialog(
+      title: title,
+      message: message,
+      confirmLabel: confirmLabel,
+      destructive: destructive,
+      typeToConfirm: typeToConfirm,
+    ),
   );
-  controller.dispose();
   return ok ?? false;
+}
+
+/// El diálogo es dueño de su campo de texto y lo libera al desaparecer del
+/// todo (antes se liberaba al cerrarse, mientras la animación de salida aún
+/// lo usaba).
+class _ConfirmDialog extends StatefulWidget {
+  const _ConfirmDialog({
+    required this.title,
+    required this.message,
+    required this.confirmLabel,
+    required this.destructive,
+    required this.typeToConfirm,
+  });
+
+  final String title;
+  final String message;
+  final String confirmLabel;
+  final bool destructive;
+  final String? typeToConfirm;
+
+  @override
+  State<_ConfirmDialog> createState() => _ConfirmDialogState();
+}
+
+class _ConfirmDialogState extends State<_ConfirmDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final typeToConfirm = widget.typeToConfirm;
+    final canConfirm = typeToConfirm == null || _controller.text.trim() == typeToConfirm;
+    return AlertDialog(
+      title: Text(widget.title),
+      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(widget.message),
+        if (typeToConfirm != null) ...[
+          const SizedBox(height: 16),
+          Text('Escribe "$typeToConfirm" para confirmar:'),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _controller,
+            autofocus: true,
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
+      ]),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
+        FilledButton(
+          style: widget.destructive
+              ? FilledButton.styleFrom(backgroundColor: scheme.error, foregroundColor: scheme.onError)
+              : null,
+          onPressed: canConfirm ? () => Navigator.pop(context, true) : null,
+          child: Text(widget.confirmLabel),
+        ),
+      ],
+    );
+  }
 }
 
 void showMessage(BuildContext context, String text, {SnackBarAction? action}) {

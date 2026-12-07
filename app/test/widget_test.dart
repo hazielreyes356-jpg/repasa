@@ -1160,6 +1160,22 @@ void accountAndMediaTests() {
     expect(cloudActive(SyncPhase.idle), isTrue);
   });
 
+  testWidgets('editor: cada imagen muestra su estado', (tester) async {
+    final db = await memoryDb();
+    final png = Uint8List.fromList([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, ...List.filled(32, 1)]);
+    final m = await db.media.addImage(png, fileName: 'prueba.png');
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db)],
+      child: wrap(MediaSyncBadge(mediaId: m.id)),
+    ));
+    await settle(tester);
+    // Sin nube configurada en las pruebas: se guarda solo en el dispositivo.
+    expect(find.byTooltip('Guardada en este dispositivo'), findsOneWidget);
+    expect((await db.media.syncInfo(m.id))!.state, MediaSyncState.pending);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
   Future<(RepasaDatabase, Deck, AccountLock, void Function(String?))> lockedSetup() async {
     final db = await memoryDb();
     final deck = await db.decks.create(name: 'Microbiología');
@@ -1235,22 +1251,6 @@ void accountAndMediaTests() {
     expect(await db.decks.byId(deck.id), isNull);
     expect(lock.locked, isFalse);
 
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(const Duration(seconds: 1));
-  });
-
-  testWidgets('editor: cada imagen muestra su estado', (tester) async {
-    final db = await memoryDb();
-    final png = Uint8List.fromList([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, ...List.filled(32, 1)]);
-    final m = await db.media.addImage(png, fileName: 'prueba.png');
-    await tester.pumpWidget(ProviderScope(
-      overrides: [databaseProvider.overrideWithValue(db)],
-      child: wrap(MediaSyncBadge(mediaId: m.id)),
-    ));
-    await settle(tester);
-    // Sin nube configurada en las pruebas: se guarda solo en el dispositivo.
-    expect(find.byTooltip('Guardada en este dispositivo'), findsOneWidget);
-    expect((await db.media.syncInfo(m.id))!.state, MediaSyncState.pending);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));
   });
