@@ -1096,7 +1096,10 @@ void evaluationTests() {
     await settle(tester);
     await tester.tap(find.text('Entregar'));
     await settle(tester);
-    await tester.tap(find.widgetWithText(FilledButton, 'Entregar'));
+    await tester.tap(find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.widgetWithText(FilledButton, 'Entregar'),
+    ));
     await settle(tester);
 
     // Resultados y revisión desde la instantánea.

@@ -243,21 +243,21 @@ class _QuestionImportScreenState extends ConsumerState<QuestionImportScreen> {
                             onChanged: (v) {
                               if (v != null) setState(() => _choice[name] = v);
                             },
-                            child: Column(children: [
+                            child: const Column(children: [
                               RadioListTile<_DeckChoice>(
                                 contentPadding: EdgeInsets.zero,
                                 value: _DeckChoice.create,
-                                title: const Text('Crearlo'),
+                                title: Text('Crearlo'),
                               ),
                               RadioListTile<_DeckChoice>(
                                 contentPadding: EdgeInsets.zero,
                                 value: _DeckChoice.existing,
-                                title: const Text('Usar otro mazo'),
+                                title: Text('Usar otro mazo'),
                               ),
                               RadioListTile<_DeckChoice>(
                                 contentPadding: EdgeInsets.zero,
                                 value: _DeckChoice.none,
-                                title: const Text('Importar sin mazo'),
+                                title: Text('Importar sin mazo'),
                               ),
                             ]),
                           ),
@@ -293,7 +293,7 @@ class _QuestionImportScreenState extends ConsumerState<QuestionImportScreen> {
                 ),
                 const SizedBox(height: 18),
                 if (p.invalid.isNotEmpty) ...[
-                  Text('Inválidas (no se importan)', style: TextStyle(color: wrongColor, fontWeight: FontWeight.w700)),
+                  const Text('Inválidas (no se importan)', style: TextStyle(color: wrongColor, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
                   for (final i in p.invalid)
                     Padding(
@@ -313,7 +313,7 @@ class _QuestionImportScreenState extends ConsumerState<QuestionImportScreen> {
                   const SizedBox(height: 12),
                 ],
                 if (p.valid.isNotEmpty) ...[
-                  Text('Válidas', style: TextStyle(color: correctColor, fontWeight: FontWeight.w700)),
+                  const Text('Válidas', style: TextStyle(color: correctColor, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
                   for (final v in p.valid.take(200))
                     Padding(

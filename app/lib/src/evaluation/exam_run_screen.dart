@@ -667,7 +667,7 @@ class _NavLegend extends StatelessWidget {
         Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(navLook(s).$1 ?? Icons.crop_square_rounded, size: 14, color: c.muted),
           const SizedBox(width: 4),
-          Text(navLook(s).$2, style: TextStyle(fontSize: 12, color: c.muted)),
+          Flexible(child: Text(navLook(s).$2, style: TextStyle(fontSize: 12, color: c.muted))),
         ]),
     ]);
   }

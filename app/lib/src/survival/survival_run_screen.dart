@@ -377,7 +377,7 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: displayFont(size: 18, color: DistrictPalette.ivory)),
-                  Text('Modo supervivencia', style: TextStyle(fontSize: 11.5, color: DistrictPalette.muted)),
+                  const Text('Modo supervivencia', style: TextStyle(fontSize: 11.5, color: DistrictPalette.muted)),
                 ]),
               ),
               Semantics(
