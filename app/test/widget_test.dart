@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa/src/app.dart';
 import 'package:repasa/src/data/drift_executor.dart';
@@ -11,7 +12,10 @@ import 'package:repasa/src/evaluation/exam_results_screen.dart';
 import 'package:repasa/src/learning/recovery_screen.dart';
 import 'package:repasa/src/music/music_controller.dart';
 import 'package:repasa/src/state/providers.dart';
+import 'package:repasa/src/sync/account_lock.dart';
+import 'package:repasa/src/sync/sync_controller.dart';
 import 'package:repasa/src/widgets/markup_view.dart';
+import 'package:repasa/src/widgets/media_sync_badge.dart';
 import 'package:repasa/src/world/graphics_panel.dart';
 import 'package:repasa_core/repasa_core.dart';
 
@@ -131,6 +135,7 @@ void main() {
   mentorTests();
   analysisTests();
   evaluationTests();
+  accountAndMediaTests();
 }
 
 void survivalTests() {
@@ -1116,6 +1121,135 @@ void evaluationTests() {
     final logs = await db.executor.select('SELECT COUNT(*) AS n FROM review_logs');
     expect(logs.first['n'], 0);
 
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}
+
+/// Fase 1B: datos ocultos al cerrar sesión y estado de las imágenes.
+void accountAndMediaTests() {
+  test('bloqueo: solo con nube, con datos de una cuenta y otra sesión', () {
+    expect(accountLocked(cloudEnabled: false, userId: null, boundUserId: 'u1'), isFalse);
+    expect(accountLocked(cloudEnabled: true, userId: null, boundUserId: null), isFalse);
+    expect(accountLocked(cloudEnabled: true, userId: 'u1', boundUserId: 'u1'), isFalse);
+    expect(accountLocked(cloudEnabled: true, userId: null, boundUserId: 'u1'), isTrue);
+    expect(accountLocked(cloudEnabled: true, userId: 'u2', boundUserId: 'u1'), isTrue);
+  });
+
+  test('bloqueo: solo deja ver la pantalla de bloqueo y la de cuenta', () {
+    expect(lockRedirect('/mazos', locked: true), lockPath);
+    expect(lockRedirect('/', locked: true), lockPath);
+    expect(lockRedirect(lockPath, locked: true), isNull);
+    expect(lockRedirect('/cuenta', locked: true), isNull);
+    expect(lockRedirect(lockPath, locked: false), '/');
+    expect(lockRedirect('/mazos', locked: false), isNull);
+  });
+
+  test('estado de las imágenes: textos', () {
+    String label(MediaSyncState s, {bool cloud = true, bool syncing = false}) =>
+        mediaSyncLook(s, cloud: cloud, syncing: syncing).$2;
+    expect(label(MediaSyncState.synced, cloud: false), 'Guardada en este dispositivo');
+    expect(label(MediaSyncState.pending), 'Pendiente de subir');
+    expect(label(MediaSyncState.pending, syncing: true), 'Sincronizando…');
+    expect(label(MediaSyncState.error), contains('se reintentará'));
+    expect(label(MediaSyncState.synced), 'Sincronizada');
+    expect(label(MediaSyncState.cloudOnly), contains('En la nube'));
+    expect(cloudActive(SyncPhase.disabled), isFalse);
+    expect(cloudActive(SyncPhase.signedOut), isFalse);
+    expect(cloudActive(SyncPhase.idle), isTrue);
+  });
+
+  Future<(RepasaDatabase, Deck, AccountLock, void Function(String?))> lockedSetup() async {
+    final db = await memoryDb();
+    final deck = await db.decks.create(name: 'Microbiología');
+    await db.setMeta(SyncEngine.boundUserKey, 'u-1');
+    String? user;
+    final lock = AccountLock(
+      db: db,
+      cloudEnabled: true,
+      currentUserId: () => user,
+      initialBoundUserId: 'u-1',
+      knownBound: true,
+    );
+    return (db, deck, lock, (String? u) => user = u);
+  }
+
+  Widget app(RepasaDatabase db, AccountLock lock) => ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          audioOutputEnabledProvider.overrideWithValue(false),
+          accountLockProvider.overrideWithValue(lock),
+        ],
+        child: const RepasaApp(),
+      );
+
+  testWidgets('cerrar sesión: los datos quedan ocultos hasta que vuelve la misma cuenta',
+      (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final (db, deck, lock, setUser) = await lockedSetup();
+    await tester.pumpWidget(app(db, lock));
+    await settle(tester);
+    expect(find.text('Datos guardados y ocultos'), findsOneWidget);
+    expect(find.text('Microbiología'), findsNothing);
+
+    // Ninguna otra pantalla se abre mientras tanto.
+    final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+    router.go('/mazos');
+    await settle(tester);
+    expect(find.text('Datos guardados y ocultos'), findsOneWidget);
+    expect(find.text('Microbiología'), findsNothing);
+
+    // Vuelve a entrar la misma cuenta: todo sigue ahí.
+    setUser('u-1');
+    await lock.refresh();
+    await settle(tester);
+    expect(find.text('Datos guardados y ocultos'), findsNothing);
+    router.go('/mazos');
+    await settle(tester);
+    expect(find.text('Microbiología'), findsWidgets);
+    expect(await db.decks.byId(deck.id), isNotNull);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('pantalla de bloqueo: borrar los datos avisa de lo no subido y pide escribir BORRAR',
+      (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final (db, deck, lock, _) = await lockedSetup();
+    await tester.pumpWidget(app(db, lock));
+    await settle(tester);
+    await tester.tap(find.text('Borrar los datos de este dispositivo'));
+    await settle(tester);
+    expect(find.textContaining('nunca se'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'BORRAR');
+    await settle(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Borrar'));
+    await settle(tester);
+    expect(find.text('Datos guardados y ocultos'), findsNothing);
+    expect(await db.decks.byId(deck.id), isNull);
+    expect(lock.locked, isFalse);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('editor: cada imagen muestra su estado', (tester) async {
+    final db = await memoryDb();
+    final png = Uint8List.fromList([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, ...List.filled(32, 1)]);
+    final m = await db.media.addImage(png, fileName: 'prueba.png');
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db)],
+      child: wrap(MediaSyncBadge(mediaId: m.id)),
+    ));
+    await settle(tester);
+    // Sin nube configurada en las pruebas: se guarda solo en el dispositivo.
+    expect(find.byTooltip('Guardada en este dispositivo'), findsOneWidget);
+    expect((await db.media.syncInfo(m.id))!.state, MediaSyncState.pending);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));
   });

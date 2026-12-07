@@ -16,7 +16,7 @@ import 'sql_executor.dart';
 /// integridad se mantiene en los repositorios (borrado lógico en cascada) y
 /// las consultas usan JOIN, que ignora huérfanos temporales.
 class Schema {
-  static const latestVersion = 4;
+  static const latestVersion = 5;
 
   /// Clave de `sync_meta` con la versión mínima de la app que puede abrir la
   /// base tal como quedó.
@@ -29,6 +29,9 @@ class Schema {
     // v4 solo agrega tablas del Centro de Evaluación y una columna opcional
     // en notas: una app con el esquema 3 puede seguir abriendo la base.
     4: 3,
+    // v5 solo agrega columnas locales en `media`: la versión 3 sigue abriendo
+    // la base.
+    5: 3,
   };
 
   static const createMetaTable = '''
@@ -363,6 +366,14 @@ CREATE TABLE exam_templates (
       'ALTER TABLE notes ADD COLUMN source_question_id TEXT',
       'CREATE INDEX idx_notes_source_question ON notes (source_question_id) '
           'WHERE source_question_id IS NOT NULL',
+    ],
+    // v5: Fase 1B. Columnas SOLO LOCALES en `media` (no se sincronizan ni
+    // entran en las copias): el último error al subir la imagen, cuántos
+    // intentos van, y cuándo se borró su archivo de la nube.
+    5: [
+      'ALTER TABLE media ADD COLUMN upload_error TEXT',
+      'ALTER TABLE media ADD COLUMN upload_attempts INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE media ADD COLUMN storage_removed_at INTEGER',
     ],
   };
 

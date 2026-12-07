@@ -131,11 +131,11 @@ void main() {
     late TestDevice d;
     setUp(() async => d = await TestDevice.open());
 
-    test('el esquema llega a la versión 4 y una app con el esquema 3 aún la abre', () async {
-      expect(Schema.latestVersion, 4);
+    test('el esquema llega a la versión 5 y una app con el esquema 3 aún la abre', () async {
+      expect(Schema.latestVersion, 5);
       final rows = await d.executor.select(
           "SELECT value FROM sync_meta WHERE key = 'schema_version'");
-      expect(rows.single['value'], '4');
+      expect(rows.single['value'], '5');
       final min = await d.executor.select(
           "SELECT value FROM sync_meta WHERE key = '${Schema.minReaderKey}'");
       expect(min.single['value'], '3');

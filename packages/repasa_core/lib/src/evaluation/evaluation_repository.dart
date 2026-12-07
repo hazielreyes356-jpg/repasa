@@ -1713,21 +1713,39 @@ class EvaluationRepository {
 
   /// Imágenes usadas por preguntas y casos vivos y por las instantáneas de
   /// exámenes guardados (así el historial nunca pierde sus imágenes).
-  Future<Set<String>> referencedMediaIds() async {
+  /// Con [keepDeletedSinceMs] también cuenta lo borrado desde ese momento.
+  Future<Set<String>> referencedMediaIds({int? keepDeletedSinceMs}) async {
     final used = <String>{};
-    final q = await _x.select(
-      'SELECT stem, options, explanation, details FROM exam_questions WHERE deleted = 0',
-    );
+    final since = keepDeletedSinceMs;
+    final q = since == null
+        ? await _x.select(
+            'SELECT stem, options, explanation, details FROM exam_questions WHERE deleted = 0',
+          )
+        : await _x.select(
+            'SELECT stem, options, explanation, details FROM exam_questions '
+            'WHERE deleted = 0 OR updated_at >= ?',
+            [since],
+          );
     for (final r in q) {
       for (final c in const ['stem', 'options', 'explanation', 'details']) {
         used.addAll(Markup.mediaIds(r.strOrNull(c) ?? ''));
       }
     }
-    final c = await _x.select('SELECT content FROM exam_cases WHERE deleted = 0');
+    final c = since == null
+        ? await _x.select('SELECT content FROM exam_cases WHERE deleted = 0')
+        : await _x.select(
+            'SELECT content FROM exam_cases WHERE deleted = 0 OR updated_at >= ?',
+            [since],
+          );
     for (final r in c) {
       used.addAll(Markup.mediaIds(r.strOrNull('content') ?? ''));
     }
-    final a = await _x.select('SELECT snapshot FROM exam_answers WHERE deleted = 0');
+    final a = since == null
+        ? await _x.select('SELECT snapshot FROM exam_answers WHERE deleted = 0')
+        : await _x.select(
+            'SELECT snapshot FROM exam_answers WHERE deleted = 0 OR updated_at >= ?',
+            [since],
+          );
     for (final r in a) {
       used.addAll(Markup.mediaIds(r.strOrNull('snapshot') ?? ''));
     }

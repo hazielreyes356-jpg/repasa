@@ -210,7 +210,9 @@ class RepasaDatabase {
       }
       await executor.execute('DELETE FROM note_types WHERE builtin = 0');
       await executor.execute(
-        "DELETE FROM sync_meta WHERE key NOT IN ('schema_version', 'device_id')",
+        // La versión de esquema y la mínima que puede leer la base no son
+        // datos de la cuenta: se conservan.
+        "DELETE FROM sync_meta WHERE key NOT IN ('schema_version', 'device_id', 'schema_min_reader')",
       );
     });
     notify({...Tables.all, Tables.localAssets});

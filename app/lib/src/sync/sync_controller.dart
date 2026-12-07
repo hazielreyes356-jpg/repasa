@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/env.dart';
 import '../state/providers.dart';
+import 'account_lock.dart';
 import 'supabase_transport.dart';
 
 enum SyncPhase {
@@ -179,6 +180,7 @@ class SyncController extends Notifier<SyncStatus> {
   /// descargando los de la cuenta actual.
   Future<void> wipeLocalAndResync() async {
     await ref.read(databaseProvider).wipeAllData();
+    await ref.read(accountLockProvider).refresh();
     state = const SyncStatus(phase: SyncPhase.idle);
     await syncNow();
   }

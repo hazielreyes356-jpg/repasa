@@ -46,6 +46,9 @@ abstract interface class MediaTransport {
 
   /// `null` si el archivo aún no existe en la nube.
   Future<Uint8List?> download(String id);
+
+  /// Borra archivos de la nube. Borrar uno que ya no existe no es un error.
+  Future<void> remove(List<String> ids);
 }
 
 class AccountMismatchException implements Exception {
@@ -66,6 +69,18 @@ class SyncReport {
   int rejected = 0;
   int mediaUploaded = 0;
   int mediaDownloaded = 0;
+
+  /// Imágenes que no se pudieron subir en esta sincronización.
+  int mediaFailed = 0;
+
+  /// Imágenes borradas que algo volvió a usar y se reactivaron.
+  int mediaRevived = 0;
+
+  /// Imágenes sin uso que la limpieza automática marcó como borradas.
+  int mediaCollected = 0;
+
+  /// Archivos borrados de la nube (30 días después de quedar sin uso).
+  int mediaRemoved = 0;
   final List<String> warnings = [];
 
   /// Tablas nuevas que el servidor aún no conoce (falta ejecutar su
@@ -76,7 +91,9 @@ class SyncReport {
   @override
   String toString() => 'SyncReport(push=$pushed, pull=$pulled, '
       'keptLocal=$keptLocal, rejected=$rejected, '
-      'media↑=$mediaUploaded, media↓=$mediaDownloaded)';
+      'media↑=$mediaUploaded, media↓=$mediaDownloaded, mediaFailed=$mediaFailed, '
+      'mediaRevived=$mediaRevived, mediaCollected=$mediaCollected, '
+      'mediaRemoved=$mediaRemoved)';
 }
 
 /// Motor de sincronización offline-first.
@@ -101,6 +118,7 @@ class SyncEngine {
     this.pushBatchSize = 200,
     this.pullPageSize = 500,
     this.maxMediaDownloads = 40,
+    this.maxMediaRemovals = 100,
   });
 
   final RepasaDatabase db;
@@ -109,6 +127,22 @@ class SyncEngine {
   final int pushBatchSize;
   final int pullPageSize;
   final int maxMediaDownloads;
+  final int maxMediaRemovals;
+
+  /// Un archivo sin uso se borra de la nube 30 días después de quedar
+  /// borrado: si otro dispositivo aún lo usa, tiene ese plazo para
+  /// sincronizar y reactivarlo.
+  static const storageGrace = Duration(days: 30);
+
+  /// La limpieza automática de imágenes sin uso corre como mucho una vez
+  /// por semana...
+  static const autoCleanEvery = Duration(days: 7);
+
+  /// ...y no toca imágenes añadidas hace menos de un día (pueden estar en un
+  /// editor sin guardar) ni las de algo borrado en los últimos 30 días (por
+  /// si se deshace el borrado).
+  static const autoCleanMinAge = Duration(days: 1);
+  static const lastMediaCleanKey = 'last_media_clean_at';
 
   SqlExecutor get _x => db.executor;
   bool _running = false;
@@ -123,6 +157,20 @@ class SyncEngine {
   static const cursorKey = 'pull_cursor';
   static const boundUserKey = 'bound_user_id';
   static const lastSyncKey = 'last_sync_at';
+
+  /// Cambios que aún no llegan a la nube: filas pendientes y archivos de
+  /// imagen sin subir. Se usa antes de cerrar sesión o de borrar los datos
+  /// del dispositivo.
+  static Future<int> unsyncedCount(RepasaDatabase db) async {
+    var total = (await db.media.pendingUploads()).length;
+    for (final spec in SyncTables.ordered) {
+      final filter = spec.localFilter.isEmpty ? '' : ' AND ${spec.localFilter}';
+      final rows = await db.executor.select(
+          'SELECT COUNT(*) AS n FROM ${spec.name} WHERE dirty = 1$filter');
+      total += rows.first.int_('n');
+    }
+    return total;
+  }
 
   /// Número de cambios locales pendientes de enviar.
   Future<int> pendingChanges() async {
@@ -145,6 +193,7 @@ class SyncEngine {
       await _uploadMedia(report);
       await _push(report);
       await _pull(report);
+      await _maintainMedia(report);
       await _downloadMedia(report);
       await db.setMeta(lastSyncKey, '${db.nowMs()}');
       report.finishedAt = db.clock.nowUtc();
@@ -313,8 +362,57 @@ class SyncEngine {
         await db.media.markUploaded(id);
         report.mediaUploaded++;
       } on Object catch (e) {
+        // Una imagen con error no detiene a las demás; se reintenta en la
+        // siguiente sincronización.
+        await db.media.markUploadFailed(id, e);
+        report.mediaFailed++;
         report.warnings.add('No se pudo subir la imagen $id: $e');
       }
+    }
+  }
+
+  /// Después de recibir todos los cambios (para ver lo que usan los demás
+  /// dispositivos): reactiva imágenes que se volvieron a usar, limpia una
+  /// vez por semana las que nada usa y borra de la nube los archivos que
+  /// llevan 30 días sin uso.
+  Future<void> _maintainMedia(SyncReport report) async {
+    final m = media;
+    if (m == null) return;
+    final revived = await db.media.reviveReferenced();
+    if (revived > 0) {
+      report.mediaRevived += revived;
+      await _uploadMedia(report);
+      await _push(report);
+    }
+
+    final now = db.nowMs();
+    final last = int.tryParse(await db.getMeta(lastMediaCleanKey) ?? '') ?? 0;
+    if (now - last >= autoCleanEvery.inMilliseconds) {
+      final collected = await db.media.collectGarbage(
+        minAgeMs: autoCleanMinAge.inMilliseconds,
+        keepDeletedWithinMs: storageGrace.inMilliseconds,
+        dropLocalData: false,
+      );
+      await db.setMeta(lastMediaCleanKey, '$now');
+      if (collected > 0) {
+        report.mediaCollected += collected;
+        await _push(report);
+      }
+    }
+
+    final removable = await db.media.removableFromStorage(
+      deletedBeforeMs: now - storageGrace.inMilliseconds,
+      limit: maxMediaRemovals,
+    );
+    if (removable.isEmpty) return;
+    try {
+      await m.remove(removable);
+      await db.media.markRemovedFromStorage(removable);
+      report.mediaRemoved += removable.length;
+    } on Object catch (e) {
+      // Se reintenta en la siguiente sincronización.
+      report.warnings.add('No se pudieron borrar ${removable.length} imágenes sin uso '
+          'de la nube; se reintentará: $e');
     }
   }
 

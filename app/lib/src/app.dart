@@ -12,6 +12,7 @@ import 'district/district_theme.dart';
 import 'district/motion.dart';
 import 'router.dart';
 import 'state/providers.dart';
+import 'sync/account_lock.dart';
 import 'sync/sync_controller.dart';
 import 'theme/app_theme.dart';
 import 'world/world_providers.dart';
@@ -24,7 +25,7 @@ class RepasaApp extends ConsumerStatefulWidget {
 }
 
 class _RepasaAppState extends ConsumerState<RepasaApp> {
-  late final GoRouter _router = buildRouter();
+  late final GoRouter _router = buildRouter(lock: ref.read(accountLockProvider));
   late final AppLifecycleListener _lifecycle;
   StreamSubscription<Object?>? _recoverySub;
 

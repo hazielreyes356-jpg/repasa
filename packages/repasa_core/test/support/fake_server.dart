@@ -92,9 +92,36 @@ class FakeServer implements SyncTransport, MediaTransport {
 
   int rowCount(String table) => tables[table]?.length ?? 0;
 
+  /// Falla las próximas N subidas de archivos.
+  int failUploads = 0;
+
   @override
-  Future<void> upload(String id, Uint8List bytes, String mime) async => files[id] = bytes;
+  Future<void> upload(String id, Uint8List bytes, String mime) async {
+    if (failUploads > 0) {
+      failUploads--;
+      throw Exception('Sin conexión');
+    }
+    files[id] = bytes;
+  }
 
   @override
   Future<Uint8List?> download(String id) async => files[id];
+
+  /// Archivos borrados de la nube, en orden (para las pruebas).
+  final List<String> removed = [];
+
+  /// Falla los próximos N borrados de archivos.
+  int failRemovals = 0;
+
+  @override
+  Future<void> remove(List<String> ids) async {
+    if (failRemovals > 0) {
+      failRemovals--;
+      throw Exception('Sin conexión');
+    }
+    for (final id in ids) {
+      files.remove(id);
+      removed.add(id);
+    }
+  }
 }

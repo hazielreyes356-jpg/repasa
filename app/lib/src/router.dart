@@ -30,6 +30,7 @@ import 'screens/companions_screen.dart';
 import 'screens/decks_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/import_screen.dart';
+import 'screens/lock_screen.dart';
 import 'screens/music_screen.dart';
 import 'screens/note_editor_screen.dart';
 import 'screens/personalization_screen.dart';
@@ -39,6 +40,7 @@ import 'screens/stats_screen.dart';
 import 'screens/study_screen.dart';
 import 'survival/survival_providers.dart';
 import 'survival/survival_run_screen.dart';
+import 'sync/account_lock.dart';
 import 'survival/survival_select_screen.dart';
 import 'widgets/app_shell.dart';
 import 'world/camp_screen.dart';
@@ -48,13 +50,19 @@ final rootNavigatorKey = GlobalKey<NavigatorState>();
 /// Rutas de la app. Las secciones principales viven en un "shell" con
 /// navegación adaptable; estudio, editor, importación y cuenta se abren a
 /// pantalla completa por encima.
-GoRouter buildRouter() => GoRouter(
+///
+/// Con [lock], si los datos del dispositivo son de una cuenta sin la sesión
+/// abierta, solo se ve la pantalla de bloqueo (y la de cuenta para entrar).
+GoRouter buildRouter({AccountLock? lock}) => GoRouter(
       navigatorKey: rootNavigatorKey,
       initialLocation: '/',
+      refreshListenable: lock,
       // Retorno de un enlace de correo de Supabase (p. ej. «el enlace ya se
       // usó»): en vez de «página no encontrada», la pantalla de cuenta lo
       // explica.
-      redirect: (_, state) => authCallbackRedirect(state.uri),
+      redirect: (_, state) =>
+          authCallbackRedirect(state.uri) ??
+          (lock == null ? null : lockRedirect(state.uri.path, locked: lock.locked)),
       // Por si una versión de go_router no aplicara la redirección a una
       // ruta inexistente, se repite aquí.
       errorBuilder: (_, state) {
@@ -303,6 +311,11 @@ GoRouter buildRouter() => GoRouter(
           path: '/importar',
           parentNavigatorKey: rootNavigatorKey,
           builder: (_, state) => ImportScreen(initialDeckId: state.uri.queryParameters['deck']),
+        ),
+        GoRoute(
+          path: lockPath,
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const LockScreen(),
         ),
         GoRoute(
           path: '/cuenta',

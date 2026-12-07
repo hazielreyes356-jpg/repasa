@@ -3,6 +3,7 @@ import 'package:repasa_core/repasa_core.dart';
 
 import '../widgets/image_viewer.dart';
 import '../widgets/media_image.dart';
+import '../widgets/media_sync_badge.dart';
 
 /// Acción sobre una imagen de un campo del editor.
 enum FieldImageAction { view, left, right, text, replace, delete }
@@ -68,6 +69,12 @@ class FieldImageStrip extends StatelessWidget {
                     ),
                     child: Text('${i + 1}', style: TextStyle(color: scheme.onPrimary, fontSize: 11)),
                   ),
+                ),
+                // Estado en la nube: guardada aquí, pendiente, sincronizada o con error.
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  child: MediaSyncBadge(mediaId: images[i].mediaId),
                 ),
                 if (images[i].caption.isNotEmpty || images[i].alt.isNotEmpty)
                   Positioned(

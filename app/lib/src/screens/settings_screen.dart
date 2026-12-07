@@ -12,10 +12,12 @@ import '../config/version.dart';
 import '../district/player_status.dart';
 import '../state/providers.dart';
 import '../survival/gamification_settings.dart';
+import '../sync/account_lock.dart';
 import '../sync/sync_controller.dart';
 import '../theme/app_theme.dart';
 import '../util/file_io.dart';
 import '../widgets/common.dart';
+import '../widgets/media_sync_badge.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -170,9 +172,9 @@ class _AccountCard extends ConsumerWidget {
                   child: const Text('Resolver: usar esta cuenta'),
                 ),
               OutlinedButton.icon(
-                onPressed: () async {
-                  await Supabase.instance.client.auth.signOut();
-                },
+                // Antes intenta sincronizar; los datos se quedan ocultos en el
+                // dispositivo hasta que vuelva a entrar esta cuenta.
+                onPressed: () => confirmSignOut(context, ref),
                 icon: const Icon(Icons.logout),
                 label: const Text('Cerrar sesión'),
               ),
@@ -536,9 +538,12 @@ class _DataCard extends ConsumerWidget {
             },
           ),
         ),
+        const MediaSyncTile(),
         ListTile(
           leading: const Icon(Icons.cleaning_services_outlined),
           title: const Text('Limpiar imágenes sin usar'),
+          subtitle: const Text('También se hace sola una vez por semana. Los archivos se borran '
+              'de la nube 30 días después, si nada los vuelve a usar.'),
           onTap: () async {
             final n = await db.media.collectGarbage();
             if (context.mounted) showMessage(context, '$n imágenes eliminadas');

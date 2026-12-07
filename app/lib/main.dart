@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:repasa_core/repasa_core.dart' show SyncEngine;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'src/app.dart';
 import 'src/config/env.dart';
 import 'src/data/drift_executor.dart';
 import 'src/state/providers.dart';
+import 'src/sync/account_lock.dart';
 import 'src/util/persistent_storage.dart';
 
 Future<void> main() async {
@@ -20,10 +22,20 @@ Future<void> main() async {
       );
     }
     final db = await openLocalDatabase();
+    // De quién son los datos, antes de mostrar nada: si la sesión no es esa
+    // cuenta, la app arranca en la pantalla de bloqueo.
+    final bound = await db.getMeta(SyncEngine.boundUserKey);
     // Web: pedir que el navegador no borre la base por falta de espacio.
     unawaited(requestPersistentStorage());
     runApp(ProviderScope(
-      overrides: [databaseProvider.overrideWithValue(db)],
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        accountLockProvider.overrideWith((ref) {
+          final lock = AccountLock.forApp(db, initialBoundUserId: bound, knownBound: true);
+          ref.onDispose(lock.dispose);
+          return lock;
+        }),
+      ],
       child: const RepasaApp(),
     ));
   } on Object catch (e, st) {

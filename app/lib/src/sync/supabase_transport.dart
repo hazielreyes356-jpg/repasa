@@ -84,4 +84,12 @@ class SupabaseMediaTransport implements MediaTransport {
       rethrow;
     }
   }
+
+  /// Borra con la API de Storage (nunca con SQL). Los que ya no existen se
+  /// ignoran.
+  @override
+  Future<void> remove(List<String> ids) async {
+    if (ids.isEmpty) return;
+    await client.storage.from(bucket).remove([for (final id in ids) _path(id)]);
+  }
 }
