@@ -193,8 +193,8 @@ void main() {
       expect(titles.length, 1);
       final stems = plan.items.map((i) => i.snapshot.stem).toList();
       expect(stems, anyOf(
-        ['Pregunta de prueba caso 1-1', 'Pregunta de prueba caso 1-2', 'Pregunta de prueba caso 1-3'],
-        ['Pregunta de prueba caso 2-1', 'Pregunta de prueba caso 2-2'],
+        equals(['Pregunta de prueba caso 1-1', 'Pregunta de prueba caso 1-2', 'Pregunta de prueba caso 1-3']),
+        equals(['Pregunta de prueba caso 2-1', 'Pregunta de prueba caso 2-2']),
       ));
     });
   });

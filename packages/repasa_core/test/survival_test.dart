@@ -81,7 +81,7 @@ void main() {
       for (final r in [t, a, q]) {
         final e = SurvivalEngine(r);
         expect(r.healMedium, 0);
-        final hurt = SurvivalState(halfHearts: 3);
+        final hurt = const SurvivalState(halfHearts: 3);
         final res = e.apply(hurt, GameGrade.medium, priorVeryHardForCard: 0, xpEligible: true);
         expect(res.heartDelta, 0);
         expect(res.state.halfHearts, 3);
@@ -102,7 +102,7 @@ void main() {
     });
 
     test('el contador de "Difícil" es por sesión e independiente de las oportunidades', () {
-      final e = SurvivalEngine(t);
+      final e = const SurvivalEngine(t);
       var s = SurvivalState.initial(t);
       s = e.apply(s, GameGrade.veryHard, priorVeryHardForCard: 0, xpEligible: true).state;
       expect(s.hardCount, 0);
@@ -117,7 +117,7 @@ void main() {
       expect(play(t, four).$1, [0, 0, -1, -1]);
       expect(play(a, four).$1, [0, -2, -2, -2]);
       expect(play(q, four).$1, [-3, -3]); // Vasallaje: derrota al segundo
-      final e = SurvivalEngine(a);
+      final e = const SurvivalEngine(a);
       final first = e.apply(SurvivalState.initial(a), GameGrade.veryHard,
           priorVeryHardForCard: 0, xpEligible: true);
       expect(first.freeChanceUsed, isTrue);
@@ -147,7 +147,7 @@ void main() {
     test('racha: XP ×1,25 desde 5, ×1,5 desde 10, ×2 desde 20; perder vida la reinicia', () {
       expect([0, 4, 5, 9, 10, 19, 20, 50].map(SurvivalRules.streakBonusPercent),
           [0, 0, 25, 25, 50, 50, 100, 100]);
-      final e = SurvivalEngine(a);
+      final e = const SurvivalEngine(a);
       var s = SurvivalState.initial(a);
       final xp = <int>[];
       for (var i = 0; i < 5; i++) {
@@ -186,11 +186,11 @@ void main() {
       expect(s.halfHearts, 0);
       expect(s.defeated, isTrue);
       expect(
-        () => SurvivalEngine(q).apply(s, GameGrade.good, priorVeryHardForCard: 0, xpEligible: true),
+        () => const SurvivalEngine(q).apply(s, GameGrade.good, priorVeryHardForCard: 0, xpEligible: true),
         throwsStateError,
       );
       // La vida nunca baja de cero aunque el daño sea mayor que lo que queda.
-      final last = SurvivalEngine(q).apply(const SurvivalState(halfHearts: 1), GameGrade.veryHard,
+      final last = const SurvivalEngine(q).apply(const SurvivalState(halfHearts: 1), GameGrade.veryHard,
           priorVeryHardForCard: 5, xpEligible: true);
       expect(last.state.halfHearts, 0);
       expect(last.heartDelta, -1);
@@ -201,7 +201,7 @@ void main() {
       expect(xp(t), [10, 9, 8, 7]);
       expect(xp(a), [15, 14, 12, 11]);
       expect(xp(q), [20, 18, 16, 14]);
-      final noXp = SurvivalEngine(a).apply(SurvivalState.initial(a), GameGrade.good,
+      final noXp = const SurvivalEngine(a).apply(SurvivalState.initial(a), GameGrade.good,
           priorVeryHardForCard: 0, xpEligible: false);
       expect(noXp.xpAwarded, 0);
       expect(noXp.xpBase, 10);
@@ -380,9 +380,11 @@ void main() {
     });
 
     test('16. FSRS idéntico en las tres dificultades y en el estudio normal', () async {
+      // Las cuatro calificaciones, sin llegar a cero corazones en Vasallaje
+      // (6 medios: «Muy difícil» −3 y «Difícil» −2 dejan 1).
       const grades = [
         GameGrade.medium, GameGrade.veryHard, GameGrade.hard, GameGrade.good,
-        GameGrade.veryHard, GameGrade.medium,
+        GameGrade.good, GameGrade.medium,
       ];
 
       Future<List<Object?>> run(SurvivalRules? rules) async {
