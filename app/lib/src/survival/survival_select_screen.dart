@@ -338,26 +338,15 @@ class _RulesTable extends StatelessWidget {
   const _RulesTable({required this.rules});
   final SurvivalRules rules;
 
-  String _hearts(int half) => formatHalfHearts(half);
-
   @override
   Widget build(BuildContext context) {
-    final hard = rules.hardDamageEvery > 1
-        ? '1.º gratis; −${_hearts(rules.hardDamage)} cada ${rules.hardDamageEvery}'
-        : '−${_hearts(rules.hardDamage)}';
-    final rows = [
-      ('Bien', '+${_hearts(rules.healGood)}'),
-      ('Medio', rules.healMedium == 0 ? 'Sin cambios' : '+${_hearts(rules.healMedium)}'),
-      ('Difícil', hard),
-      ('Muy difícil', '${rules.veryHardFreePerCard} gratis por tarjeta; luego −${_hearts(rules.veryHardDamage)}'),
-    ];
     return Column(children: [
-      for (final r in rows)
+      for (final r in rules.summary)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Row(children: [
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(width: 92, child: Text(r.$1, style: const TextStyle(color: Color(0xFFB9BEC7)))),
-            Expanded(child: Text('${r.$2} ♥', style: const TextStyle(fontWeight: FontWeight.w600))),
+            Expanded(child: Text(r.$2, style: const TextStyle(fontWeight: FontWeight.w600))),
           ]),
         ),
     ]);

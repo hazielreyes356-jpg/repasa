@@ -265,8 +265,8 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
     final parts = <String>[];
     if (r.freeChanceUsed) {
       parts.add(r.freeChancesLeft == 0
-          ? 'Oportunidad gratuita usada (era la última de esta tarjeta)'
-          : 'Oportunidad gratuita usada (queda ${r.freeChancesLeft})');
+          ? 'Oportunidad usada: era la última de la partida'
+          : 'Oportunidad usada (te queda ${r.freeChancesLeft})');
     } else if (r.heartDelta < 0) {
       parts.add('−${formatHalfHearts(-r.heartDelta)} ♥');
     } else if (r.heartDelta > 0) {
@@ -274,8 +274,9 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
     } else {
       parts.add('Sin cambios en la vida');
     }
+    final bonus = r.streakBonusPercent > 0 ? ' · racha +${r.streakBonusPercent} %' : '';
     parts.add(r.xpEligible
-        ? '+${r.xpAwarded} XP (${r.xpBase} × ${pct(r.xpMultiplierPercent)})'
+        ? '+${r.xpAwarded} XP (${r.xpBase} × ${pct(_rules.xpMultiplierPercent)}$bonus)'
         : '0 XP: esta tarjeta ya dio XP hoy');
     return parts.join(' · ');
   }
@@ -307,6 +308,9 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
                 _header(context, look),
                 Expanded(child: SafeArea(top: false, child: _body(context, look))),
               ]),
+              // Con la vida al mínimo, el borde de la pantalla se queda en rojo.
+              if (s != null && !s.isEnded && !s.isDefeated && s.state.halfHearts <= 2)
+                const IgnorePointer(child: _DangerVignette()),
               // Destello rojo proporcional al daño recibido (nunca con oportunidad gratuita).
               IgnorePointer(
                 child: AnimatedBuilder(
@@ -415,6 +419,8 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
                     child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
                       Text('$answered respondidas · $remaining restantes · racha ${st?.streak ?? 0}',
                           style: const TextStyle(color: Color(0xFFDADDE3), fontSize: 12)),
+                      const SizedBox(height: 2),
+                      _StakesLine(rules: _rules, state: st),
                       const SizedBox(height: 4),
                       ClipRRect(
                         borderRadius: BorderRadius.circular(4),
@@ -587,16 +593,10 @@ class _RulesBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hard = rules.hardFreeCount > 0
-        ? 'Difícil: el primero gratis y después −${formatHalfHearts(rules.hardDamage)} ♥ cada ${rules.hardDamageEvery}'
-        : 'Difícil: −${formatHalfHearts(rules.hardDamage)} ♥';
-    final medium = rules.healMedium == 0 ? 'Medio: sin cambios' : 'Medio: +${formatHalfHearts(rules.healMedium)} ♥';
     final text = 'Modo ${rules.difficulty.label} · '
         '${formatHalfHearts(rules.startHalfHearts)} ♥ · '
         'XP ×${_SurvivalRunScreenState.pct(rules.xpMultiplierPercent)} · '
-        'Bien: +${formatHalfHearts(rules.healGood)} ♥ · $medium · $hard · '
-        'Muy difícil: ${rules.veryHardFreePerCard} oportunidades gratuitas por tarjeta, '
-        'después −${formatHalfHearts(rules.veryHardDamage)} ♥';
+        '${rules.summary.map((r) => '${r.$1}: ${r.$2}').join(' · ')}';
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -916,6 +916,92 @@ class _MistakesPanelState extends ConsumerState<_MistakesPanel> {
           ),
         );
       },
+    );
+  }
+}
+
+
+/// Lo que está en juego en este momento: bono de racha, cuánto falta para
+/// curar y oportunidades que quedan; con poca vida, una advertencia.
+class _StakesLine extends StatelessWidget {
+  const _StakesLine({required this.rules, required this.state});
+
+  final SurvivalRules rules;
+  final SurvivalState? state;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = state ?? SurvivalState.initial(rules);
+    final parts = <String>[];
+    final bonus = rules.streakBonus ? SurvivalRules.streakBonusPercent(st.streak) : 0;
+    if (bonus > 0) parts.add('XP +$bonus % por racha');
+    if (rules.healEvery > 1 && st.halfHearts < rules.maxHalfHearts) {
+      parts.add('cura en ${rules.healEvery - st.goodChain % rules.healEvery} «Bien»');
+    }
+    if (rules.veryHardFreePerCard == 0) {
+      final left = rules.veryHardFreePerRun - st.freeUsed;
+      parts.add(left > 0 ? 'oportunidades: $left' : 'sin oportunidades');
+    }
+    final danger = st.halfHearts > 0 && st.halfHearts <= 2;
+    return Wrap(alignment: WrapAlignment.end, spacing: 8, children: [
+      if (danger)
+        Text(
+          st.halfHearts == 1 ? '¡Te queda ½ corazón!' : '¡Último corazón!',
+          style: const TextStyle(color: Color(0xFFFF5A5F), fontSize: 12, fontWeight: FontWeight.w800),
+        ),
+      if (parts.isNotEmpty)
+        Text(parts.join(' · '), style: const TextStyle(color: Color(0xFFDADDE3), fontSize: 12)),
+    ]);
+  }
+}
+
+/// Borde rojo que late suavemente mientras queda un corazón o menos.
+class _DangerVignette extends StatefulWidget {
+  const _DangerVignette();
+
+  @override
+  State<_DangerVignette> createState() => _DangerVignetteState();
+}
+
+class _DangerVignetteState extends State<_DangerVignette> with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Sin animación si el sistema pide reducir el movimiento.
+    if (MotionScope.functional(context)) {
+      if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
+    } else {
+      _pulse.stop();
+      _pulse.value = 0.5;
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _pulse,
+      builder: (context, _) => DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            radius: 1.15,
+            colors: [
+              const Color(0x00FF0000),
+              const Color(0xFFB00018).withValues(alpha: 0.18 + 0.14 * _pulse.value),
+            ],
+            stops: const [0.6, 1.0],
+          ),
+        ),
+        child: const SizedBox.expand(),
+      ),
     );
   }
 }

@@ -98,11 +98,18 @@ class SurvivalRules {
     required this.veryHardFreePerCard,
     required this.veryHardDamage,
     required this.xpMultiplierPercent,
+    this.veryHardFreePerRun = 0,
+    this.healEvery = 1,
+    this.streakBonus = false,
     this.version = currentVersion,
   });
 
-  /// 2: «Medio» ya no cura (antes +½). Las partidas antiguas conservan su copia.
-  static const currentVersion = 2;
+  /// 2: «Medio» ya no cura (antes +½).
+  /// 3: las oportunidades de «Muy difícil» son por partida (antes 2 por
+  ///    tarjeta para siempre, así que casi nunca quitaban vida), «Bien» cura
+  ///    solo tras varios seguidos y la racha sin daño multiplica la XP.
+  /// Las partidas antiguas conservan su copia y su versión.
+  static const currentVersion = 3;
 
   final SurvivalDifficulty difficulty;
 
@@ -124,8 +131,18 @@ class SurvivalRules {
   final int hardDamageEvery;
 
   /// Respuestas "Muy difícil" gratuitas por tarjeta (de por vida, en todos
-  /// los modos y dispositivos).
+  /// los modos y dispositivos). Solo en reglas anteriores a la versión 3.
   final int veryHardFreePerCard;
+
+  /// Respuestas "Muy difícil" gratuitas por PARTIDA (versión 3).
+  final int veryHardFreePerRun;
+
+  /// "Bien" cura [healGood] cada [healEvery] respuestas "Bien" seguidas
+  /// (1 = todas, como antes de la versión 3).
+  final int healEvery;
+
+  /// La racha sin daño multiplica la XP ([streakBonusPercent]).
+  final bool streakBonus;
 
   /// Daño de "Muy difícil" una vez agotadas las oportunidades gratuitas.
   final int veryHardDamage;
@@ -136,9 +153,47 @@ class SurvivalRules {
 
   int get maxHalfHearts => startHalfHearts;
 
-  /// Entrenamiento — 7 corazones; el primer "Difícil" de la sesión es
+  /// Bono de XP por racha (respuestas seguidas sin perder vida): +25 % desde
+  /// 5, +50 % desde 10 y +100 % desde 20. Perder vida lo reinicia.
+  static int streakBonusPercent(int streak) => streak >= 20
+      ? 100
+      : streak >= 10
+          ? 50
+          : streak >= 5
+              ? 25
+              : 0;
+
+  /// Resumen de reglas para mostrar, generado con los mismos datos que usa
+  /// el motor (así el texto nunca contradice al juego).
+  List<(String, String)> get summary {
+    String h(int half) => '${formatHalfHearts(half)} ♥';
+    final bien = healEvery > 1 ? '+${h(healGood)} cada $healEvery seguidos' : '+${h(healGood)}';
+    final medio = healMedium == 0 ? 'sin cambios' : '+${h(healMedium)}';
+    final dificil = hardDamageEvery > 1
+        ? '${hardFreeCount > 0 ? '1.º gratis; ' : ''}−${h(hardDamage)} cada $hardDamageEvery'
+        : '−${h(hardDamage)}';
+    final String muyDificil;
+    if (veryHardFreePerCard > 0) {
+      muyDificil = '$veryHardFreePerCard gratis por tarjeta; luego −${h(veryHardDamage)}';
+    } else if (veryHardFreePerRun > 0) {
+      final o = veryHardFreePerRun == 1 ? 'oportunidad' : 'oportunidades';
+      muyDificil = '$veryHardFreePerRun $o por partida; luego −${h(veryHardDamage)}';
+    } else {
+      muyDificil = '−${h(veryHardDamage)} desde la primera';
+    }
+    return [
+      ('Bien', bien),
+      ('Medio', medio),
+      ('Difícil', dificil),
+      ('Muy difícil', muyDificil),
+      if (streakBonus) ('Racha', 'XP ×1,25 desde 5, ×1,5 desde 10 y ×2 desde 20 sin perder vida'),
+    ];
+  }
+
+  /// Entrenamiento — 7 corazones; el primer "Difícil" de la partida es
   /// gratis y después se pierde ½ corazón por cada dos "Difícil" acumulados
-  /// (en el 2.º, 4.º, 6.º…); "Muy difícil" cuesta ½ corazón tras dos gratis.
+  /// (en el 2.º, 4.º, 6.º…); "Muy difícil" cuesta ½ corazón tras 2
+  /// oportunidades por partida; "Bien" cura ½ cada 2 seguidos.
   static const training = SurvivalRules(
     difficulty: SurvivalDifficulty.training,
     startHalfHearts: 14,
@@ -147,12 +202,16 @@ class SurvivalRules {
     hardDamage: 1,
     hardFreeCount: 1,
     hardDamageEvery: 2,
-    veryHardFreePerCard: 2,
+    veryHardFreePerCard: 0,
+    veryHardFreePerRun: 2,
     veryHardDamage: 1,
+    healEvery: 2,
+    streakBonus: true,
     xpMultiplierPercent: 100,
   );
 
-  /// Arena — 5 corazones; "Difícil" −½; "Muy difícil" −1 tras dos gratis.
+  /// Arena — 5 corazones; "Difícil" −½; "Muy difícil" −1 tras 1 oportunidad
+  /// por partida; "Bien" cura ½ cada 3 seguidos.
   static const arena = SurvivalRules(
     difficulty: SurvivalDifficulty.arena,
     startHalfHearts: 10,
@@ -161,12 +220,16 @@ class SurvivalRules {
     hardDamage: 1,
     hardFreeCount: 0,
     hardDamageEvery: 1,
-    veryHardFreePerCard: 2,
+    veryHardFreePerCard: 0,
+    veryHardFreePerRun: 1,
     veryHardDamage: 2,
+    healEvery: 3,
+    streakBonus: true,
     xpMultiplierPercent: 150,
   );
 
-  /// Vasallaje — 3 corazones; "Difícil" −1; "Muy difícil" −1½ tras dos gratis.
+  /// Vasallaje — 3 corazones; "Difícil" −1; "Muy difícil" −1½ desde la
+  /// primera; "Bien" cura ½ cada 4 seguidos.
   static const quell = SurvivalRules(
     difficulty: SurvivalDifficulty.quell,
     startHalfHearts: 6,
@@ -175,8 +238,11 @@ class SurvivalRules {
     hardDamage: 2,
     hardFreeCount: 0,
     hardDamageEvery: 1,
-    veryHardFreePerCard: 2,
+    veryHardFreePerCard: 0,
+    veryHardFreePerRun: 0,
     veryHardDamage: 3,
+    healEvery: 4,
+    streakBonus: true,
     xpMultiplierPercent: 200,
   );
 
@@ -207,7 +273,10 @@ class SurvivalRules {
         'hardFreeCount': hardFreeCount,
         'hardDamageEvery': hardDamageEvery,
         'veryHardFreePerCard': veryHardFreePerCard,
+        'veryHardFreePerRun': veryHardFreePerRun,
         'veryHardDamage': veryHardDamage,
+        'healEvery': healEvery,
+        'streakBonus': streakBonus,
         'xpMultiplierPercent': xpMultiplierPercent,
       };
 
@@ -221,17 +290,26 @@ class SurvivalRules {
       return x == null || x < min || x > max ? fallback : x;
     }
 
+    final version = v('version', p.version, min: 1, max: 1000);
+    // Las copias anteriores a la versión 3 no traen los campos nuevos: se
+    // leen con el comportamiento que tenían (2 gratis por tarjeta, curar en
+    // cada «Bien», sin bono de racha), no con el de los presets actuales.
+    final legacy = version < 3;
+    final bonus = j['streakBonus'];
     return SurvivalRules(
       difficulty: d,
-      version: v('version', p.version, min: 1, max: 1000),
+      version: version,
       startHalfHearts: v('startHalfHearts', p.startHalfHearts, min: 1),
       healGood: v('healGood', p.healGood),
       healMedium: v('healMedium', p.healMedium),
       hardDamage: v('hardDamage', p.hardDamage),
       hardFreeCount: v('hardFreeCount', p.hardFreeCount),
       hardDamageEvery: v('hardDamageEvery', p.hardDamageEvery, min: 1),
-      veryHardFreePerCard: v('veryHardFreePerCard', p.veryHardFreePerCard),
+      veryHardFreePerCard: v('veryHardFreePerCard', legacy ? 2 : p.veryHardFreePerCard),
+      veryHardFreePerRun: v('veryHardFreePerRun', legacy ? 0 : p.veryHardFreePerRun),
       veryHardDamage: v('veryHardDamage', p.veryHardDamage),
+      healEvery: v('healEvery', legacy ? 1 : p.healEvery, min: 1),
+      streakBonus: bonus is bool ? bonus : (legacy ? false : p.streakBonus),
       xpMultiplierPercent: v('xpMultiplierPercent', p.xpMultiplierPercent, min: 1, max: 1000),
     );
   }
@@ -248,13 +326,17 @@ class SurvivalRules {
       other.hardFreeCount == hardFreeCount &&
       other.hardDamageEvery == hardDamageEvery &&
       other.veryHardFreePerCard == veryHardFreePerCard &&
+      other.veryHardFreePerRun == veryHardFreePerRun &&
       other.veryHardDamage == veryHardDamage &&
+      other.healEvery == healEvery &&
+      other.streakBonus == streakBonus &&
       other.xpMultiplierPercent == xpMultiplierPercent;
 
   @override
   int get hashCode => Object.hash(difficulty, version, startHalfHearts, healGood,
       healMedium, hardDamage, hardFreeCount, hardDamageEvery,
-      veryHardFreePerCard, veryHardDamage, xpMultiplierPercent);
+      veryHardFreePerCard, veryHardFreePerRun, veryHardDamage, healEvery,
+      streakBonus, xpMultiplierPercent);
 }
 
 /// Estado de una partida en curso.
@@ -268,6 +350,8 @@ class SurvivalState {
     this.damageTaken = 0,
     this.streak = 0,
     this.bestStreak = 0,
+    this.freeUsed = 0,
+    this.goodChain = 0,
   });
 
   factory SurvivalState.initial(SurvivalRules r) =>
@@ -289,6 +373,12 @@ class SurvivalState {
   final int streak;
   final int bestStreak;
 
+  /// Oportunidades de «Muy difícil» usadas en esta partida.
+  final int freeUsed;
+
+  /// Respuestas «Bien» seguidas (para curar cada [SurvivalRules.healEvery]).
+  final int goodChain;
+
   bool get defeated => halfHearts <= 0;
 }
 
@@ -305,6 +395,7 @@ class TurnResult {
     required this.xpAwarded,
     required this.xpMultiplierPercent,
     required this.xpEligible,
+    this.streakBonusPercent = 0,
   });
 
   final GameGrade grade;
@@ -317,11 +408,17 @@ class TurnResult {
   /// Se usó una oportunidad gratuita de "Muy difícil" (sin daño).
   final bool freeChanceUsed;
 
-  /// Oportunidades gratuitas que le quedan a la tarjeta tras esta respuesta.
+  /// Oportunidades gratuitas que quedan tras esta respuesta (en la partida;
+  /// en reglas anteriores a la versión 3, en la tarjeta).
   final int freeChancesLeft;
   final int xpBase;
   final int xpAwarded;
+
+  /// Multiplicador de XP aplicado (modo × racha), en porcentaje.
   final int xpMultiplierPercent;
+
+  /// Bono de racha incluido en [xpMultiplierPercent] (0, 25, 50 o 100).
+  final int streakBonusPercent;
 
   /// `false` si la tarjeta ya otorgó XP hoy (anti-acumulación).
   final bool xpEligible;
@@ -356,10 +453,12 @@ class SurvivalEngine {
     }
     var delta = 0;
     var free = false;
+    var freeUsed = s.freeUsed;
     var hardCount = s.hardCount;
+    final goodChain = grade == GameGrade.good ? s.goodChain + 1 : 0;
     switch (grade) {
       case GameGrade.good:
-        delta = rules.healGood;
+        if (goodChain % rules.healEvery == 0) delta = rules.healGood;
       case GameGrade.medium:
         delta = rules.healMedium;
       case GameGrade.hard:
@@ -371,6 +470,9 @@ class SurvivalEngine {
       case GameGrade.veryHard:
         if (priorVeryHardForCard < rules.veryHardFreePerCard) {
           free = true;
+        } else if (freeUsed < rules.veryHardFreePerRun) {
+          free = true;
+          freeUsed++;
         } else {
           delta = -rules.veryHardDamage;
         }
@@ -381,11 +483,19 @@ class SurvivalEngine {
         : (target > rules.maxHalfHearts ? rules.maxHalfHearts : target);
     final applied = newHalf - s.halfHearts;
     final damaged = applied < 0;
-    final xp = xpEligible ? rules.xpFor(grade) : 0;
     final streak = damaged ? 0 : s.streak + 1;
-    final usedVeryHard =
-        priorVeryHardForCard + (grade == GameGrade.veryHard ? 1 : 0);
-    final left = rules.veryHardFreePerCard - usedVeryHard;
+    // XP = base × modo × (1 + bono de racha), solo con enteros (mitades
+    // hacia arriba). Sin bono es exactamente [SurvivalRules.xpFor].
+    final bonus = rules.streakBonus ? SurvivalRules.streakBonusPercent(streak) : 0;
+    final multiplier = rules.xpMultiplierPercent * (100 + bonus);
+    final xp = xpEligible ? (grade.baseXp * multiplier + 5000) ~/ 10000 : 0;
+    final int left;
+    if (rules.veryHardFreePerCard > 0) {
+      left = rules.veryHardFreePerCard -
+          (priorVeryHardForCard + (grade == GameGrade.veryHard ? 1 : 0));
+    } else {
+      left = rules.veryHardFreePerRun - freeUsed;
+    }
 
     return TurnResult(
       grade: grade,
@@ -397,14 +507,17 @@ class SurvivalEngine {
         damageTaken: s.damageTaken + (damaged ? -applied : 0),
         streak: streak,
         bestStreak: streak > s.bestStreak ? streak : s.bestStreak,
+        freeUsed: freeUsed,
+        goodChain: goodChain,
       ),
       heartDelta: applied,
       freeChanceUsed: free,
       freeChancesLeft: left < 0 ? 0 : left,
       xpBase: grade.baseXp,
       xpAwarded: xp,
-      xpMultiplierPercent: rules.xpMultiplierPercent,
+      xpMultiplierPercent: (multiplier + 50) ~/ 100,
       xpEligible: xpEligible,
+      streakBonusPercent: bonus,
     );
   }
 }

@@ -47,17 +47,33 @@ void main() {
       expect(GamePreferences.fromJson(const {}).difficulty, SurvivalDifficulty.arena);
     });
 
-    test('4. "Bien" recupera ½ corazón sin superar el máximo', () {
+    test('4. "Bien" cura ½ corazón cada 2 / 3 / 4 seguidos, sin superar el máximo', () {
+      expect([t.healEvery, a.healEvery, q.healEvery], [2, 3, 4]);
       for (final r in [t, a, q]) {
         final e = SurvivalEngine(r);
-        final full = SurvivalState.initial(r);
+        // Con la vida al máximo no cura aunque toque.
+        final full = SurvivalState(halfHearts: r.maxHalfHearts, goodChain: r.healEvery - 1);
         final atMax = e.apply(full, GameGrade.good, priorVeryHardForCard: 0, xpEligible: true);
         expect(atMax.heartDelta, 0, reason: r.difficulty.label);
         expect(atMax.state.halfHearts, r.maxHalfHearts);
-        final hurt = SurvivalState(halfHearts: r.maxHalfHearts - 3);
-        final healed = e.apply(hurt, GameGrade.good, priorVeryHardForCard: 0, xpEligible: true);
-        expect(healed.heartDelta, 1);
-        expect(healed.state.halfHearts, r.maxHalfHearts - 2);
+        // Herido: cura en el N.º «Bien» seguido, y de nuevo en el 2N.º.
+        var s = SurvivalState(halfHearts: r.maxHalfHearts - 3);
+        final deltas = <int>[];
+        for (var i = 0; i < r.healEvery * 2; i++) {
+          final res = e.apply(s, GameGrade.good, priorVeryHardForCard: 0, xpEligible: true);
+          deltas.add(res.heartDelta);
+          s = res.state;
+        }
+        expect(deltas, [for (var i = 1; i <= r.healEvery * 2; i++) i % r.healEvery == 0 ? 1 : 0],
+            reason: r.difficulty.label);
+        // Cualquier otra respuesta reinicia la cuenta de «Bien» seguidos.
+        var c = SurvivalState(halfHearts: r.maxHalfHearts - 3);
+        for (var i = 0; i < r.healEvery - 1; i++) {
+          c = e.apply(c, GameGrade.good, priorVeryHardForCard: 0, xpEligible: true).state;
+        }
+        c = e.apply(c, GameGrade.medium, priorVeryHardForCard: 0, xpEligible: true).state;
+        expect(c.goodChain, 0);
+        expect(e.apply(c, GameGrade.good, priorVeryHardForCard: 0, xpEligible: true).heartDelta, 0);
       }
     });
 
@@ -96,20 +112,72 @@ void main() {
       expect(SurvivalState.initial(t).hardCount, 0);
     });
 
-    test('7–8. "Muy difícil": dos oportunidades gratis por tarjeta; desde la 3.ª, −½ / −1 / −1½', () {
+    test('7–8. "Muy difícil": oportunidades por PARTIDA (2 / 1 / 0); después −½ / −1 / −1½', () {
       final four = List.filled(4, GameGrade.veryHard);
       expect(play(t, four).$1, [0, 0, -1, -1]);
-      expect(play(a, four).$1, [0, 0, -2, -2]);
-      expect(play(q, four).$1, [0, 0, -3, -3]);
+      expect(play(a, four).$1, [0, -2, -2, -2]);
+      expect(play(q, four).$1, [-3, -3]); // Vasallaje: derrota al segundo
       final e = SurvivalEngine(a);
       final first = e.apply(SurvivalState.initial(a), GameGrade.veryHard,
           priorVeryHardForCard: 0, xpEligible: true);
       expect(first.freeChanceUsed, isTrue);
-      expect(first.freeChancesLeft, 1);
-      final third = e.apply(SurvivalState.initial(a), GameGrade.veryHard,
-          priorVeryHardForCard: 2, xpEligible: true);
-      expect(third.freeChanceUsed, isFalse);
-      expect(third.freeChancesLeft, 0);
+      expect(first.freeChancesLeft, 0);
+      expect(first.state.freeUsed, 1);
+      // Otra tarjeta (sin «Muy difícil» previos) ya no trae oportunidades nuevas.
+      final second = e.apply(first.state, GameGrade.veryHard,
+          priorVeryHardForCard: 0, xpEligible: true);
+      expect(second.freeChanceUsed, isFalse);
+      expect(second.heartDelta, -2);
+    });
+
+    test('las partidas guardadas con reglas anteriores (versión 2) se leen como eran', () {
+      final old = SurvivalRules.fromJson({
+        'difficulty': 'arena', 'version': 2, 'startHalfHearts': 10, 'healGood': 1,
+        'healMedium': 0, 'hardDamage': 1, 'hardFreeCount': 0, 'hardDamageEvery': 1,
+        'veryHardFreePerCard': 2, 'veryHardDamage': 2, 'xpMultiplierPercent': 150,
+      });
+      expect((old.version, old.veryHardFreePerRun, old.healEvery, old.streakBonus), (2, 0, 1, false));
+      expect(play(old, List.filled(4, GameGrade.veryHard)).$1, [0, 0, -2, -2]);
+      final e = SurvivalEngine(old);
+      expect(e.apply(const SurvivalState(halfHearts: 5), GameGrade.good,
+              priorVeryHardForCard: 0, xpEligible: true).heartDelta, 1);
+      expect(SurvivalRules.arena.version, 3);
+    });
+
+    test('racha: XP ×1,25 desde 5, ×1,5 desde 10, ×2 desde 20; perder vida la reinicia', () {
+      expect([0, 4, 5, 9, 10, 19, 20, 50].map(SurvivalRules.streakBonusPercent),
+          [0, 0, 25, 25, 50, 50, 100, 100]);
+      final e = SurvivalEngine(a);
+      var s = SurvivalState.initial(a);
+      final xp = <int>[];
+      for (var i = 0; i < 5; i++) {
+        final r = e.apply(s, GameGrade.medium, priorVeryHardForCard: 0, xpEligible: true);
+        xp.add(r.xpAwarded);
+        s = r.state;
+      }
+      // Medio: 9 × 1,5 = 13,5 → 14; con racha de 5: 9 × 1,5 × 1,25 = 16,875 → 17.
+      expect(xp, [14, 14, 14, 14, 17]);
+      final hit = e.apply(s, GameGrade.hard, priorVeryHardForCard: 0, xpEligible: true);
+      expect(hit.heartDelta, -1);
+      expect(hit.state.streak, 0);
+      expect(hit.streakBonusPercent, 0);
+      expect(hit.xpAwarded, 12); // 8 × 1,5, sin bono
+      // Sin XP disponible (la tarjeta ya dio XP hoy) la racha no regala nada.
+      final none = e.apply(s, GameGrade.medium, priorVeryHardForCard: 0, xpEligible: false);
+      expect(none.xpAwarded, 0);
+    });
+
+    test('resumen de reglas generado con los mismos datos del motor', () {
+      expect(a.summary, [
+        ('Bien', '+½ ♥ cada 3 seguidos'),
+        ('Medio', 'sin cambios'),
+        ('Difícil', '−½ ♥'),
+        ('Muy difícil', '1 oportunidad por partida; luego −1 ♥'),
+        ('Racha', 'XP ×1,25 desde 5, ×1,5 desde 10 y ×2 desde 20 sin perder vida'),
+      ]);
+      expect(t.summary[2].$2, '1.º gratis; −½ ♥ cada 2');
+      expect(t.summary[3].$2, '2 oportunidades por partida; luego −½ ♥');
+      expect(q.summary[3].$2, '−1½ ♥ desde la primera');
     });
 
     test('14. llegar a cero corazones termina la partida', () {
@@ -191,16 +259,17 @@ void main() {
       );
     }
 
-    test('9. cambiar de dificultad NO restaura las oportunidades consumidas', () async {
+    test('9. las oportunidades de «Muy difícil» son por partida', () async {
       await addCards(1);
       var s = await start(a);
       expect(await s.next(), SessionStatus.card);
-      final r1 = await s.answer(GameGrade.veryHard); // gratis 1/2
+      final r1 = await s.answer(GameGrade.veryHard); // la única de Arena
       expect(r1.freeChanceUsed, isTrue);
+      expect(r1.freeChancesLeft, 0);
       expect(await s.next(), SessionStatus.card); // vuelve en aprendizaje
-      final r2 = await s.answer(GameGrade.veryHard); // gratis 2/2
-      expect(r2.freeChanceUsed, isTrue);
-      expect(r2.freeChancesLeft, 0);
+      final r2 = await s.answer(GameGrade.veryHard);
+      expect(r2.freeChanceUsed, isFalse);
+      expect(r2.heartDelta, -2);
       await s.end(cleared: false);
 
       await d.db.survival.setDifficulty(SurvivalDifficulty.quell);

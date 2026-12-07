@@ -131,7 +131,7 @@ enum XpSource {
   recovery('Olvidos corregidos', 'Recordar una tarjeta que la última vez habías olvidado: +3.'),
   consolidation('Consolidación', 'Recordar una tarjeta que no repasabas desde hace 21 días o más: +4.'),
   practice('Práctica', 'Práctica que no cambia intervalos: +1 por tarjeta, máximo 20 al día.'),
-  survival('Supervivencia', 'Una vez por tarjeta y día; ×1, ×1,5 o ×2 según la dificultad.'),
+  survival('Supervivencia', 'Una vez por tarjeta y día; ×1, ×1,5 o ×2 según la dificultad, y hasta el doble con la racha sin perder vida.'),
   missions('Misiones', 'Cada misión diaria completada: +25.'),
   bosses('Combates', 'Derrotar a un jefe: +30, una vez por día de estudio.');
 

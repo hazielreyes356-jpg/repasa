@@ -274,7 +274,7 @@ void main() {
     expect(server.rowCount('game_runs'), 1);
   });
 
-  test('supervivencia: las oportunidades gratuitas gastadas en A se respetan en B', () async {
+  test('supervivencia: las oportunidades son por partida y los eventos se sincronizan', () async {
     final (deck, _, cardId) = await seedOnA();
     final s = await SurvivalSession.start(
       db: a.db,
@@ -299,8 +299,12 @@ void main() {
     );
     expect(await sb.next(), SessionStatus.card);
     final r = await sb.answer(GameGrade.veryHard);
-    expect(r.freeChanceUsed, isFalse);
-    expect(r.heartDelta, -2);
+    expect(r.freeChanceUsed, isTrue); // partida nueva: su propia oportunidad
+    expect(r.freeChancesLeft, 0);
+    expect(await sb.next(), SessionStatus.card);
+    final r2 = await sb.answer(GameGrade.veryHard);
+    expect(r2.freeChanceUsed, isFalse);
+    expect(r2.heartDelta, -2);
   });
 
   test('otra cuenta en el mismo dispositivo se detecta', () async {
