@@ -1,4 +1,4 @@
-# Hunter Cross V6.1 en Repasa (versión 0.18.3)
+# Hunter Cross V6.1 en Repasa (versión 0.18.4)
 
 Fuente de verdad: el paquete «REPASA_Hunter_Cross_V6.1_Aprobada» entregado por
 Haziel. En esta carpeta están el texto V5 literal (`01_V5_ORIGINAL.txt`), el
@@ -18,8 +18,9 @@ WebP originales (fuera del bundle).
 - Hunter Cross, Líder Supremo de la Academia del Distrito, 26 años, pilar
   Excelencia. Lema «La excelencia no se negocia.» y frase insignia «La cima
   nunca fue mi destino…», en campos separados.
-- Biografía: la de siempre. La biografía propuesta V6 espera aprobación
-  específica (ver `03_PERFIL.md`).
+- Biografía: la V6 (`biografia_propuesta_v6` de `03_PERFIL.json`), aprobada
+  por Haziel el 8 dic 2026. Reemplaza solo la de fábrica: una biografía
+  propia del usuario se conserva.
 - Retrato: `app/assets/companions/h.png` (PNG RGBA 4:5 del paquete, sin
   cambios). La pose alternativa (`h_pose.png`) se muestra en las victorias.
   La ficha de diseño y el cuerpo completo quedan como referencia.
@@ -81,10 +82,12 @@ Vasallaje 3), la XP, las misiones, los rangos, los resultados de exámenes,
 el esquema, Supabase, la autenticación, la sincronización, el modo sin
 conexión, las rutas ni los demás personajes.
 
+## Decisiones
+
+- 8 dic 2026: biografía V6 aprobada; las 4 frases de Alessandro que
+  mencionan a Hunter se activan (ver `docs/personajes/alessandro/`).
+
 ## Pendiente de decidir
 
-- Biografía V6 propuesta: ¿reemplaza a la de siempre?
-- Las 4 frases de Alessandro que mencionan a Hunter siguen archivadas (no
-  se tocó a Alessandro). Ahora que Hunter existe se pueden activar.
 - En la campaña, Blair dice «Menos discursos, Tyler.» a quien ahora es
   Hunter. No se cambió (es una frase de Blair).

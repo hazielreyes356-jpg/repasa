@@ -35,22 +35,24 @@ sustituyen por uno con semilla.
 
 | Categoría | Dónde | Notas |
 |---|---|---|
-| Bienvenida | Inicio | 6 de 8. Una por apertura de la app. |
+| Bienvenida | Inicio | 7 de 8. Una por apertura de la app. |
 | Bien / Medio / Difícil / Muy difícil | Estudio (mentor) y Arena | Dificultad percibida: nunca las que dicen «correcto» o «incorrecto». La de fisiopatología solo si la tarjeta trae esa etiqueta. Las frases del §17 (respaldadas por datos de FSRS) y la frecuencia del mentor no cambian. |
 | Arena: sucesos | Partida de supervivencia | Por los medios corazones reales: primera pérdida, mitad, última vida, recuperación. Inicio con todas las vidas; victoria y derrota en el resumen. |
-| Arena: adicionales | Partida | 1 tras «Bien»; 2 al empezar; 3 tras «Difícil»/«Muy difícil»; 4 al empezar en Vasallaje; 7 al pedir abandonar. |
+| Arena: adicionales | Partida | 1 tras «Bien»; 2 y 5 al empezar; 3 tras «Difícil»/«Muy difícil»; 4 al empezar en Vasallaje; 7 al pedir abandonar. |
 | Examen: antes | Preparar examen | 4 de 5. No aparece durante el examen. |
-| Examen: resultados | Resultados | Por tramo de calificación. 100 %: la de «racha perfecta» (la del tramo menciona a Hunter). |
-| Rachas | Resultados del examen | Con la racha más larga de aciertos verificados del examen (umbral 3, 5, 15, 20, 25, 50, 100; la de 10 usa la de 5). No con nota menor de 60 ni con 100 %. |
+| Examen: resultados | Resultados | Por tramo de calificación (la de 100 % menciona a Hunter). |
+| Rachas | Resultados del examen | Con la racha más larga de aciertos verificados del examen (umbral 3, 5, 10, 15, 20, 25, 50, 100). Con 100 %, la de racha perfecta. No con nota menor de 60. |
 | Rangos | Aviso de ascenso | Por nivel del rango (0 Aprendiz … 7 Vencedor), no por nombre: los nombres se pueden editar. 7 de 8. |
 | Insignia | Ficha en Personajes | La principal. |
 
 ## Qué queda guardado sin activar
 
-- Frases que mencionan a Hunter, Evelyn o Benjamin, o a las «seis grandes
-  mentes»: bienvenida 3 y 4, racha 10, Arena adicional 5, examen antes 1,
-  resultado 100 %, rango 3 (Especialista táctico: se muestra el mensaje de
-  siempre). Se activan cuando esos personajes existan en la app.
+- Frases que mencionan a Evelyn o Benjamin, o a las «seis grandes mentes»:
+  bienvenida 4, examen antes 1 y rango 3 (Especialista táctico: se muestra el
+  mensaje de siempre). Se activan cuando esos personajes existan en la app.
+- Las 4 que mencionan a Hunter (bienvenida 3, racha 10, Arena adicional 5 y
+  resultado 100 %) se activaron en la versión 0.18.4, cuando Hunter llegó a la
+  app (decisión de Haziel, 8 dic 2026).
 - Las 5 escenas (Hunter, Blair, Evelyn, Benjamin, Tyler): la app no tiene un
   momento para escenas entre personajes.
 - Frustración (9): la app no tiene un evento en el que el usuario diga que

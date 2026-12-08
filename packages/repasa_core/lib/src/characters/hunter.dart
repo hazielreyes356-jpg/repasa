@@ -20,6 +20,11 @@ abstract final class HunterV61 {
   static const pillar = 'Excelencia';
   static const archetype = 'El conquistador';
 
+  /// Biografía V6 (aprobada por Haziel el 8 dic 2026). Reemplaza solo la
+  /// de fábrica: una biografía propia del usuario se conserva.
+  static const biografia =
+      'Hunter Cross fundó la Academia del Distrito con una convicción: el talento no debía ser el límite de las aspiraciones de nadie.\n\nSu inteligencia estratégica, su disciplina y su ambición lo convirtieron en una figura de autoridad indiscutible. Posee una confianza intimidante, respaldada por una preparación que exige todavía más de sí mismo que de quienes lo rodean.\n\nNo le interesa formar admiradores ni estudiantes que dependan de su aprobación. Aspira a formar médicos capaces de superar sus propios límites, defender sus decisiones y alcanzar estándares que alguna vez consideraron imposibles.\n\nSu arrogancia es evidente, pero su lealtad también. Cuando alguien bajo su responsabilidad atraviesa una derrota, Hunter no lo abandona: cambia la estrategia.';
+
   /// Lema breve.
   static const lema = 'La excelencia no se negocia.';
 

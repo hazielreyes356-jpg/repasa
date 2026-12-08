@@ -64,9 +64,9 @@ void main() {
       expect(s.pillar, 'Excelencia');
       expect(s.slogan, 'La excelencia no se negocia.');
       expect(s.motto, 'La cima nunca fue mi destino. Solo era el lugar desde el cual pensaba continuar.');
-      // Biografía de siempre (la nueva espera aprobación).
-      expect(s.bio,
-          'Fundó la Academia con una sola regla: nadie se queda atrás. Cada tarjeta dominada es un paso más hacia la meta.');
+      // Biografía V6 (aprobada); la propia del usuario la sustituye.
+      expect(s.bio, HunterV61.biografia);
+      expect(s.bio, startsWith('Hunter Cross fundó la Academia del Distrito'));
       expect(s.asset, 'assets/companions/h.png');
       expect(s.altAsset, 'assets/companions/h_pose.png');
       expect(voiceOf(s), same(CharacterVoices.hunter));

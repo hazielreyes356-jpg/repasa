@@ -295,10 +295,9 @@ abstract final class AlessandroV3 {
 /// - Las frases con un tema concreto solo salen si la tarjeta lo trae.
 abstract final class AlessandroVoice {
   /// Personajes del elenco V3 cuyas menciones se activan: Blair (la
-  /// Comandante, id `jei`). Hunter ya está en la app (id `h`), pero las
-  /// frases de Alessandro que lo mencionan siguen archivadas hasta que se
-  /// decida activarlas. Evelyn, Benjamin y Tyler (el del elenco V3) aún no.
-  static const availableCast = {CastMember.blair};
+  /// Comandante, id `jei`) y Hunter (id `h`, activado por Haziel el 8 dic
+  /// 2026). Evelyn, Benjamin y Tyler (el del elenco V3) aún no.
+  static const availableCast = {CastMember.blair, CastMember.hunter};
 
   /// La frase se puede decir con estos datos.
   static bool usable(
@@ -337,10 +336,12 @@ abstract final class AlessandroVoice {
         if (g == GameGrade.hard || g == GameGrade.veryHard) AlessandroV3.arenaAdicionales[2].asMentor,
       ];
 
-  /// Al empezar una partida (con todas las vidas).
+  /// Al empezar una partida (con todas las vidas). La adicional 5 menciona
+  /// a Hunter: solo si se puede decir.
   static List<CharacterLine> arenaStart(SurvivalDifficulty d) => [
         AlessandroV3.arenaTodasLasVidas,
         AlessandroV3.arenaAdicionales[1],
+        if (usable(AlessandroV3.arenaAdicionales[4])) AlessandroV3.arenaAdicionales[4],
         if (d == SurvivalDifficulty.quell) AlessandroV3.arenaAdicionales[3],
       ];
 
@@ -367,9 +368,8 @@ abstract final class AlessandroVoice {
   /// Frases antes de un examen.
   static List<CharacterLine> get examBefore => _usable(AlessandroV3.examenAntes);
 
-  /// Frase según la calificación del examen (0–100). Si la del tramo aún no
-  /// se puede decir (100 %: menciona a Hunter), usa la de racha perfecta,
-  /// que también es verdad con todo correcto.
+  /// Frase según la calificación del examen (0–100). Si la del tramo no se
+  /// pudiera decir, usa la de racha perfecta (verdad con todo correcto).
   static CharacterLine examResult(double score) {
     const verified = {LineClaim.correct, LineClaim.incorrect};
     final keys = AlessandroV3.examenResultados.keys.toList()..sort((a, b) => b.compareTo(a));

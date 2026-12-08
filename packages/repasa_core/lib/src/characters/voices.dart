@@ -92,7 +92,7 @@ abstract final class CharacterVoices {
   }
 }
 
-/// Alessandro Salvatore V3: exactamente las reglas de [AlessandroVoice].
+/// Alessandro Salvatore V3: las reglas de [AlessandroVoice].
 final class AlessandroCharacterVoice implements CharacterVoice {
   const AlessandroCharacterVoice();
 
@@ -139,6 +139,8 @@ final class AlessandroCharacterVoice implements CharacterVoice {
   CharacterLine? examDetail(double score, int longestCorrect) {
     final line = AlessandroVoice.examResult(score);
     if (line.id == AlessandroV3.rachaPerfecta.id || score < 60) return null;
+    // 100 %: todo correcto, verificado por el examen.
+    if (score + 1e-9 >= 100) return AlessandroV3.rachaPerfecta;
     return AlessandroVoice.streak(longestCorrect);
   }
 

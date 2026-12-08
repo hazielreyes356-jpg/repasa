@@ -102,6 +102,8 @@ void main() {
       expect(p['frase_insignia'], HunterV61.fraseEmblematica);
       expect(HunterV61.legendarias[5].text, HunterV61.fraseEmblematica);
       expect(strings(p['codigo_personal']), HunterV61.codigoPersonal);
+      // Biografía V6, aprobada.
+      expect(p['biografia_propuesta_v6'], HunterV61.biografia);
       expect(obj(p['intensidades_narrativas']), HunterV61.intensidades);
     });
   });
@@ -403,7 +405,7 @@ void main() {
       expect(end([0, 1, 4, 5], hour: 23)!.id, HunterV61.horaDeDormir.id);
       expect(end([0, 1, 4, 5], hour: 2)!.id, HunterV61.horaDeDormir.id);
       expect(
-          v.sessionEnd(SessionFacts(answered: 3, ratings: const [0, 0, 1, 2], elapsed: Duration.zero), null,
+          v.sessionEnd(const SessionFacts(answered: 3, ratings: [0, 0, 1, 2], elapsed: Duration.zero), null,
               finished: true, hour: 12),
           isNull,
           reason: 'sin comentario (mentor apagado), sin despedida');
@@ -452,7 +454,7 @@ void main() {
       expect(CharacterVoices.of('lia'), isNull);
     });
 
-    test('Alessandro conserva exactamente sus reglas', () {
+    test('Alessandro conserva sus reglas (con sus menciones de Hunter ya activas)', () {
       const a = CharacterVoices.alessandro;
       expect(a.welcome, AlessandroVoice.welcome);
       expect(a.arenaStart(SurvivalDifficulty.quell, afterDefeat: true), AlessandroVoice.arenaStart(SurvivalDifficulty.quell));
@@ -461,7 +463,8 @@ void main() {
       expect(a.arenaRetreat, AlessandroVoice.arenaRetreat);
       expect(a.arenaEnd(victory: true, difficulty: SurvivalDifficulty.quell, perfect: true), AlessandroV3.arenaVictoria);
       expect(a.arenaEnd(victory: false, difficulty: SurvivalDifficulty.arena, perfect: false), AlessandroV3.arenaDerrota);
-      expect(a.examDetail(100, 20), isNull);
+      expect(a.examResult(100), AlessandroV3.examenResultados[100]);
+      expect(a.examDetail(100, 20), AlessandroV3.rachaPerfecta);
       expect(a.examDetail(85, 7), AlessandroV3.rachas[5]);
       expect(a.examDetail(50, 7), isNull);
       for (final x in [a.examReview(3, 1), a.achievement, a.levelUp(5), a.milestone(100), a.missions(done: 1, total: 2)]) {
@@ -473,7 +476,7 @@ void main() {
           same(base));
       expect(a.contextual(facts(ReviewRating.again, lapses: 3), MentorLines.mecanismo), MentorLines.mecanismo);
       expect(
-        [for (final l in a.studyPool(AnswerFacts(rating: ReviewRating.hard, lapsesBefore: 0, stateBefore: CardState.review, topics: const ['Fisiopatología']))) l.id],
+        [for (final l in a.studyPool(const AnswerFacts(rating: ReviewRating.hard, lapsesBefore: 0, stateBefore: CardState.review, topics: ['Fisiopatología']))) l.id],
         [for (final l in AlessandroVoice.studyPool(ReviewRating.hard, topics: const ['Fisiopatología'])) l.id],
       );
     });

@@ -121,10 +121,10 @@ void main() {
       expect(line, AlessandroV3.examenResultados[80]!.text);
       expect(detail, AlessandroV3.rachas[5]!.text);
       expect(e, CompanionExpression.happy);
-      // 100 %: racha perfecta y sin repetir otra frase de racha.
+      // 100 %: la de su tramo (menciona a Hunter) y la de racha perfecta.
       final perfect = examEndLineFor(CompanionSpec.adam, 100, longestStreak: 20);
-      expect(perfect.$2, AlessandroV3.rachaPerfecta.text);
-      expect(perfect.$3, isNull);
+      expect(perfect.$2, AlessandroV3.examenResultados[100]!.text);
+      expect(perfect.$3, AlessandroV3.rachaPerfecta.text);
       // Nota baja: sin bromas de racha.
       final low = examEndLineFor(CompanionSpec.adam, 40, longestStreak: 4);
       expect(low.$2, AlessandroV3.examenResultados[0]!.text);
@@ -195,8 +195,7 @@ void main() {
       await settle(tester);
       final welcome = visibleTexts(tester).intersection(textsOf(AlessandroVoice.welcome).toSet());
       expect(welcome, hasLength(1));
-      // Nunca una frase archivada (Hunter o «seis grandes mentes»).
-      expect(visibleTexts(tester), isNot(contains(AlessandroV3.bienvenida[2].text)));
+      // Nunca una frase archivada («seis grandes mentes»).
       expect(visibleTexts(tester), isNot(contains(AlessandroV3.bienvenida[3].text)));
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 3));

@@ -159,15 +159,14 @@ class CompanionSpec {
 
   /// Hunter Cross (V6.1). El id `h` no cambia: con él se guardan la elección
   /// y el aspecto propio del usuario. Sus diálogos están en `HunterV61`
-  /// (repasa_core). Biografía: la de siempre hasta aprobar la nueva. Retrato
+  /// (repasa_core), con su biografía V6. Retrato
   /// 4:5 con transparencia y pose alternativa para las victorias (ver
   /// assets/companions/LICENCIA.txt).
   static const h = CompanionSpec(
     id: 'h',
     name: HunterV61.name,
     role: HunterV61.role,
-    bio: 'Fundó la Academia con una sola regla: nadie se queda atrás. Cada tarjeta '
-        'dominada es un paso más hacia la meta.',
+    bio: HunterV61.biografia,
     skin: Color(0xFFC98E62),
     hair: Color(0xFF2E1E16),
     eyes: Color(0xFF6B4A2A),

@@ -252,8 +252,11 @@ void main() {
     });
 
     test('inicio, Vasallaje y retirada usan sus frases literales', () {
-      expect(AlessandroVoice.arenaStart(SurvivalDifficulty.arena),
-          [AlessandroV3.arenaTodasLasVidas, AlessandroV3.arenaAdicionales[1]]);
+      expect(AlessandroVoice.arenaStart(SurvivalDifficulty.arena), [
+        AlessandroV3.arenaTodasLasVidas,
+        AlessandroV3.arenaAdicionales[1],
+        AlessandroV3.arenaAdicionales[4], // menciona a Hunter (ya está en la app)
+      ]);
       expect(AlessandroVoice.arenaStart(SurvivalDifficulty.quell), contains(AlessandroV3.arenaAdicionales[3]));
       expect(AlessandroVoice.arenaStart(SurvivalDifficulty.training), isNot(contains(AlessandroV3.arenaAdicionales[3])));
       expect(AlessandroVoice.arenaRetreat.text, startsWith('¿Retirarnos?'));
@@ -267,8 +270,8 @@ void main() {
   });
 
   group('Exámenes, rachas y rangos', () {
-    test('frase según el tramo; 100 % usa la de racha perfecta (la del tramo menciona a Hunter)', () {
-      expect(AlessandroVoice.examResult(100), AlessandroV3.rachaPerfecta);
+    test('frase según el tramo (la de 100 % menciona a Hunter, que ya está en la app)', () {
+      expect(AlessandroVoice.examResult(100), AlessandroV3.examenResultados[100]);
       expect(AlessandroVoice.examResult(95), AlessandroV3.examenResultados[90]);
       expect(AlessandroVoice.examResult(90), AlessandroV3.examenResultados[90]);
       expect(AlessandroVoice.examResult(89.9), AlessandroV3.examenResultados[80]);
@@ -278,12 +281,12 @@ void main() {
       expect(AlessandroVoice.examResult(0), AlessandroV3.examenResultados[0]);
     });
 
-    test('racha más larga de aciertos verificados → frase del umbral (sin personajes ausentes)', () {
+    test('racha más larga de aciertos verificados → frase del umbral', () {
       expect(AlessandroVoice.streak(0), isNull);
       expect(AlessandroVoice.streak(2), isNull);
       expect(AlessandroVoice.streak(3), AlessandroV3.rachas[3]);
       expect(AlessandroVoice.streak(7), AlessandroV3.rachas[5]);
-      expect(AlessandroVoice.streak(12), AlessandroV3.rachas[5]); // la de 10 menciona a Hunter
+      expect(AlessandroVoice.streak(12), AlessandroV3.rachas[10]); // menciona a Hunter
       expect(AlessandroVoice.streak(15), AlessandroV3.rachas[15]);
       expect(AlessandroVoice.streak(20), AlessandroV3.rachas[20]);
       expect(AlessandroVoice.streak(100), AlessandroV3.rachas[100]);
@@ -309,14 +312,18 @@ void main() {
   });
 
   group('Frases archivadas (sin activar)', () {
-    test('las que mencionan a Hunter, Evelyn, Benjamin o «seis grandes mentes» nunca se eligen', () {
+    test('las que mencionan a Evelyn, Benjamin o «seis grandes mentes» nunca se eligen; las de Hunter, sí', () {
       final reachable = reachableIds().toSet();
       for (final l in AlessandroV3.lines) {
-        if (l.mentions.any((m) => m != CastMember.blair)) {
+        if (l.mentions.any((m) => m != CastMember.blair && m != CastMember.hunter)) {
           expect(reachable, isNot(contains(l.id)), reason: l.id);
         }
       }
-      expect(AlessandroVoice.welcome, hasLength(6));
+      // Las cuatro que mencionan a Hunter (activadas el 8 dic 2026).
+      final hunter = [for (final l in AlessandroV3.lines) if (l.mentions.contains(CastMember.hunter)) l.id];
+      expect(hunter, hasLength(4));
+      expect(reachable, containsAll(hunter));
+      expect(AlessandroVoice.welcome, hasLength(7));
     });
 
     test('escenas, frustración, afirmaciones sin verificar e insignias secundarias no se activan', () {
