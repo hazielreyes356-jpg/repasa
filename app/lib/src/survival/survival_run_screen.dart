@@ -315,23 +315,24 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
     return ok == true;
   }
 
-  void _onPad(int button) {
-    if (button == PadButton.cross) {
+  void _onPad(PadAction button) {
+    if (button == PadAction.reveal) {
       _reveal();
       return;
     }
     if (!_showBack) return;
     final grade = switch (button) {
-      PadButton.circle => GameGrade.veryHard,
-      PadButton.r1 => GameGrade.hard,
-      PadButton.square => GameGrade.medium,
-      PadButton.triangle => GameGrade.good,
+      PadAction.again => GameGrade.veryHard,
+      PadAction.hard => GameGrade.hard,
+      PadAction.medium => GameGrade.medium,
+      PadAction.good => GameGrade.good,
       _ => null,
     };
     if (grade != null) unawaited(_answer(grade));
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent e) {
+    if (isGamepadKey(e)) return KeyEventResult.handled;
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
     final k = e.logicalKey;
     if (k == LogicalKeyboardKey.space || k == LogicalKeyboardKey.enter) {
@@ -674,7 +675,9 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
               if (wide) const SizedBox(width: 300),
             ]),
           ),
-          GamepadHint(input: _pad, label: '✕ Mostrar · ○ Muy difícil · R1 Difícil · □ Medio · △ Bien · Joystick ↑↓'),
+          GamepadHint(input: _pad, actions: [
+            if (!_showBack) PadAction.reveal else ...[PadAction.again, PadAction.hard, PadAction.medium, PadAction.good],
+          ]),
           _GradeBar(
             showBack: _showBack,
             busy: _busy,

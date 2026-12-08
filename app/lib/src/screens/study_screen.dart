@@ -488,32 +488,33 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     await _next();
   }
 
-  void _onPad(int button) {
-    if (button == PadButton.options) {
+  void _onPad(PadAction button) {
+    if (button == PadAction.pause) {
       _togglePause();
       return;
     }
     if (_paused) return;
-    if (button == PadButton.l1) {
+    if (button == PadAction.undo) {
       if (_canUndo) unawaited(_undo());
       return;
     }
-    if (button == PadButton.cross) {
+    if (button == PadAction.reveal) {
       _reveal();
       return;
     }
     if (!_showBack) return;
     final rating = switch (button) {
-      PadButton.circle => ReviewRating.again,
-      PadButton.r1 => ReviewRating.hard,
-      PadButton.square => ReviewRating.good,
-      PadButton.triangle => ReviewRating.easy,
+      PadAction.again => ReviewRating.again,
+      PadAction.hard => ReviewRating.hard,
+      PadAction.medium => ReviewRating.good,
+      PadAction.good => ReviewRating.easy,
       _ => null,
     };
     if (rating != null) unawaited(_answer(rating));
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    if (isGamepadKey(event)) return KeyEventResult.handled;
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final key = event.logicalKey;
     final ctrl = HardwareKeyboard.instance.isControlPressed || HardwareKeyboard.instance.isMetaPressed;
@@ -827,7 +828,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               noteId: askNote,
               onDone: () => setState(() => _askNoteId = null),
             ),
-          GamepadHint(input: _pad, label: '✕ Mostrar · ○ Muy difícil · R1 Difícil · □ Medio · △ Bien · L1 Deshacer · Options Pausa · Joystick ↑↓'),
+          GamepadHint(input: _pad, actions: [
+            if (!_showBack) PadAction.reveal else ...[PadAction.again, PadAction.hard, PadAction.medium, PadAction.good],
+            if (_canUndo) PadAction.undo, PadAction.pause,
+          ]),
           _AnswerBar(
             showBack: _showBack,
             busy: _busy,
