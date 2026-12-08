@@ -313,6 +313,12 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
                   value: game.showCharacter,
                   onChanged: (v) => db.survival.savePreferences(game.copyWith(showCharacter: v)),
                 ),
+                SwitchListTile(
+                  title: const Text('Mensajes en exámenes'),
+                  subtitle: const Text('Al preparar un examen y en sus resultados; nunca durante el examen.'),
+                  value: game.examMessages,
+                  onChanged: (v) => db.survival.savePreferences(game.copyWith(examMessages: v)),
+                ),
                 TextButton.icon(
                   onPressed: () => context.push('/mentor'),
                   icon: const Icon(Icons.school_outlined),

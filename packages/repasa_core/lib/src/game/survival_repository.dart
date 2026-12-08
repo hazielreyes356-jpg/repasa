@@ -14,6 +14,7 @@ class GamePreferences {
     this.difficulty = SurvivalDifficulty.fallback,
     this.showCharacter = true,
     this.damageEffects = true,
+    this.examMessages = true,
   });
 
   /// Dificultad para la PRÓXIMA partida (Arena si nunca se eligió).
@@ -25,27 +26,35 @@ class GamePreferences {
   /// Efectos visuales de daño (vibración de corazones, destello rojo).
   final bool damageEffects;
 
+  /// Mensaje breve del acompañante al preparar un examen y en sus
+  /// resultados (nunca durante el examen).
+  final bool examMessages;
+
   GamePreferences copyWith({
     SurvivalDifficulty? difficulty,
     bool? showCharacter,
     bool? damageEffects,
+    bool? examMessages,
   }) =>
       GamePreferences(
         difficulty: difficulty ?? this.difficulty,
         showCharacter: showCharacter ?? this.showCharacter,
         damageEffects: damageEffects ?? this.damageEffects,
+        examMessages: examMessages ?? this.examMessages,
       );
 
   Map<String, Object?> toJson() => {
         'difficulty': difficulty.key,
         'showCharacter': showCharacter,
         'damageEffects': damageEffects,
+        'examMessages': examMessages,
       };
 
   static GamePreferences fromJson(Map<String, Object?> j) => GamePreferences(
         difficulty: SurvivalDifficulty.fromKey(j['difficulty'] as String?),
         showCharacter: j['showCharacter'] as bool? ?? true,
         damageEffects: j['damageEffects'] as bool? ?? true,
+        examMessages: j['examMessages'] as bool? ?? true,
       );
 }
 

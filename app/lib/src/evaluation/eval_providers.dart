@@ -50,6 +50,12 @@ final insightsReportProvider = FutureProvider.autoDispose<PerformanceReport>((re
   return ref.watch(databaseProvider).insights.report();
 });
 
+/// XP y logros de los exámenes terminados (Fase 6, derivados).
+final examRewardsProvider = FutureProvider.autoDispose<ExamRewards>((ref) {
+  ref.watch(dbRevisionProvider);
+  return ref.watch(databaseProvider).examRewards.rewards();
+});
+
 /// Datos para abrir la pantalla de configuración con valores ya puestos
 /// (plantilla, repetir configuración…).
 class EvalSetupRequest {

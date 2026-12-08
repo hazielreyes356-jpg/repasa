@@ -1120,8 +1120,37 @@ class InsightsRepository {
 
   // ------------------------------------------------------------ datos
 
-  /// Respuestas de los exámenes terminados, en orden cronológico.
+  List<ExamAnswerFact>? _factsCache;
+  String? _factsKey;
+
+  /// Huella de los exámenes terminados: cambia si se termina, borra o
+  /// sincroniza alguno (o sus respuestas; cada cambio sube su `updated_at`,
+  /// así que la suma cambia), pero no al responder un examen en curso. Así
+  /// la XP y el informe no se recalculan a cada respuesta.
+  Future<String> _factsSignature() async {
+    final s = await _x.select(
+      "SELECT COUNT(*) AS n, SUM(updated_at) AS u FROM exam_sessions WHERE status = 'finished'",
+    );
+    final a = await _x.select(
+      'SELECT COUNT(*) AS n, SUM(a.updated_at) AS u FROM exam_answers a '
+      "JOIN exam_sessions s ON s.id = a.session_id WHERE s.status = 'finished'",
+    );
+    return '${s.first['n']}|${s.first['u']}|${a.first['n']}|${a.first['u']}';
+  }
+
+  /// Respuestas de los exámenes terminados, en orden cronológico. Devuelve
+  /// la MISMA lista (inmutable) mientras no cambien los exámenes terminados.
   Future<List<ExamAnswerFact>> facts() async {
+    final key = await _factsSignature();
+    final cached = _factsCache;
+    if (cached != null && key == _factsKey) return cached;
+    final fresh = List<ExamAnswerFact>.unmodifiable(await _loadFacts());
+    _factsCache = fresh;
+    _factsKey = key;
+    return fresh;
+  }
+
+  Future<List<ExamAnswerFact>> _loadFacts() async {
     final rows = await _x.select(
       'SELECT a.session_id, a.position, a.question_id, a.card_id, a.snapshot, '
       'a.selected_key, a.first_selected_key, a.confidence, a.time_spent_ms, '

@@ -5,6 +5,7 @@ import 'package:meta/meta.dart';
 import '../data/database.dart';
 import '../db/sql_executor.dart';
 import '../domain/preferences.dart';
+import '../evaluation/exam_rewards.dart';
 
 /// Nivel máximo del juego. Es un nivel de VIDEOJUEGO: no mide ni acredita
 /// dominio médico (eso lo muestran los atributos, con su evidencia).
@@ -133,7 +134,8 @@ enum XpSource {
   practice('Práctica', 'Práctica que no cambia intervalos: +1 por tarjeta, máximo 20 al día.'),
   survival('Supervivencia', 'Una vez por tarjeta y día; ×1, ×1,5 o ×2 según la dificultad, y hasta el doble con la racha sin perder vida.'),
   missions('Misiones', 'Cada misión diaria completada: +25.'),
-  bosses('Combates', 'Derrotar a un jefe: +30, una vez por día de estudio.');
+  bosses('Combates', 'Derrotar a un jefe: +30, una vez por día de estudio.'),
+  exams('Exámenes', ExamXpRules.description);
 
   const XpSource(this.label, this.rule);
   final String label;
@@ -204,8 +206,9 @@ class Progression {
   double get levelFraction => nextLevelXp <= 0 ? 1 : levelXp / nextLevelXp;
 }
 
-/// Cálculo del progreso a partir de `review_logs`, `game_events` y las
-/// misiones completadas. Solo LEE el historial académico.
+/// Cálculo del progreso a partir de `review_logs`, `game_events`, las
+/// misiones completadas y los exámenes terminados. Solo LEE el historial
+/// académico.
 class ProgressionRepository {
   ProgressionRepository(this._db);
 
@@ -347,6 +350,8 @@ class ProgressionRepository {
     final survival = await _survivalXp(dayStart);
     final missions = await _missionsXp(missionsKeyFor(prefs));
     final bosses = await _db.bosses.victoryXp(_db.dayCalculator(prefs.dayStartHour));
+    // Exámenes terminados (derivado; cada examen cuenta una vez).
+    final exams = await _db.examRewards.rewards();
     return Progression.fromSources(
       total: {
         XpSource.reviews: f.reviews * XpRules.review,
@@ -356,6 +361,7 @@ class ProgressionRepository {
         XpSource.survival: survival.total,
         XpSource.missions: missions.total,
         XpSource.bosses: bosses.total,
+        XpSource.exams: exams.totalXp,
       },
       today: {
         XpSource.reviews: f.reviewsToday * XpRules.review,
@@ -365,6 +371,7 @@ class ProgressionRepository {
         XpSource.survival: survival.today,
         XpSource.missions: missions.today,
         XpSource.bosses: bosses.today,
+        XpSource.exams: exams.xpSince(dayStart),
       },
       ranks: await ranks(),
     );

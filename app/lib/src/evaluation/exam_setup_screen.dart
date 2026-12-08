@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../district/companions.dart';
 import '../district/components.dart';
 import '../district/district_theme.dart';
 import '../state/providers.dart';
@@ -12,6 +13,7 @@ import '../widgets/common.dart';
 import '../widgets/markup_view.dart';
 import 'eval_common.dart';
 import 'eval_providers.dart';
+import 'exam_companion.dart';
 
 const _countChoices = [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 120, 150, 200, 250, 300];
 const _minuteChoices = [10, 15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
@@ -211,6 +213,7 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
               const SizedBox(height: 6),
               Text(cfg.mode.description, style: TextStyle(color: c.muted, fontSize: 13)),
               const SizedBox(height: 12),
+              ExamCompanionNote(expression: CompanionExpression.welcome, message: examStartLine(cfg.mode)),
               TextField(
                 controller: _name,
                 maxLength: 200,

@@ -10,6 +10,7 @@ import '../district/components.dart';
 import '../district/district_providers.dart';
 import '../district/district_theme.dart';
 import '../district/motion.dart';
+import '../evaluation/eval_providers.dart' show EvalSetupRequest;
 import '../music/music_controller.dart';
 import '../screens/extra_study.dart';
 import '../state/providers.dart';
@@ -335,12 +336,42 @@ IconData _missionIcon(MissionKind k) => switch (k) {
       MissionKind.consolidate => Icons.account_balance_rounded,
       MissionKind.learnNew => Icons.fiber_new_rounded,
       MissionKind.survival => Icons.local_fire_department_rounded,
+      MissionKind.examFinish => Icons.assignment_turned_in_rounded,
+      MissionKind.examClinical => Icons.gavel_rounded,
+      MissionKind.examRecover => Icons.flag_circle_rounded,
+      MissionKind.examWeak => Icons.trending_up_rounded,
     };
 
 Future<void> _startMission(BuildContext context, WidgetRef ref, Mission m) async {
   switch (m.kind) {
     case MissionKind.survival:
       await context.push('/supervivencia');
+    case MissionKind.examFinish:
+      await context.push('/evaluacion');
+    case MissionKind.examClinical:
+      await context.push('/evaluacion/nuevo?modo=${EvalMode.cases.id}',
+          extra: EvalSetupRequest(config: EvalMode.cases.defaults));
+    case MissionKind.examRecover:
+      await context.push(
+        '/evaluacion/nuevo?modo=${EvalMode.recovery.id}',
+        extra: EvalSetupRequest(
+          config: EvalMode.recovery.defaults.copyWith(recoveryKinds: const [RecoveryKind.incorrect]),
+          name: '${EvalMode.recovery.label}: falladas',
+        ),
+      );
+    case MissionKind.examWeak:
+      final sp = m.specialty;
+      await context.push(
+        '/evaluacion/nuevo?modo=${EvalMode.practice.id}',
+        extra: EvalSetupRequest(
+          config: EvalMode.practice.defaults.copyWith(
+            specialties: [?sp],
+            source: EvalSource.bank,
+            includeGenerated: false,
+          ),
+          name: sp == null ? EvalMode.practice.label : '${EvalMode.practice.label}: $sp',
+        ),
+      );
     case MissionKind.weakDeck:
       if (m.deckId != null) await context.push(studyLocation([m.deckId!]));
     case MissionKind.catchUp:

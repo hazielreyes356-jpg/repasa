@@ -23,6 +23,7 @@ export 'src/evaluation/builder.dart';
 export 'src/evaluation/card_questions.dart';
 export 'src/evaluation/config.dart';
 export 'src/evaluation/evaluation_repository.dart';
+export 'src/evaluation/exam_rewards.dart';
 export 'src/evaluation/import_format.dart';
 export 'src/evaluation/insights.dart';
 export 'src/evaluation/question.dart';

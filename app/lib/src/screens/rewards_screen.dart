@@ -7,6 +7,7 @@ import '../district/components.dart';
 import '../district/district_providers.dart';
 import '../district/district_theme.dart';
 import '../district/player_status.dart';
+import '../evaluation/eval_providers.dart' show examRewardsProvider;
 import '../game/boss_ui.dart';
 import '../game/progress_providers.dart';
 import '../game/progress_widgets.dart';
@@ -70,6 +71,19 @@ class RewardsScreen extends ConsumerWidget {
             Wrap(spacing: 12, runSpacing: 12, children: [
               for (final b in p.badges) _BadgeTile(badge: b),
             ]),
+            const SizedBox(height: 20),
+            const SectionHeader('Logros del Centro de Evaluación', icon: Icons.workspace_premium_rounded),
+            const SizedBox(height: 6),
+            Text('Se calculan con tus exámenes terminados; una vez conseguidos, no se pierden.',
+                style: TextStyle(color: DistrictColors.of(context).muted)),
+            const SizedBox(height: 10),
+            switch (ref.watch(examRewardsProvider)) {
+              AsyncValue(value: final r?) => Wrap(spacing: 12, runSpacing: 12, children: [
+                  for (final a in r.achievements) _BadgeTile(badge: a.toBadge()),
+                ]),
+              AsyncValue(error: final e?) => Text('No se pudieron calcular los logros: $e'),
+              _ => const SizedBox(height: 40),
+            },
             const SizedBox(height: 20),
             const SectionHeader('Diseños de corazón', icon: Icons.favorite_rounded),
             const SizedBox(height: 6),

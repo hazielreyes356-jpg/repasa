@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
 import '../district/components.dart';
+import '../district/district_providers.dart';
 import '../district/district_theme.dart';
 import '../screens/study_screen.dart';
 import '../state/providers.dart';
@@ -12,6 +13,7 @@ import '../widgets/common.dart';
 import '../widgets/markup_view.dart';
 import 'eval_common.dart';
 import 'eval_providers.dart';
+import 'exam_companion.dart';
 
 final evalResultProvider = FutureProvider.autoDispose.family<EvalResult, String>((ref, id) {
   ref.watch(dbRevisionProvider);
@@ -156,6 +158,10 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
                 _Metric(label: 'Por pregunta', value: formatDuration(r.averageTimeMs), icon: Icons.av_timer_rounded),
               ]),
             ),
+            if (!abandoned) ...[
+              const SizedBox(height: 12),
+              _ExamRewardStrip(sessionId: s.id, score: g.score),
+            ],
             if (timed) ...[
               const SizedBox(height: 10),
               Text(
@@ -279,6 +285,81 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
       ],
     );
   }
+}
+
+/// Lo que dejó el examen en el juego: mensaje del acompañante, XP con su
+/// desglose y logros conseguidos. Todo derivado: entregar dos veces no
+/// duplica nada, y no cambia la calificación.
+class _ExamRewardStrip extends ConsumerWidget {
+  const _ExamRewardStrip({required this.sessionId, required this.score});
+
+  final String sessionId;
+  final double score;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = DistrictColors.of(context);
+    final (expression, line) = examEndLine(score);
+    final game = personalizationOf(ref).showGameElements;
+    final rewards = ref.watch(examRewardsProvider).value;
+    final xp = rewards?.bySession[sessionId];
+    final unlocked = rewards?.unlockedIn(sessionId) ?? const <ExamAchievement>[];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      ExamCompanionNote(expression: expression, message: line),
+      if (game && xp != null)
+        Wrap(spacing: 10, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          Chip(
+            avatar: Icon(Icons.diamond_rounded, size: 18, color: c.gold),
+            label: Text('+${xp.total} XP', style: TextStyle(fontWeight: FontWeight.w800, color: c.gold)),
+          ),
+          TextButton(
+            onPressed: () => _showXpDetail(context, xp),
+            child: const Text('Cómo se calculó'),
+          ),
+        ]),
+      if (game)
+        for (final a in unlocked)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: GlassPanel(
+              highlighted: true,
+              glow: c.gold,
+              child: Row(children: [
+                Icon(Icons.military_tech_rounded, size: 40, color: c.gold),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('Logro conseguido: ${a.kind.title}', style: displayFont(size: 17, color: c.gold)),
+                    Text(a.kind.condition, style: TextStyle(color: c.muted, fontSize: 12.5)),
+                  ]),
+                ),
+              ]),
+            ),
+          ),
+    ]);
+  }
+
+  static Future<void> _showXpDetail(BuildContext context, ExamSessionXp x) => showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text('+${x.total} XP de este examen'),
+          content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Aciertos: ${x.correct} × ${ExamXpRules.correct}'),
+            if (x.hard > 0) Text('Aciertos difíciles: ${x.hard} × ${ExamXpRules.hardBonus} extra'),
+            Text('Incorrectas contestadas: ${x.incorrect} × ${ExamXpRules.answered}'),
+            if (x.corrected > 0)
+              Text('Errores corregidos: ${x.corrected} × ${ExamXpRules.corrected} extra'
+                  '${x.confidentCorrected > 0 ? ' (${x.confidentCorrected} fallados estando seguro: '
+                      '+${ExamXpRules.confidentCorrected} más cada uno)' : ''}'),
+            if (x.reduced > 0)
+              Text('${x.reduced} ${x.reduced == 1 ? 'acierto valió' : 'aciertos valieron'} menos por ser '
+                  'preguntas que ya habías acertado antes.'),
+            const SizedBox(height: 10),
+            const Text(ExamXpRules.description, style: TextStyle(fontSize: 12.5)),
+          ]),
+          actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cerrar'))],
+        ),
+      );
 }
 
 class _Metric extends StatelessWidget {

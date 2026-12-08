@@ -13,6 +13,7 @@ import '../game/survival_repository.dart';
 import '../knowledge/district_map.dart';
 import '../knowledge/skill_tree.dart';
 import '../evaluation/evaluation_repository.dart';
+import '../evaluation/exam_rewards.dart';
 import '../evaluation/insights.dart';
 import '../learning/error_log.dart';
 import '../mentor/mentor.dart';
@@ -155,6 +156,9 @@ class RepasaDatabase {
   /// de Evaluación (Fase 4). Solo LEE los exámenes; escribe únicamente las
   /// notas del archivo de errores.
   late final InsightsRepository insights = InsightsRepository(this);
+
+  /// XP y logros de los exámenes terminados (Fase 6). Derivados: no escribe.
+  late final ExamRewardsRepository examRewards = ExamRewardsRepository(this);
 
   int nowMs() => clock.nowUtc().millisecondsSinceEpoch;
 

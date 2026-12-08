@@ -141,6 +141,7 @@ void main() {
   accountAndMediaTests();
   packageTests();
   insightsTests();
+  examRewardTests();
 }
 
 void survivalTests() {
@@ -1363,6 +1364,65 @@ void insightsTests() {
     expect(find.text('Tus notas'), findsNothing);
     expect(find.textContaining('Confusión de conceptos · Nota de prueba'), findsOneWidget);
     // Nada de esto escribe en FSRS.
+    final logs = await db.executor.select('SELECT COUNT(*) AS n FROM review_logs');
+    expect(logs.first['n'], 0);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}
+
+/// Fase 6: XP, mensaje del acompañante y logros del Centro de Evaluación.
+void examRewardTests() {
+  testWidgets('resultados: XP del examen con su desglose y mensaje del acompañante (desactivable)', (tester) async {
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    final ev = db.evaluation;
+    // Datos de prueba que se notan falsos.
+    for (var i = 1; i <= 2; i++) {
+      await ev.saveQuestion(BankQuestion(
+        id: '',
+        stem: 'Pregunta de prueba $i',
+        options: [for (final k in ['A', 'B', 'C', 'D']) QuestionOption(k, 'Opción $k de prueba $i')],
+        answer: 'B',
+        difficulty: QuestionDifficulty.medium,
+      ));
+    }
+    final config = EvalMode.simulation.defaults.copyWith(count: 2);
+    final pool = await ev.candidates(config);
+    final plan = ExamBuilder.build(pool.candidates, config, random: math.Random(1));
+    final s = await ev.start(name: 'Examen de prueba', config: config, items: plan.items);
+    await ev.select(s.id, 0, 'B');
+    await ev.select(s.id, 1, 'A');
+    await ev.submit(s.id);
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+    router.go('/evaluacion/resultado/${s.id}');
+    await settle(tester);
+    // 1 acierto (+3) y 1 incorrecta (+1).
+    expect(find.text('+4 XP'), findsOneWidget);
+    expect(find.textContaining('Cada error de hoy', findRichText: true), findsWidgets);
+    await tester.tap(find.text('Cómo se calculó'));
+    await settle(tester);
+    expect(find.text('+4 XP de este examen'), findsOneWidget);
+    await tester.tap(find.text('Cerrar'));
+    await settle(tester);
+
+    // Sin mensajes en exámenes: el acompañante no aparece; la XP sigue.
+    await db.survival.savePreferences(const GamePreferences(examMessages: false));
+    await settle(tester);
+    expect(find.textContaining('Cada error de hoy', findRichText: true), findsNothing);
+    expect(find.text('+4 XP'), findsOneWidget);
+    // La XP entra en el progreso, sin tocar FSRS.
+    final p = await db.progression.progression(prefs: const StudyPreferences());
+    expect(p.total[XpSource.exams], 4);
     final logs = await db.executor.select('SELECT COUNT(*) AS n FROM review_logs');
     expect(logs.first['n'], 0);
 

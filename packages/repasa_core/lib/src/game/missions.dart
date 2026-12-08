@@ -3,6 +3,8 @@ import 'package:meta/meta.dart';
 import '../data/database.dart';
 import '../db/sql_executor.dart';
 import '../domain/preferences.dart';
+import '../evaluation/evaluation_repository.dart';
+import '../evaluation/insights.dart';
 import 'progression.dart';
 
 /// Tipos de misión diaria. Todas se comprueban con acciones REALES del
@@ -14,7 +16,13 @@ enum MissionKind {
   weakDeck('weak_deck'),
   consolidate('consolidate'),
   learnNew('learn_new'),
-  survival('survival');
+  survival('survival'),
+  // Centro de Evaluación (Fase 6): opcionales y cortas; solo se ofrecen si
+  // hay preguntas en el banco.
+  examFinish('exam_finish'),
+  examClinical('exam_clinical'),
+  examRecover('exam_recover'),
+  examWeak('exam_weak');
 
   const MissionKind(this.id);
   final String id;
@@ -37,6 +45,7 @@ class Mission {
     required this.target,
     required this.done,
     this.deckId,
+    this.specialty,
   });
 
   final MissionKind kind;
@@ -50,6 +59,9 @@ class Mission {
 
   /// Mazo de la misión "Refuerza tu mazo más débil".
   final String? deckId;
+
+  /// Especialidad de la misión "Practica tu especialidad más débil".
+  final String? specialty;
 
   int get xp => XpRules.mission;
   double get fraction => target <= 0 ? 1 : (progress >= target ? 1 : progress / target);
@@ -111,6 +123,10 @@ class MissionsRepository {
   /// Ventana para buscar el mazo más débil.
   static const weakDeckWindowDays = 30;
   static const weakDeckMinReviews = 20;
+
+  /// Preguntas en el banco para ofrecer misiones de examen.
+  static const examMinBank = 10;
+  static const examMinQuestions = 10;
 
   static const _activeCards = 'FROM cards c JOIN notes n ON n.id = c.note_id JOIN decks k ON k.id = c.deck_id '
       'WHERE c.deleted = 0 AND n.deleted = 0 AND c.suspended = 0 AND k.deleted = 0 AND k.archived = 0 ';
@@ -210,6 +226,65 @@ class MissionsRepository {
 
   static int _min(int a, int b) => a < b ? a : b;
 
+  /// Misiones del Centro de Evaluación que tienen sentido hoy (con sus
+  /// metas en [targets]) y la especialidad más débil, si la hay.
+  Future<(List<MissionKind>, String?)> _examOptions(Map<String, int> targets) async {
+    final bank = await _db.evaluation.countQuestions(const QuestionQuery());
+    if (bank < examMinBank) return (const <MissionKind>[], null);
+    final out = <MissionKind>[MissionKind.examFinish];
+    targets[MissionKind.examFinish.id] = 1;
+    final cases = await _db.executor.select(
+      'SELECT COUNT(*) AS n FROM exam_questions '
+      'WHERE deleted = 0 AND archived_at IS NULL AND case_id IS NOT NULL',
+    );
+    if ((cases.first.intOrNull('n') ?? 0) >= examMinQuestions) {
+      out.add(MissionKind.examClinical);
+      targets[MissionKind.examClinical.id] = examMinQuestions;
+    }
+    final report = PerformanceReport.build(await _db.insights.facts());
+    final pending = report.errors.where((e) => e.state != ErrorRecoveryState.recovered).length;
+    if (pending > 0) {
+      out.add(MissionKind.examRecover);
+      targets[MissionKind.examRecover.id] = _min(5, pending);
+    }
+    String? weak;
+    for (final r in report.breakdowns[InsightDimension.specialty]!) {
+      if (r.sufficient && r.accuracy < PerformanceReport.weakAreaAccuracy && r.label != 'Sin especialidad') {
+        weak = r.label;
+        break;
+      }
+    }
+    if (weak != null) {
+      out.add(MissionKind.examWeak);
+      targets[MissionKind.examWeak.id] = examMinQuestions;
+    }
+    return (out, weak);
+  }
+
+  /// Avance de hoy en las misiones de examen (solo exámenes terminados).
+  Future<({int finished, int clinical, int corrected, int weak})> _examToday(
+      int dayStart, String? weakSpecialty) async {
+    final facts = await _db.insights.facts();
+    final perSession = <String, int>{};
+    var clinical = 0;
+    var weak = 0;
+    final w = weakSpecialty?.trim().toLowerCase();
+    for (final f in facts) {
+      if (f.sessionTime < dayStart) continue;
+      perSession[f.sessionId] = (perSession[f.sessionId] ?? 0) + 1;
+      if (f.isBlank) continue;
+      if (f.snapshot.caseData != null) clinical++;
+      if (w != null && f.snapshot.specialty.trim().toLowerCase() == w) weak++;
+    }
+    final rewards = await _db.examRewards.rewards();
+    return (
+      finished: perSession.values.where((n) => n >= examMinQuestions).length,
+      clinical: clinical,
+      corrected: rewards.correctionsSince(dayStart),
+      weak: weak,
+    );
+  }
+
   int _catchUpTarget(_Facts f, StudyPreferences prefs) {
     final revLeft = prefs.reviewsPerDay - f.reviewLogsToday;
     final remaining = _min(f.dueRemaining, revLeft > 0 ? revLeft : 0);
@@ -242,6 +317,7 @@ class MissionsRepository {
     var weakDeckId = stored['weakDeck'] is String ? stored['weakDeck']! as String : null;
     var weakDeckName = stored['weakDeckName'] is String ? stored['weakDeckName']! as String : '';
     var weakRetention = stored['weakRetention'] is num ? (stored['weakRetention']! as num).toDouble() : 0.0;
+    var examWeak = stored['examWeak'] is String ? stored['examWeak']! as String : null;
     final done = <String>{
       for (final x in (stored['done'] is List ? stored['done']! as List : const []))
         if (x is String) x,
@@ -279,11 +355,23 @@ class MissionsRepository {
         options.add(MissionKind.survival);
         targets[MissionKind.survival.id] = 1;
       }
-      chosen = options.take(perDay).toList();
+      // Con preguntas en el banco, una de las tres (o más, si faltan de
+      // tarjetas) es de examen; cuál, rota cada día.
+      final (exam, weakSpecialty) = await _examOptions(targets);
+      if (exam.isEmpty) {
+        chosen = options.take(perDay).toList();
+      } else {
+        final nFlash = options.length < perDay - 1 ? options.length : perDay - 1;
+        final first = (dayStart ~/ Duration.millisecondsPerDay) % exam.length;
+        final rotated = [...exam.skip(first), ...exam.take(first)];
+        chosen = [...options.take(nFlash), ...rotated.take(perDay - nFlash)];
+        if (chosen.contains(MissionKind.examWeak)) examWeak = weakSpecialty;
+      }
       targets.removeWhere((k, _) => !chosen.any((m) => m.id == k));
       changed = true;
     }
 
+    final examToday = chosen.any((k) => k.id.startsWith('exam_')) ? await _examToday(dayStart, examWeak) : null;
     final missions = <Mission>[];
     for (final kind in chosen) {
       final Mission m;
@@ -351,6 +439,49 @@ class MissionsRepository {
             target: 1,
             done: done.contains(kind.id),
           );
+        case MissionKind.examFinish:
+          m = Mission(
+            kind: kind,
+            title: 'Termina un examen',
+            description: 'Termina un examen del Centro de Evaluación de al menos $examMinQuestions '
+                'preguntas. Los abandonados no cuentan.',
+            progress: examToday?.finished ?? 0,
+            target: 1,
+            done: done.contains(kind.id),
+          );
+        case MissionKind.examClinical:
+          final target = targets[kind.id] ?? examMinQuestions;
+          m = Mission(
+            kind: kind,
+            title: 'Contesta $target preguntas clínicas',
+            description: 'Preguntas de casos clínicos en exámenes que termines hoy.',
+            progress: examToday?.clinical ?? 0,
+            target: target,
+            done: done.contains(kind.id),
+          );
+        case MissionKind.examRecover:
+          final target = targets[kind.id] ?? 1;
+          m = Mission(
+            kind: kind,
+            title: target == 1 ? 'Corrige un error del archivo' : 'Corrige $target errores del archivo',
+            description: 'Acierta en un examen preguntas cuya última respuesta fue incorrecta.',
+            progress: examToday?.corrected ?? 0,
+            target: target,
+            done: done.contains(kind.id),
+          );
+        case MissionKind.examWeak:
+          final target = targets[kind.id] ?? examMinQuestions;
+          final name = examWeak ?? 'tu especialidad más débil';
+          m = Mission(
+            kind: kind,
+            title: 'Practica $name',
+            description: 'Es tu especialidad con menos aciertos en los exámenes (con muestra suficiente). '
+                'Contesta $target de sus preguntas en exámenes que termines hoy.',
+            progress: examToday?.weak ?? 0,
+            target: target,
+            done: done.contains(kind.id),
+            specialty: examWeak,
+          );
       }
       if (!m.done && m.progress >= m.target) {
         done.add(kind.id);
@@ -363,6 +494,7 @@ class MissionsRepository {
           target: m.target,
           done: true,
           deckId: m.deckId,
+          specialty: m.specialty,
         ));
       } else {
         missions.add(m);
@@ -376,6 +508,7 @@ class MissionsRepository {
         if (weakDeckId != null) 'weakDeck': weakDeckId,
         if (weakDeckId != null) 'weakDeckName': weakDeckName,
         if (weakDeckId != null) 'weakRetention': weakRetention,
+        'examWeak': ?examWeak,
         'done': done.toList()..sort(),
       });
     }

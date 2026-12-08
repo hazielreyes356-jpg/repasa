@@ -132,3 +132,46 @@ Android y Windows:
 - errores recurrentes (preguntas falladas dos o más veces).
 
 No hay datos de ejemplo: sin exámenes terminados el informe lo dice y solo propone el diagnóstico.
+
+## XP, logros y misiones de los exámenes (Fase 6)
+
+Código: `packages/repasa_core/lib/src/evaluation/exam_rewards.dart`.
+
+La XP de los exámenes se **calcula a partir de los exámenes terminados**, como la del resto de Repasa: no hay un
+contador aparte. Por eso cada examen cuenta una sola vez (su id es la clave), reintentar la entrega o sincronizarla
+desde otro dispositivo no la duplica, y un examen abandonado o en curso no da nada. No cambia la calificación, FSRS ni
+el modo supervivencia. Los exámenes terminados antes de esta versión también cuentan.
+
+| Respuesta | XP |
+|---|---|
+| Correcta | +3 |
+| Correcta de dificultad Difícil o Muy difícil | +1 extra |
+| Incorrecta | +1 |
+| En blanco | 0 |
+| Correcta en una pregunta cuya respuesta anterior fue incorrecta | +2 extra |
+| … si aquel error se cometió con confianza alta | +2 más |
+
+Un acierto en una pregunta que ya acertaste en exámenes anteriores vale cada vez menos: 100 %, 50 %, 25 % y luego 0.
+En las preguntas Muy fáciles o Fáciles baja más rápido: 100 %, 25 % y luego 0. Se redondea hacia abajo. Varios aciertos
+de la misma pregunta en un mismo examen no cuentan como repeticiones entre sí. El tiempo no influye.
+
+**Logros** (una vez conseguidos no se pierden):
+
+| Logro | Condición |
+|---|---|
+| Estratega del Distrito | 90 % o más en un simulacro (Examen del Consejo o tipo ENARM) de 30 preguntas o más |
+| Dominio Absoluto | 100 % en un examen de 20 preguntas o más |
+| Maestro del Diagnóstico | 50 preguntas distintas con una etiqueta que contenga «diagnóstico» contestadas bien |
+| Veterano del Tribunal | 10 exámenes del Tribunal Clínico terminados (el nombre «Médico de la Arena» chocaba con el modo supervivencia) |
+| La Reconquista | 10 errores recuperados (regla del archivo de errores) |
+| Pensamiento Crítico | 5 errores cometidos con confianza alta y después recuperados |
+| Resiliencia | En una especialidad: menos del 60 % en las primeras 20 preguntas y 75 % o más en las 20 más recientes |
+| Contra el Reloj | Un Contrarreloj de 20 preguntas o más con 80 % de aciertos o más |
+
+**Misiones:** si hay al menos 10 preguntas en el banco, una de las 3 misiones diarias es de examen (más si faltan
+misiones de tarjetas); cuál, rota cada día entre las que tienen sentido: terminar un examen de 10 preguntas o más,
+contestar 10 preguntas de casos clínicos, corregir hasta 5 errores del archivo o contestar 10 preguntas de tu
+especialidad más débil. Dan +25 XP, como las demás, y no castigan si no se hacen.
+
+**Personajes:** el acompañante elegido dice una frase breve al preparar el examen y otra en los resultados, según la
+calificación, sin humillar. Nunca aparece durante el examen. Se apaga en Personalización › «Mensajes en exámenes».
