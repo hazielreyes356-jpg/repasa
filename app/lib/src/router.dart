@@ -73,8 +73,9 @@ GoRouter buildRouter({AccountLock? lock}) => GoRouter(
         return target == null ? const _NotFoundScreen() : _GoTo(target);
       },
       routes: [
-        StatefulShellRoute.indexedStack(
+        StatefulShellRoute(
           builder: (context, state, shell) => AppShell(navigationShell: shell),
+          navigatorContainerBuilder: shellBranchContainer,
           branches: [
             StatefulShellBranch(routes: [
               GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
@@ -397,3 +398,25 @@ class _GoToState extends State<_GoTo> {
   Widget build(BuildContext context) =>
       const Scaffold(body: Center(child: CircularProgressIndicator()));
 }
+
+/// Contenedor de las secciones del menú: el mismo [IndexedStack] que usa
+/// `StatefulShellRoute.indexedStack` (cada sección conserva su estado; solo la
+/// activa se ve y anima), con el navegador de cada sección como límite de
+/// accesibilidad (`Semantics(container: true)`), como hace go_router en
+/// flutter/packages#12353. Sin ese límite, la barrera de las páginas de una
+/// sección bloqueaba la accesibilidad de las demás secciones ocultas y Flutter
+/// fallaba al actualizarla en el teléfono (de Progreso a Personajes).
+Widget shellBranchContainer(BuildContext context, StatefulNavigationShell shell, List<Widget> children) =>
+    IndexedStack(
+      index: shell.currentIndex,
+      children: [
+        for (final (i, child) in children.indexed)
+          Offstage(
+            offstage: i != shell.currentIndex,
+            child: TickerMode(
+              enabled: i == shell.currentIndex,
+              child: Semantics(container: true, child: child),
+            ),
+          ),
+      ],
+    );
