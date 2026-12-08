@@ -1541,6 +1541,8 @@ void richTextTests() {
       theme: buildTheme(0xFF3F51B5, Brightness.light),
       home: const Scaffold(body: MarkupView('{negro: oscuro} y {blanco: claro}')),
     ));
+    // El cambio de tema se anima: se espera a que termine.
+    await tester.pump(const Duration(seconds: 1));
     expect(spanWith(tester, 'oscuro')!.style!.backgroundColor, isNull);
     expect(spanWith(tester, 'claro')!.style!.backgroundColor, isNotNull);
   });

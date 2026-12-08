@@ -815,7 +815,7 @@ class _Toolbar extends StatelessWidget {
     Widget item(IconData icon, String label, {Color? color}) => Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(icon, size: 20, color: color),
           const SizedBox(width: 10),
-          Text(label),
+          Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
         ]);
     return Card(
       child: Padding(
@@ -850,7 +850,7 @@ class _Toolbar extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    Text(c.label),
+                    Flexible(child: Text(c.label, overflow: TextOverflow.ellipsis)),
                   ]),
                 ),
             ],
