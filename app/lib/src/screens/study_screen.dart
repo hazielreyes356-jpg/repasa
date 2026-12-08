@@ -488,6 +488,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       return;
     }
     if (_paused) return;
+    if (button == PadButton.l1) {
+      if (_canUndo) unawaited(_undo());
+      return;
+    }
     if (button == PadButton.cross) {
       _reveal();
       return;
@@ -816,7 +820,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               noteId: askNote,
               onDone: () => setState(() => _askNoteId = null),
             ),
-          GamepadHint(input: _pad, label: '✕ Mostrar · ○ Muy difícil · R1 Difícil · □ Medio · △ Bien · Options Pausa'),
+          GamepadHint(input: _pad, label: '✕ Mostrar · ○ Muy difícil · R1 Difícil · □ Medio · △ Bien · L1 Deshacer · Options Pausa'),
           _AnswerBar(
             showBack: _showBack,
             busy: _busy,
