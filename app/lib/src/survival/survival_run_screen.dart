@@ -14,6 +14,7 @@ import '../district/district_theme.dart';
 import '../district/flashcard_surface.dart';
 import '../district/motion.dart';
 import '../district/particles.dart';
+import '../input/gamepad_input.dart';
 import '../music/music_controller.dart';
 import '../screens/study_screen.dart';
 import '../state/providers.dart';
@@ -70,6 +71,7 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
   List<GameBadge> _newBadges = const [];
   final _cardWatch = Stopwatch();
   final _focus = FocusNode(debugLabel: 'survival');
+  late final GamepadInput _pad;
   late final AnimationController _hit =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 650));
 
@@ -79,6 +81,11 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
   @override
   void initState() {
     super.initState();
+    _pad = GamepadInput(
+      isActive: () => mounted && gamepadRouteActive(context) && !_busy &&
+          _status == SessionStatus.card && _s != null && !_s!.isEnded && !_s!.isDefeated,
+      onPress: _onPad,
+    );
     unawaited(_start());
   }
 
@@ -87,6 +94,7 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
     _bubbleTimer?.cancel();
     _waitTimer?.cancel();
     _hit.dispose();
+    _pad.dispose();
     _focus.dispose();
     final s = _s;
     if (s != null && !s.isEnded) unawaited(s.end(cleared: false));
@@ -300,6 +308,22 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
     );
     if (ok == true) await s.end(cleared: false);
     return ok == true;
+  }
+
+  void _onPad(int button) {
+    if (button == PadButton.cross) {
+      _reveal();
+      return;
+    }
+    if (!_showBack) return;
+    final grade = switch (button) {
+      PadButton.circle => GameGrade.veryHard,
+      PadButton.r1 => GameGrade.hard,
+      PadButton.square => GameGrade.medium,
+      PadButton.triangle => GameGrade.good,
+      _ => null,
+    };
+    if (grade != null) unawaited(_answer(grade));
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent e) {
@@ -644,6 +668,7 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
               if (wide) const SizedBox(width: 300),
             ]),
           ),
+          GamepadHint(input: _pad, label: '✕ Mostrar · ○ Muy difícil · R1 Difícil · □ Medio · △ Bien'),
           _GradeBar(
             showBack: _showBack,
             busy: _busy,

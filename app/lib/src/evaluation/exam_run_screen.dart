@@ -8,6 +8,7 @@ import 'package:repasa_core/repasa_core.dart';
 
 import '../district/components.dart';
 import '../district/district_theme.dart';
+import '../input/gamepad_input.dart';
 import '../state/providers.dart';
 import '../widgets/common.dart';
 import '../widgets/markup_view.dart';
@@ -30,6 +31,10 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
   late final RepasaDatabase _db;
   late final EvaluationRepository _ev;
   final _focus = FocusNode(debugLabel: 'examen');
+  late final GamepadInput _pad;
+  int _padOption = 0;
+  int _padPosition = -1;
+  bool _padBusy = false;
   final _watch = Stopwatch();
   Timer? _ticker;
 
@@ -49,6 +54,11 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
   @override
   void initState() {
     super.initState();
+    _pad = GamepadInput(
+      isActive: () => mounted && gamepadRouteActive(context) && !_busy && !_padBusy &&
+          !_submitting && _session?.isOpen == true && _answers.isNotEmpty && _error == null,
+      onPress: (button) => unawaited(_onPad(button)),
+    );
     _db = ref.read(databaseProvider);
     _ev = _db.evaluation;
     WidgetsBinding.instance.addObserver(this);
@@ -60,6 +70,7 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
     WidgetsBinding.instance.removeObserver(this);
     _ticker?.cancel();
     unawaited(_flushTime());
+    _pad.dispose();
     _focus.dispose();
     super.dispose();
   }
@@ -252,7 +263,11 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
     if (pos < 0 || pos >= _answers.length) return;
     await _flushTime();
     if (!mounted) return;
-    setState(() => _pos = pos);
+    setState(() {
+      _pos = pos;
+      _padPosition = -1;
+      _padOption = 0;
+    });
     _watch
       ..reset()
       ..start();
@@ -315,6 +330,49 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
       context.pop();
     } else {
       context.go('/evaluacion');
+    }
+  }
+
+  int get _padCursor => _padPosition == _pos ? _padOption : 0;
+
+  Future<void> _onPad(int button) async {
+    final order = _current.optionsOrder;
+    if (order.isEmpty) return;
+    if (button == PadButton.up || button == PadButton.down) {
+      setState(() {
+        _padOption = (_padCursor + (button == PadButton.down ? 1 : -1))
+            .clamp(0, order.length - 1).toInt();
+        _padPosition = _pos;
+      });
+      return;
+    }
+    _padBusy = true;
+    try {
+      switch (button) {
+        case PadButton.cross:
+          if (!_locked(_current) && _padCursor < order.length) {
+            await _select(order[_padCursor]);
+          }
+          break;
+        case PadButton.l1:
+        case PadButton.left:
+          await _goTo(_pos - 1);
+          break;
+        case PadButton.r1:
+        case PadButton.right:
+          await _goTo(_pos + 1);
+          break;
+        case PadButton.triangle:
+          await _toggleFlag();
+          break;
+        case PadButton.square:
+          await _clear();
+          break;
+      }
+    } on Object catch (e) {
+      if (mounted) showMessage(context, 'No se pudo realizar la acción: $e');
+    } finally {
+      _padBusy = false;
     }
   }
 
@@ -485,6 +543,11 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
             ]),
             const SizedBox(height: 14),
           ],
+          GamepadHint(
+            input: _pad,
+            label: '↑/↓ Elegir · ✕ Confirmar · L1/R1 Pregunta · △ Marcar · □ Limpiar'
+                '\nCursor: ${_padCursor < a.optionsOrder.length ? optionKeys[_padCursor] : '—'}',
+          ),
           for (var i = 0; i < a.optionsOrder.length; i++)
             if (snap.option(a.optionsOrder[i]) case final QuestionOption o)
               OptionTile(

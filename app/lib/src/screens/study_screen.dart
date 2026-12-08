@@ -23,6 +23,7 @@ import '../learning/errors_screen.dart';
 import '../mentor/mentor_providers.dart';
 import '../mentor/mentor_voice.dart';
 import '../mentor/mentor_widgets.dart';
+import '../input/gamepad_input.dart';
 import '../music/music_controller.dart';
 import '../state/providers.dart';
 import '../survival/survival_providers.dart';
@@ -101,6 +102,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   Timer? _ticker;
   Timer? _waitTimer;
   final _focus = FocusNode(debugLabel: 'study');
+  late final GamepadInput _pad;
   /// Lo que dice el mentor tras la última respuesta (null = calla).
   MentorLine? _mentorLine;
   int _reactSerial = 0;
@@ -138,6 +140,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   @override
   void initState() {
     super.initState();
+    _pad = GamepadInput(
+      isActive: () => mounted && gamepadRouteActive(context) && !_busy &&
+          _status == SessionStatus.card && !_endedByTime && !_battleOver,
+      onPress: _onPad,
+    );
     final minutes = widget.timeLimitMinutes;
     _limit = minutes == null || minutes <= 0 ? null : Duration(minutes: minutes);
     _summaryDecks = widget.custom?.deckIds ?? widget.deckIds;
@@ -161,6 +168,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     _waitTimer?.cancel();
     _reactTimer?.cancel();
     stopMentorVoice();
+    _pad.dispose();
     _focus.dispose();
     super.dispose();
   }
@@ -472,6 +480,27 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           ));
     }
     await _next();
+  }
+
+  void _onPad(int button) {
+    if (button == PadButton.options) {
+      _togglePause();
+      return;
+    }
+    if (_paused) return;
+    if (button == PadButton.cross) {
+      _reveal();
+      return;
+    }
+    if (!_showBack) return;
+    final rating = switch (button) {
+      PadButton.circle => ReviewRating.again,
+      PadButton.r1 => ReviewRating.hard,
+      PadButton.square => ReviewRating.good,
+      PadButton.triangle => ReviewRating.easy,
+      _ => null,
+    };
+    if (rating != null) unawaited(_answer(rating));
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
@@ -787,6 +816,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               noteId: askNote,
               onDone: () => setState(() => _askNoteId = null),
             ),
+          GamepadHint(input: _pad, label: '✕ Mostrar · ○ Muy difícil · R1 Difícil · □ Medio · △ Bien · Options Pausa'),
           _AnswerBar(
             showBack: _showBack,
             busy: _busy,
