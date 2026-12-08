@@ -58,6 +58,8 @@ class CompanionSpec {
     this.motto,
     this.slogan,
     this.altAsset,
+    this.profileAsset,
+    this.archetype,
     this.portraitFit = BoxFit.cover,
     this.portraitAlignment = Alignment.topCenter,
     this.faceAlignmentY = -0.87,
@@ -109,6 +111,13 @@ class CompanionSpec {
   /// se muestra al celebrar una victoria.
   final String? altAsset;
 
+  /// Ilustración de su ficha en Personajes (solo ahí), con el mismo encuadre
+  /// que [asset]. Una imagen propia del usuario tiene prioridad.
+  final String? profileAsset;
+
+  /// Arquetipo (solo los personajes que lo tienen aprobado y mostrado).
+  final String? archetype;
+
   /// El mismo personaje con el aspecto propio del usuario aplicado.
   CompanionSpec withLook(CompanionLook? look) {
     if (look == null || look.isEmpty) return this;
@@ -132,19 +141,29 @@ class CompanionSpec {
       motto: motto,
       slogan: slogan,
       altAsset: altAsset,
+      profileAsset: profileAsset,
+      archetype: archetype,
       portraitFit: portraitFit,
       portraitAlignment: portraitAlignment,
       faceAlignmentY: faceAlignmentY,
     );
   }
 
-  // Ids internos de los primeros nombres ('jei' y 'h'); en pantalla son Blair L.
-  // y Hunter Cross (antes, «Tyler Bell», que será otro personaje con su propio
-  // id). Cambiar el id haría perder la elección y el aspecto guardados.
+  // Ids internos de los primeros nombres ('jei' y 'h'); en pantalla son Blair
+  // Danforth (antes, «Blair L.») y Hunter Cross (antes, «Tyler Bell», que será
+  // otro personaje con su propio id). Cambiar el id haría perder la elección y
+  // el aspecto guardados.
+  //
+  // Blair Danforth (V6). Sus diálogos están en `BlairV6` (repasa_core).
+  // Conserva su biografía de siempre (el paquete no trae una propia). La
+  // ilustración es de cuerpo entero, de pie (2:3, con transparencia): el
+  // retrato la muestra completa, sin deformarla ni recortarla, y el avatar
+  // redondo encuadra la cara. La pose sentada solo aparece en su ficha de
+  // Personajes (ver assets/companions/LICENCIA.txt).
   static const jei = CompanionSpec(
     id: 'jei',
-    name: 'Blair L.',
-    role: 'Comandante de la Academia',
+    name: BlairV6.name,
+    role: BlairV6.role,
     bio: 'Dirige los entrenamientos de la Academia. Exige constancia: un repaso '
         'diario vale más que diez de último minuto.',
     skin: Color(0xFFD9A47E),
@@ -155,6 +174,15 @@ class CompanionSpec {
     cut: HairCut.wavy,
     gear: Gear.satchel,
     asset: 'assets/companions/jei.png',
+    profileAsset: 'assets/companions/jei_sentada.png',
+    faceScale: 3.6,
+    faceAlignmentY: -1.05,
+    portraitFit: BoxFit.contain,
+    portraitAlignment: Alignment.bottomCenter,
+    age: BlairV6.age,
+    pillar: BlairV6.pillar,
+    archetype: BlairV6.archetype,
+    motto: BlairV6.fraseInsignia,
   );
 
   /// Hunter Cross (V6.1). El id `h` no cambia: con él se guardan la elección
@@ -230,10 +258,14 @@ class CompanionPortrait extends StatefulWidget {
     this.size = 140,
     this.gestureSerial = 0,
     this.aura = true,
+    this.profile = false,
   });
 
   final CompanionSpec spec;
   final CompanionExpression expression;
+
+  /// Es su ficha de Personajes: usa [CompanionSpec.profileAsset] si lo tiene.
+  final bool profile;
 
   /// Ancho del retrato (el alto es 1,25 veces).
   final double size;
@@ -329,6 +361,7 @@ class _CompanionPortraitState extends State<CompanionPortrait> with TickerProvid
       aura: widget.aura,
       fallback: painted,
       alt: widget.expression == CompanionExpression.victory,
+      profile: widget.profile,
     );
   }
 
@@ -398,6 +431,7 @@ class _CompanionPhoto extends ConsumerWidget {
     required this.aura,
     required this.fallback,
     this.alt = false,
+    this.profile = false,
   });
 
   final CompanionSpec spec;
@@ -408,11 +442,18 @@ class _CompanionPhoto extends ConsumerWidget {
   /// Usar la pose alternativa (si la ilustración incluida la tiene).
   final bool alt;
 
+  /// Usar la ilustración de la ficha (si la tiene).
+  final bool profile;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final id = spec.imageId;
     final bytes = id == null ? null : ref.watch(storedImageProvider(id)).value;
-    final asset = alt && spec.altAsset != null ? spec.altAsset : spec.asset;
+    final asset = profile && spec.profileAsset != null
+        ? spec.profileAsset
+        : alt && spec.altAsset != null
+            ? spec.altAsset
+            : spec.asset;
     final ImageProvider? image = bytes != null
         ? MemoryImage(bytes)
         : asset != null
@@ -490,7 +531,9 @@ class CompanionFace extends ConsumerWidget {
         errorBuilder: (_, _, _) => painted,
       );
     } else if (spec.asset != null) {
-      // Ilustración de busto (4:5): se amplía para encuadrar la cara.
+      // Ilustración incluida: se amplía para encuadrar la cara. Arriba: en las
+      // de busto (4:5) y en las más anchas no cambia nada; en las de cuerpo
+      // entero (más altas) conserva la cabeza.
       face = ColoredBox(
         color: spec.outfit,
         child: OverflowBox(
@@ -502,6 +545,7 @@ class CompanionFace extends ConsumerWidget {
             width: size * spec.faceScale,
             height: size * spec.faceScale * 1.25,
             fit: BoxFit.cover,
+            alignment: Alignment.topCenter,
             filterQuality: FilterQuality.medium,
             errorBuilder: (_, _, _) => painted,
           ),

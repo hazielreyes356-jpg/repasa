@@ -285,6 +285,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               lapsesBefore: item.card.schedule.lapses,
               stateBefore: item.card.schedule.state,
               topics: item.note.tags,
+              // Hora local (solo para frases que hablan de la tarde).
+              hour: DateTime.fromMillisecondsSinceEpoch(ref.read(databaseProvider).nowMs()).hour,
             );
       await s.answer(rating, durationMs: _cardWatch.elapsedMilliseconds);
       if (facts != null) _react(facts);
@@ -364,7 +366,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final game = ref.read(gamePrefsProvider).value ?? const GamePreferences();
     if (!game.showCharacter || !mounted) return;
     final settings = ref.read(mentorSettingsProvider).value ?? const MentorSettings();
-    // Con un personaje con voz propia (Alessandro, Hunter), sus frases
+    // Con un personaje con voz propia (Alessandro, Hunter, Blair), sus frases
     // (nunca dicen «correcto» ni «incorrecto»: la calificación es
     // dificultad percibida). Cuándo habla el mentor no cambia.
     final voice = voiceOf(ref.read(companionProvider));

@@ -81,14 +81,14 @@ void main() {
       expect(voiceOf(s), same(CharacterVoices.hunter));
     });
 
-    test('Alessandro y Blair no cambian', () {
+    test('Alessandro no cambia; Blair tiene su propia voz (blair_test.dart)', () {
       const a = CompanionSpec.adam;
       expect((a.name, a.role, a.age, a.pillar), ('Alessandro Salvatore', 'Subcomandante de la Academia', 23, 'Resiliencia'));
       expect((a.slogan, a.altAsset), (null, null));
       expect(voiceOf(a), same(CharacterVoices.alessandro));
       const b = CompanionSpec.jei;
-      expect((b.name, b.role, b.slogan, b.altAsset, b.motto), ('Blair L.', 'Comandante de la Academia', null, null, null));
-      expect(voiceOf(b), isNull);
+      expect((b.name, b.role, b.slogan, b.altAsset), ('Blair Danforth', 'Comandante de la Academia', null, null));
+      expect(voiceOf(b), same(CharacterVoices.blair));
     });
 
     testWidgets('el retrato y la pose alternativa se cargan del bundle con transparencia', (tester) async {

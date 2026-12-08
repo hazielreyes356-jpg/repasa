@@ -184,6 +184,7 @@ class AnswerFacts {
     required this.lapsesBefore,
     required this.stateBefore,
     this.topics = const [],
+    this.hour,
   });
 
   final ReviewRating rating;
@@ -194,6 +195,10 @@ class AnswerFacts {
   /// Olvidos que llevaba la tarjeta según FSRS.
   final int lapsesBefore;
   final CardState stateBefore;
+
+  /// Hora local de la respuesta (0–23), si se conoce. Solo la usan las
+  /// frases de los personajes que hablan de la hora («esta tarde»).
+  final int? hour;
 }
 
 /// Datos de una sesión terminada.

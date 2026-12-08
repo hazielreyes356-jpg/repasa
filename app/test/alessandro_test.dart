@@ -45,6 +45,21 @@ Set<String> visibleTexts(WidgetTester tester) => {
 
 List<String> textsOf(Iterable<CharacterLine> lines) => [for (final l in lines) l.text];
 
+/// Un acompañante sin voz propia (solo para probar lo de siempre).
+const sinVoz = CompanionSpec(
+  id: 'sin_voz',
+  name: 'Personaje de prueba',
+  role: 'Rol de prueba',
+  bio: 'Bio de prueba',
+  skin: Color(0xFFC48A5E),
+  hair: Color(0xFF2A1A12),
+  eyes: Color(0xFF3F8A6A),
+  outfit: Color(0xFF2A1E1E),
+  trim: Color(0xFFD4A84A),
+  cut: HairCut.bob,
+  gear: Gear.hood,
+);
+
 void main() {
   group('Ficha del personaje', () {
     test('conserva el id `adam` y cambia solo nombre, cargo, edad y pilar', () {
@@ -76,20 +91,12 @@ void main() {
       expect(hasOwnVoice(s), isTrue);
     });
 
-    test('los demás personajes no cambian (Hunter, id `h`, tiene sus propias pruebas)', () {
-      for (final (s, name, role) in [
-        (CompanionSpec.jei, 'Blair L.', 'Comandante de la Academia'),
-      ]) {
-        expect(s.name, name);
-        expect(s.role, role);
-        expect(s.age, isNull);
-        expect(s.pillar, isNull);
-        expect(s.motto, isNull);
-        expect(s.portraitFit, BoxFit.cover);
-        expect(s.portraitAlignment, Alignment.topCenter);
-        expect(s.faceAlignmentY, -0.87);
-        expect(hasOwnVoice(s), isFalse);
-      }
+    test('los demás personajes tienen su propia voz (Hunter y Blair tienen sus propias pruebas)', () {
+      expect(voiceOf(CompanionSpec.h), same(CharacterVoices.hunter));
+      expect(voiceOf(CompanionSpec.jei), same(CharacterVoices.blair));
+      expect(voiceOf(CompanionSpec.adam), same(CharacterVoices.alessandro));
+      // Sin voz propia (no queda ninguno en la app), lo de siempre.
+      expect(hasOwnVoice(sinVoz), isFalse);
       expect(companionLine(CompanionExpression.happy), CharacterMood.happy.message);
     });
   });
@@ -113,7 +120,7 @@ void main() {
         expect(textsOf(AlessandroVoice.examBefore), contains(line));
         expect(examStartLineFor(CompanionSpec.adam, EvalMode.simulation, seed), line);
       }
-      expect(examStartLineFor(CompanionSpec.jei, EvalMode.practice, 3), examStartLine(EvalMode.practice));
+      expect(examStartLineFor(sinVoz, EvalMode.practice, 3), examStartLine(EvalMode.practice));
     });
 
     test('resultados: frase del tramo y, con racha verificada, la de la racha', () {
@@ -129,8 +136,8 @@ void main() {
       final low = examEndLineFor(CompanionSpec.adam, 40, longestStreak: 4);
       expect(low.$2, AlessandroV3.examenResultados[0]!.text);
       expect(low.$3, isNull);
-      // Otros personajes: lo de siempre, sin detalle.
-      final other = examEndLineFor(CompanionSpec.jei, 85, longestStreak: 6);
+      // Sin voz propia: lo de siempre, sin detalle.
+      final other = examEndLineFor(sinVoz, 85, longestStreak: 6);
       expect((other.$1, other.$2), examEndLine(85));
       expect(other.$3, isNull);
     });
@@ -151,7 +158,7 @@ void main() {
       expect(find.text('Alessandro Salvatore'), findsWidgets);
       expect(find.text('23 años · Resiliencia'), findsOneWidget);
       expect(find.text('«${AlessandroV3.insignia.first.text}»'), findsOneWidget);
-      expect(find.text('Blair L.'), findsWidgets);
+      expect(find.text('Blair Danforth'), findsWidgets);
       expect(find.text('Hunter Cross'), findsWidgets);
 
       // Elegirlo: se guarda con el id de siempre.
@@ -185,7 +192,7 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
     });
 
-    testWidgets('Inicio: bienvenida literal de Alessandro; con otro personaje, la de siempre', (tester) async {
+    testWidgets('Inicio: bienvenida literal de Alessandro; con otro personaje, no la suya', (tester) async {
       tester.view.physicalSize = const Size(1400, 1100);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);

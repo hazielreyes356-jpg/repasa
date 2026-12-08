@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../game/survival_rules.dart';
 import '../mentor/mentor.dart';
 
-// Piezas comunes de los diálogos de los personajes (Alessandro, Hunter…).
+// Piezas comunes de los diálogos de los personajes (Alessandro, Hunter, Blair…).
 // Cada personaje tiene su catálogo literal y su «voz» (cuándo dice qué).
 
 /// Personajes de la Academia que una frase menciona. Una frase que menciona
@@ -80,10 +80,15 @@ class CharacterScene {
     required this.title,
     required this.context,
     required this.turns,
+    this.others = const {},
   });
 
   final String id;
   final CastMember member;
+
+  /// Otros personajes de la escena, además de [member] (p. ej. los tres
+  /// líderes juntos).
+  final Set<CastMember> others;
   final String title;
   final String context;
   final List<DialogueTurn> turns;
@@ -103,6 +108,38 @@ enum LineNeed {
 
   /// El usuario dijo que era imposible.
   expressedImpossible,
+
+  /// La tarjeta ya se había olvidado antes y vuelve (olvidos de FSRS).
+  reappearance,
+
+  /// Es por la tarde (hora local conocida).
+  afternoon,
+
+  /// Si la respuesta fue rápida o lenta (la app mide el tiempo, pero no hay
+  /// un umbral aprobado para decirlo).
+  answerTime,
+
+  /// Qué método se usó antes.
+  previousMethod,
+
+  /// La pregunta contrasta conceptos parecidos.
+  conceptContrast,
+
+  /// Cómo se siente el usuario (solo si lo dijo).
+  userFeeling,
+
+  /// Un récord o un resultado anterior para comparar.
+  personalRecord,
+
+  /// Un horario acordado (p. ej. «qué puntual»).
+  schedule,
+
+  /// Algo que la app no hace (marcar la tarjeta, elegir la especialidad del
+  /// día…).
+  appAction,
+
+  /// Un detalle concreto de la pregunta (una trampa, una palabra clave).
+  questionDetail,
 }
 
 /// Reglas comunes para decidir si una frase se puede decir.

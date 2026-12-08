@@ -1,0 +1,103 @@
+{
+  "personaje": "Blair Danforth",
+  "id": "jei",
+  "version": "V6 aprobada",
+  "estado": "aprobación definitiva del propietario",
+  "secciones_presentes": 31,
+  "flashcards_esperadas": 70,
+  "flashcards_recuperadas": 1,
+  "conteos": {
+    "bienvenida": 20,
+    "dificultades_repetidas": 8,
+    "rachas": 12,
+    "rangos": 8,
+    "misiones_progreso": 12,
+    "especialidades": 20,
+    "espontaneos": 30,
+    "apoyo": 15,
+    "despedidas": 9,
+    "iconicas": 12,
+    "insignia": 1,
+    "interacciones": 160,
+    "flashcards": 70,
+    "arena": 29,
+    "examen": 27
+  },
+  "escenas": 42,
+  "files": [
+    {
+      "path": "00_LEEME.md",
+      "bytes": 1345,
+      "sha256": "aee3ccadcd725f5cac7fc3cc59cfd4e965149eaa0c406f26282d6e6454ca21a6"
+    },
+    {
+      "path": "01_V5_DOCUMENTACION.md",
+      "bytes": 48208,
+      "sha256": "64aa8dc8e29424569ed062d26b8ff22376ad20e2b2413db41b0fb5369a8a32eb"
+    },
+    {
+      "path": "02_DIALOGOS_V5.json",
+      "bytes": 47917,
+      "sha256": "35f50e9e39153e9a97f0d712ec9be568a8b2b59cda7b968ada18768b5c5ed8d6"
+    },
+    {
+      "path": "02_DIALOGOS_V6_APROBADA.json",
+      "bytes": 53022,
+      "sha256": "98d064f5049fd0f0f3d1b0a3b14235d6b40fdeeb02678438241855e926b31496"
+    },
+    {
+      "path": "03_PERFIL.json",
+      "bytes": 2441,
+      "sha256": "54f9007c121304117f0c174dbc983c5fcd93d7688f5412ea7da7d47642fb6385"
+    },
+    {
+      "path": "04_PROMPT_CLAUDE.md",
+      "bytes": 4202,
+      "sha256": "8cf580123f8aaee95c11cb0e012ac177fae0d21f300e590795e011b76ae35465"
+    },
+    {
+      "path": "05_CONTROL_DE_RECUPERACION.md",
+      "bytes": 668,
+      "sha256": "8c9714f146d569c57a90dcfa8ecd317252d9695659394be93d03cf37dd0ff6bd"
+    },
+    {
+      "path": "06_ADICIONES_V6.json",
+      "bytes": 5304,
+      "sha256": "2f244021decaaa272e97108517dc45ab6c06da5d8e02859183725446b5da099e"
+    },
+    {
+      "path": "06_FLASHCARDS_V6.md",
+      "bytes": 5802,
+      "sha256": "cac95a617bfe64e9247d87fb5483e0e49567fa27c3f67c7b0721abc81b8c6977"
+    },
+    {
+      "path": "archivo_privado/V5_ORIGINAL.txt",
+      "bytes": 48602,
+      "sha256": "c3928e31d6f39ed3a56eec5fc26db6f1b2c5ac6b611cc588b780a5d9e07c8c5b"
+    },
+    {
+      "path": "assets/blair_de_pie_original.webp",
+      "bytes": 235744,
+      "sha256": "c848b1a39448685cb66879ddb4b698875763588c2acfca8c0a12c01cf3b98639"
+    },
+    {
+      "path": "assets/blair_sentada.png",
+      "bytes": 1825905,
+      "sha256": "cbeea95761c9b0f85aec6c5b5462d1402e4410b2847fc14dbaf022fee5592985"
+    },
+    {
+      "path": "assets/blair_sentada_original.webp",
+      "bytes": 356142,
+      "sha256": "f63b704759ec67028ba637465152b833cc595cc38d9179f7a38facdc5b51d69a"
+    },
+    {
+      "path": "assets/jei.png",
+      "bytes": 1182636,
+      "sha256": "e21886c63cf2334fb925e9e825756f65ce8ebaee9c33f12178d49706828fadca"
+    }
+  ],
+  "flashcards_totales": 70,
+  "entradas_totales": 433,
+  "fecha_aprobacion": "2026-12-08",
+  "flashcards_nuevas_aprobadas": 69
+}

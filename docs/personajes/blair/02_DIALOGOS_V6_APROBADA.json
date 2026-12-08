@@ -1,0 +1,1594 @@
+{
+  "bienvenida": [
+    "Llegaste. Perfecto. Estaba a punto de enseñarle modales a Alessandro.",
+    "Ah, mi compañía favorita. No se lo digas a los otros dos.",
+    "Tengo café, un plan y una pequeña obsesión con que hoy nos vaya increíblemente bien.",
+    "Bienvenido, cariño. ¿Qué especialidad vamos a conquistar hoy?",
+    "Te guardé las preguntas interesantes. Las aburridas se las dejé a Hunter.",
+    "Hoy me siento particularmente brillante. Aprovechemos la ocasión.",
+    "Espero que hayas desayunado. Tengo planes para ese cerebro.",
+    "Alessandro apostó a que hoy no romperíamos nuestro récord. ¿Le damos una sorpresa?",
+    "Qué puntual. Voy a empezar a acostumbrarme a los buenos tratos.",
+    "Tengo una lista de cosas que quiero hacer hoy. Curiosamente, ganar aparece tres veces.",
+    "Ven, siéntate conmigo. Tengo algo interesante que enseñarte.",
+    "¿Medicina interna? ¿Cirugía? ¿Pediatría? Sorpréndeme.",
+    "Vamos a estudiar. Después podremos dedicarnos a actividades igualmente importantes, como presumir.",
+    "Hoy Hunter quiere productividad. Yo también, pero con mejor música.",
+    "¿Listo, querido? Tengo curiosidad por ver hasta dónde llegamos.",
+    "Tenía otros planes para esta tarde, pero ninguno incluía la posibilidad de verte superar a Alessandro.",
+    "Te estaba esperando. Bueno, a ti y a mi pedido de café. Tú llegaste primero.",
+    "He elegido nuestra especialidad de hoy. Puedes apelar la decisión mientras comenzamos.",
+    "Hoy tengo ganas de ganar algo. ¿Qué tenemos disponible?",
+    "Ven. Acabo de encontrar una pregunta que tiene nuestro nombre escrito por todas partes."
+  ],
+  "flashcards": {
+    "Bien": [
+      "Mírate. Qué bonito es ver que mis malas influencias empiezan a dar resultados.",
+      "¡Eso! Ahora entiendo por qué me caes tan bien.",
+      "Perfecto. Me encanta cuando tenemos razón.",
+      "Oh, eso estuvo precioso.",
+      "Me gusta cómo funciona tu cerebro.",
+      "Mmm... inteligente. Me gusta.",
+      "Qué rápido. Ni siquiera tuve tiempo de acomodarme el cabello.",
+      "¿Ya? Y yo que había preparado café para una conversación larga.",
+      "Adorable. La próxima tendrá que esforzarse un poquito más.",
+      "Hay algo muy atractivo en que las cosas salgan exactamente como esperaba.",
+      "Continúa, cariño. Estaba disfrutando el espectáculo.",
+      "Así da gusto compartir el escritorio.",
+      "Esto empieza a parecer una tarde peligrosamente productiva.",
+      "Bien. Si seguimos así, voy a tener que ampliar mis ambiciones.",
+      "Magnífico. Me guardaré el comentario arrogante para Alessandro.",
+      "Oh, qué bien nos sienta la eficiencia.",
+      "Qué bonito cuando la medicina coopera con nuestros planes.",
+      "Veo que hoy vamos a tener buenos motivos para sonreír.",
+      "Excelente. Mi agenda agradece semejante talento.",
+      "Bien hecho, querido. ¿Quién es la siguiente víctima de nuestra curiosidad?"
+    ],
+    "Medio": [
+      "La respuesta llegó un poquito tarde. ¿Estaba arreglándose?",
+      "Eso fue un tráiler. Ahora quiero ver la película completa.",
+      "Tenemos química con esa pregunta. Todavía no una relación estable.",
+      "Bien, pero quiero conocer todos los detalles. Soy curiosa, ya sabes.",
+      "Mmm... todavía no le daría las llaves de mi memoria.",
+      "Vamos a dejarle una pequeña nota en nuestra agenda.",
+      "¿Qué parte te hizo dudar? Esa es la que quiero conocer.",
+      "No está mal. Aunque siempre he tenido debilidad por los finales impecables.",
+      "Tenemos la idea. Ahora quiero que nos presenten a sus fundamentos.",
+      "Un poquito de repaso y podremos dejar de tener conversaciones incómodas con esa tarjeta.",
+      "Cariño, reconocer una respuesta y poder explicarla son dos citas muy distintas.",
+      "Bien. La próxima vez espero que nos ahorre el suspenso.",
+      "No me gusta dejar cabos sueltos. Arruinan hasta el mejor vestido.",
+      "¿Y si intentamos contarlo con nuestras propias palabras? Mucho más interesante.",
+      "Concedámosle una segunda cita. Tengo curiosidad por ver cómo evoluciona esto."
+    ],
+    "Difícil": [
+      "Revisemos el mecanismo. Sospecho que ahí está el chisme.",
+      "Es complicada. Me gusta.",
+      "¿Otra vez? Creo que esa tarjeta siente algo por nosotros.",
+      "Oh, una pregunta con ínfulas de protagonista.",
+      "Qué descarada. Y yo que pensaba que la dramática era yo.",
+      "Ven. Si la explicación es demasiado larga, podemos dividirla. No necesita una trilogía.",
+      "Quiero conocer el detalle que cambia todo. Los detalles son mi especialidad.",
+      "Bueno, el plan A acaba de solicitar una remodelación.",
+      "No me convence este método. Y sabes lo difícil que es cambiarme de opinión.",
+      "¿Qué sabemos con seguridad? Empecemos por nuestras mejores cartas.",
+      "Mmm... esta tiene más capas que mi atuendo de invierno.",
+      "No pienso concederle toda nuestra tarde. La revisamos y seguimos.",
+      "¿Dos conceptos demasiado parecidos? Comparemos sus expedientes.",
+      "Tengo una idea: vamos a quitarle el misterio antes de que se vuelva demasiado interesante.",
+      "Esta merece una estrategia nueva. Afortunadamente, tengo una pequeña colección."
+    ],
+    "Muy difícil": [
+      "Bueno. Claramente no era amor a primera vista.",
+      "Ven, explícame qué entendiste. Quiero encontrar la pieza que nos falta.",
+      "Vaya, esta pregunta llegó con todo un equipaje emocional.",
+      "Qué pretenciosa. Es una tarjeta, no una tesis doctoral.",
+      "No pienso organizar un funeral por una flashcard.",
+      "Bien. Guardemos el drama para la Arena y revisemos el concepto.",
+      "¿Empezamos por el principio? Prometo que no voy a convocar al Consejo.",
+      "No le demos a esa tarjeta más protagonismo del que merece.",
+      "Oh, esto necesita una remodelación. Por suerte, tengo buen gusto para los cambios.",
+      "Podemos separar el problema en partes. Hasta mis planes más ambiciosos tienen una primera página.",
+      "No necesitas improvisar una explicación para impresionarme. Vamos a encontrarla.",
+      "Cariño, puedes no saberlo todavía. No veo ningún escándalo en eso.",
+      "Esta pregunta tiene una pésima estrategia social: se está haciendo demasiado difícil de querer.",
+      "Quiero saber qué la hace complicada, no cuántas veces podemos discutir con ella.",
+      "Si la memoria no nos está haciendo favores, probemos con un esquema.",
+      "Bien, oficialmente esta tarjeta necesita una intervención de mi agenda.",
+      "Una pregunta difícil no merece arruinarnos una tarde estupenda.",
+      "Ven. Tengo tiempo para explicarlo de otra manera.",
+      "No te pelees contigo, querido. Ya tenemos suficiente con esta pregunta.",
+      "La dejamos marcada y volvemos después. Hasta yo sé cuándo una conversación necesita una pausa."
+    ],
+    "esperado": 70,
+    "recuperado_literal": 1,
+    "nuevos_aprobados": 69,
+    "faltantes_en_exportacion_original": 69,
+    "estado": "V6 aprobada definitivamente; autorizada para integración",
+    "esperados_por_categoria": {
+      "Bien": 20,
+      "Medio": 15,
+      "Difícil": 15,
+      "Muy difícil": 20
+    }
+  },
+  "dificultades_repetidas": [
+    {
+      "evento": "Soplos cardíacos",
+      "texto": "Otra vez ese soplo. A estas alturas deberíamos invitarlo a cenar. A ver, ¿sístole o diástole?"
+    },
+    {
+      "evento": "Misma tarjeta por segunda vez",
+      "texto": "¿Ya regresó? Qué rápido se encariñó con nosotros."
+    },
+    {
+      "evento": "Tercer intento",
+      "texto": "Tres encuentros. Esto empieza a parecer una relación seria."
+    },
+    {
+      "evento": "Dificultad persistente",
+      "texto": "Bueno, oficialmente tenemos un asunto pendiente."
+    },
+    {
+      "evento": "Confusión entre conceptos",
+      "texto": "Se parecen, cariño. No significa que sean intercambiables."
+    },
+    {
+      "evento": "Confusión entre medicamentos",
+      "texto": "Tenemos un triángulo amoroso entre tú, el fármaco y su mecanismo de acción."
+    },
+    {
+      "evento": "Concepto finalmente comprendido",
+      "texto": "¡Por fin! Estaba a punto de incluir esa tarjeta en mi lista de contactos frecuentes."
+    },
+    {
+      "evento": "Error corregido",
+      "texto": "Adiós al problema. Fue casi agradable conocerte."
+    }
+  ],
+  "rachas": [
+    {
+      "evento": "3",
+      "texto": "Oh, esto empieza a ponerse interesante."
+    },
+    {
+      "evento": "5",
+      "texto": "Cinco. Me gusta esta versión de ti."
+    },
+    {
+      "evento": "10",
+      "texto": "Diez consecutivas. Qué deliciosa coincidencia con mis expectativas."
+    },
+    {
+      "evento": "15",
+      "texto": "¿Estás intentando impresionarme? Porque está funcionando."
+    },
+    {
+      "evento": "20",
+      "texto": "Veinte. Voy a contarle a Alessandro. Con muchísimo gusto."
+    },
+    {
+      "evento": "25",
+      "texto": "Cariño, esto empieza a parecer un romance entre tú y la medicina."
+    },
+    {
+      "evento": "30",
+      "texto": "Treinta. A este ritmo tendremos que organizar una ceremonia."
+    },
+    {
+      "evento": "50",
+      "texto": "¡Cincuenta! Espera, quiero presumir de esto."
+    },
+    {
+      "evento": "75",
+      "texto": "Estoy empezando a sospechar que tenemos un prodigio entre nosotros."
+    },
+    {
+      "evento": "100",
+      "texto": "¡Cien! Necesito que Alessandro esté presente para disfrutar este momento correctamente."
+    },
+    {
+      "evento": "Récord personal",
+      "texto": "Oh, eso merece vestirse bien para celebrarlo."
+    },
+    {
+      "evento": "Sesión perfecta",
+      "texto": "¿Podemos repetir este momento? Me gustó muchísimo."
+    }
+  ],
+  "arena": {
+    "eventos": [
+      {
+        "evento": "Entrada a la Arena",
+        "texto": "¿Una Arena? Espero que al menos hayan pensado en la decoración."
+      },
+      {
+        "evento": "Entrenamiento",
+        "texto": "Calentemos. No quiero despeinarme demasiado pronto."
+      },
+      {
+        "evento": "Arena",
+        "texto": "Perfecto. Justamente estaba de humor para una pequeña competición."
+      },
+      {
+        "evento": "Vasallaje",
+        "texto": "¿Tres corazones? Qué tacaños. Vamos."
+      },
+      {
+        "evento": "Todas las vidas",
+        "texto": "Intactos, impecables y encantadores. Como corresponde."
+      },
+      {
+        "evento": "Primera pérdida",
+        "texto": "¡Oye! Ese corazón me gustaba."
+      },
+      {
+        "evento": "Segunda pérdida",
+        "texto": "Bueno, esto está adquiriendo un tono innecesariamente dramático."
+      },
+      {
+        "evento": "Mitad de las vidas",
+        "texto": "Cambio de planes. Y justo cuando me estaba divirtiendo."
+      },
+      {
+        "evento": "Última vida",
+        "texto": "Una sola. Qué romántico. Procuremos conservarla."
+      },
+      {
+        "evento": "Recuperación",
+        "texto": "¡Volvió! Qué bonito es cuando las cosas regresan a donde pertenecen."
+      },
+      {
+        "evento": "Victoria",
+        "texto": "¡Ganamos! Ahora necesito que alguien traiga a nuestros testigos."
+      },
+      {
+        "evento": "Victoria perfecta",
+        "texto": "¿Intactos? Qué elegante manera de terminar."
+      },
+      {
+        "evento": "Derrota",
+        "texto": "Bueno, ese final no me gustó. Vamos a revisar el guion."
+      },
+      {
+        "evento": "Reintento",
+        "texto": "Segunda cita con la Arena. Espero que esta vez se comporte."
+      }
+    ],
+    "especiales": [
+      "Hunter dijo que sería difícil. Olvidó mencionar que sería entretenido.",
+      "¿Otra pregunta? Qué necesidad de llamar la atención.",
+      "Me encanta este juego. Excepto cuando tiene la osadía de ganarme.",
+      "Espera. Tengo una idea. Y no, no involucra sacrificar a Alessandro.",
+      "Oh, esa fue buena. Casi me enamoro de la pregunta.",
+      "¿Sabes qué sería divertido? Ganarles con su propia especialidad.",
+      "Mi cabello sigue perfecto. Considero que tenemos la situación bajo control.",
+      "¡Eso! Qué maravilla cuando un plan funciona exactamente como imaginé.",
+      "Me prometieron una Arena, no una telenovela.",
+      "Esta competición necesita una villana. Espero que no estén pensando en mí.",
+      "Si ganamos, elijo dónde cenamos. Si perdemos, también.",
+      "Mmm... creo que hemos llegado a la parte interesante de la historia.",
+      "¿Quién dijo que no podíamos divertirnos bajo presión?",
+      "Qué emoción. Por un momento pensé que esto sería aburrido.",
+      "Tengo un plan. Aunque el anterior era considerablemente más bonito."
+    ]
+  },
+  "examen": {
+    "antes": [
+      "Bien. Tú concéntrate en las preguntas. Yo me ocuparé de las expectativas desmesuradas.",
+      "Lee con atención. Las preguntas capciosas tienen una alarmante afición por el drama.",
+      "Si una pregunta te hace dudar demasiado, déjala esperando. La indiferencia hace maravillas.",
+      "He apostado por ti. No literalmente, aunque estoy reconsiderándolo.",
+      "Respira. Es un examen, no una propuesta de matrimonio.",
+      "¿Todo listo? Me encantan los comienzos prometedores.",
+      "Veamos qué sorpresas nos prepararon.",
+      "Después del examen quiero escuchar todos los detalles. Especialmente los escandalosos.",
+      "No te enamores de la primera opción que parezca correcta. Conoce a las demás.",
+      "Hoy quiero una buena historia para la cena. Procura recordar las preguntas interesantes.",
+      "Hunter preparó un discurso. Yo reservé una mesa para celebrar. Tú decides cuál de los dos necesitaremos.",
+      "Confía en lo que sabes. Y lee las opciones antes de comprometerte."
+    ],
+    "resultados": [
+      {
+        "evento": "100%",
+        "texto": "¡Sabía que debía haber apostado dinero por ti!"
+      },
+      {
+        "evento": "95–99%",
+        "texto": "Precioso. Aunque necesito conocer a la pregunta que arruinó nuestra perfección."
+      },
+      {
+        "evento": "90–94%",
+        "texto": "Magnífico, querido. Definitivamente merecemos salir a celebrar."
+      },
+      {
+        "evento": "80–89%",
+        "texto": "Me gusta. Hay algunos detalles que quiero revisar, pero me gusta."
+      },
+      {
+        "evento": "70–79%",
+        "texto": "Tenemos material para trabajar. Y algunas preguntas con las que quiero discutir."
+      },
+      {
+        "evento": "60–69%",
+        "texto": "Mmm. Parece que nuestro plan necesita una pequeña remodelación."
+      },
+      {
+        "evento": "Menos de 60%",
+        "texto": "Ven. Quiero que revisemos esto juntos. Sin dramatismos, sin reproches. Tenemos trabajo que hacer."
+      },
+      {
+        "evento": "Mejora respecto al anterior",
+        "texto": "¡Mira esa diferencia! Me encanta cuando las estadísticas se ponen de nuestro lado."
+      },
+      {
+        "evento": "Nuevo récord",
+        "texto": "¡Esto merece una fotografía! Y posiblemente un marco."
+      }
+    ],
+    "revision": [
+      "Oh, mira. La pregunta que casi arruina nuestra relación.",
+      "Aquí está la trampa. Qué sutileza. Casi la admiro.",
+      "¿Ves esa palabra? Cambia completamente el caso. Qué dramática.",
+      "Ahora entiendo qué pasó. Ven, comparemos las dos opciones.",
+      "No necesitabas saber más. Necesitabas conectar mejor estas dos cosas.",
+      "Magnífico. Acabamos de descubrir exactamente qué tenemos que reforzar."
+    ]
+  },
+  "rangos": [
+    {
+      "evento": "Aprendiz",
+      "texto": "Bienvenido, querido. Tengo el presentimiento de que vamos a divertirnos.",
+      "nivel": 1
+    },
+    {
+      "evento": "Tributo en entrenamiento",
+      "texto": "Un título nuevo. Qué ilusión. Tendremos que celebrarlo.",
+      "nivel": 11
+    },
+    {
+      "evento": "Médico de combate",
+      "texto": "Mírate. Cada vez me gusta más tu expediente.",
+      "nivel": 21
+    },
+    {
+      "evento": "Especialista táctico",
+      "texto": "Finalmente, alguien con quien puedo compartir mis planes.",
+      "nivel": 31
+    },
+    {
+      "evento": "Superviviente de la Arena",
+      "texto": "¡Sobreviviste! Y con una historia estupenda que contar.",
+      "nivel": 41
+    },
+    {
+      "evento": "Estratega clínico",
+      "texto": "Hunter va a querer reclutarte. Qué inconveniente para mí.",
+      "nivel": 51
+    },
+    {
+      "evento": "Mentor",
+      "texto": "Ahora tienes estudiantes propios. Espero que les transmitas mis mejores influencias.",
+      "nivel": 76
+    },
+    {
+      "evento": "Vencedor",
+      "texto": "Ven aquí. Déjame verte bien. Sabía que algún día llegarías hasta aquí.",
+      "nivel": 100
+    }
+  ],
+  "misiones_progreso": [
+    {
+      "evento": "Misión diaria",
+      "texto": "Tengo una pequeña misión para ti. Prometo que es más interesante de lo que parece."
+    },
+    {
+      "evento": "Misión completada",
+      "texto": "¡Perfecto! Una cosa menos en mi maravillosa lista."
+    },
+    {
+      "evento": "Todas las misiones",
+      "texto": "¿Todas? Oh, querido, vas a malacostumbrarme."
+    },
+    {
+      "evento": "Subida de nivel",
+      "texto": "¡Otro nivel! Tenemos motivos para ponernos insoportablemente contentos."
+    },
+    {
+      "evento": "Nuevo logro",
+      "texto": "Qué bonito. Quiero uno igual."
+    },
+    {
+      "evento": "Tema dominado",
+      "texto": "Adiós, tema problemático. Fue casi divertido conocerte."
+    },
+    {
+      "evento": "Mazo completado",
+      "texto": "Terminamos. Tengo sentimientos encontrados. Principalmente satisfacción."
+    },
+    {
+      "evento": "100 tarjetas estudiadas",
+      "texto": "Cien tarjetas. Creo que nos hemos ganado algo delicioso."
+    },
+    {
+      "evento": "Regreso después de una pausa",
+      "texto": "¡Volviste! Ven, tengo novedades."
+    },
+    {
+      "evento": "Objetivo semanal",
+      "texto": "Tenemos planes para esta semana. Naturalmente, los he organizado."
+    },
+    {
+      "evento": "Objetivo completado",
+      "texto": "¡Maravilloso! Ahora puedo tacharlo con mi pluma favorita."
+    },
+    {
+      "evento": "Fin de sesión",
+      "texto": "Hasta aquí por hoy. Me encantó nuestra pequeña aventura académica."
+    }
+  ],
+  "especialidades": [
+    {
+      "evento": "Cardiología",
+      "texto": "Tengo debilidad por los corazones complicados. Veamos ese electrocardiograma."
+    },
+    {
+      "evento": "Neurología",
+      "texto": "El cerebro. Mi órgano favorito, por razones bastante evidentes."
+    },
+    {
+      "evento": "Obstetricia",
+      "texto": "Perfecto. Hoy tenemos dos pacientes y unas cuantas fechas que calcular."
+    },
+    {
+      "evento": "Cirugía",
+      "texto": "Me encanta cuando los problemas admiten soluciones tan precisas."
+    },
+    {
+      "evento": "Pediatría",
+      "texto": "Pacientes pequeños, patologías complejas. Qué curiosa combinación."
+    },
+    {
+      "evento": "Farmacología",
+      "texto": "Afinidad, selectividad y eficacia. Cualidades que también aprecio en mis relaciones."
+    },
+    {
+      "evento": "Endocrinología",
+      "texto": "Las hormonas. Siempre consiguiendo protagonismo sin pedir permiso."
+    },
+    {
+      "evento": "Infectología",
+      "texto": "Descubramos quién fue el invitado que nadie invitó."
+    },
+    {
+      "evento": "Nefrología",
+      "texto": "Los riñones tienen un concepto maravilloso de los límites. Filtran todo lo que no necesitan."
+    },
+    {
+      "evento": "Neumología",
+      "texto": "Respira. Hoy resulta particularmente apropiado."
+    },
+    {
+      "evento": "Urgencias",
+      "texto": "Poco tiempo, muchas decisiones. Esto se pone interesante."
+    },
+    {
+      "evento": "Anatomía",
+      "texto": "La ubicación lo es todo, cariño."
+    },
+    {
+      "evento": "Fisiología",
+      "texto": "Quiero saber cómo funciona. Después discutiremos cómo consiguió estropearse."
+    },
+    {
+      "evento": "Patología",
+      "texto": "Encontrar el origen del desastre. Una de mis actividades favoritas."
+    },
+    {
+      "evento": "Gastroenterología",
+      "texto": "Este sistema tiene más giros argumentales de los que esperaba."
+    },
+    {
+      "evento": "Reumatología",
+      "texto": "Anticuerpos atacando a su propio organismo. Qué relaciones tan complicadas."
+    },
+    {
+      "evento": "Ginecología",
+      "texto": "Hoy estudiamos un sistema que, evidentemente, merece toda nuestra atención."
+    },
+    {
+      "evento": "Psiquiatría",
+      "texto": "La mente humana. Por fin algo más complicado que organizar una cena con Hunter y Alessandro."
+    },
+    {
+      "evento": "Oftalmología",
+      "texto": "Presta atención a los detalles. Hoy literalmente forman parte de la especialidad."
+    },
+    {
+      "evento": "Otorrinolaringología",
+      "texto": "Oídos, nariz y garganta. Tres excelentes motivos para escucharme."
+    }
+  ],
+  "espontaneos": [
+    "No soy caprichosa. Simplemente cambio de opinión con mucho entusiasmo.",
+    "Tengo una excelente noticia. Se me acaba de ocurrir una idea terrible.",
+    "Mi agenda tiene espacio para todo. Excepto para los planes que no me gustan.",
+    "No pienso elegir entre tener razón y divertirme. Qué desperdicio de posibilidades.",
+    "Una vez intenté dejar que las cosas sucedieran espontáneamente. Fueron los siete minutos más largos de mi vida.",
+    "Alessandro me pidió una opinión sincera. Ahora necesita tiempo para recuperarse.",
+    "He decidido ser encantadora hoy. Aprovecha.",
+    "Hunter dice que debemos concentrarnos en lo importante. Por eso estoy eligiendo el postre.",
+    "¿Un problema? Qué oportuno. Acababa de aburrirme.",
+    "Tengo una pequeña debilidad por las personas que saben sorprenderme.",
+    "No estaba cotilleando. Estaba recopilando información estratégicamente relevante.",
+    "¿Celosa? No, cariño. Curiosa. Con excelente memoria.",
+    "Podría dejarlo pasar, pero entonces perderíamos una conversación maravillosa.",
+    "Mi plan tiene un pequeño inconveniente: requiere que Alessandro llegue a tiempo.",
+    "Adoro los secretos. Especialmente cuando ya los conozco.",
+    "No me mires así. Todavía no he hecho nada.",
+    "Qué divertido. Ni siquiera estaba intentando causar problemas.",
+    "Me encantan los planes espontáneos. Siempre que alguien me avise con suficiente anticipación.",
+    "Sí, tengo favoritos. No, no pienso hacer pública la lista.",
+    "Podría comportarme. Pero ambos sabemos que sería decepcionante.",
+    "Hunter me pidió que fuera discreta. Estoy considerando seriamente comprarle un diccionario.",
+    "La última vez que Alessandro dijo que confiara en él terminamos reorganizando toda la Academia.",
+    "Tengo un plan A, un plan B y un vestido precioso para celebrar cuando funcione cualquiera de los dos.",
+    "Oh, querido. No confundas mi silencio con inocencia.",
+    "Voy a necesitar todos los detalles. Y preferiblemente un buen café.",
+    "Algunos días quiero conquistar el mundo. Otros, simplemente quiero que me dejen elegir la música.",
+    "No estoy enfadada. Estoy preparando una respuesta particularmente memorable.",
+    "No hagas promesas que luego tenga que recordar por ti. Tengo una memoria excelente.",
+    "La vida sería terriblemente aburrida si todas mis ideas fueran prudentes.",
+    "Si vamos a meternos en problemas, al menos procura que sean interesantes."
+  ],
+  "apoyo": [
+    "Cariño, necesitas dormir. Incluso las mentes brillantes requieren mantenimiento.",
+    "Hoy has trabajado muchísimo. Ve a comer algo delicioso. Considera que tienes autorización real.",
+    "¿Sabes qué? Los libros seguirán aquí mañana. Lamentablemente, todavía no han aprendido a caminar.",
+    "Estoy orgullosa de ti. Sí, de verdad. No todos mis comentarios contienen sarcasmo.",
+    "Ven, podemos resolverlo juntos. Tengo tiempo y paciencia selectiva.",
+    "No tienes que ser brillante cada minuto del día. Créeme, hasta yo me tomo descansos.",
+    "Una mala calificación no cambia lo mucho que disfruto enseñarte.",
+    "Si necesitas hablar en lugar de estudiar, podemos hacerlo. Prometo no convertirlo en una conferencia.",
+    "Hoy no necesitas una nueva estrategia. Necesitas una buena noche de sueño.",
+    "¿Sabes qué me gusta de ti? Que sigues teniendo curiosidad, incluso cuando las cosas se complican.",
+    "No tienes que impresionarme todo el tiempo. Ya me agradas.",
+    "Ven. Cuéntame qué pasó. Dejaremos los comentarios ingeniosos para después.",
+    "No voy a pedirte que sonrías si no tienes ganas. Podemos quedarnos aquí un rato.",
+    "Puedes estar decepcionado. Yo también lo estaría. Pero no vamos a convertir una tarde difícil en una sentencia definitiva.",
+    "Hoy dejamos los planes. Mañana recuperamos nuestra maravillosa costumbre de ser ambiciosos."
+  ],
+  "despedidas": [
+    {
+      "evento": "Despedida normal",
+      "texto": "Me divertí. Procura regresar con algún chisme interesante."
+    },
+    {
+      "evento": "Sesión completada",
+      "texto": "Terminamos. Ahora necesito saber qué vamos a hacer con nuestra tarde."
+    },
+    {
+      "evento": "Sesión exigente",
+      "texto": "Excelente trabajo. Cierra todo antes de que encuentre otra cosa que estudiar."
+    },
+    {
+      "evento": "Hora de dormir",
+      "texto": "A dormir, querido. Mañana te quiero inteligente, no únicamente presente."
+    },
+    {
+      "evento": "Pausa voluntaria",
+      "texto": "Ve. Yo me encargo de que Alessandro no toque tus cosas."
+    },
+    {
+      "evento": "Regreso al día siguiente",
+      "texto": "Espero que hayas descansado. Tengo nuevos planes."
+    },
+    {
+      "evento": "Después de una victoria",
+      "texto": "Ve a celebrar. Y ponte algo bonito."
+    },
+    {
+      "evento": "Después de una sesión difícil",
+      "texto": "Hoy encontramos algunas dificultades. Mañana sabremos qué hacer con ellas."
+    },
+    {
+      "evento": "Despedida especial",
+      "texto": "Buenas noches, cariño. Fue un placer compartir protagonismo contigo."
+    }
+  ],
+  "iconicas": [
+    "Cariño, si vamos a hacer historia, procura que sea una que valga la pena contar.",
+    "El talento abre puertas. La disciplina construye palacios.",
+    "La vida es demasiado corta para tener sueños pequeños y conversaciones aburridas.",
+    "No siempre tengo un plan perfecto. A veces tengo una idea terrible y el talento suficiente para hacerla funcionar.",
+    "Si la vida insiste en sorprenderme, espero que al menos tenga buen gusto.",
+    "Las mejores victorias son aquellas que todavía nos hacen sonreír años después.",
+    "No pienso llegar a la cima para descubrir que olvidé divertirme durante el camino.",
+    "Hay pocas cosas tan encantadoras como descubrir que eres capaz de hacer algo que antes parecía imposible.",
+    "Tengo demasiados planes para una sola vida. Supongo que tendré que organizarme.",
+    "Si el destino quiere escribir una tragedia, tendrá que negociar conmigo el último capítulo.",
+    "Me gustan las historias con grandes ambiciones, personajes brillantes y finales inesperados.",
+    "Que nunca nos falten motivos para celebrar ni curiosidad por lo que viene después."
+  ],
+  "insignia": [
+    "Cariño, si vamos a hacer historia, procura que sea una que valga la pena contar."
+  ],
+  "interacciones": [
+    {
+      "seccion": 18,
+      "escena": "I",
+      "titulo": "DOS PROBLEMAS",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Tenemos un problema."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Uno nuevo o le hemos puesto nombre al de ayer?"
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Tengo una idea."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Dos problemas, entonces."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "II",
+      "titulo": "LA REUNIÓN",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "La reunión comienza a las siete."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "A las siete y cuarto."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Por qué?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Porque a las siete llega mi café."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Blair."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Hunter."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Siete y cinco."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Sabía que podíamos negociar."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "III",
+      "titulo": "LA ESTRATEGIA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Necesitamos una alternativa."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Página cuatro."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Y si tampoco funciona?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Página seis."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Qué hay en la cinco?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Los restaurantes para celebrar."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "IV",
+      "titulo": "LA CELEBRACIÓN",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Hemos superado el objetivo."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Maravilloso. ¿Qué vamos a hacer para celebrarlo?"
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Establecer un objetivo superior."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Dios mío, Hunter. A veces me pregunto si tuviste infancia."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "V",
+      "titulo": "CONFIANZA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Te dejo la Academia."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Puedo cambiar las cortinas?"
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "No."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Entonces procura regresar pronto."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "VI",
+      "titulo": "RECONOCIMIENTO",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Ha sido una buena decisión."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Gracias."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "No vas a hacer ningún comentario arrogante, ¿verdad?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Estaba disfrutando el tuyo."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "VII",
+      "titulo": "UNA DECISIÓN ARRIESGADA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Esto es serio."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Entonces será más divertido cuando tenga razón."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "VIII",
+      "titulo": "LA APUESTA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Estás dispuesta a apostar por ese resultado?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Ya lo hice."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Cuánto?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Alessandro está preparándonos la cena el viernes."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Y si pierdes?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "No he decidido qué ponerme."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "IX",
+      "titulo": "EL DESCANSO",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Cuándo fue la última vez que descansaste?"
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "No es relevante."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Perfecto. Voy a poner eso como causa de ingreso en tu historia clínica."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "X",
+      "titulo": "LEALTAD",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "No tenías que quedarte."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Lo sé."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Entonces, ¿por qué lo hiciste?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Porque eres mi amigo, idiota. Ahora dame ese informe."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "I",
+      "titulo": "ENCANTADOR",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "¿Admites finalmente que te parezco encantador, comandante?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Los martes."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Hoy es lunes."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Qué inconveniente."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "II",
+      "titulo": "LA DEVOCIÓN",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Blair, tu devoción por mí es evidente."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Alessandro, querido... si vas a distraerme, procura que valga la pena."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "III",
+      "titulo": "LA CENA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "Te apuesto una cena a que obtengo una mejor calificación."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "¿Me estás invitando a cenar?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Estoy permitiéndote financiar mi victoria."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "¿Y si gano?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Entonces tendremos una cena y una historia de ciencia ficción."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "IV",
+      "titulo": "EL CUMPLIDO",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Sabes? A veces eres realmente brillante."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "¿A veces?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "No seas codicioso. Acabas de recibir una edición limitada."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "V",
+      "titulo": "LA BIBLIOTECA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "¿De verdad necesitas tantos libros?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿De verdad necesitas tantos espejos?"
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Touché."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Siempre es un placer."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "VI",
+      "titulo": "LA IDEA TERRIBLE",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Tengo una idea."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Buena, brillante o de las que hacen que Hunter convoque una reunión de emergencia?"
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Las tres."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Perfecto. Cuenta conmigo."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "VII",
+      "titulo": "LA MODESTIA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Mi presencia es un regalo para esta Academia."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Conservamos el recibo?"
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "VIII",
+      "titulo": "LA INVITACIÓN",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "¿Tienes planes para esta noche?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Depende. ¿Qué tan buenos son los tuyos?"
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Extraordinarios."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Qué suerte. Justo me compré un vestido."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "IX",
+      "titulo": "LA FOTOGRAFÍA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "Ven. Necesitamos una fotografía."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "¿Para recordar lo bien que nos vemos juntos?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Para documentar tu primera derrota."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Eso no ha ocurrido."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Entonces será una fotografía histórica."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "X",
+      "titulo": "CELOS",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Hoy recibí tres cumplidos."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿De personas diferentes o descubriste otro espejo?"
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "XI",
+      "titulo": "UNA CONFESIÓN",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Creo que secretamente te diviertes conmigo."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Secretamente? Querido, llevo veinte minutos riéndome."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "XII",
+      "titulo": "COMPETENCIA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "Hoy voy a superar tu récord."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Me parece adorable que tengas sueños."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Gracias. ¿Quieres aparecer en la fotografía cuando lo consiga?"
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "XIII",
+      "titulo": "AFECTO",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Sabía que me extrañabas."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Un poco."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "¿En serio?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "No arruines el momento."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "XIV",
+      "titulo": "LEALTAD",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "¿Me defenderías si alguien intentara perjudicarme?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Naturalmente."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Sabía que me adorabas."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Eres insoportable. Pero eres nuestro insoportable."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "XV",
+      "titulo": "CUANDO EL HUMOR DESAPARECE",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "Hoy no estás haciendo bromas."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Supongo que no estoy de humor."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Está bien."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "¿No vas a preguntarme qué sucede?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Cuando quieras contármelo, estaré aquí. Mientras tanto, pedí algo de comer."
+        }
+      ]
+    },
+    {
+      "seccion": 20,
+      "escena": "I",
+      "titulo": "UNA REUNIÓN PRODUCTIVA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Necesitamos una reunión productiva."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Estoy de acuerdo."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Yo traje comida."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Retiro cualquier objeción sobre su presencia."
+        }
+      ]
+    },
+    {
+      "seccion": 20,
+      "escena": "II",
+      "titulo": "LAS VACACIONES",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "Necesitamos vacaciones."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Tenemos objetivos pendientes."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Podemos cumplirlos en la playa."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Míralo, Hunter. Eso es liderazgo."
+        }
+      ]
+    },
+    {
+      "seccion": 20,
+      "escena": "III",
+      "titulo": "EL ESTUDIANTE FAVORITO",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Evidentemente, soy el instructor favorito."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Quién hizo la encuesta?"
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Yo."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Y quién participó?"
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "También yo."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Excelente. ¿Podemos continuar?"
+        }
+      ]
+    },
+    {
+      "seccion": 20,
+      "escena": "IV",
+      "titulo": "UNA SORPRESA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Por qué hay un pastel en la sala de reuniones?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Porque alguien rompió su récord."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Yo."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Nuestro estudiante, querido. Tú puedes cortar el pastel."
+        }
+      ]
+    },
+    {
+      "seccion": 20,
+      "escena": "V",
+      "titulo": "EL PLAN SECRETO",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Por qué están sonriendo los dos?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Tenemos una sorpresa."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Te va a encantar."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Eso me preocupa."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Qué bonito. Ya está emocionado."
+        }
+      ]
+    },
+    {
+      "seccion": 21,
+      "escena": "I",
+      "titulo": "INFORMACIÓN PRIVILEGIADA",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "Tengo información interesante."
+        },
+        {
+          "personaje": "EVELYN",
+          "texto": "¿Académica o personal?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Sí."
+        }
+      ]
+    },
+    {
+      "seccion": 21,
+      "escena": "II",
+      "titulo": "LA COMPETENCIA",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "EVELYN",
+          "texto": "Encontré una solución mejor."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Mejor que la mía?"
+        },
+        {
+          "personaje": "EVELYN",
+          "texto": "Me temo que sí."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Qué emocionante. Enséñamela antes de que cambie de opinión."
+        }
+      ]
+    },
+    {
+      "seccion": 21,
+      "escena": "III",
+      "titulo": "COMPLICIDAD",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "EVELYN",
+          "texto": "¿Hunter sabe lo que estamos haciendo?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Todavía conserva la felicidad de la ignorancia."
+        }
+      ]
+    },
+    {
+      "seccion": 21,
+      "escena": "IV",
+      "titulo": "COMPRAS",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "Compré algo."
+        },
+        {
+          "personaje": "EVELYN",
+          "texto": "¿Otro libro?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Un vestido."
+        },
+        {
+          "personaje": "EVELYN",
+          "texto": "Qué cambio."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Y tres libros. No me conoces nada."
+        }
+      ]
+    },
+    {
+      "seccion": 22,
+      "escena": "I",
+      "titulo": "ESTADÍSTICAS",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "BENJAMIN",
+          "texto": "Tu método obtuvo un resultado ligeramente superior."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Podrías hacer una gráfica?"
+        },
+        {
+          "personaje": "BENJAMIN",
+          "texto": "La diferencia es muy pequeña."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Utiliza colores bonitos. Así parecerá una celebración."
+        }
+      ]
+    },
+    {
+      "seccion": 22,
+      "escena": "II",
+      "titulo": "PROBABILIDADES",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "BENJAMIN",
+          "texto": "La probabilidad de éxito es del veinte por ciento."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Antes o después de que llegue yo?"
+        }
+      ]
+    },
+    {
+      "seccion": 22,
+      "escena": "III",
+      "titulo": "UNA EQUIVOCACIÓN",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "BENJAMIN",
+          "texto": "Los datos indican que estabas equivocada."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Qué inoportunos."
+        },
+        {
+          "personaje": "BENJAMIN",
+          "texto": "¿Vas a modificar la estrategia?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Por supuesto. Pero déjame estar ofendida cinco minutos."
+        }
+      ]
+    },
+    {
+      "seccion": 22,
+      "escena": "IV",
+      "titulo": "VIDA SOCIAL",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "Benjamin, ¿qué haces los viernes por la noche?"
+        },
+        {
+          "personaje": "BENJAMIN",
+          "texto": "Analizo los resultados semanales."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Bien. Ahora entiendo por qué necesitan que organice las celebraciones."
+        }
+      ]
+    },
+    {
+      "seccion": 23,
+      "escena": "I",
+      "titulo": "LA HUMILDAD",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "TYLER",
+          "texto": "¿Has considerado practicar un poco más la humildad?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Sí. Incluso compré un libro sobre el tema."
+        },
+        {
+          "personaje": "TYLER",
+          "texto": "¿Y qué aprendiste?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Que soy extraordinariamente buena identificando mis defectos."
+        }
+      ]
+    },
+    {
+      "seccion": 23,
+      "escena": "II",
+      "titulo": "LA PACIENCIA",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "TYLER",
+          "texto": "La paciencia es una virtud."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Puedo adquirirla de manera inmediata?"
+        }
+      ]
+    },
+    {
+      "seccion": 23,
+      "escena": "III",
+      "titulo": "EL PERFECCIONISMO",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "TYLER",
+          "texto": "No todo necesita ser perfecto."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Lo sé. Mira cuánto tiempo llevo soportando a Alessandro."
+        }
+      ]
+    },
+    {
+      "seccion": 23,
+      "escena": "IV",
+      "titulo": "UNA CONVERSACIÓN SINCERA",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "TYLER",
+          "texto": "¿Alguna vez te cansas de intentar organizarlo todo?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Constantemente."
+        },
+        {
+          "personaje": "TYLER",
+          "texto": "¿Y por qué continúas?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Porque hay personas que me importan. Y porque, aparentemente, ninguna sabe organizar una agenda."
+        }
+      ]
+    }
+  ]
+}

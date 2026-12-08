@@ -114,7 +114,7 @@ class _CompanionsScreenState extends ConsumerState<CompanionsScreen> {
             child: GlassPanel(
               highlighted: s.id == current.id,
               child: Column(children: [
-                CompanionPortrait(spec: s, expression: CompanionExpression.neutral, size: 150),
+                CompanionPortrait(spec: s, expression: CompanionExpression.neutral, size: 150, profile: true),
                 const SizedBox(height: 8),
                 Text(s.name, style: displayFont(size: 22, color: c.text)),
                 Text(s.role, style: TextStyle(color: c.gold, fontWeight: FontWeight.w700)),
@@ -123,6 +123,10 @@ class _CompanionsScreenState extends ConsumerState<CompanionsScreen> {
                     [if (s.age != null) '${s.age} años', if (s.pillar != null) s.pillar!].join(' · '),
                     style: TextStyle(fontSize: 12.5, color: c.text),
                   ),
+                if (s.archetype != null)
+                  Text(s.archetype!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: c.gold)),
                 if (s.slogan != null)
                   Text(s.slogan!,
                       textAlign: TextAlign.center,
@@ -161,7 +165,7 @@ class _CompanionsScreenState extends ConsumerState<CompanionsScreen> {
       ),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 96), children: [
         Text(
-            'Personajes de la Academia del Distrito. Las ilustraciones de Blair L., '
+            'Personajes de la Academia del Distrito. Las ilustraciones de Blair Danforth, '
             'Hunter Cross y Alessandro Salvatore se generaron con ChatGPT. Con «Personalizar» '
             'puedes ponerles tu propia imagen (también GIF animado), otro nombre y otra '
             'descripción.',

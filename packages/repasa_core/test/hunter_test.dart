@@ -450,7 +450,8 @@ void main() {
     test('cada acompañante con su voz; los demás, lo de siempre', () {
       expect(CharacterVoices.of('h'), same(CharacterVoices.hunter));
       expect(CharacterVoices.of('adam'), same(CharacterVoices.alessandro));
-      expect(CharacterVoices.of('jei'), isNull);
+      // Blair (id `jei`) tiene la suya desde la versión 0.18.5 (blair_test.dart).
+      expect(CharacterVoices.of('jei'), same(CharacterVoices.blair));
       expect(CharacterVoices.of('lia'), isNull);
     });
 

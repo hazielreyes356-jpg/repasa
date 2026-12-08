@@ -3,7 +3,7 @@ description: >-
   Repasa: tarjetas de estudio con repetición espaciada (FSRS), offline-first y
   sincronizadas entre dispositivos.
 publish_to: none
-version: 0.18.4+33
+version: 0.18.5+34
 
 environment:
   sdk: ^3.13.0
@@ -43,8 +43,9 @@ flutter:
     # Música Lo-fi y efectos originales (CC0), ver assets/audio/LICENCIA.txt.
     - assets/audio/lofi/
     - assets/audio/sfx/
-    # Ilustraciones de Blair L., Hunter Cross y Alessandro Salvatore (ver assets/companions/LICENCIA.txt).
+    # Ilustraciones de Blair Danforth, Hunter Cross y Alessandro Salvatore (ver assets/companions/LICENCIA.txt).
     - assets/companions/jei.png
+    - assets/companions/jei_sentada.png
     - assets/companions/h.png
     - assets/companions/h_pose.png
     - assets/companions/adam.png

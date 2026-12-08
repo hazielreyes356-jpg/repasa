@@ -32,7 +32,7 @@ String examStartLine(EvalMode m) => switch (m) {
           );
 
 /// Frase al preparar un examen según el acompañante: con voz propia
-/// (Alessandro, Hunter), una de las suyas (la misma mientras [seed] no
+/// (Alessandro, Hunter, Blair), una de las suyas (la misma mientras [seed] no
 /// cambie).
 String examStartLineFor(CompanionSpec spec, EvalMode m, int seed) {
   final pool = voiceOf(spec)?.examBefore ?? const <CharacterLine>[];

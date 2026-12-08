@@ -1,6 +1,7 @@
 import '../game/survival_rules.dart';
 import '../mentor/mentor.dart';
 import 'alessandro.dart';
+import 'blair.dart';
 import 'character_line.dart';
 import 'hunter.dart';
 
@@ -9,7 +10,7 @@ import 'hunter.dart';
 /// misiones, rangos ni resultados. Un `null` (o la línea recibida) significa
 /// «lo de siempre».
 abstract interface class CharacterVoice {
-  /// Id del acompañante (`adam`, `h`…).
+  /// Id del acompañante (`adam`, `h`, `jei`…).
   String get id;
 
   /// Bienvenida al abrir la app.
@@ -80,8 +81,9 @@ abstract interface class CharacterVoice {
 abstract final class CharacterVoices {
   static const alessandro = AlessandroCharacterVoice();
   static const hunter = HunterCharacterVoice();
+  static const blair = BlairCharacterVoice();
 
-  static const all = <CharacterVoice>[alessandro, hunter];
+  static const all = <CharacterVoice>[alessandro, hunter, blair];
 
   /// La voz del acompañante [companionId] (null: usa las frases de siempre).
   static CharacterVoice? of(String companionId) {
@@ -236,5 +238,79 @@ final class HunterCharacterVoice implements CharacterVoice {
     if (base == null) return null;
     final h = HunterVoice.sessionEnd(answered: f.answered, ratings: f.ratings, finished: finished, hour: hour);
     return h == null ? base : MentorLine(h.id, h.text, h.mood, detail: base.detail);
+  }
+}
+
+/// Blair Danforth V6: reglas de [BlairVoice].
+final class BlairCharacterVoice implements CharacterVoice {
+  const BlairCharacterVoice();
+
+  @override
+  String get id => BlairV6.id;
+
+  @override
+  List<CharacterLine> get welcome => BlairVoice.welcome;
+
+  @override
+  List<MentorLine> studyPool(AnswerFacts f) =>
+      BlairVoice.studyPool(f.rating, lapsesBefore: f.lapsesBefore, topics: f.topics, hour: f.hour);
+
+  @override
+  MentorLine contextual(AnswerFacts f, MentorLine line) => BlairVoice.contextual(f, line);
+
+  @override
+  List<MentorLine> arenaPool(GameGrade g, {Iterable<String> topics = const []}) =>
+      BlairVoice.arenaPool(g, topics: topics);
+
+  @override
+  List<CharacterLine> arenaStart(SurvivalDifficulty d, {bool afterDefeat = false}) =>
+      BlairVoice.arenaStart(d, afterDefeat: afterDefeat);
+
+  @override
+  CharacterLine? arenaEvent({required int before, required int after, required int max, required int lossesBefore}) =>
+      BlairVoice.arenaEvent(before: before, after: after, max: max, lossesBefore: lossesBefore);
+
+  @override
+  CharacterLine? get arenaRetreat => null;
+
+  @override
+  CharacterLine arenaEnd({required bool victory, required SurvivalDifficulty difficulty, required bool perfect}) =>
+      BlairVoice.arenaEnd(victory: victory, perfect: perfect);
+
+  @override
+  CharacterLine? arenaEndDetail({required bool victory}) => BlairVoice.arenaEndDetail(victory: victory);
+
+  @override
+  List<CharacterLine> get examBefore => BlairVoice.examBefore;
+
+  @override
+  CharacterLine examResult(double score) => BlairVoice.examResult(score);
+
+  @override
+  CharacterLine? examDetail(double score, int longestCorrect) => BlairVoice.examDetail(score, longestCorrect);
+
+  @override
+  CharacterLine? examReview(int incorrect, int seed) => BlairVoice.examReview(incorrect, seed);
+
+  @override
+  CharacterLine? get achievement => BlairV6.nuevoLogro;
+
+  @override
+  CharacterLine? rank(int tier) => BlairVoice.rank(tier);
+
+  @override
+  CharacterLine? levelUp(int level) => BlairV6.subidaDeNivel;
+
+  @override
+  CharacterLine? milestone(int level) => BlairVoice.milestone(level);
+
+  @override
+  CharacterLine? missions({required int done, required int total}) => BlairVoice.missions(done: done, total: total);
+
+  @override
+  MentorLine? sessionEnd(SessionFacts f, MentorLine? base, {required bool finished, required int hour}) {
+    if (base == null) return null;
+    final b = BlairVoice.sessionEnd(answered: f.answered, ratings: f.ratings, finished: finished, hour: hour);
+    return b == null ? base : MentorLine(b.id, b.text, b.mood, detail: base.detail);
   }
 }

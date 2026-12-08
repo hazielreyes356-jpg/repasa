@@ -195,7 +195,10 @@ void survivalTests() {
     await settle(tester);
     await tester.tap(find.byTooltip('Bien (tecla 4)'));
     await settle(tester);
-    expect(find.text('¡Lo has hecho excelente!'), findsOneWidget);
+    // La acompañante de fábrica es Blair (id `jei`): su reacción literal.
+    final arenaPool = {for (final l in BlairVoice.arenaPool(GameGrade.good)) l.text};
+    expect(arenaPool.where((t) => find.text(t).evaluate().isNotEmpty), hasLength(1));
+    expect(find.text('¡Lo has hecho excelente!'), findsNothing);
     expect(find.textContaining('+15 XP'), findsOneWidget); // 10 × 1,5
 
     // La respuesta se registró en FSRS como "Fácil", igual que en el estudio normal.
@@ -230,7 +233,7 @@ void districtTests() {
     expect(find.text('Aprendiz'), findsWidgets);
     await tester.tap(find.text('Personajes').first);
     await settle(tester);
-    expect(find.text('Blair L.'), findsWidgets);
+    expect(find.text('Blair Danforth'), findsWidgets);
     expect(find.text('Hunter Cross'), findsWidgets);
     expect(find.text('Lía'), findsNothing);
     expect(find.text('Teo'), findsNothing);
@@ -296,14 +299,14 @@ void companionLookTests() {
     await tester.ensureVisible(edit.first);
     await tester.tap(edit.first);
     await settle(tester);
-    expect(find.text('Personalizar a Blair L.'), findsOneWidget);
+    expect(find.text('Personalizar a Blair Danforth'), findsOneWidget);
     expect(find.text('Usar el dibujo original'), findsOneWidget);
     await tester.tap(find.text('Restablecer original'));
     await settle(tester);
     expect((await db.settings.personalization()).companionLooks, isEmpty);
     await settle(tester);
     expect(find.text('Comandante Blair'), findsNothing);
-    expect(find.text('Blair L.'), findsWidgets);
+    expect(find.text('Blair Danforth'), findsWidgets);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 3));
@@ -732,7 +735,7 @@ void worldTests() {
     expect(find.text('Plan de hoy'), findsOneWidget);
     expect(find.text('Ponerte al día: 1 repaso atrasado'), findsOneWidget);
     expect(find.text('Distrito en riesgo: Urgencias'), findsOneWidget);
-    expect(find.text('Blair L. · Comandante de la Academia'), findsOneWidget);
+    expect(find.text('Blair Danforth · Comandante de la Academia'), findsOneWidget);
     expect(find.textContaining('Lluvia: tienes 1 repaso atrasado.'), findsWidgets);
     // Un repaso hecho: capítulo 1 cumplido, el 2 en curso.
     expect(find.text('Capítulo 2 de 6: La primera ronda'), findsOneWidget);
@@ -873,8 +876,13 @@ void mentorTests() {
     await settle(tester);
     await tester.tap(find.byTooltip('Bien · FSRS Fácil (tecla 4)'));
     await tester.pump(const Duration(milliseconds: 300));
-    // El mensaje de siempre para «Bien».
-    expect(find.text('¡Lo has hecho excelente!'), findsOneWidget);
+    // La acompañante de fábrica es Blair (id `jei`): una frase de su grupo
+    // de «Bien» (la hora solo decide si entra la de la tarde).
+    final easy = {
+      for (final hour in [null, 15])
+        for (final l in BlairVoice.studyPool(ReviewRating.easy, hour: hour)) l.text,
+    };
+    expect(easy.where((t) => find.text(t).evaluate().isNotEmpty), hasLength(1));
     await settle(tester);
 
     await tester.tap(find.textContaining('Mostrar respuesta'));
@@ -882,7 +890,12 @@ void mentorTests() {
     await tester.tap(find.byTooltip('Bien · FSRS Fácil (tecla 4)'));
     await settle(tester);
     expect(find.textContaining('Sesión terminada'), findsOneWidget);
-    expect(find.text('«¡Lo has hecho excelente!»'), findsOneWidget);
+    // Su despedida (según la hora) con el dato del comentario de siempre.
+    final goodbyes = [
+      for (var hour = 0; hour < 24; hour++)
+        BlairVoice.sessionEnd(answered: 2, ratings: [0, 0, 0, 2], finished: true, hour: hour)!.text,
+    ].toSet();
+    expect(goodbyes.where((t) => find.text('«$t»').evaluate().isNotEmpty), hasLength(1));
     expect(find.text('100 % de aciertos.'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
@@ -1411,7 +1424,9 @@ void examRewardTests() {
     await settle(tester);
     // 1 acierto (+3) y 1 incorrecta (+1).
     expect(find.text('+4 XP'), findsOneWidget);
-    expect(find.textContaining('Cada error de hoy', findRichText: true), findsWidgets);
+    // La acompañante de fábrica es Blair: su frase para menos de 60 %.
+    final low = BlairV6.examenResultados[0]!.text;
+    expect(find.textContaining(low, findRichText: true), findsWidgets);
     await tester.tap(find.text('Cómo se calculó'));
     await settle(tester);
     expect(find.text('+4 XP de este examen'), findsOneWidget);
@@ -1421,7 +1436,7 @@ void examRewardTests() {
     // Sin mensajes en exámenes: el acompañante no aparece; la XP sigue.
     await db.survival.savePreferences(const GamePreferences(examMessages: false));
     await settle(tester);
-    expect(find.textContaining('Cada error de hoy', findRichText: true), findsNothing);
+    expect(find.textContaining(low, findRichText: true), findsNothing);
     expect(find.text('+4 XP'), findsOneWidget);
     // La XP entra en el progreso, sin tocar FSRS.
     final p = await db.progression.progression(prefs: const StudyPreferences());

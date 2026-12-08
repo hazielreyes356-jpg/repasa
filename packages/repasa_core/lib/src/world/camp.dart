@@ -25,7 +25,7 @@ class CampAction {
 class CampAdvice {
   const CampAdvice({required this.companionId, required this.text});
 
-  /// Id del compañero (`jei` = Blair L., `h` = Hunter Cross, `adam` = Alessandro Salvatore).
+  /// Id del compañero (`jei` = Blair Danforth, `h` = Hunter Cross, `adam` = Alessandro Salvatore).
   final String companionId;
   final String text;
 }

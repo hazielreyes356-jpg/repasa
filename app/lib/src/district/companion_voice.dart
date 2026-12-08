@@ -9,7 +9,7 @@ import 'companions.dart';
 /// con semilla fija.
 final companionRandomProvider = Provider<math.Random>((ref) => math.Random());
 
-/// Voz propia del acompañante (Alessandro, Hunter…), por su id; los demás
+/// Voz propia del acompañante (Alessandro, Hunter, Blair…), por su id; los demás
 /// usan las frases de siempre. El aspecto propio (nombre, imagen) no cambia
 /// la voz.
 CharacterVoice? voiceOf(CompanionSpec spec) => CharacterVoices.of(spec.id);

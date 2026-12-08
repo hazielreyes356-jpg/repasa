@@ -71,8 +71,9 @@ Vasallaje 3), la XP, las misiones, los rangos, los resultados de exámenes,
 el esquema, Supabase, la autenticación, la sincronización, el modo sin
 conexión, las rutas ni los demás personajes.
 
-## Pendiente de decidir
+## Resuelto
 
-- En la app la Comandante se llama «Blair L.»; en el V3, «Blair Danforth».
-  No se cambió a Blair (fuera del alcance). Las dos frases que la mencionan
-  solo dicen «Blair».
+- En la app la Comandante se llamaba «Blair L.»; en el V3, «Blair Danforth».
+  Desde la versión 0.18.5 la app la muestra como Blair Danforth (paquete
+  Blair V6, ver `docs/personajes/blair/`). Las dos frases de Alessandro que la
+  mencionan solo dicen «Blair» y no cambian.
