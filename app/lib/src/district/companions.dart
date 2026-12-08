@@ -371,50 +371,56 @@ class _CompanionPortraitState extends State<CompanionPortrait> with TickerProvid
     return Semantics(
       label: '${widget.spec.name}, ${widget.spec.role}',
       image: true,
-      child: SizedBox(
-        width: w,
-        height: w * 1.25,
-        child: AnimatedBuilder(
-          animation: Listenable.merge([_idle, _gesture, _enter, _blink]),
-          builder: (context, _) {
-            final idle = math.sin(_idle.value * math.pi * 2);
-            final g = _gesture.isAnimating || _gesture.value > 0 ? _gesture.value : 0.0;
-            final env = math.sin(g * math.pi); // 0 → 1 → 0
-            var dx = 0.0, dy = idle * w * 0.008, rot = 0.0, scale = 1.0;
-            switch (widget.expression) {
-              case CompanionExpression.victory:
-              case CompanionExpression.happy:
-                dy -= env * w * (widget.expression == CompanionExpression.victory ? 0.12 : 0.06);
-                scale += env * 0.03;
-              case CompanionExpression.neutral:
-              case CompanionExpression.welcome:
-                dy += math.sin(g * math.pi * 2) * w * 0.02 * (1 - g);
-              case CompanionExpression.encouraging:
-                rot = env * 0.06;
-                scale += env * 0.05;
-              case CompanionExpression.serious:
-                dx = math.sin(g * math.pi * 4) * w * 0.025 * (1 - g);
-              case CompanionExpression.defeat:
-                dy += env * w * 0.04;
-                rot = -env * 0.03;
-            }
-            final e = Curves.easeOutCubic.transform(_enter.value);
-            return Opacity(
-              opacity: e,
-              child: Transform.translate(
-                offset: Offset(dx + (1 - e) * w * 0.25, dy + (1 - e) * w * 0.05),
-                child: Transform.rotate(
-                  angle: rot,
-                  alignment: Alignment.bottomCenter,
-                  child: Transform.scale(
-                    scale: scale,
+      // Para la accesibilidad basta esta etiqueta. Lo animado (entrada,
+      // respiración y gestos) queda fuera de su árbol, que así no cambia en
+      // cada fotograma (con retratos fuera de pantalla, en una lista, eso
+      // hacía fallar la actualización de la accesibilidad).
+      child: ExcludeSemantics(
+        child: SizedBox(
+          width: w,
+          height: w * 1.25,
+          child: AnimatedBuilder(
+            animation: Listenable.merge([_idle, _gesture, _enter, _blink]),
+            builder: (context, _) {
+              final idle = math.sin(_idle.value * math.pi * 2);
+              final g = _gesture.isAnimating || _gesture.value > 0 ? _gesture.value : 0.0;
+              final env = math.sin(g * math.pi); // 0 → 1 → 0
+              var dx = 0.0, dy = idle * w * 0.008, rot = 0.0, scale = 1.0;
+              switch (widget.expression) {
+                case CompanionExpression.victory:
+                case CompanionExpression.happy:
+                  dy -= env * w * (widget.expression == CompanionExpression.victory ? 0.12 : 0.06);
+                  scale += env * 0.03;
+                case CompanionExpression.neutral:
+                case CompanionExpression.welcome:
+                  dy += math.sin(g * math.pi * 2) * w * 0.02 * (1 - g);
+                case CompanionExpression.encouraging:
+                  rot = env * 0.06;
+                  scale += env * 0.05;
+                case CompanionExpression.serious:
+                  dx = math.sin(g * math.pi * 4) * w * 0.025 * (1 - g);
+                case CompanionExpression.defeat:
+                  dy += env * w * 0.04;
+                  rot = -env * 0.03;
+              }
+              final e = Curves.easeOutCubic.transform(_enter.value);
+              return Opacity(
+                opacity: e,
+                child: Transform.translate(
+                  offset: Offset(dx + (1 - e) * w * 0.25, dy + (1 - e) * w * 0.05),
+                  child: Transform.rotate(
+                    angle: rot,
                     alignment: Alignment.bottomCenter,
-                    child: _drawing(idle, w),
+                    child: Transform.scale(
+                      scale: scale,
+                      alignment: Alignment.bottomCenter,
+                      child: _drawing(idle, w),
+                    ),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
