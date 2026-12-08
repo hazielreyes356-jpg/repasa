@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../input/gamepad_settings.dart';
 import '../config/env.dart';
 import '../config/version.dart';
 import '../district/player_status.dart';
@@ -52,6 +53,13 @@ class SettingsScreen extends ConsumerWidget {
                     onTap: () => context.go('/ajustes/personalizacion'),
                   ),
                 ),
+                Card(child: ListTile(
+                  leading: const Icon(Icons.sports_esports_outlined),
+                  title: const Text('Personalizar controles'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => const GamepadSettingsScreen())),
+                )),
                 const _Header('Cuenta y sincronización'),
                 const _AccountCard(),
                 const _Header('Apariencia'),

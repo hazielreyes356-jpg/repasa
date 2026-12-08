@@ -1,24 +1,30 @@
 import 'dart:async';
+import 'dart:ui' show KeyEventDeviceType;
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'gamepad_reader_stub.dart'
+import 'gamepad_profiles.dart';
+import 'gamepad_reader_native.dart'
     if (dart.library.js_interop) 'gamepad_reader_web.dart';
+import 'gamepad_sample.dart';
 
-abstract final class PadButton {
-  static const cross = 0;
-  static const circle = 1;
-  static const square = 2;
-  static const triangle = 3;
-  static const l1 = 4;
-  static const r1 = 5;
-  static const options = 9;
-  static const up = 12;
-  static const down = 13;
-  static const left = 14;
-  static const right = 15;
+export 'gamepad_profiles.dart';
+
+Future<void> initializeGamepads() async {
+  await PadProfiles.instance.load();
+  try {
+    await startGamepads();
+  } on PlatformException {
+    // El lector es opcional en dispositivos sin servicio de mandos.
+  } on MissingPluginException {
+    // También se puede utilizar la aplicación sin este complemento.
+  }
 }
+
+bool isGamepadKey(KeyEvent e) =>
+    e.deviceType == KeyEventDeviceType.gamepad ||
+    e.deviceType == KeyEventDeviceType.joystick;
 
 /// Exige una pulsación nueva y aislada: nunca repetir una valoración al
 /// mantener un botón ni al conectar un mando con un botón ya presionado.
@@ -45,33 +51,79 @@ class GamepadPressGate {
   }
 }
 
+/// Desplazamiento proporcional a la inclinación; evita drift y suma doble.
+double gamepadScrollDelta(double leftY, double rightY) {
+  final y = leftY.abs() >= rightY.abs() ? leftY : rightY;
+  if (!y.isFinite || y.abs() <= 0.25) return 0;
+  return y.sign * ((y.abs().clamp(0.25, 1.0) - 0.25) / 0.75) * 24;
+}
+
+void scrollGamepadCard(ScrollController controller, double delta) {
+  if (!controller.hasClients || controller.positions.length != 1) return;
+  final position = controller.position;
+  if (!position.hasContentDimensions || position.isScrollingNotifier.value) {
+    return;
+  }
+  final target = (position.pixels + delta)
+      .clamp(position.minScrollExtent, position.maxScrollExtent)
+      .toDouble();
+  if (target != position.pixels) controller.jumpTo(target);
+}
+
 /// Entrada local de una pantalla. No sintetiza eventos de teclado y no
 /// llama directamente a FSRS, XP ni a los repositorios de exámenes.
-class GamepadInput {
-  GamepadInput({required this.isActive, required this.onPress}) {
-    if (kIsWeb) {
+class GamepadInput with WidgetsBindingObserver {
+  GamepadInput({
+    required this.isActive,
+    required this.onPress,
+    this.mode = PadMode.cards,
+    this.onScroll,
+    this.reader = readGamepad,
+  }) {
+    WidgetsBinding.instance.addObserver(this);
+    if (canReadGamepads || reader != readGamepad) {
       _timer = Timer.periodic(const Duration(milliseconds: 40), (_) => _poll());
     }
   }
 
   final bool Function() isActive;
-  final void Function(int button) onPress;
-  final connected = ValueNotifier<bool>(false);
+  final PadSample? Function() reader;
+  final PadMode mode;
+  final void Function(PadAction action) onPress;
+  final void Function(double delta)? onScroll;
+  final family = ValueNotifier<PadFamily?>(null);
   final _gate = GamepadPressGate();
   Timer? _timer;
 
   void _poll() {
-    final pad = readGamepad();
-    final detected = pad != null;
-    if (connected.value != detected) connected.value = detected;
-    final button = _gate.update(pad?.id, pad?.pressed ?? const <int>{},
-        active: isActive());
-    if (button != null) onPress(button);
+    final pad = reader();
+    family.value = pad?.family;
+    final active = pad != null && isActive();
+    final button = _gate.update(
+      pad?.id,
+      pad?.pressed ?? const <int>{},
+      active: active,
+    );
+    if (button != null) {
+      final action = PadProfiles.instance.actionFor(pad!.family, mode, button);
+      if (action != null) onPress(action);
+    } else if (active && pad.pressed.isEmpty) {
+      final delta = gamepadScrollDelta(pad.leftY, pad.rightY);
+      if (delta != 0) onScroll?.call(delta);
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) {
+      _gate.update(null, {}, active: false);
+    }
   }
 
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
-    connected.dispose();
+    family.dispose();
   }
 }
 
@@ -91,21 +143,79 @@ bool gamepadRouteActive(BuildContext context) {
   return true;
 }
 
-class GamepadHint extends StatelessWidget {
-  const GamepadHint({super.key, required this.input, required this.label});
-
-  final GamepadInput input;
-  final String label;
+class PadGlyph extends StatelessWidget {
+  const PadGlyph(this.family, this.button, {super.key});
+  final PadFamily family;
+  final int button;
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
-    valueListenable: input.connected,
-    builder: (context, connected, _) => connected
-        ? Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Text(label, textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall),
-          )
-        : const SizedBox.shrink(),
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+      decoration: BoxDecoration(
+        color: colors.secondaryContainer,
+        border: Border.all(color: colors.outlineVariant),
+        borderRadius: BorderRadius.circular(button < 4 ? 20 : 6),
+      ),
+      child: Text(
+        padButtonLabel(family, button),
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+          color: colors.onSecondaryContainer,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+}
+
+class GamepadHint extends StatelessWidget {
+  const GamepadHint({
+    super.key,
+    required this.input,
+    required this.actions,
+    this.cursor,
+  });
+  final GamepadInput input;
+  final List<PadAction> actions;
+  final String? cursor;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([input.family, PadProfiles.instance]),
+    builder: (context, _) {
+      final family = input.family.value;
+      if (family == null) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 10,
+          runSpacing: 4,
+          children: [
+            for (final action in actions)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  PadGlyph(family, PadProfiles.instance.button(family, action)),
+                  const SizedBox(width: 4),
+                  Text(
+                    action.label,
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
+                ],
+              ),
+            const Tooltip(
+              message: 'Desplazar con cualquiera de los dos joysticks',
+              child: Icon(Icons.swap_vert_rounded, size: 18),
+            ),
+            if (cursor != null) Text('Cursor: $cursor'),
+          ],
+        ),
+      );
+    },
   );
 }

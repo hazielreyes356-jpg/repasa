@@ -1,0 +1,64 @@
+name: Validar controles
+on:
+  push:
+    branches: [feature/perfiles-controles]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Analizar y probar la aplicación
+        working-directory: app
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter test
+          flutter test --platform chrome test/gamepad_input_test.dart test/gamepad_profiles_test.dart
+  compilar:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: web, runner: ubuntu-latest, target: web }
+          - { platform: windows, runner: windows-latest, target: windows }
+          - { platform: android, runner: ubuntu-latest, target: apk }
+          - { platform: ios, runner: macos-latest, target: 'ios --no-codesign' }
+          - { platform: macos, runner: macos-latest, target: macos }
+          - { platform: linux, runner: ubuntu-latest, target: linux }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Bibliotecas de escritorio Linux
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsecret-1-dev
+      - name: Preparar plataforma y compilar
+        shell: bash
+        working-directory: app
+        run: |
+          flutter create --no-pub --org io.repasa --project-name repasa --platforms=${{ matrix.platform }} .
+          git restore --source=HEAD -- pubspec.lock
+          if [[ "${{ matrix.platform }}" == android ]]; then python3 ../tools/apply_android_overrides.py android; fi
+          flutter pub get --enforce-lockfile
+          flutter build ${{ matrix.target }} --release

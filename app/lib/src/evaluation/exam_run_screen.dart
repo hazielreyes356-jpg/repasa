@@ -32,6 +32,7 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
   late final EvaluationRepository _ev;
   final _focus = FocusNode(debugLabel: 'examen');
   late final GamepadInput _pad;
+  final _questionScroll = ScrollController();
   int _padOption = 0;
   int _padPosition = -1;
   bool _padBusy = false;
@@ -55,6 +56,8 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
   void initState() {
     super.initState();
     _pad = GamepadInput(
+      mode: PadMode.exam,
+      onScroll: (delta) => scrollGamepadCard(_questionScroll, delta),
       isActive: () => mounted && gamepadRouteActive(context) && !_busy && !_padBusy &&
           !_submitting && _session?.isOpen == true && _answers.isNotEmpty && _error == null,
       onPress: (button) => unawaited(_onPad(button)),
@@ -71,6 +74,7 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
     _ticker?.cancel();
     unawaited(_flushTime());
     _pad.dispose();
+    _questionScroll.dispose();
     _focus.dispose();
     super.dispose();
   }
@@ -335,12 +339,12 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
 
   int get _padCursor => _padPosition == _pos ? _padOption : 0;
 
-  Future<void> _onPad(int button) async {
+  Future<void> _onPad(PadAction button) async {
     final order = _current.optionsOrder;
     if (order.isEmpty) return;
-    if (button == PadButton.up || button == PadButton.down) {
+    if (button == PadAction.optionUp || button == PadAction.optionDown) {
       setState(() {
-        _padOption = (_padCursor + (button == PadButton.down ? 1 : -1))
+        _padOption = (_padCursor + (button == PadAction.optionDown ? 1 : -1))
             .clamp(0, order.length - 1).toInt();
         _padPosition = _pos;
       });
@@ -349,25 +353,27 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
     _padBusy = true;
     try {
       switch (button) {
-        case PadButton.cross:
+        case PadAction.confirm:
           if (!_locked(_current) && _padCursor < order.length) {
             await _select(order[_padCursor]);
           }
           break;
-        case PadButton.l1:
-        case PadButton.left:
+        case PadAction.previous:
+        case PadAction.previousAlt:
           await _goTo(_pos - 1);
           break;
-        case PadButton.r1:
-        case PadButton.right:
+        case PadAction.next:
+        case PadAction.nextAlt:
           await _goTo(_pos + 1);
           break;
-        case PadButton.triangle:
+        case PadAction.flag:
           await _toggleFlag();
           break;
-        case PadButton.square:
+        case PadAction.clear:
           await _clear();
           break;
+        default:
+          return;
       }
     } on Object catch (e) {
       if (mounted) showMessage(context, 'No se pudo realizar la acción: $e');
@@ -377,6 +383,7 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent e) {
+    if (isGamepadKey(e)) return KeyEventResult.handled;
     if (e is! KeyDownEvent || _session == null) return KeyEventResult.ignored;
     // No interferir si se está escribiendo en un campo de texto.
     final focused = FocusManager.instance.primaryFocus?.context?.widget;
@@ -504,6 +511,7 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
     final per = _cfg.perQuestionSeconds;
     final graded = a.gradedKey(_cfg.feedback);
     return SingleChildScrollView(
+      controller: _questionScroll,
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       child: ReadingWidth(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -545,8 +553,8 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
           ],
           GamepadHint(
             input: _pad,
-            label: '↑/↓ Elegir · ✕ Confirmar · L1/R1 Pregunta · △ Marcar · □ Limpiar'
-                '\nCursor: ${_padCursor < a.optionsOrder.length ? optionKeys[_padCursor] : '—'}',
+            actions: const [PadAction.optionUp, PadAction.optionDown, PadAction.confirm, PadAction.previous, PadAction.next, PadAction.flag, PadAction.clear],
+            cursor: _padCursor < a.optionsOrder.length ? optionKeys[_padCursor] : '—',
           ),
           for (var i = 0; i < a.optionsOrder.length; i++)
             if (snap.option(a.optionsOrder[i]) case final QuestionOption o)

@@ -6,6 +6,7 @@ import 'package:repasa_core/repasa_core.dart' show SyncEngine;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'src/app.dart';
+import 'src/input/gamepad_input.dart';
 import 'src/config/env.dart';
 import 'src/data/drift_executor.dart';
 import 'src/state/providers.dart';
@@ -27,6 +28,7 @@ Future<void> main() async {
     final bound = await db.getMeta(SyncEngine.boundUserKey);
     // Web: pedir que el navegador no borre la base por falta de espacio.
     unawaited(requestPersistentStorage());
+    await initializeGamepads();
     runApp(ProviderScope(
       overrides: [
         databaseProvider.overrideWithValue(db),
