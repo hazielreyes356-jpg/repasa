@@ -233,9 +233,12 @@ void main() {
         var current = '/';
         final previous = FlutterError.onError;
         FlutterError.onError = (details) {
-          // Archivo y línea del widget que causó el error, para corregirlo.
-          final where = RegExp(r'lib/src/[\w/]+\.dart:\d+:\d+').firstMatch(details.toString())?.group(0);
+          // Archivo y línea del widget que causó el error, para corregirlo
+          // (rutas de Linux y de Windows). El detalle completo va al registro.
+          final where =
+              RegExp(r'(?:lib|package:repasa)/src/[\w/]+\.dart:\d+:\d+').firstMatch(details.toString())?.group(0);
           errors.add('$current: ${details.exceptionAsString().split('\n').first}${where == null ? '' : ' ($where)'}');
+          stdout.writeln('Error en $current:\n$details');
         };
         try {
           await tester.pumpWidget(ProviderScope(
@@ -256,7 +259,10 @@ void main() {
               await tester.pump(const Duration(milliseconds: 100));
             }
             final e = tester.takeException();
-            if (e != null) errors.add('$r: $e');
+            if (e != null) {
+              errors.add('$r: $e');
+              stdout.writeln('Error en $r: $e${e is Error ? '\n${e.stackTrace}' : ''}');
+            }
           }
           current = 'salida';
           router.go('/');

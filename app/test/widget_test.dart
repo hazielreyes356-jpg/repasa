@@ -891,10 +891,10 @@ void mentorTests() {
     await settle(tester);
     expect(find.textContaining('Sesión terminada'), findsOneWidget);
     // Su despedida (según la hora) con el dato del comentario de siempre.
-    final goodbyes = [
+    final goodbyes = {
       for (var hour = 0; hour < 24; hour++)
         BlairVoice.sessionEnd(answered: 2, ratings: [0, 0, 0, 2], finished: true, hour: hour)!.text,
-    ].toSet();
+    };
     expect(goodbyes.where((t) => find.text('«$t»').evaluate().isNotEmpty), hasLength(1));
     expect(find.text('100 % de aciertos.'), findsOneWidget);
 

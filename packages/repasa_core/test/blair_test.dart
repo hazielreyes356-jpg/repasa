@@ -276,14 +276,14 @@ void main() {
       // cual en la documentación V5.
       final doc = read('01_V5_DOCUMENTACION.md');
       final flashcards = {...BlairV6.bien, ...BlairV6.medio, ...BlairV6.dificil, ...BlairV6.muyDificil};
-      final v5 = [
+      final literales = [
         for (final l in BlairV6.lines)
           if (!flashcards.contains(l)) l.text,
         for (final s in BlairV6.escenas)
           for (final t in s.turns) t.text,
       ];
-      expect(v5, hasLength(363));
-      for (final t in v5) {
+      expect(literales, hasLength(363));
+      for (final t in literales) {
         expect(doc, contains(t));
       }
     });
