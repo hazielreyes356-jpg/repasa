@@ -139,7 +139,7 @@ void main() {
 
   group('Pantallas', () {
     testWidgets('Personajes: ficha de Alessandro, reacciones literales y elegirlo se guarda', (tester) async {
-      tester.view.physicalSize = const Size(1400, 1400);
+      tester.view.physicalSize = const Size(1400, 2200);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       final db = await memoryDb();
@@ -158,6 +158,7 @@ void main() {
       // Elegirlo: se guarda con el id de siempre.
       final choose = find.text('Elegir a Alessandro Salvatore');
       await tester.ensureVisible(choose);
+      await tester.pump(); // que el desplazamiento se aplique antes de pulsar
       await tester.tap(choose);
       await settle(tester);
       expect((await db.settings.personalization()).companion, 'adam');
@@ -174,6 +175,7 @@ void main() {
       ]) {
         final chip = find.widgetWithText(ActionChip, label);
         await tester.ensureVisible(chip);
+        await tester.pump();
         await tester.tap(chip);
         await settle(tester);
         final pool = {for (final l in AlessandroVoice.studyPool(rating)) l.text};
