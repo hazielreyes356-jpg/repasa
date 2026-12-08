@@ -1,0 +1,460 @@
+{
+  "nota": "Material literal de los paquetes de Blair V5 y Alessandro V3 ya preparados. Referencias cruzadas, no son escenas nuevas de Hunter V5. No duplicar eventos, no editar a otros personajes y no activar personajes pendientes.",
+  "Blair_V5": [
+    {
+      "seccion": 18,
+      "escena": "I",
+      "titulo": "DOS PROBLEMAS",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Tenemos un problema."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Uno nuevo o le hemos puesto nombre al de ayer?"
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Tengo una idea."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Dos problemas, entonces."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "II",
+      "titulo": "LA REUNIÓN",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "La reunión comienza a las siete."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "A las siete y cuarto."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Por qué?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Porque a las siete llega mi café."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Blair."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Hunter."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Siete y cinco."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Sabía que podíamos negociar."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "III",
+      "titulo": "LA ESTRATEGIA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Necesitamos una alternativa."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Página cuatro."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Y si tampoco funciona?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Página seis."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Qué hay en la cinco?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Los restaurantes para celebrar."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "IV",
+      "titulo": "LA CELEBRACIÓN",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Hemos superado el objetivo."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Maravilloso. ¿Qué vamos a hacer para celebrarlo?"
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Establecer un objetivo superior."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Dios mío, Hunter. A veces me pregunto si tuviste infancia."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "V",
+      "titulo": "CONFIANZA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Te dejo la Academia."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Puedo cambiar las cortinas?"
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "No."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Entonces procura regresar pronto."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "VI",
+      "titulo": "RECONOCIMIENTO",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Ha sido una buena decisión."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Gracias."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "No vas a hacer ningún comentario arrogante, ¿verdad?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Estaba disfrutando el tuyo."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "VII",
+      "titulo": "UNA DECISIÓN ARRIESGADA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Esto es serio."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Entonces será más divertido cuando tenga razón."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "VIII",
+      "titulo": "LA APUESTA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Estás dispuesta a apostar por ese resultado?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Ya lo hice."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Cuánto?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Alessandro está preparándonos la cena el viernes."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Y si pierdes?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "No he decidido qué ponerme."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "IX",
+      "titulo": "EL DESCANSO",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Cuándo fue la última vez que descansaste?"
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "No es relevante."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Perfecto. Voy a poner eso como causa de ingreso en tu historia clínica."
+        }
+      ]
+    },
+    {
+      "seccion": 18,
+      "escena": "X",
+      "titulo": "LEALTAD",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "No tenías que quedarte."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Lo sé."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Entonces, ¿por qué lo hiciste?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Porque eres mi amigo, idiota. Ahora dame ese informe."
+        }
+      ]
+    },
+    {
+      "seccion": 19,
+      "escena": "VI",
+      "titulo": "LA IDEA TERRIBLE",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Tengo una idea."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Buena, brillante o de las que hacen que Hunter convoque una reunión de emergencia?"
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Las tres."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Perfecto. Cuenta conmigo."
+        }
+      ]
+    },
+    {
+      "seccion": 20,
+      "escena": "I",
+      "titulo": "UNA REUNIÓN PRODUCTIVA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "Necesitamos una reunión productiva."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Estoy de acuerdo."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Yo traje comida."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Retiro cualquier objeción sobre su presencia."
+        }
+      ]
+    },
+    {
+      "seccion": 20,
+      "escena": "II",
+      "titulo": "LAS VACACIONES",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "BLAIR",
+          "texto": "Necesitamos vacaciones."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Tenemos objetivos pendientes."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Podemos cumplirlos en la playa."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Míralo, Hunter. Eso es liderazgo."
+        }
+      ]
+    },
+    {
+      "seccion": 20,
+      "escena": "III",
+      "titulo": "EL ESTUDIANTE FAVORITO",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Evidentemente, soy el instructor favorito."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Quién hizo la encuesta?"
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Yo."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "¿Y quién participó?"
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "También yo."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Excelente. ¿Podemos continuar?"
+        }
+      ]
+    },
+    {
+      "seccion": 20,
+      "escena": "IV",
+      "titulo": "UNA SORPRESA",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Por qué hay un pastel en la sala de reuniones?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Porque alguien rompió su récord."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Yo."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Nuestro estudiante, querido. Tú puedes cortar el pastel."
+        }
+      ]
+    },
+    {
+      "seccion": 20,
+      "escena": "V",
+      "titulo": "EL PLAN SECRETO",
+      "estado": "narrativa aprobada; activar solo si existe contexto compatible",
+      "turnos": [
+        {
+          "personaje": "HUNTER",
+          "texto": "¿Por qué están sonriendo los dos?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Tenemos una sorpresa."
+        },
+        {
+          "personaje": "ALESSANDRO",
+          "texto": "Te va a encantar."
+        },
+        {
+          "personaje": "HUNTER",
+          "texto": "Eso me preocupa."
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Qué bonito. Ya está emocionado."
+        }
+      ]
+    },
+    {
+      "seccion": 21,
+      "escena": "III",
+      "titulo": "COMPLICIDAD",
+      "estado": "diferida hasta aprobación/implementación de participantes",
+      "turnos": [
+        {
+          "personaje": "EVELYN",
+          "texto": "¿Hunter sabe lo que estamos haciendo?"
+        },
+        {
+          "personaje": "BLAIR",
+          "texto": "Todavía conserva la felicidad de la ignorancia."
+        }
+      ]
+    }
+  ],
+  "Alessandro_V3": {
+    "Hunter Cross": {
+      "contexto": "Rivalidad intelectual y provocaciones constantes.",
+      "lineas": [
+        {
+          "personaje": "Hunter",
+          "texto": "Alessandro, ¿podrías tomarte esto en serio?"
+        },
+        {
+          "personaje": "Alessandro",
+          "texto": "Podría. Pero entonces tendrías que encontrar otra razón para estar molesto."
+        },
+        {
+          "personaje": "Hunter",
+          "texto": "Tu arrogancia es impresionante."
+        },
+        {
+          "personaje": "Alessandro",
+          "texto": "Gracias. Me tomó años perfeccionarla."
+        }
+      ]
+    }
+  }
+}

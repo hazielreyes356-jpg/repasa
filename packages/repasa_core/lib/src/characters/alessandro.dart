@@ -1,85 +1,7 @@
-import 'package:meta/meta.dart';
-
 import '../domain/models.dart';
 import '../game/survival_rules.dart';
 import '../mentor/mentor.dart';
-
-/// Personajes de la Academia que una frase menciona. Una frase que menciona
-/// a alguien que todavía no está en la app no se muestra (se archiva).
-enum CastMember {
-  hunter,
-  blair,
-  evelyn,
-  benjamin,
-  tyler,
-
-  /// «La Academia tiene seis grandes mentes»: requiere el elenco completo.
-  fullCast,
-}
-
-/// Lo que una frase afirma y que debe estar respaldado por datos reales.
-enum LineClaim {
-  /// Dice que la respuesta fue correcta.
-  correct,
-
-  /// Dice que la respuesta fue incorrecta.
-  incorrect,
-}
-
-/// Una frase de un personaje, con lo que necesita para poder decirse.
-@immutable
-class CharacterLine {
-  const CharacterLine(
-    this.id,
-    this.text, {
-    this.mood = CharacterMood.neutral,
-    this.mentions = const {},
-    this.claims = const {},
-    this.topic,
-  });
-
-  final String id;
-
-  /// Texto literal (sin comillas angulares).
-  final String text;
-
-  /// Expresión del personaje al decirla.
-  final CharacterMood mood;
-  final Set<CastMember> mentions;
-  final Set<LineClaim> claims;
-
-  /// Tema concreto que menciona (p. ej. «fisiopatologia»): solo se dice si
-  /// la tarjeta lo trae en sus etiquetas.
-  final String? topic;
-
-  MentorLine get asMentor => MentorLine(id, text, mood);
-}
-
-/// Un turno de una escena entre personajes.
-@immutable
-class DialogueTurn {
-  const DialogueTurn(this.speaker, this.text);
-  final String speaker;
-  final String text;
-}
-
-/// Escena breve con otro personaje (archivada hasta que exista).
-@immutable
-class CharacterScene {
-  const CharacterScene({
-    required this.id,
-    required this.member,
-    required this.title,
-    required this.context,
-    required this.turns,
-  });
-
-  final String id;
-  final CastMember member;
-  final String title;
-  final String context;
-  final List<DialogueTurn> turns;
-}
+import 'character_line.dart';
 
 /// Alessandro Salvatore — sistema de diálogos V3 (id estable `adam`).
 ///
@@ -372,31 +294,19 @@ abstract final class AlessandroV3 {
 ///   las «seis grandes mentes») se archivan.
 /// - Las frases con un tema concreto solo salen si la tarjeta lo trae.
 abstract final class AlessandroVoice {
-  /// Personajes del elenco V3 que ya están en la app: Blair (la Comandante,
-  /// id `jei`). Hunter, Evelyn, Benjamin y Tyler (el del elenco V3) aún no.
+  /// Personajes del elenco V3 cuyas menciones se activan: Blair (la
+  /// Comandante, id `jei`). Hunter ya está en la app (id `h`), pero las
+  /// frases de Alessandro que lo mencionan siguen archivadas hasta que se
+  /// decida activarlas. Evelyn, Benjamin y Tyler (el del elenco V3) aún no.
   static const availableCast = {CastMember.blair};
-
-  static String _fold(String s) {
-    const map = {'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ü': 'u'};
-    final sb = StringBuffer();
-    for (final ch in s.toLowerCase().split('')) {
-      sb.write(map[ch] ?? ch);
-    }
-    return sb.toString();
-  }
 
   /// La frase se puede decir con estos datos.
   static bool usable(
     CharacterLine l, {
     Set<LineClaim> verified = const {},
     Iterable<String> topics = const [],
-  }) {
-    if (!availableCast.containsAll(l.mentions)) return false;
-    if (!verified.containsAll(l.claims)) return false;
-    final topic = l.topic;
-    if (topic != null && !topics.any((t) => _fold(t).contains(topic))) return false;
-    return true;
-  }
+  }) =>
+      CharacterLines.usable(l, available: availableCast, verified: verified, topics: topics);
 
   static List<CharacterLine> _usable(Iterable<CharacterLine> lines,
           {Set<LineClaim> verified = const {}, Iterable<String> topics = const []}) =>

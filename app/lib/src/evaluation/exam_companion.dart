@@ -31,23 +31,25 @@ String examStartLine(EvalMode m) => switch (m) {
             'Cada error de hoy es una pregunta que puedes dominar. Empieza por el archivo de errores.',
           );
 
-/// Frase al preparar un examen según el acompañante: con Alessandro, una de
-/// las suyas (la misma mientras [seed] no cambie).
-String examStartLineFor(CompanionSpec spec, EvalMode m, int seed) =>
-    hasOwnVoice(spec) ? lineFromSeed(AlessandroVoice.examBefore, seed).text : examStartLine(m);
+/// Frase al preparar un examen según el acompañante: con voz propia
+/// (Alessandro, Hunter), una de las suyas (la misma mientras [seed] no
+/// cambie).
+String examStartLineFor(CompanionSpec spec, EvalMode m, int seed) {
+  final pool = voiceOf(spec)?.examBefore ?? const <CharacterLine>[];
+  return pool.isEmpty ? examStartLine(m) : lineFromSeed(pool, seed).text;
+}
 
-/// Gesto, frase y detalle al ver los resultados. Con Alessandro, la frase de
-/// su tramo y, si la hubo, la de la racha más larga de aciertos (verificados
-/// por el examen). Con nota menor de 60 no bromea: sin frase de racha.
+/// Gesto, frase y detalle al ver los resultados. Con voz propia, la frase
+/// de su tramo y, si la hay, la de la racha más larga de aciertos
+/// (verificados por el examen).
 (CompanionExpression, String, String?) examEndLineFor(CompanionSpec spec, double score, {int longestStreak = 0}) {
-  if (!hasOwnVoice(spec)) {
+  final voice = voiceOf(spec);
+  if (voice == null) {
     final (e, l) = examEndLine(score);
     return (e, l, null);
   }
-  final line = AlessandroVoice.examResult(score);
-  final streak =
-      line.id == AlessandroV3.rachaPerfecta.id || score < 60 ? null : AlessandroVoice.streak(longestStreak);
-  return (line.mood.expression, line.text, streak?.text);
+  final line = voice.examResult(score);
+  return (line.mood.expression, line.text, voice.examDetail(score, longestStreak)?.text);
 }
 
 /// Mensaje breve del acompañante en el Centro de Evaluación. Se apaga en

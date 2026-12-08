@@ -3,11 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../district/companion_voice.dart';
 import '../district/components.dart';
 import '../district/district_providers.dart';
 import '../district/district_theme.dart';
 import '../screens/study_screen.dart';
 import '../state/providers.dart';
+import '../survival/survival_providers.dart';
 import '../util/file_io.dart';
 import '../widgets/common.dart';
 import '../widgets/markup_view.dart';
@@ -115,6 +117,15 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
         },
       ),
     );
+  }
+
+  /// Frase del acompañante con voz propia al revisar un examen con
+  /// errores (verificados). La misma para el mismo examen.
+  CharacterLine? _reviewVoice(EvalResult r) {
+    final game = ref.watch(gamePrefsProvider).value ?? const GamePreferences();
+    if (!game.examMessages) return null;
+    return voiceOf(ref.watch(companionProvider))
+        ?.examReview(r.count(ReviewFilter.incorrect), r.session.id.codeUnits.fold(0, (a, b) => a + b));
   }
 
   Widget _body(BuildContext context, EvalResult r) {
@@ -265,6 +276,11 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
             const SizedBox(height: 22),
             const SectionHeader('Revisión', icon: Icons.fact_check_outlined),
             const SizedBox(height: 8),
+            if (_reviewVoice(r) case final line?) ...[
+              Text('«${line.text}» — ${ref.watch(companionProvider).name}',
+                  style: TextStyle(fontStyle: FontStyle.italic, color: c.gold)),
+              const SizedBox(height: 8),
+            ],
             Wrap(spacing: 6, runSpacing: 6, children: [
               for (final f in ReviewFilter.values)
                 ChoiceChip(
@@ -308,6 +324,10 @@ class _ExamRewardStrip extends ConsumerWidget {
     final rewards = ref.watch(examRewardsProvider).value;
     final xp = rewards?.bySession[sessionId];
     final unlocked = rewards?.unlockedIn(sessionId) ?? const <ExamAchievement>[];
+    // Con voz propia, su frase al conseguir un logro (si hay mensajes en exámenes).
+    final spec = ref.watch(companionProvider);
+    final messages = (ref.watch(gamePrefsProvider).value ?? const GamePreferences()).examMessages;
+    final achievementLine = messages ? voiceOf(spec)?.achievement : null;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       ExamCompanionNote(expression: expression, message: line, detail: detail),
       if (game && xp != null)
@@ -335,6 +355,12 @@ class _ExamRewardStrip extends ConsumerWidget {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('Logro conseguido: ${a.kind.title}', style: displayFont(size: 17, color: c.gold)),
                     Text(a.kind.condition, style: TextStyle(color: c.muted, fontSize: 12.5)),
+                    if (achievementLine != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text('«${achievementLine.text}» — ${spec.name}',
+                            style: TextStyle(fontStyle: FontStyle.italic, color: c.text, fontSize: 12.5)),
+                      ),
                   ]),
                 ),
               ]),

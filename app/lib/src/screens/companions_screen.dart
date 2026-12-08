@@ -59,7 +59,7 @@ class _CompanionsScreenState extends ConsumerState<CompanionsScreen> {
         ? companionLine(_expr, tribute: look.tributeName)
         : fresh
             ? _line!
-            : ref.watch(alessandroWelcomeProvider).text;
+            : ref.watch(companionWelcomeProvider(current.id))?.text ?? companionLine(_expr, tribute: look.tributeName);
     final preview = GlassPanel(
       padding: const EdgeInsets.all(18),
       child: Column(children: [
@@ -123,6 +123,10 @@ class _CompanionsScreenState extends ConsumerState<CompanionsScreen> {
                     [if (s.age != null) '${s.age} años', if (s.pillar != null) s.pillar!].join(' · '),
                     style: TextStyle(fontSize: 12.5, color: c.text),
                   ),
+                if (s.slogan != null)
+                  Text(s.slogan!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: c.gold)),
                 const SizedBox(height: 6),
                 Text(s.bio, textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: c.muted)),
                 if (s.motto != null) ...[
@@ -158,7 +162,7 @@ class _CompanionsScreenState extends ConsumerState<CompanionsScreen> {
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 96), children: [
         Text(
             'Personajes de la Academia del Distrito. Las ilustraciones de Blair L., '
-            'Tyler Bell y Alessandro Salvatore se generaron con ChatGPT. Con «Personalizar» '
+            'Hunter Cross y Alessandro Salvatore se generaron con ChatGPT. Con «Personalizar» '
             'puedes ponerles tu propia imagen (también GIF animado), otro nombre y otra '
             'descripción.',
             style: TextStyle(color: c.muted)),

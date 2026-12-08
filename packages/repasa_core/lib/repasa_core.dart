@@ -2,6 +2,9 @@
 library;
 
 export 'src/characters/alessandro.dart';
+export 'src/characters/character_line.dart';
+export 'src/characters/hunter.dart';
+export 'src/characters/voices.dart';
 export 'src/clinical/clinical_case.dart';
 export 'src/clinical/clinical_run.dart';
 export 'src/data/cards_repository.dart';

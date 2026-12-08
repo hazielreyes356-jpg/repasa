@@ -364,15 +364,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final game = ref.read(gamePrefsProvider).value ?? const GamePreferences();
     if (!game.showCharacter || !mounted) return;
     final settings = ref.read(mentorSettingsProvider).value ?? const MentorSettings();
-    // Con Alessandro, sus frases de rutina (nunca dicen «correcto» ni
-    // «incorrecto»: la calificación es dificultad percibida).
+    // Con un personaje con voz propia (Alessandro, Hunter), sus frases
+    // (nunca dicen «correcto» ni «incorrecto»: la calificación es
+    // dificultad percibida). Cuándo habla el mentor no cambia.
+    final voice = voiceOf(ref.read(companionProvider));
     final line = Mentor.onAnswer(
       facts,
       settings,
       _mentorMemory,
-      routine: hasOwnVoice(ref.read(companionProvider))
-          ? (f) => AlessandroVoice.studyPool(f.rating, topics: f.topics)
-          : null,
+      routine: voice?.studyPool,
+      contextual: voice?.contextual,
     );
     if (line == null) return;
     if (settings.voice) speakMentor(line.text);
@@ -386,16 +387,22 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     });
   }
 
-  /// Comentario del mentor para el resumen.
-  MentorLine? _closingLine(StudySession s) => Mentor.onSessionEnd(
-        SessionFacts(
-          answered: s.summary.answered,
-          ratings: s.summary.ratings,
-          elapsed: _sessionWatch.elapsed,
-          hardRecovered: _hardRecovered,
-        ),
-        mentorSettingsOf(ref),
-      );
+  /// Comentario del mentor para el resumen. Con un personaje con voz
+  /// propia, su despedida (los datos del comentario se conservan).
+  MentorLine? _closingLine(StudySession s, {required bool finished}) {
+    final facts = SessionFacts(
+      answered: s.summary.answered,
+      ratings: s.summary.ratings,
+      elapsed: _sessionWatch.elapsed,
+      hardRecovered: _hardRecovered,
+    );
+    final base = Mentor.onSessionEnd(facts, mentorSettingsOf(ref));
+    final game = ref.read(gamePrefsProvider).value ?? const GamePreferences();
+    final voice = game.showCharacter ? voiceOf(ref.read(companionProvider)) : null;
+    if (voice == null) return base;
+    final hour = DateTime.fromMillisecondsSinceEpoch(ref.read(databaseProvider).nowMs()).hour;
+    return voice.sessionEnd(facts, base, finished: finished, hour: hour);
+  }
 
   /// En un combate no se deshace (cada respuesta ya cambió el marcador).
   bool get _canUndo => _battle == null && (_session?.canUndo ?? false);
@@ -658,7 +665,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         endedByTime: true,
         remaining: s.remaining.dueTotal,
         onExtend: _extendTime,
-        mentor: _closingLine(s),
+        mentor: _closingLine(s, finished: false),
       );
     }
     switch (_status!) {
@@ -669,7 +676,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           deckIds: _summaryDecks,
           xpAtStart: _xpAtStart,
           timeLimit: _limit,
-          mentor: _closingLine(s),
+          mentor: _closingLine(s, finished: true),
         );
       case SessionStatus.waitingForLearning:
         final due = s.nextLearningDueMs;

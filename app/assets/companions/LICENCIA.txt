@@ -2,7 +2,8 @@ Ilustraciones de acompañantes
 =============================
 
 jei.png  Blair L., Comandante de la Academia
-h.png    Tyler Bell, Líder de la Academia
+h.png    Hunter Cross, Líder Supremo de la Academia del Distrito (id h)
+h_pose.png Hunter Cross, pose alternativa (victorias)
 adam.png Alessandro Salvatore, Subcomandante de la Academia (id adam)
 
 Ilustraciones de Haziel Reyes para Repasa. Según su autor, las generó con
@@ -14,9 +15,10 @@ imágenes generadas con inteligencia artificial.
 Se incluyen para usarse dentro de Repasa. Para cualquier otro uso, pide
 permiso a su autor.
 
-jei.png y h.png son recortes de busto (4:5) de las imágenes originales. La de
-Tyler Bell sale de su hoja de personaje; el fondo se quitó con una herramienta
-automática. adam.png es el retrato completo de Alessandro Salvatore (V3) en PNG
+jei.png es un recorte de busto (4:5) de la imagen original. h.png y
+h_pose.png son el retrato y la pose alternativa de Hunter Cross (paquete V6.1)
+en PNG con fondo transparente, 1122 × 1402 (4:5), sin cambios; los originales
+WebP están en docs/personajes/hunter/. adam.png es el retrato completo de Alessandro Salvatore (V3) en PNG
 con fondo transparente, 1199 × 1312, sin redimensionar; la app lo encuadra por
 código. El original (WebP) está en docs/personajes/alessandro/.
 

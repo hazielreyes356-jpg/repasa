@@ -76,10 +76,9 @@ void main() {
       expect(hasOwnVoice(s), isTrue);
     });
 
-    test('los demás personajes no cambian', () {
+    test('los demás personajes no cambian (Hunter, id `h`, tiene sus propias pruebas)', () {
       for (final (s, name, role) in [
         (CompanionSpec.jei, 'Blair L.', 'Comandante de la Academia'),
-        (CompanionSpec.h, 'Tyler Bell', 'Líder de la Academia'),
       ]) {
         expect(s.name, name);
         expect(s.role, role);
@@ -131,7 +130,7 @@ void main() {
       expect(low.$2, AlessandroV3.examenResultados[0]!.text);
       expect(low.$3, isNull);
       // Otros personajes: lo de siempre, sin detalle.
-      final other = examEndLineFor(CompanionSpec.h, 85, longestStreak: 6);
+      final other = examEndLineFor(CompanionSpec.jei, 85, longestStreak: 6);
       expect((other.$1, other.$2), examEndLine(85));
       expect(other.$3, isNull);
     });
@@ -153,7 +152,7 @@ void main() {
       expect(find.text('23 años · Resiliencia'), findsOneWidget);
       expect(find.text('«${AlessandroV3.insignia.first.text}»'), findsOneWidget);
       expect(find.text('Blair L.'), findsWidgets);
-      expect(find.text('Tyler Bell'), findsWidgets);
+      expect(find.text('Hunter Cross'), findsWidgets);
 
       // Elegirlo: se guarda con el id de siempre.
       final choose = find.text('Elegir a Alessandro Salvatore');
@@ -203,7 +202,7 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
 
       final other = await memoryDb();
-      await other.settings.savePersonalization(const PersonalizationPreferences(companion: 'h'));
+      await other.settings.savePersonalization(const PersonalizationPreferences(companion: 'jei'));
       await tester.pumpWidget(appWith(other));
       await settle(tester);
       expect(visibleTexts(tester).intersection(textsOf(AlessandroV3.bienvenida).toSet()), isEmpty);

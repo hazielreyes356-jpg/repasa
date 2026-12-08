@@ -376,17 +376,22 @@ abstract final class Mentor {
 
   /// Reacción a una respuesta de estudio (null = el mentor calla).
   /// [routine] cambia las frases de rutina por las de un personaje (p. ej.
-  /// Alessandro); las del §17 y la frecuencia no cambian.
+  /// Alessandro); [contextual], el texto de las del §17 (el dato del
+  /// detalle se conserva). Cuándo hablan y la frecuencia no cambian.
   static MentorLine? onAnswer(
     AnswerFacts f,
     MentorSettings s,
     MentorMemory m, {
     List<MentorLine> Function(AnswerFacts f)? routine,
+    MentorLine Function(AnswerFacts f, MentorLine line)? contextual,
   }) {
     m.answers++;
     if (!s.frequency.duringStudy) return null;
     final context = contextFor(f);
-    if (context != null && m.canSay(context.id, contextualCooldown)) return m.say(context);
+    if (context != null && m.canSay(context.id, contextualCooldown)) {
+      m.say(context);
+      return contextual?.call(f, context) ?? context;
+    }
     if (s.frequency == MentorFrequency.moments && m.answers % momentsEvery != 0) return null;
     final custom = routine?.call(f);
     return m.say(m.pick(custom == null || custom.isEmpty ? MentorLines.poolFor(f.rating) : custom));

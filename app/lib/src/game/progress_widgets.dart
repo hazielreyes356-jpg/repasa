@@ -15,6 +15,7 @@ import '../evaluation/eval_providers.dart' show EvalSetupRequest;
 import '../music/music_controller.dart';
 import '../screens/extra_study.dart';
 import '../state/providers.dart';
+import '../survival/survival_providers.dart';
 import 'progress_providers.dart';
 
 /// Mensajes del mentor al ascender (sin adulación ni presión).
@@ -294,10 +295,13 @@ class _LevelUpBannerState extends ConsumerState<LevelUpBanner> {
     }
     final c = DistrictColors.of(context);
     final rankChanged = p.ranks.tierFor(_seen!) != p.rankTier;
-    // Con Alessandro, su frase del rango nuevo (por nivel del rango, no por
-    // nombre); si no hay una disponible, el mensaje de siempre.
+    // Con voz propia, su frase del rango nuevo (por nivel del rango, no por
+    // nombre) o de la subida de nivel; si no hay una, el mensaje de siempre.
     final spec = ref.watch(companionProvider);
-    final rankLine = rankChanged && hasOwnVoice(spec) ? AlessandroVoice.rank(p.rankTier) : null;
+    final voice = voiceOf(spec);
+    final rankLine = rankChanged ? voice?.rank(p.rankTier) : voice?.levelUp(p.level);
+    // Hito (p. ej. el nivel máximo): una frase más.
+    final milestone = voice?.milestone(p.level);
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TweenAnimationBuilder<double>(
@@ -325,6 +329,11 @@ class _LevelUpBannerState extends ConsumerState<LevelUpBanner> {
                         ? '«${rankLine.text}» — ${spec.name}'
                         : '«${_mentorLines[p.level % _mentorLines.length]}»',
                     style: TextStyle(fontStyle: FontStyle.italic, color: c.muted)),
+                if (milestone != null) ...[
+                  const SizedBox(height: 4),
+                  Text('«${milestone.text}» — ${spec.name}',
+                      style: TextStyle(fontStyle: FontStyle.italic, color: c.gold)),
+                ],
               ]),
             ),
             TextButton(onPressed: () => _dismiss(p.level), child: const Text('Continuar')),
@@ -430,6 +439,7 @@ class MissionsPanel extends ConsumerWidget {
               : 'Se comprueban con tu estudio real. Si no las haces, mañana habrá otras: sin castigos ni rachas.',
           style: TextStyle(fontSize: 12.5, color: c.muted),
         ),
+        ..._missionVoice(ref, c, done: m.completed, total: m.missions.length),
         for (final mission in m.missions) ...[
           const SizedBox(height: 12),
           _MissionRow(mission: mission, compact: compact),
@@ -437,6 +447,20 @@ class MissionsPanel extends ConsumerWidget {
       ]),
     );
   }
+}
+
+/// Frase del acompañante con voz propia según las misiones hechas (si se
+/// muestra el personaje).
+List<Widget> _missionVoice(WidgetRef ref, DistrictColors c, {required int done, required int total}) {
+  final game = ref.watch(gamePrefsProvider).value ?? const GamePreferences();
+  if (!game.showCharacter) return const [];
+  final spec = ref.watch(companionProvider);
+  final line = voiceOf(spec)?.missions(done: done, total: total);
+  if (line == null) return const [];
+  return [
+    const SizedBox(height: 6),
+    Text('«${line.text}» — ${spec.name}', style: TextStyle(fontSize: 12.5, fontStyle: FontStyle.italic, color: c.gold)),
+  ];
 }
 
 class _MissionRow extends ConsumerWidget {

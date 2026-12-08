@@ -231,12 +231,12 @@ void districtTests() {
     await tester.tap(find.text('Personajes').first);
     await settle(tester);
     expect(find.text('Blair L.'), findsWidgets);
-    expect(find.text('Tyler Bell'), findsWidgets);
+    expect(find.text('Hunter Cross'), findsWidgets);
     expect(find.text('Lía'), findsNothing);
     expect(find.text('Teo'), findsNothing);
     expect(find.text('Mara'), findsNothing);
     expect(find.text('Comandante de la Academia'), findsWidgets);
-    expect(find.text('Líder de la Academia'), findsWidgets);
+    expect(find.text('Líder Supremo de la Academia del Distrito'), findsWidgets);
     expect(find.text('Alessandro Salvatore'), findsWidgets);
     expect(find.text('Subcomandante de la Academia'), findsWidgets);
 
@@ -287,7 +287,7 @@ void companionLookTests() {
     await settle(tester);
     // El nombre propio sustituye al original y se ve la imagen.
     expect(find.text('Comandante Blair'), findsWidgets);
-    expect(find.text('Tyler Bell'), findsWidgets);
+    expect(find.text('Hunter Cross'), findsWidgets);
     expect(find.byType(Image), findsWidgets);
     final edit = find.text('Personalizar');
     expect(edit, findsNWidgets(3));

@@ -56,6 +56,8 @@ class CompanionSpec {
     this.age,
     this.pillar,
     this.motto,
+    this.slogan,
+    this.altAsset,
     this.portraitFit = BoxFit.cover,
     this.portraitAlignment = Alignment.topCenter,
     this.faceAlignmentY = -0.87,
@@ -100,6 +102,13 @@ class CompanionSpec {
   /// Posición vertical de [asset] en el avatar redondo (−1 = arriba).
   final double faceAlignmentY;
 
+  /// Lema breve, aparte de la frase insignia [motto] (solo quien lo tiene).
+  final String? slogan;
+
+  /// Pose alternativa de la ilustración, con el mismo encuadre que [asset]:
+  /// se muestra al celebrar una victoria.
+  final String? altAsset;
+
   /// El mismo personaje con el aspecto propio del usuario aplicado.
   CompanionSpec withLook(CompanionLook? look) {
     if (look == null || look.isEmpty) return this;
@@ -121,6 +130,8 @@ class CompanionSpec {
       age: age,
       pillar: pillar,
       motto: motto,
+      slogan: slogan,
+      altAsset: altAsset,
       portraitFit: portraitFit,
       portraitAlignment: portraitAlignment,
       faceAlignmentY: faceAlignmentY,
@@ -128,7 +139,8 @@ class CompanionSpec {
   }
 
   // Ids internos de los primeros nombres ('jei' y 'h'); en pantalla son Blair L.
-  // y Tyler Bell. Cambiar el id haría perder la elección y el aspecto guardados.
+  // y Hunter Cross (antes, «Tyler Bell», que será otro personaje con su propio
+  // id). Cambiar el id haría perder la elección y el aspecto guardados.
   static const jei = CompanionSpec(
     id: 'jei',
     name: 'Blair L.',
@@ -145,11 +157,15 @@ class CompanionSpec {
     asset: 'assets/companions/jei.png',
   );
 
-  /// Ilustración aportada por el usuario (ver assets/companions/LICENCIA.txt).
+  /// Hunter Cross (V6.1). El id `h` no cambia: con él se guardan la elección
+  /// y el aspecto propio del usuario. Sus diálogos están en `HunterV61`
+  /// (repasa_core). Biografía: la de siempre hasta aprobar la nueva. Retrato
+  /// 4:5 con transparencia y pose alternativa para las victorias (ver
+  /// assets/companions/LICENCIA.txt).
   static const h = CompanionSpec(
     id: 'h',
-    name: 'Tyler Bell',
-    role: 'Líder de la Academia',
+    name: HunterV61.name,
+    role: HunterV61.role,
     bio: 'Fundó la Academia con una sola regla: nadie se queda atrás. Cada tarjeta '
         'dominada es un paso más hacia la meta.',
     skin: Color(0xFFC98E62),
@@ -160,6 +176,11 @@ class CompanionSpec {
     cut: HairCut.curly,
     gear: Gear.satchel,
     asset: 'assets/companions/h.png',
+    altAsset: 'assets/companions/h_pose.png',
+    age: HunterV61.age,
+    pillar: HunterV61.pillar,
+    motto: HunterV61.fraseEmblematica,
+    slogan: HunterV61.lema,
   );
 
   /// Lía, Teo y Mara (dibujados por código) se retiraron en la versión 0.4.4.
@@ -303,7 +324,13 @@ class _CompanionPortraitState extends State<CompanionPortrait> with TickerProvid
     if (spec.imageId == null && spec.asset == null) return painted;
     // Imagen propia o ilustración incluida. Mientras carga (o si la imagen
     // propia aún no se ha descargado) se ve la ilustración o el dibujo.
-    return _CompanionPhoto(spec: spec, width: w, aura: widget.aura, fallback: painted);
+    return _CompanionPhoto(
+      spec: spec,
+      width: w,
+      aura: widget.aura,
+      fallback: painted,
+      alt: widget.expression == CompanionExpression.victory,
+    );
   }
 
   @override
@@ -371,6 +398,7 @@ class _CompanionPhoto extends ConsumerWidget {
     required this.width,
     required this.aura,
     required this.fallback,
+    this.alt = false,
   });
 
   final CompanionSpec spec;
@@ -378,14 +406,18 @@ class _CompanionPhoto extends ConsumerWidget {
   final bool aura;
   final Widget fallback;
 
+  /// Usar la pose alternativa (si la ilustración incluida la tiene).
+  final bool alt;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final id = spec.imageId;
     final bytes = id == null ? null : ref.watch(storedImageProvider(id)).value;
+    final asset = alt && spec.altAsset != null ? spec.altAsset : spec.asset;
     final ImageProvider? image = bytes != null
         ? MemoryImage(bytes)
-        : spec.asset != null
-            ? AssetImage(spec.asset!)
+        : asset != null
+            ? AssetImage(asset)
             : null;
     if (image == null) return fallback;
     final w = width;

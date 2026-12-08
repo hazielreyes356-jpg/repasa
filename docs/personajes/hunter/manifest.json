@@ -1,0 +1,119 @@
+{
+  "nombre": "REPASA — Hunter Cross V6.1 aprobada",
+  "id": "h",
+  "version": "V6.1",
+  "estado": "catálogo de diálogos aprobado; no implementado",
+  "entradas_v5_preservadas": 131,
+  "adiciones": {
+    "flashcards_bien": 11,
+    "flashcards_medio": 11,
+    "flashcards_dificil": 11,
+    "rachas": 2,
+    "arena": 3,
+    "dificultades_repetidas": 5,
+    "examen_revision": 4,
+    "progreso": 8,
+    "despedidas": 6,
+    "frases_legendarias": 6
+  },
+  "total_adiciones": 67,
+  "total_entradas": 198,
+  "flashcards": {
+    "Bien": 11,
+    "Medio": 11,
+    "Difícil": 11,
+    "Muy difícil": 11
+  },
+  "archivos": [
+    {
+      "ruta": "00_LEEME.md",
+      "bytes": 1057,
+      "sha256": "93147a2cc5dddccc6492c1a8b87ddb52370e1dd9d42332f6d740cf608b14f6bb"
+    },
+    {
+      "ruta": "01_V5_ORIGINAL.txt",
+      "bytes": 19236,
+      "sha256": "3a2a9cd3c6a22bb56662b88e57a36956435f61e6dcf3bbf0ea78396e2f967441"
+    },
+    {
+      "ruta": "02_DIALOGOS_V5_REFERENCIA.json",
+      "bytes": 13367,
+      "sha256": "eb094ddb83e694068a3307f636101c2ea6ceacd669eb5826fa88f5ba5b1e7d1f"
+    },
+    {
+      "ruta": "02_DIALOGOS_V6.1.json",
+      "bytes": 19655,
+      "sha256": "3da74d0198fec2e4be787126865c7b55aa49896fce840904e3b69d2e545d495d"
+    },
+    {
+      "ruta": "03_PERFIL.json",
+      "bytes": 4407,
+      "sha256": "fcea3059ccedb80b84294f4b7a630da1f73c8845db9d7fda1f4c89ffdeb53d31"
+    },
+    {
+      "ruta": "03_PERFIL.md",
+      "bytes": 4145,
+      "sha256": "1b257f6aa2124510abbe83b05de401c7741f64b1f9ecfe4effefa774bd0aa429"
+    },
+    {
+      "ruta": "04_PROMPT_CLAUDE.md",
+      "bytes": 6830,
+      "sha256": "47fde7abb22251284e0c75c7fc395d622508bb42d9075c0c9c712f59fdaac671"
+    },
+    {
+      "ruta": "05_CONTROL_DE_RECUPERACION.md",
+      "bytes": 1477,
+      "sha256": "306c9bd21b7e42b5c7c503e8d593b4054aacb1232f8142a9869a637c46670040"
+    },
+    {
+      "ruta": "06_ESCENAS_CRUZADAS_REFERENCIA.json",
+      "bytes": 11984,
+      "sha256": "aa9070a509c8ea2b4b910b146241714277445958918991812e88d28c9e5d47da"
+    },
+    {
+      "ruta": "07_ADICIONES_V6.1.json",
+      "bytes": 6464,
+      "sha256": "f55df79cd5e35024a10d6da58ac347b482bee76a99544a78a3c15dc3fb9f6304"
+    },
+    {
+      "ruta": "07_ADICIONES_V6.1.md",
+      "bytes": 6499,
+      "sha256": "c1515e8b1ddac358765142132ec4c789083654046aca88d9b6b943024e4f5aa1"
+    },
+    {
+      "ruta": "08_CATALOGO_COMPLETO_V6.1.md",
+      "bytes": 17954,
+      "sha256": "d8c3e016fa5a9f113eadb74623a29e33eceffa491bbd170261bc117e101f25ff"
+    },
+    {
+      "ruta": "assets/Hunter_Cross_cuerpo_completo.webp",
+      "bytes": 313998,
+      "sha256": "35b4de14f297b1443729cbc6342adec6b2c732146c5b1c81cfbd9eb575ac46f3"
+    },
+    {
+      "ruta": "assets/Hunter_Cross_ficha_diseno.webp",
+      "bytes": 431264,
+      "sha256": "e86ebde7367261ef98910d5173edaec7df9b7a9032b8669dfbc05dfa06fee491"
+    },
+    {
+      "ruta": "assets/Hunter_Cross_pose_alternativa.webp",
+      "bytes": 336218,
+      "sha256": "5142f1391aac3db3d5f619532c0b65bb9d5514f251264f990f1cc7b2e2fcfc3a"
+    },
+    {
+      "ruta": "assets/Hunter_Cross_retrato.webp",
+      "bytes": 248810,
+      "sha256": "a2897a47c3c06125854f05e982721861a3d6249b7d57912338d3d91834399d82"
+    },
+    {
+      "ruta": "assets/h.png",
+      "bytes": 1214861,
+      "sha256": "002721e3abfcae10108fb74d61db165e588b1076a1b4767f8fa741122d0a4e5c"
+    },
+    {
+      "ruta": "assets/hunter_pose_alternativa.png",
+      "bytes": 1691130,
+      "sha256": "94585f882e1ef2909c9f552be69edfb6f944d8d12ae27cb3db6eb8d72c235eef"
+    }
+  ]
+}

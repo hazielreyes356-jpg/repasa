@@ -54,7 +54,11 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
   /// calificación). Solo presentación: no cambia vidas, XP ni FSRS.
   MentorLine? _voice;
   final _voiceMemory = MentorMemory();
-  bool _lostOnce = false;
+  /// Veces que se perdió vida en esta partida (para «segunda pérdida»).
+  int _losses = 0;
+
+  /// La partida anterior terminó en derrota (para «Reintento»).
+  bool _afterDefeat = false;
   int _serial = 0;
   bool _bubble = false;
   Timer? _bubbleTimer;
@@ -115,6 +119,14 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
         rules: _rules,
         limitDeck: single,
       );
+      if (hasOwnVoice(ref.read(companionProvider))) {
+        // Solo lee el historial de partidas: la última ya terminada.
+        for (final r in await db.survival.runs(limit: 5)) {
+          if (r.outcome == RunOutcome.active) continue;
+          _afterDefeat = r.outcome == RunOutcome.defeat;
+          break;
+        }
+      }
       await _next();
       _sayStart();
     } on Object catch (e) {
@@ -171,12 +183,14 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
     });
   }
 
-  /// Alessandro, al empezar la partida (con todas las vidas).
+  /// Personaje con voz propia, al empezar la partida (con todas las vidas).
   void _sayStart() {
     if (!mounted || _status != SessionStatus.card || !_game.showCharacter) return;
-    if (!hasOwnVoice(ref.read(companionProvider))) return;
+    final voice = voiceOf(ref.read(companionProvider));
+    if (voice == null) return;
     // Una de las frases de inicio al azar (la memoria evita repetirla luego).
-    final pool = AlessandroVoice.arenaStart(_rules.difficulty);
+    final pool = voice.arenaStart(_rules.difficulty, afterDefeat: _afterDefeat);
+    if (pool.isEmpty) return;
     final line = pool[ref.read(companionRandomProvider).nextInt(pool.length)];
     setState(() {
       _voice = _voiceMemory.say(line.asMentor);
@@ -189,20 +203,23 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
     });
   }
 
-  /// Frase de Alessandro para esta respuesta: el suceso de vidas que haya
-  /// ocurrido o, si no, una reacción a la calificación (dificultad percibida,
-  /// nunca «correcto» ni «incorrecto»).
+  /// Frase del personaje con voz propia para esta respuesta: el suceso de
+  /// vidas que haya ocurrido o, si no, una reacción a la calificación
+  /// (dificultad percibida, nunca «correcto» ni «incorrecto»).
   MentorLine? _voiceFor(TurnResult r, GameGrade grade, List<String> tags) {
-    if (!hasOwnVoice(ref.read(companionProvider))) return null;
+    final voice = voiceOf(ref.read(companionProvider));
+    if (voice == null) return null;
     final after = r.state.halfHearts;
-    final event = AlessandroVoice.arenaEvent(
+    final event = voice.arenaEvent(
       before: after - r.heartDelta,
       after: after,
       max: _rules.maxHalfHearts,
-      lostBefore: _lostOnce,
+      lossesBefore: _losses,
     );
-    if (r.heartDelta < 0) _lostOnce = true;
-    return event?.asMentor ?? _voiceMemory.say(_voiceMemory.pick(AlessandroVoice.arenaPool(grade, topics: tags)));
+    if (r.heartDelta < 0) _losses++;
+    if (event != null) return event.asMentor;
+    final pool = voice.arenaPool(grade, topics: tags);
+    return pool.isEmpty ? null : _voiceMemory.say(_voiceMemory.pick(pool));
   }
 
   Future<void> _answer(GameGrade grade) async {
@@ -263,14 +280,14 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
     if (s == null || s.isEnded) return true;
     const leaveText = Text('Se registrará como abandonada. Tus respuestas ya están guardadas '
         'en tu programación de estudio.');
-    final voiced = _game.showCharacter && hasOwnVoice(ref.read(companionProvider));
+    final retreat = _game.showCharacter ? voiceOf(ref.read(companionProvider))?.arenaRetreat : null;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('¿Abandonar la partida?'),
-        content: voiced
+        content: retreat != null
             ? Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('«${AlessandroVoice.arenaRetreat.text}»', style: const TextStyle(fontStyle: FontStyle.italic)),
+                Text('«${retreat.text}»', style: const TextStyle(fontStyle: FontStyle.italic)),
                 const SizedBox(height: 10),
                 leaveText,
               ])
@@ -764,6 +781,10 @@ class _RunSummary extends ConsumerWidget {
     final defeated = session.isDefeated;
     final style = ModeStyle.of(session.rules.difficulty);
     final expr = defeated ? CompanionExpression.defeat : CompanionExpression.victory;
+    final spec = ref.watch(companionProvider);
+    final voice = voiceOf(spec);
+    // Sin perder ninguna vida (dato real de la partida).
+    final perfect = st.damageTaken == 0;
     return Stack(children: [
       // Victoria: chispas doradas. Derrota: ceniza que cae y la escena se apaga.
       if (defeated) ...[
@@ -778,11 +799,14 @@ class _RunSummary extends ConsumerWidget {
             constraints: const BoxConstraints(maxWidth: 560),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               CompanionCallout(
-                spec: ref.watch(companionProvider),
+                spec: spec,
                 expression: expr,
-                message: hasOwnVoice(ref.watch(companionProvider))
-                    ? (defeated ? AlessandroV3.arenaDerrota.text : AlessandroV3.arenaVictoria.text)
-                    : companionLine(expr, tribute: tribute),
+                message: voice == null
+                    ? companionLine(expr, tribute: tribute)
+                    : voice
+                        .arenaEnd(victory: !defeated, difficulty: session.rules.difficulty, perfect: perfect)
+                        .text,
+                detail: voice?.arenaEndDetail(victory: !defeated)?.text,
                 serial: 1,
                 size: 130,
                 bubbleMaxWidth: 260,
