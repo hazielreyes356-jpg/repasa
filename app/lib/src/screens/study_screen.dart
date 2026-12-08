@@ -103,6 +103,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   Timer? _waitTimer;
   final _focus = FocusNode(debugLabel: 'study');
   late final GamepadInput _pad;
+  final _cardScroll = ScrollController();
   /// Lo que dice el mentor tras la última respuesta (null = calla).
   MentorLine? _mentorLine;
   int _reactSerial = 0;
@@ -144,6 +145,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       isActive: () => mounted && gamepadRouteActive(context) && !_busy &&
           _status == SessionStatus.card && !_endedByTime && !_battleOver,
       onPress: _onPad,
+      onScroll: (delta) {
+        if (_paused) return;
+        scrollGamepadCard(_cardScroll, delta);
+      },
     );
     final minutes = widget.timeLimitMinutes;
     _limit = minutes == null || minutes <= 0 ? null : Duration(minutes: minutes);
@@ -169,6 +174,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     _reactTimer?.cancel();
     stopMentorVoice();
     _pad.dispose();
+    _cardScroll.dispose();
     _focus.dispose();
     super.dispose();
   }
@@ -780,6 +786,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                       if (v < -600) unawaited(_answer(ReviewRating.again));
                     },
               child: SingleChildScrollView(
+                controller: _cardScroll,
                 padding: const EdgeInsets.fromLTRB(20, 32, 20, 32),
                 child: Center(
                   child: ConstrainedBox(
@@ -820,7 +827,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               noteId: askNote,
               onDone: () => setState(() => _askNoteId = null),
             ),
-          GamepadHint(input: _pad, label: '✕ Mostrar · ○ Muy difícil · R1 Difícil · □ Medio · △ Bien · L1 Deshacer · Options Pausa'),
+          GamepadHint(input: _pad, label: '✕ Mostrar · ○ Muy difícil · R1 Difícil · □ Medio · △ Bien · L1 Deshacer · Options Pausa · Joystick ↑↓'),
           _AnswerBar(
             showBack: _showBack,
             busy: _busy,

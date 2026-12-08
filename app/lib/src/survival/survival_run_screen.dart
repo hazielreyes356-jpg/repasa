@@ -72,6 +72,7 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
   final _cardWatch = Stopwatch();
   final _focus = FocusNode(debugLabel: 'survival');
   late final GamepadInput _pad;
+  final _cardScroll = ScrollController();
   late final AnimationController _hit =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 650));
 
@@ -85,6 +86,9 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
       isActive: () => mounted && gamepadRouteActive(context) && !_busy &&
           _status == SessionStatus.card && _s != null && !_s!.isEnded && !_s!.isDefeated,
       onPress: _onPad,
+      onScroll: (delta) {
+        scrollGamepadCard(_cardScroll, delta);
+      },
     );
     unawaited(_start());
   }
@@ -95,6 +99,7 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
     _waitTimer?.cancel();
     _hit.dispose();
     _pad.dispose();
+    _cardScroll.dispose();
     _focus.dispose();
     final s = _s;
     if (s != null && !s.isEnded) unawaited(s.end(cleared: false));
@@ -613,6 +618,7 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
           behavior: HitTestBehavior.opaque,
           onTap: _showBack ? null : _reveal,
           child: SingleChildScrollView(
+            controller: _cardScroll,
             padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
             child: Center(
               child: ConstrainedBox(
@@ -668,7 +674,7 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
               if (wide) const SizedBox(width: 300),
             ]),
           ),
-          GamepadHint(input: _pad, label: '✕ Mostrar · ○ Muy difícil · R1 Difícil · □ Medio · △ Bien'),
+          GamepadHint(input: _pad, label: '✕ Mostrar · ○ Muy difícil · R1 Difícil · □ Medio · △ Bien · Joystick ↑↓'),
           _GradeBar(
             showBack: _showBack,
             busy: _busy,

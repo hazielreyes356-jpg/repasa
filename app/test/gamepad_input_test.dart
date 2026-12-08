@@ -2,6 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:repasa/src/input/gamepad_input.dart';
 
 void main() {
+  test('desplazamiento con ambos sticks, zona muerta y límite', () {
+    expect(gamepadScrollDelta(0.15, -0.2), 0);
+    expect(gamepadScrollDelta(1, 0), 24);
+    expect(gamepadScrollDelta(0, -1), -24);
+    expect(gamepadScrollDelta(1, 1), 24);
+    expect(gamepadScrollDelta(0, 0.5), closeTo(8, 0.001));
+  });
+
   test('no repite una pulsación mantenida ni acepta botones al conectar', () {
     final gate = GamepadPressGate();
     expect(gate.update('pad', {0}, active: true), isNull);

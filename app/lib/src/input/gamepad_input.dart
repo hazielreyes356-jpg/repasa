@@ -45,10 +45,26 @@ class GamepadPressGate {
   }
 }
 
+/// Desplazamiento proporcional a la inclinación; evita drift y suma doble.
+double gamepadScrollDelta(double leftY, double rightY) {
+  final y = leftY.abs() >= rightY.abs() ? leftY : rightY;
+  if (!y.isFinite || y.abs() <= 0.25) return 0;
+  return y.sign * ((y.abs().clamp(0.25, 1.0) - 0.25) / 0.75) * 24;
+}
+
+void scrollGamepadCard(ScrollController controller, double delta) {
+  if (!controller.hasClients || controller.positions.length != 1) return;
+  final position = controller.position;
+  if (!position.hasContentDimensions || position.isScrollingNotifier.value) return;
+  final target = (position.pixels + delta)
+      .clamp(position.minScrollExtent, position.maxScrollExtent).toDouble();
+  if (target != position.pixels) controller.jumpTo(target);
+}
+
 /// Entrada local de una pantalla. No sintetiza eventos de teclado y no
 /// llama directamente a FSRS, XP ni a los repositorios de exámenes.
 class GamepadInput {
-  GamepadInput({required this.isActive, required this.onPress}) {
+  GamepadInput({required this.isActive, required this.onPress, this.onScroll}) {
     if (kIsWeb) {
       _timer = Timer.periodic(const Duration(milliseconds: 40), (_) => _poll());
     }
@@ -56,6 +72,7 @@ class GamepadInput {
 
   final bool Function() isActive;
   final void Function(int button) onPress;
+  final void Function(double delta)? onScroll;
   final connected = ValueNotifier<bool>(false);
   final _gate = GamepadPressGate();
   Timer? _timer;
@@ -64,9 +81,15 @@ class GamepadInput {
     final pad = readGamepad();
     final detected = pad != null;
     if (connected.value != detected) connected.value = detected;
+    final active = isActive();
     final button = _gate.update(pad?.id, pad?.pressed ?? const <int>{},
-        active: isActive());
-    if (button != null) onPress(button);
+        active: active);
+    if (button != null) {
+      onPress(button);
+    } else if (active && pad != null && pad.pressed.isEmpty) {
+      final delta = gamepadScrollDelta(pad.leftY, pad.rightY);
+      if (delta != 0) onScroll?.call(delta);
+    }
   }
 
   void dispose() {
