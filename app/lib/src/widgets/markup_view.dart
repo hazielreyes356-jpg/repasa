@@ -144,27 +144,41 @@ class MarkupView extends StatelessWidget {
           ],
         );
       case ListItemBlock(:final ordered, :final number, :final level, :final inlines):
-        return Padding(
+        // Dentro de un bloque ::: la lista también se alinea. A la izquierda
+        // o justificada ocupa todo el ancho (las viñetas quedan en columna);
+        // centrada o a la derecha se coloca según el bloque.
+        final fill = align == null
+            ? textAlign != TextAlign.center
+            : align == MarkupAlign.izquierda || align == MarkupAlign.justificado;
+        final item = Padding(
           padding: EdgeInsetsDirectional.only(start: 8.0 + level * 18.0, top: 2, bottom: 2),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: textAlign == TextAlign.center ? MainAxisSize.min : MainAxisSize.max,
+            mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min,
             children: [
               SizedBox(
                 width: ordered ? 28 : 18,
                 child: Text(ordered ? '$number.' : (level == 0 ? '•' : '◦'), style: base),
               ),
               Flexible(
-                child: Text.rich(TextSpan(children: _spans(context, inlines, base))),
+                child: Text.rich(
+                  TextSpan(children: _spans(context, inlines, base)),
+                  textAlign: switch (align) {
+                    MarkupAlign.justificado => TextAlign.justify,
+                    MarkupAlign.derecha => TextAlign.right,
+                    _ => TextAlign.start,
+                  },
+                ),
               ),
             ],
           ),
         );
+        return align == null ? item : Align(alignment: _alignmentOf(align), heightFactor: 1, child: item);
       case TableBlock(:final rows, :final hasHeader):
         if (rows.isEmpty) return const SizedBox.shrink();
         final scheme = Theme.of(context).colorScheme;
         final cols = rows.map((r) => r.length).reduce((a, b) => a > b ? a : b);
-        return Padding(
+        final table = Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -202,6 +216,7 @@ class MarkupView extends StatelessWidget {
             ),
           ),
         );
+        return align == null ? table : Align(alignment: _alignmentOf(align), heightFactor: 1, child: table);
       case SpacerBlock():
         return const SizedBox(height: 10);
     }

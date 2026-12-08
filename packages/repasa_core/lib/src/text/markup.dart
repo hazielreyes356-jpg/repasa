@@ -222,7 +222,7 @@ final class RuleBlock extends MarkupBlock {
 }
 
 /// Bloque alineado: `::: centro` … `:::`. Alinea párrafos, títulos,
-/// imágenes y recuadros; las listas y las tablas no cambian.
+/// imágenes, listas, tablas y el texto de los recuadros.
 final class AlignBlock extends MarkupBlock {
   const AlignBlock(this.align, this.children);
   final MarkupAlign align;

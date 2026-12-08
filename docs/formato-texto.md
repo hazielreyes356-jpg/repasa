@@ -76,8 +76,10 @@ Puede tener varios párrafos.
 
 Opciones: `izquierda`, `centro` (o `centrado`), `derecha` y `justificado`.
 
-- Alinea párrafos, títulos, imágenes y el texto de los recuadros. Las listas
-  y las tablas se quedan como están.
+- Alinea párrafos, títulos, imágenes, listas, tablas y el texto de los
+  recuadros. Con `izquierda` o `justificado` una lista ocupa todo el ancho y
+  sus números o viñetas quedan en columna a la izquierda; con `justificado`
+  además su texto se justifica.
 - En las caras de las tarjetas el texto sale **centrado** por defecto; ahí
   `::: izquierda` sirve para poner un bloque a la izquierda. En preguntas y
   explicaciones el texto sale a la izquierda por defecto.

@@ -1518,6 +1518,25 @@ void richTextTests() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('formato: una lista dentro de ::: justificado ocupa el ancho y se justifica (también en tarjetas)',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const text = '::: justificado\n'
+        '1. Uno de prueba\n'
+        '2. Segundo elemento de prueba con varias palabras para que ocupe más de una línea en el teléfono.\n'
+        ':::';
+    // Las caras de las tarjetas se dibujan centradas.
+    await tester.pumpWidget(wrap(const SingleChildScrollView(
+      child: MarkupView(text, textAlign: TextAlign.center),
+    )));
+    expect(tester.takeException(), isNull);
+    expect(tester.getTopLeft(find.text('1.')).dx, closeTo(8, 1));
+    expect(tester.getTopLeft(find.text('2.')).dx, closeTo(8, 1));
+    expect(richTextContaining(tester, 'Segundo elemento de prueba').textAlign, TextAlign.justify);
+  });
+
   testWidgets('la paleta se lee en el tema claro y en el del Distrito (negro y blanco con fondo)', (tester) async {
     final themes = [
       buildTheme(0xFF3F51B5, Brightness.light),
