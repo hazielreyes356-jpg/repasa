@@ -1,5 +1,10 @@
 import 'package:meta/meta.dart';
 
+import 'cloze.dart';
+import 'markup_style.dart';
+
+export 'markup_style.dart';
+
 /// Formato de texto enriquecido de Repasa.
 ///
 /// Es un lenguaje de marcado pequeño, inspirado en Markdown, que se convierte
@@ -15,11 +20,20 @@ import 'package:meta/meta.dart';
 ///   anteriores de la app muestran la imagen y tratan todo como texto
 ///   alternativo, sin perderla)
 ///   `{{c1::respuesta::pista}}` (omisión)  `\*` (carácter literal)
+///   `{rojo: texto}` (color de la paleta fija, ver [MarkupColor])
 /// Bloques (por línea):
 ///   `- elemento` / `* elemento` (viñeta; sangría de 2 espacios = subnivel)
 ///   `1. elemento` (lista numerada)
 ///   `| a | b |` (tabla; una fila `|---|---|` tras la primera la hace cabecera)
+///   `# Título` / `## Subtítulo`
+///   `> texto` (recuadro; `> [!perla]`, `> [!ojo]` o `> [!mnemo]` le dan
+///   tipo). Una línea como `> 38 °C` (número tras `>`) sigue siendo texto.
+///   `---` sola en su línea (separador)
+///   `::: centro` … `:::` (alineación del bloque: izquierda, centro,
+///   derecha o justificado)
 ///   línea vacía = separación de párrafos.
+/// Las versiones anteriores de la app muestran las marcas nuevas como texto,
+/// sin perder nada.
 @immutable
 class InlineStyle {
   const InlineStyle({
@@ -29,6 +43,7 @@ class InlineStyle {
     this.superscript = false,
     this.subscript = false,
     this.highlight = false,
+    this.color,
   });
 
   final bool bold;
@@ -37,6 +52,9 @@ class InlineStyle {
   final bool superscript;
   final bool subscript;
   final bool highlight;
+
+  /// Color de la paleta fija (`null` = color normal del texto).
+  final MarkupColor? color;
 
   static const plain = InlineStyle();
 
@@ -47,6 +65,7 @@ class InlineStyle {
     bool? superscript,
     bool? subscript,
     bool? highlight,
+    MarkupColor? color,
   }) =>
       InlineStyle(
         bold: bold ?? this.bold,
@@ -55,6 +74,7 @@ class InlineStyle {
         superscript: superscript ?? this.superscript,
         subscript: subscript ?? this.subscript,
         highlight: highlight ?? this.highlight,
+        color: color ?? this.color,
       );
 
   @override
@@ -65,11 +85,12 @@ class InlineStyle {
       other.underline == underline &&
       other.superscript == superscript &&
       other.subscript == subscript &&
-      other.highlight == highlight;
+      other.highlight == highlight &&
+      other.color == color;
 
   @override
   int get hashCode =>
-      Object.hash(bold, italic, underline, superscript, subscript, highlight);
+      Object.hash(bold, italic, underline, superscript, subscript, highlight, color);
 
   @override
   String toString() => [
@@ -79,6 +100,7 @@ class InlineStyle {
         if (superscript) 'sup',
         if (subscript) 'sub',
         if (highlight) 'hl',
+        if (color != null) color!.id,
       ].join('+');
 }
 
@@ -180,6 +202,33 @@ final class SpacerBlock extends MarkupBlock {
   const SpacerBlock();
 }
 
+/// `# Título` (nivel 1) o `## Subtítulo` (nivel 2).
+final class HeadingBlock extends MarkupBlock {
+  const HeadingBlock(this.level, this.inlines);
+  final int level;
+  final List<InlineNode> inlines;
+}
+
+/// Recuadro: líneas que empiezan con `>`. Puede contener otros bloques.
+final class CalloutBlock extends MarkupBlock {
+  const CalloutBlock(this.kind, this.children);
+  final CalloutKind kind;
+  final List<MarkupBlock> children;
+}
+
+/// Línea separadora (`---`).
+final class RuleBlock extends MarkupBlock {
+  const RuleBlock();
+}
+
+/// Bloque alineado: `::: centro` … `:::`. Alinea párrafos, títulos,
+/// imágenes y recuadros; las listas y las tablas no cambian.
+final class AlignBlock extends MarkupBlock {
+  const AlignBlock(this.align, this.children);
+  final MarkupAlign align;
+  final List<MarkupBlock> children;
+}
+
 class Markup {
   static final _bullet = RegExp(r'^( *)[-*•]\s+(.*)$');
   static final _numbered = RegExp(r'^( *)(\d{1,3})[.)]\s+(.*)$');
@@ -188,11 +237,29 @@ class Markup {
   static final _media =
       RegExp(r'!\[([^\]\n]*)\]\(\s*media:([0-9a-fA-F-]{36})\s*\)');
 
+  static final _heading = RegExp(r'^(#{1,2})[ \t]+(\S.*)$');
+  static final _quoteStart = RegExp(r'^>(?:[ \t]|$)');
+  static final _quoteNumber = RegExp(r'^>\s*\d');
+  static final _calloutMarker = RegExp(r'^\[!([A-Za-zÁÉÍÓÚáéíóú]+)\][ \t]*');
+  static final _rule = RegExp(r'^\s*-{3,}\s*$');
+  static final _fenceOpen = RegExp(r'^:::[ \t]*([A-Za-zÁÉÍÓÚáéíóú]+)[ \t]*$');
+  static final _fenceClose = RegExp(r'^:::[ \t]*$');
+
+  /// Profundidad máxima de recuadros y alineaciones anidados.
+  static const _maxDepth = 6;
+
   /// Convierte texto marcado en bloques.
-  static List<MarkupBlock> parse(String source) {
-    final lines =
-        source.replaceAll('\r\n', '\n').replaceAll('\r', '\n').split('\n');
+  static List<MarkupBlock> parse(String source) => _parseLines(
+      source.replaceAll('\r\n', '\n').replaceAll('\r', '\n').split('\n'), 0);
+
+  static MarkupAlign? _fenceAlign(String line) {
+    final m = _fenceOpen.firstMatch(line.trim());
+    return m == null ? null : MarkupAlign.fromName(m.group(1)!);
+  }
+
+  static List<MarkupBlock> _parseLines(List<String> lines, int depth) {
     final blocks = <MarkupBlock>[];
+    final nested = depth < _maxDepth;
     var idx = 0;
     while (idx < lines.length) {
       final line = lines[idx];
@@ -201,6 +268,53 @@ class Markup {
         if (blocks.isNotEmpty && blocks.last is! SpacerBlock) {
           blocks.add(const SpacerBlock());
         }
+        idx++;
+        continue;
+      }
+      final align = nested ? _fenceAlign(line) : null;
+      if (align != null) {
+        // Hasta el ::: que lo cierra (o hasta el final si falta).
+        var level = 1;
+        var end = idx + 1;
+        while (end < lines.length) {
+          if (_fenceAlign(lines[end]) != null) {
+            level++;
+          } else if (_fenceClose.hasMatch(lines[end].trim())) {
+            level--;
+            if (level == 0) break;
+          }
+          end++;
+        }
+        blocks.add(AlignBlock(align, _parseLines(lines.sublist(idx + 1, end), depth + 1)));
+        idx = end + 1;
+        continue;
+      }
+      if (nested && _quoteStart.hasMatch(line) && !_quoteNumber.hasMatch(line)) {
+        final inner = <String>[];
+        while (idx < lines.length && lines[idx].startsWith('>')) {
+          var l = lines[idx].substring(1);
+          if (l.startsWith(' ') || l.startsWith('\t')) l = l.substring(1);
+          inner.add(l);
+          idx++;
+        }
+        var kind = CalloutKind.nota;
+        final m = _calloutMarker.firstMatch(inner.first);
+        final k = m == null ? null : CalloutKind.fromName(m.group(1)!);
+        if (k != null) {
+          kind = k;
+          inner[0] = inner.first.substring(m!.end);
+        }
+        blocks.add(CalloutBlock(kind, _parseLines(inner, depth + 1)));
+        continue;
+      }
+      final h = _heading.firstMatch(line);
+      if (h != null) {
+        blocks.add(HeadingBlock(h.group(1)!.length, parseInline(h.group(2)!.trim())));
+        idx++;
+        continue;
+      }
+      if (_rule.hasMatch(line)) {
+        blocks.add(const RuleBlock());
         idx++;
         continue;
       }
@@ -286,7 +400,12 @@ class Markup {
   /// Texto plano (para búsqueda, ordenación y exportación).
   static String toPlainText(String source) {
     final sb = StringBuffer();
-    for (final block in parse(source)) {
+    _plainBlocks(parse(source), sb);
+    return sb.toString().trimRight();
+  }
+
+  static void _plainBlocks(List<MarkupBlock> blocks, StringBuffer sb) {
+    for (final block in blocks) {
       switch (block) {
         case ParagraphBlock(:final inlines):
           _plain(inlines, sb);
@@ -303,11 +422,15 @@ class Markup {
             }
             sb.write('\n');
           }
-        case SpacerBlock():
+        case SpacerBlock() || RuleBlock():
           sb.write('\n');
+        case HeadingBlock(:final inlines):
+          _plain(inlines, sb);
+          sb.write('\n');
+        case CalloutBlock(:final children) || AlignBlock(:final children):
+          _plainBlocks(children, sb);
       }
     }
-    return sb.toString().trimRight();
   }
 
   static void _plain(List<InlineNode> nodes, StringBuffer sb) {
@@ -438,9 +561,12 @@ class Markup {
     'ñ': 'n', 'ç': 'c', 'ß': 'ss',
   };
 
-  /// Escapa los caracteres especiales para insertar texto literal.
-  static String escape(String text) =>
-      text.replaceAllMapped(RegExp(r'([\\*_^~=$!{}\[\]()|])'), (m) => '\\${m[1]}');
+  /// Escapa los caracteres especiales para insertar texto literal (también
+  /// las marcas de bloque al inicio de una línea: `#`, `>`, `---`, `:::`).
+  static String escape(String text) => text
+      .replaceAllMapped(RegExp(r'([\\*_^~=$!{}\[\]()|])'), (m) => '\\${m[1]}')
+      .replaceAllMapped(RegExp(r'^([ \t]*)(#|>|-{3,}[ \t]*$|:::)', multiLine: true),
+          (m) => '${m[1]}\\${m[2]}');
 }
 
 class _InlineParser {
@@ -450,8 +576,10 @@ class _InlineParser {
   final InlineStyle style;
   final bool allowCloze;
 
-  static const _escapable = r'\*_^~=$!{}[]()|#-.>`';
+  static const _escapable = r'\*_^~=$!{}[]()|#-.>`:';
   static final _clozeOpen = RegExp(r'\{\{c(\d{1,3})::');
+  static final _colorOpen =
+      RegExp(r'\{[ \t]*([A-Za-zÁÉÍÓÚáéíóú]+)[ \t]*:[ \t]*');
 
   List<InlineNode> parse() {
     final out = <InlineNode>[];
@@ -478,7 +606,7 @@ class _InlineParser {
       if (allowCloze && c == '{' && s.startsWith('{{c', i)) {
         final m = _clozeOpen.matchAsPrefix(s, i);
         if (m != null) {
-          final close = s.indexOf('}}', m.end);
+          final close = Cloze.closeIndex(s, m.end);
           if (close >= 0) {
             flush();
             final inner = s.substring(m.end, close);
@@ -535,6 +663,25 @@ class _InlineParser {
               i = close + 1;
               continue;
             }
+          }
+        }
+      }
+
+      // Color: {rojo: texto}
+      if (c == '{') {
+        final m = _colorOpen.matchAsPrefix(s, i);
+        final color = m == null ? null : MarkupColor.fromName(m.group(1)!);
+        if (color != null) {
+          final close = _findBrace(m!.end);
+          if (close >= 0) {
+            flush();
+            out.addAll(_InlineParser(
+              s.substring(m.end, close),
+              style.copyWith(color: color),
+              allowCloze: allowCloze,
+            ).parse());
+            i = close + 1;
+            continue;
           }
         }
       }
@@ -608,6 +755,28 @@ class _InlineParser {
           if (k - j >= 3) return k - 2;
         }
         return j;
+      }
+      j++;
+    }
+    return -1;
+  }
+
+  /// Llave que cierra un color, saltando escapes y llaves anidadas (otro
+  /// color, una omisión o una fórmula).
+  int _findBrace(int from) {
+    var depth = 0;
+    var j = from;
+    while (j < s.length) {
+      final ch = s[j];
+      if (ch == r'\') {
+        j += 2;
+        continue;
+      }
+      if (ch == '{') {
+        depth++;
+      } else if (ch == '}') {
+        if (depth == 0) return j;
+        depth--;
       }
       j++;
     }

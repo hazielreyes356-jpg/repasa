@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa/src/app.dart';
 import 'package:repasa/src/data/drift_executor.dart';
+import 'package:repasa/src/district/district_theme.dart';
 import 'package:repasa/src/district/motion.dart';
 import 'package:repasa/src/evaluation/exam_results_screen.dart';
 import 'package:repasa/src/learning/recovery_screen.dart';
@@ -17,6 +18,7 @@ import 'package:repasa/src/screens/package_import_screen.dart';
 import 'package:repasa/src/state/providers.dart';
 import 'package:repasa/src/sync/account_lock.dart';
 import 'package:repasa/src/sync/sync_controller.dart';
+import 'package:repasa/src/theme/app_theme.dart';
 import 'package:repasa/src/widgets/markup_view.dart';
 import 'package:repasa/src/widgets/media_sync_badge.dart';
 import 'package:repasa/src/world/graphics_panel.dart';
@@ -142,6 +144,7 @@ void main() {
   packageTests();
   insightsTests();
   examRewardTests();
+  richTextTests();
 }
 
 void survivalTests() {
@@ -1425,6 +1428,160 @@ void examRewardTests() {
     expect(p.total[XpSource.exams], 4);
     final logs = await db.executor.select('SELECT COUNT(*) AS n FROM review_logs');
     expect(logs.first['n'], 0);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}
+
+/// Fragmento de texto con [text] dentro de los RichText de la pantalla.
+TextSpan? spanWith(WidgetTester tester, String text) {
+  TextSpan? found;
+  for (final r in tester.widgetList<RichText>(find.byType(RichText))) {
+    r.text.visitChildren((span) {
+      if (span is TextSpan && span.text == text) {
+        found = span;
+        return false;
+      }
+      return true;
+    });
+    if (found != null) break;
+  }
+  return found;
+}
+
+RichText richTextContaining(WidgetTester tester, String text) => tester
+    .widgetList<RichText>(find.byType(RichText))
+    .firstWhere((r) => r.text.toPlainText().contains(text));
+
+double contrastRatio(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  return ((la > lb ? la : lb) + 0.05) / ((la > lb ? lb : la) + 0.05);
+}
+
+void richTextTests() {
+  testWidgets('formato: colores, títulos, recuadros, línea y alineación en un teléfono', (tester) async {
+    tester.view.physicalSize = const Size(360, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const sample = '# Título de prueba\n'
+        'Texto con {rojo: palabra roja} y {azul: **índigo**}.\n'
+        '\n'
+        '> [!perla] Perla de prueba\n'
+        '\n'
+        '> [!ojo] Ojo de prueba\n'
+        '\n'
+        '> [!mnemo] Mnemotecnia de prueba\n'
+        '> - con una lista\n'
+        '---\n'
+        '::: centro\n'
+        'Centrado de prueba\n'
+        ':::\n'
+        '::: justificado\n'
+        'Justificado de prueba con varias palabras para que ocupe más de una línea en el teléfono.\n'
+        ':::\n'
+        '::: derecha\n'
+        'Derecha\n'
+        ':::';
+    await tester.pumpWidget(wrap(const SingleChildScrollView(child: MarkupView(sample))));
+    expect(tester.takeException(), isNull);
+
+    expect(find.text('Perla clínica'), findsOneWidget);
+    expect(find.text('Ojo'), findsOneWidget);
+    expect(find.text('Mnemotecnia'), findsOneWidget);
+    expect(find.byIcon(Icons.auto_awesome_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
+
+    final scheme = Theme.of(tester.element(find.byType(MarkupView))).colorScheme;
+    expect(spanWith(tester, 'palabra roja')!.style!.color, resolveMarkupColor(MarkupColor.rojo, scheme).color);
+    final indigo = spanWith(tester, 'índigo')!.style!;
+    expect((indigo.color, indigo.fontWeight),
+        (resolveMarkupColor(MarkupColor.azul, scheme).color, FontWeight.w700));
+    expect(spanWith(tester, 'Título de prueba')!.style!.fontSize,
+        greaterThan(spanWith(tester, 'Texto con ')!.style!.fontSize!));
+
+    expect(richTextContaining(tester, 'Centrado de prueba').textAlign, TextAlign.center);
+    expect(richTextContaining(tester, 'Justificado de prueba').textAlign, TextAlign.justify);
+    expect(richTextContaining(tester, 'Derecha').textAlign, TextAlign.right);
+    final view = tester.getRect(find.byType(MarkupView));
+    final right = tester.getRect(find.text('Derecha', findRichText: true).first);
+    expect(right.right, closeTo(view.right, 1));
+    final centered = tester.getRect(find.text('Centrado de prueba', findRichText: true).first);
+    expect(centered.center.dx, closeTo(view.center.dx, 1));
+
+    // Sin ancho fijo (dentro de un desplazamiento horizontal) tampoco falla.
+    await tester.pumpWidget(wrap(const SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: MarkupView('# T\n> [!ojo] x\n---\n::: centro\nc\n:::\n{rojo: r}'),
+    )));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('la paleta se lee en el tema claro y en el del Distrito (negro y blanco con fondo)', (tester) async {
+    final themes = [
+      buildTheme(0xFF3F51B5, Brightness.light),
+      buildDistrictTheme(AccentColor.crimson, const []),
+    ];
+    for (final theme in themes) {
+      final scheme = theme.colorScheme;
+      for (final c in MarkupColor.values) {
+        final r = resolveMarkupColor(c, scheme);
+        expect(contrastRatio(r.color, r.background ?? scheme.surface), greaterThanOrEqualTo(3.0),
+            reason: '${c.id} con fondo ${scheme.brightness}');
+      }
+    }
+    await tester.pumpWidget(MaterialApp(
+      theme: buildDistrictTheme(AccentColor.crimson, const []),
+      home: const Scaffold(body: MarkupView('{negro: oscuro} y {blanco: claro}')),
+    ));
+    expect(spanWith(tester, 'oscuro')!.style!.backgroundColor, isNotNull);
+    expect(spanWith(tester, 'claro')!.style!.backgroundColor, isNull);
+    await tester.pumpWidget(MaterialApp(
+      theme: buildTheme(0xFF3F51B5, Brightness.light),
+      home: const Scaffold(body: MarkupView('{negro: oscuro} y {blanco: claro}')),
+    ));
+    expect(spanWith(tester, 'oscuro')!.style!.backgroundColor, isNull);
+    expect(spanWith(tester, 'claro')!.style!.backgroundColor, isNotNull);
+  });
+
+  testWidgets('editor: los botones de color, alineación y recuadro escriben las marcas', (tester) async {
+    tester.view.physicalSize = const Size(1000, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await memoryDb();
+    await db.decks.create(name: 'Mazo de prueba');
+    await tester.pumpWidget(ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db), audioOutputEnabledProvider.overrideWithValue(false)],
+      child: const RepasaApp(),
+    ));
+    await settle(tester);
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/nota/nueva');
+    await settle(tester);
+
+    final field = find.widgetWithText(TextField, 'Pregunta *');
+    String text() => tester.widget<TextField>(field).controller!.text;
+    await tester.enterText(field, 'hola');
+    await settle(tester);
+
+    await tester.tap(find.byTooltip('Color del texto'));
+    await settle(tester);
+    await tester.tap(find.text('Carmesí').last);
+    await settle(tester);
+    expect(text(), 'hola{carmesi: texto}');
+
+    await tester.tap(find.byTooltip('Alineación'));
+    await settle(tester);
+    await tester.tap(find.text('Centrado').last);
+    await settle(tester);
+    expect(text(), '::: centro\nhola{carmesi: texto}\n:::');
+
+    await tester.tap(find.byTooltip('Recuadro'));
+    await settle(tester);
+    await tester.tap(find.text('Perla clínica').last);
+    await settle(tester);
+    expect(text(), '::: centro\n> [!perla] hola{carmesi: texto}\n:::');
+    expect(tester.takeException(), isNull);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));

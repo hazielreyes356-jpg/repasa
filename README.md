@@ -243,7 +243,14 @@ El informe de validación con cada criterio del §29 está en [docs/VALIDACION.m
 | `- elemento` (dos espacios = subnivel) · `1. elemento` | listas |
 | `\| Signo \| Valor \|` + `\|---\|---\|` | tabla (cuadros comparativos) |
 | `{{c1::respuesta}}` · `{{c1::respuesta::pista}}` | omisión (cloze), compatible con Anki |
+| `{rojo: texto}` | color: negro, blanco, rojo, carmesi, naranja, verde (militar), azul (índigo), morado o gris |
+| `# Título` · `## Subtítulo` | títulos |
+| `> texto` · `> [!perla]` · `> [!ojo]` · `> [!mnemo]` | recuadro: simple, perla clínica, ojo, mnemotecnia |
+| `---` sola en su línea | línea separadora |
+| `::: centro` … `:::` (también `izquierda`, `derecha`, `justificado`) | alineación del bloque |
 | botón 🖼 del editor | imagen (se amplía al tocarla) |
+
+Los botones de color, título, recuadro, línea y alineación de la barra del editor escriben estas marcas por ti. Detalles y casos especiales en [docs/formato-texto.md](docs/formato-texto.md).
 
 El texto **nunca** se interpreta como HTML. Si importas HTML (por ejemplo, un CSV exportado de Anki), se convierte a este formato y se descartan scripts y recursos externos.
 

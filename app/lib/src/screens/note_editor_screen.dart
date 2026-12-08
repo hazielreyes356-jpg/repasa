@@ -13,6 +13,7 @@ import '../state/providers.dart';
 import '../util/file_io.dart';
 import '../widgets/card_view.dart';
 import '../widgets/common.dart';
+import '../widgets/markup_view.dart';
 import 'editor_images.dart';
 
 class NoteEditorScreen extends ConsumerStatefulWidget {
@@ -244,6 +245,23 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
   }
 
   void _insert(String s) => _wrap(s, '');
+
+  /// Aplica un cambio de formato de [MarkupEdit] al campo activo.
+  void _edit(MarkupEditResult Function(String text, int start, int end) change) {
+    final c = _active;
+    if (c == null) return;
+    final sel = c.selection;
+    final text = c.text;
+    final start = sel.isValid ? sel.start : text.length;
+    final end = sel.isValid ? sel.end : text.length;
+    final r = change(text, start, end);
+    c.value = TextEditingValue(
+      text: r.text,
+      selection: TextSelection(baseOffset: r.start, extentOffset: r.end),
+    );
+    _focus[_activeField]?.requestFocus();
+    _changed();
+  }
 
   void _cloze() {
     final key = _type.clozeField;
@@ -614,6 +632,11 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
           onInsert: _insert,
           onCloze: _cloze,
           onList: _bulletList,
+          onColor: (color) => _edit((t, a, b) => MarkupEdit.color(t, a, b, color)),
+          onHeading: (level) => _edit((t, a, b) => MarkupEdit.heading(t, a, b, level)),
+          onCallout: (kind) => _edit((t, a, b) => MarkupEdit.callout(t, a, b, kind)),
+          onRule: () => _edit(MarkupEdit.rule),
+          onAlign: (align) => _edit((t, a, b) => MarkupEdit.align(t, a, b, align)),
           imagesBusy: _imageStatus != null,
           hd: _hd,
           onImageFile: () => unawaited(_pickImage()),
@@ -685,7 +708,8 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
         const SizedBox(height: 12),
         Text(
           'Formato: **negrita**, *cursiva*, __subrayado__, ==resaltado==, '
-          'x^2^, H~2~O, \$fórmula\$, listas con "- ", tablas con "| a | b |". '
+          'x^2^, H~2~O, \$fórmula\$, listas con "- ", tablas con "| a | b |", '
+          '{rojo: color}, "# título", "> recuadro", "---" (línea) y "::: centro" … ":::" (alineación). '
           'Atajos: Ctrl+B/I/U, Ctrl+Shift+C (cloze), Ctrl+S (guardar), Ctrl+Enter (guardar y otra).',
           style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
         ),
@@ -748,6 +772,11 @@ class _Toolbar extends StatelessWidget {
     required this.onInsert,
     required this.onCloze,
     required this.onList,
+    required this.onColor,
+    required this.onHeading,
+    required this.onCallout,
+    required this.onRule,
+    required this.onAlign,
     required this.imagesBusy,
     required this.hd,
     required this.onImageFile,
@@ -761,6 +790,11 @@ class _Toolbar extends StatelessWidget {
   final void Function(String) onInsert;
   final VoidCallback onCloze;
   final VoidCallback onList;
+  final ValueChanged<MarkupColor> onColor;
+  final ValueChanged<int> onHeading;
+  final ValueChanged<CalloutKind?> onCallout;
+  final VoidCallback onRule;
+  final ValueChanged<MarkupAlign?> onAlign;
   final bool imagesBusy;
   final bool hd;
   final VoidCallback onImageFile;
@@ -775,8 +809,14 @@ class _Toolbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final u = undo;
+    final scheme = Theme.of(context).colorScheme;
     Widget b(IconData icon, String tip, VoidCallback onTap) =>
         IconButton(tooltip: tip, icon: Icon(icon), onPressed: onTap, visualDensity: VisualDensity.compact);
+    Widget item(IconData icon, String label, {Color? color}) => Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, size: 20, color: color),
+          const SizedBox(width: 10),
+          Text(label),
+        ]);
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
@@ -790,6 +830,80 @@ class _Toolbar extends StatelessWidget {
           b(Icons.format_list_bulleted, 'Lista', onList),
           b(Icons.functions, 'Fórmula LaTeX', () => onWrap(r'$', r'$', placeholder: r'\frac{a}{b}')),
           b(Icons.table_chart_outlined, 'Tabla', () => onInsert('\n| Columna 1 | Columna 2 |\n|---|---|\n| | |\n')),
+          PopupMenuButton<MarkupColor>(
+            tooltip: 'Color del texto',
+            icon: const Icon(Icons.format_color_text),
+            onSelected: onColor,
+            itemBuilder: (_) => [
+              for (final c in MarkupColor.values)
+                PopupMenuItem(
+                  value: c,
+                  height: 40,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Container(
+                      width: 18,
+                      height: 18,
+                      decoration: BoxDecoration(
+                        color: resolveMarkupColor(c, scheme).color,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: scheme.outline),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Text(c.label),
+                  ]),
+                ),
+            ],
+          ),
+          PopupMenuButton<int>(
+            tooltip: 'Título',
+            icon: const Icon(Icons.title),
+            onSelected: onHeading,
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 1, child: Text('Título', style: Theme.of(context).textTheme.titleLarge)),
+              PopupMenuItem(value: 2, child: Text('Subtítulo', style: Theme.of(context).textTheme.titleMedium)),
+              const PopupMenuItem(value: 0, child: Text('Texto normal')),
+            ],
+          ),
+          PopupMenuButton<String>(
+            tooltip: 'Recuadro',
+            icon: const Icon(Icons.format_quote),
+            onSelected: (v) => onCallout(v == 'quitar' ? null : CalloutKind.fromName(v)),
+            itemBuilder: (_) => [
+              for (final k in CalloutKind.values)
+                PopupMenuItem(
+                  value: k.id,
+                  child: item(
+                    calloutStyle(k, scheme).$2 ?? Icons.format_quote,
+                    k == CalloutKind.nota ? 'Recuadro simple' : k.label,
+                    color: calloutStyle(k, scheme).$1,
+                  ),
+                ),
+              PopupMenuItem(value: 'quitar', child: item(Icons.format_clear, 'Quitar recuadro')),
+            ],
+          ),
+          b(Icons.horizontal_rule, 'Línea separadora', onRule),
+          PopupMenuButton<String>(
+            tooltip: 'Alineación',
+            icon: const Icon(Icons.format_align_center),
+            onSelected: (v) => onAlign(v == 'quitar' ? null : MarkupAlign.fromName(v)),
+            itemBuilder: (_) => [
+              for (final a in MarkupAlign.values)
+                PopupMenuItem(
+                  value: a.id,
+                  child: item(
+                    switch (a) {
+                      MarkupAlign.izquierda => Icons.format_align_left,
+                      MarkupAlign.centro => Icons.format_align_center,
+                      MarkupAlign.derecha => Icons.format_align_right,
+                      MarkupAlign.justificado => Icons.format_align_justify,
+                    },
+                    a.label,
+                  ),
+                ),
+              PopupMenuItem(value: 'quitar', child: item(Icons.format_clear, 'Quitar alineación')),
+            ],
+          ),
           PopupMenuButton<String>(
             tooltip: 'Imagen',
             enabled: !imagesBusy,

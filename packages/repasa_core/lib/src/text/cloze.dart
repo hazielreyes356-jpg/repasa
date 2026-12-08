@@ -25,7 +25,7 @@ class Cloze {
       if (m == null) break;
       final n = int.parse(m.group(1)!);
       if (n < 1) problems.add('Número de cloze inválido: c$n (usa c1, c2…)');
-      final close = text.indexOf('}}', m.end);
+      final close = closeIndex(text, m.end);
       if (close < 0) {
         problems.add('Falta cerrar "}}" en la omisión c$n');
         break;
@@ -44,6 +44,32 @@ class Cloze {
       problems.add('Usa la forma {{c1::respuesta}} para crear omisiones');
     }
     return problems;
+  }
+
+  /// Posición del `}}` que cierra una omisión cuyo contenido empieza en
+  /// [from]. Salta escapes y llaves internas (un color `{rojo: …}` o una
+  /// fórmula); si no encuentra un cierre así, usa el primer `}}`, como antes.
+  static int closeIndex(String text, int from) {
+    var depth = 0;
+    var j = from;
+    while (j < text.length) {
+      final ch = text[j];
+      if (ch == r'\') {
+        j += 2;
+        continue;
+      }
+      if (ch == '{') {
+        depth++;
+      } else if (ch == '}') {
+        if (depth == 0) {
+          if (text.startsWith('}}', j)) return j;
+        } else {
+          depth--;
+        }
+      }
+      j++;
+    }
+    return text.indexOf('}}', from);
   }
 
   static RegExpMatch? _firstMatchFrom(String text, int start) {

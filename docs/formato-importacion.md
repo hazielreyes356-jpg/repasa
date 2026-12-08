@@ -62,7 +62,7 @@ propias fuentes: Repasa no inventa ni verifica el contenido.
 
 | Campo | Obligatorio | Valores |
 |---|---|---|
-| `stem` | sí | Enunciado (texto no vacío). Admite el formato de Repasa: `**negrita**`, `*cursiva*`, listas, tablas y fórmulas. |
+| `stem` | sí | Enunciado (texto no vacío). Admite el formato de Repasa: `**negrita**`, `*cursiva*`, colores, títulos, recuadros, listas, tablas, fórmulas y alineación (ver [formato-texto.md](formato-texto.md)). |
 | `options` | sí | 4 o 5 opciones no vacías y sin repetir. Puede ser un objeto `{"A": "…", "B": "…"}`, una lista de textos (se nombran A, B, C…) o una lista de `{"key": "A", "text": "…"}`. |
 | `answer` | sí | Clave de la opción correcta (`A`–`E`, sin importar mayúsculas). |
 | `id` | no | Identificador en el archivo; solo sirve para señalar errores en la vista previa. |

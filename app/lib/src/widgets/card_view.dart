@@ -121,7 +121,7 @@ class CardFace extends StatelessWidget {
     while (true) {
       final start = text.indexOf(open, i);
       if (start < 0) break;
-      final end = text.indexOf('}}', start + open.length);
+      final end = Cloze.closeIndex(text, start + open.length);
       if (end < 0) break;
       sb.write(text.substring(i, start));
       i = end + 2;

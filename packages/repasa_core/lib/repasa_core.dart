@@ -58,6 +58,7 @@ export 'src/sync/table_specs.dart';
 export 'src/text/cloze.dart';
 export 'src/text/html_import.dart';
 export 'src/text/markup.dart';
+export 'src/text/markup_edit.dart';
 export 'src/util/clock.dart';
 export 'src/util/deterministic_random.dart';
 export 'src/util/ids.dart';

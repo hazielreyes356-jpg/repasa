@@ -40,17 +40,108 @@ class MarkupView extends StatelessWidget {
       crossAxisAlignment: center ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (final b in blocks) _block(context, b, base),
+        for (final b in blocks) _block(context, b, base, null),
       ],
     );
   }
 
-  Widget _block(BuildContext context, MarkupBlock block, TextStyle base) {
+  static TextAlign _textAlignOf(MarkupAlign a) => switch (a) {
+        MarkupAlign.izquierda => TextAlign.left,
+        MarkupAlign.centro => TextAlign.center,
+        MarkupAlign.derecha => TextAlign.right,
+        MarkupAlign.justificado => TextAlign.justify,
+      };
+
+  static Alignment _alignmentOf(MarkupAlign a) => switch (a) {
+        MarkupAlign.centro => Alignment.topCenter,
+        MarkupAlign.derecha => Alignment.topRight,
+        MarkupAlign.izquierda || MarkupAlign.justificado => Alignment.topLeft,
+      };
+
+  /// Texto de un párrafo o título. Con alineación propia ocupa todo el
+  /// ancho disponible (si lo hay) y se coloca según el bloque `::: …`.
+  Widget _text(List<InlineSpan> spans, MarkupAlign? align) {
+    if (align == null) {
+      return Text.rich(TextSpan(children: spans), textAlign: textAlign);
+    }
+    return Align(
+      alignment: _alignmentOf(align),
+      heightFactor: 1,
+      child: Text.rich(TextSpan(children: spans), textAlign: _textAlignOf(align)),
+    );
+  }
+
+  Widget _block(BuildContext context, MarkupBlock block, TextStyle base, MarkupAlign? align) {
     switch (block) {
       case ParagraphBlock(:final inlines):
-        return Text.rich(
-          TextSpan(children: _spans(context, inlines, base)),
-          textAlign: textAlign,
+        return _text(_spans(context, inlines, base), align);
+      case HeadingBlock(:final level, :final inlines):
+        final size = (base.fontSize ?? 14) * (level == 1 ? 1.4 : 1.18);
+        final style = base.copyWith(
+          fontSize: size,
+          fontWeight: level == 1 ? FontWeight.w800 : FontWeight.w700,
+          height: 1.25,
+        );
+        return Padding(
+          padding: const EdgeInsets.only(top: 6, bottom: 2),
+          child: _text(_spans(context, inlines, style), align),
+        );
+      case RuleBlock():
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Container(height: 1, color: Theme.of(context).colorScheme.outlineVariant),
+        );
+      case CalloutBlock(:final kind, :final children):
+        final scheme = Theme.of(context).colorScheme;
+        final (accent, icon) = calloutStyle(kind, scheme);
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: kind == CalloutKind.nota
+                    ? scheme.surfaceContainerHighest.withValues(alpha: 0.6)
+                    : accent.withValues(alpha: 0.12),
+                border: Border(left: BorderSide(color: accent, width: 4)),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  heightFactor: 1,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (icon != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 4),
+                          child: Wrap(
+                            spacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Icon(icon, size: 18, color: accent),
+                              Text(kind.label, style: base.copyWith(fontWeight: FontWeight.w700, color: accent)),
+                            ],
+                          ),
+                        ),
+                      for (final b in children) _block(context, b, base, align ?? MarkupAlign.izquierda),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      case AlignBlock(align: final blockAlign, :final children):
+        return Column(
+          crossAxisAlignment:
+              textAlign == TextAlign.center ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final b in children) _block(context, b, base, blockAlign),
+          ],
         );
       case ListItemBlock(:final ordered, :final number, :final level, :final inlines):
         return Padding(
@@ -176,11 +267,16 @@ class MarkupView extends StatelessWidget {
 
   InlineSpan _textSpan(String text, InlineStyle st, TextStyle base, ColorScheme scheme) {
     var style = base;
+    final color = st.color;
     if (st.bold) style = style.copyWith(fontWeight: FontWeight.w700);
     if (st.italic) style = style.copyWith(fontStyle: FontStyle.italic);
     if (st.underline) style = style.copyWith(decoration: TextDecoration.underline);
     if (st.highlight) {
       style = style.copyWith(backgroundColor: scheme.tertiaryContainer);
+    }
+    if (color != null) {
+      final r = resolveMarkupColor(color, scheme);
+      style = style.copyWith(color: r.color, backgroundColor: r.background ?? style.backgroundColor);
     }
     if (st.superscript || st.subscript) {
       final size = (style.fontSize ?? 16) * 0.72;
@@ -194,4 +290,39 @@ class MarkupView extends StatelessWidget {
     }
     return TextSpan(text: text, style: style);
   }
+}
+
+double _contrast(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  return ((la > lb ? la : lb) + 0.05) / ((la > lb ? lb : la) + 0.05);
+}
+
+/// Tono de un color de la paleta para el tema actual: el que mejor se lee
+/// sobre el fondo. Negro y blanco no cambian; si no se leen, llevan un fondo
+/// de contraste.
+({Color color, Color? background}) resolveMarkupColor(MarkupColor c, ColorScheme scheme) {
+  final surface = scheme.surface;
+  final light = Color(c.onLight);
+  final dark = Color(c.onDark);
+  if (c.isNeutral) {
+    if (_contrast(light, surface) >= 3) return (color: light, background: null);
+    return (
+      color: light,
+      background: c == MarkupColor.negro ? const Color(0xFFEDEDED) : const Color(0xFF2B2B2B),
+    );
+  }
+  return (color: _contrast(light, surface) >= _contrast(dark, surface) ? light : dark, background: null);
+}
+
+/// Color de acento e icono de cada tipo de recuadro (la nota simple no
+/// lleva icono).
+(Color, IconData?) calloutStyle(CalloutKind kind, ColorScheme scheme) {
+  final dark = scheme.surface.computeLuminance() < 0.35;
+  return switch (kind) {
+    CalloutKind.nota => (scheme.outline, null),
+    CalloutKind.perla => (dark ? const Color(0xFFE6C45C) : const Color(0xFF9A7209), Icons.auto_awesome_rounded),
+    CalloutKind.ojo => (dark ? const Color(0xFFEF9A9A) : const Color(0xFFC62828), Icons.warning_amber_rounded),
+    CalloutKind.mnemo => (dark ? const Color(0xFFCE93D8) : const Color(0xFF7B1FA2), Icons.psychology_alt_outlined),
+  };
 }
