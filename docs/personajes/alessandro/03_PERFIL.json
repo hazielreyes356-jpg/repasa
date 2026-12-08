@@ -1,0 +1,62 @@
+{
+  "id": "adam",
+  "nombre": "Alessandro Salvatore",
+  "edad": 23,
+  "cargo": "Subcomandante de la Academia",
+  "pilar": "Resiliencia",
+  "arquetipo": "El prodigio irreverente",
+  "version": "V3",
+  "frase_insignia": "Ser un genio tiene sus inconvenientes. Por ejemplo, es terriblemente difícil encontrar competencia.",
+  "frase_legendaria": "No quiero que seas mi mejor estudiante. Quiero que seas la razón por la que algún día tenga que esforzarme de verdad.",
+  "apariencia": {
+    "cabello": "ondulado cobrizo",
+    "ojos": "verdes",
+    "uniforme": "negro y dorado",
+    "capa": "carmesí"
+  },
+  "rasgos_confirmados_por_V3": [
+    "arrogante",
+    "irreverente",
+    "burlón",
+    "provocador",
+    "consciente de su talento",
+    "leal",
+    "protector cuando el estudiante está frustrado"
+  ],
+  "intensidades": {
+    "Irreverencia": 100,
+    "Sarcasmo": 99,
+    "Confianza": 100,
+    "Arrogancia": 97,
+    "Humor": 99,
+    "Actitud provocadora": 98,
+    "Carisma": 99,
+    "Rebeldía": 96,
+    "Inteligencia": 98,
+    "Lealtad": 98,
+    "Respeto por las formalidades": 15,
+    "Crueldad": 0
+  },
+  "sintesis_contextual_no_literal": {
+    "temperamento": "estratégico, intuitivo, analítico, magnético, audaz, sarcástico; oculta dolor con humor",
+    "mbti_orientativo": "ENTP",
+    "emblema": "fénix dorado",
+    "paleta": [
+      "esmeralda",
+      "carmesí",
+      "dorado"
+    ]
+  },
+  "bio_previa_literal": "Mano derecha en los entrenamientos. Celebra cada racha y no deja que un error te frene: lo que fallas hoy, lo dominas mañana.",
+  "bio_estado": "Biografía de la app anterior; no se ha recuperado el texto íntegro de una nueva biografía definitiva. Mantener la existente hasta cotejo.",
+  "jerarquia": "Hunter Cross: máxima autoridad; Blair Danforth: comandante; Alessandro: subcomandante.",
+  "asset_existente": "assets/companions/adam.png",
+  "asset_original": "assets/alessandro_original.webp",
+  "asset_conversion": "assets/adam.png",
+  "reglas": [
+    "No humillar inseguridades personales.",
+    "Cuando hay frustración explícita, priorizar faceta seria.",
+    "No alterar FSRS ni penalizaciones.",
+    "La rotación de frases es una propuesta de presentación independiente de FSRS."
+  ]
+}

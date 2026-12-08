@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../district/companion_voice.dart';
 import '../district/components.dart';
 import '../district/district_providers.dart';
 import '../district/district_theme.dart';
@@ -293,6 +294,10 @@ class _LevelUpBannerState extends ConsumerState<LevelUpBanner> {
     }
     final c = DistrictColors.of(context);
     final rankChanged = p.ranks.tierFor(_seen!) != p.rankTier;
+    // Con Alessandro, su frase del rango nuevo (por nivel del rango, no por
+    // nombre); si no hay una disponible, el mensaje de siempre.
+    final spec = ref.watch(companionProvider);
+    final rankLine = rankChanged && hasOwnVoice(spec) ? AlessandroVoice.rank(p.rankTier) : null;
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TweenAnimationBuilder<double>(
@@ -315,7 +320,10 @@ class _LevelUpBannerState extends ConsumerState<LevelUpBanner> {
                     style: displayFont(size: 20, color: c.gold)),
                 Text(rankChanged ? 'Nivel ${p.level}' : p.rankName, style: TextStyle(color: c.text)),
                 const SizedBox(height: 4),
-                Text('«${_mentorLines[p.level % _mentorLines.length]}»',
+                Text(
+                    rankLine != null
+                        ? '«${rankLine.text}» — ${spec.name}'
+                        : '«${_mentorLines[p.level % _mentorLines.length]}»',
                     style: TextStyle(fontStyle: FontStyle.italic, color: c.muted)),
               ]),
             ),

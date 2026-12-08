@@ -3,7 +3,7 @@ Ilustraciones de acompañantes
 
 jei.png  Blair L., Comandante de la Academia
 h.png    Tyler Bell, Líder de la Academia
-adam.png Adam C., Subcomandante de la Academia
+adam.png Alessandro Salvatore, Subcomandante de la Academia (id adam)
 
 Ilustraciones de Haziel Reyes para Repasa. Según su autor, las generó con
 ChatGPT (OpenAI) a partir de descripciones propias, sin usar imágenes ni
@@ -14,6 +14,9 @@ imágenes generadas con inteligencia artificial.
 Se incluyen para usarse dentro de Repasa. Para cualquier otro uso, pide
 permiso a su autor.
 
-Las tres son recortes de busto (4:5) de las imágenes originales. La de Tyler Bell sale
-de su hoja de personaje; el fondo se quitó con una herramienta automática.
+jei.png y h.png son recortes de busto (4:5) de las imágenes originales. La de
+Tyler Bell sale de su hoja de personaje; el fondo se quitó con una herramienta
+automática. adam.png es el retrato completo de Alessandro Salvatore (V3) en PNG
+con fondo transparente, 1199 × 1312, sin redimensionar; la app lo encuadra por
+código. El original (WebP) está en docs/personajes/alessandro/.
 

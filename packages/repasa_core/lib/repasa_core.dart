@@ -1,6 +1,7 @@
 /// Núcleo de Repasa: lógica de dominio, datos, FSRS y sincronización.
 library;
 
+export 'src/characters/alessandro.dart';
 export 'src/clinical/clinical_case.dart';
 export 'src/clinical/clinical_run.dart';
 export 'src/data/cards_repository.dart';

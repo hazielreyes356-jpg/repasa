@@ -7,7 +7,7 @@ import '../game/boss_battle.dart';
 import '../knowledge/skill_tree.dart';
 
 /// Línea de diálogo de la campaña. [speaker] es el id del compañero
-/// (`jei` = Blair L., `h` = Tyler Bell, `adam` = Adam C.) o null para el
+/// (`jei` = Blair L., `h` = Tyler Bell, `adam` = Alessandro Salvatore) o null para el
 /// narrador.
 @immutable
 class StoryLine {

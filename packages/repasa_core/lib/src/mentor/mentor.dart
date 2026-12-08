@@ -179,9 +179,17 @@ class MentorMemory {
 /// Datos de una respuesta de estudio, tomados ANTES de calificar.
 @immutable
 class AnswerFacts {
-  const AnswerFacts({required this.rating, required this.lapsesBefore, required this.stateBefore});
+  const AnswerFacts({
+    required this.rating,
+    required this.lapsesBefore,
+    required this.stateBefore,
+    this.topics = const [],
+  });
 
   final ReviewRating rating;
+
+  /// Etiquetas de la tarjeta (para frases que mencionan un tema concreto).
+  final List<String> topics;
 
   /// Olvidos que llevaba la tarjeta según FSRS.
   final int lapsesBefore;
@@ -367,13 +375,21 @@ abstract final class Mentor {
   static const hardLapses = 2;
 
   /// Reacción a una respuesta de estudio (null = el mentor calla).
-  static MentorLine? onAnswer(AnswerFacts f, MentorSettings s, MentorMemory m) {
+  /// [routine] cambia las frases de rutina por las de un personaje (p. ej.
+  /// Alessandro); las del §17 y la frecuencia no cambian.
+  static MentorLine? onAnswer(
+    AnswerFacts f,
+    MentorSettings s,
+    MentorMemory m, {
+    List<MentorLine> Function(AnswerFacts f)? routine,
+  }) {
     m.answers++;
     if (!s.frequency.duringStudy) return null;
     final context = contextFor(f);
     if (context != null && m.canSay(context.id, contextualCooldown)) return m.say(context);
     if (s.frequency == MentorFrequency.moments && m.answers % momentsEvery != 0) return null;
-    return m.say(m.pick(MentorLines.poolFor(f.rating)));
+    final custom = routine?.call(f);
+    return m.say(m.pick(custom == null || custom.isEmpty ? MentorLines.poolFor(f.rating) : custom));
   }
 
   /// Frase del §17 que corresponde a esta respuesta, si alguna.

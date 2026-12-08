@@ -160,7 +160,7 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
             ),
             if (!abandoned) ...[
               const SizedBox(height: 12),
-              _ExamRewardStrip(sessionId: s.id, score: g.score),
+              _ExamRewardStrip(sessionId: s.id, score: g.score, longestStreak: r.longestCorrectStreak),
             ],
             if (timed) ...[
               const SizedBox(height: 10),
@@ -291,21 +291,25 @@ class _ExamResultsScreenState extends ConsumerState<ExamResultsScreen> {
 /// desglose y logros conseguidos. Todo derivado: entregar dos veces no
 /// duplica nada, y no cambia la calificación.
 class _ExamRewardStrip extends ConsumerWidget {
-  const _ExamRewardStrip({required this.sessionId, required this.score});
+  const _ExamRewardStrip({required this.sessionId, required this.score, this.longestStreak = 0});
 
   final String sessionId;
   final double score;
 
+  /// Racha más larga de aciertos del examen.
+  final int longestStreak;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = DistrictColors.of(context);
-    final (expression, line) = examEndLine(score);
+    final (expression, line, detail) =
+        examEndLineFor(ref.watch(companionProvider), score, longestStreak: longestStreak);
     final game = personalizationOf(ref).showGameElements;
     final rewards = ref.watch(examRewardsProvider).value;
     final xp = rewards?.bySession[sessionId];
     final unlocked = rewards?.unlockedIn(sessionId) ?? const <ExamAchievement>[];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      ExamCompanionNote(expression: expression, message: line),
+      ExamCompanionNote(expression: expression, message: line, detail: detail),
       if (game && xp != null)
         Wrap(spacing: 10, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
           Chip(

@@ -53,6 +53,12 @@ class CompanionSpec {
     this.asset,
     this.faceScale = 2.0,
     this.imageId,
+    this.age,
+    this.pillar,
+    this.motto,
+    this.portraitFit = BoxFit.cover,
+    this.portraitAlignment = Alignment.topCenter,
+    this.faceAlignmentY = -0.87,
   });
 
   final String id;
@@ -80,6 +86,20 @@ class CompanionSpec {
   /// sobre [asset] y sobre el dibujo.
   final String? imageId;
 
+  /// Edad oficial, pilar y frase insignia (solo los personajes que los
+  /// tienen aprobados).
+  final int? age;
+  final String? pillar;
+  final String? motto;
+
+  /// Encuadre de [asset] en el retrato (las ilustraciones de busto 4:5 usan
+  /// los valores por defecto).
+  final BoxFit portraitFit;
+  final Alignment portraitAlignment;
+
+  /// Posición vertical de [asset] en el avatar redondo (−1 = arriba).
+  final double faceAlignmentY;
+
   /// El mismo personaje con el aspecto propio del usuario aplicado.
   CompanionSpec withLook(CompanionLook? look) {
     if (look == null || look.isEmpty) return this;
@@ -98,6 +118,12 @@ class CompanionSpec {
       asset: asset,
       faceScale: faceScale,
       imageId: look.imageId,
+      age: age,
+      pillar: pillar,
+      motto: motto,
+      portraitFit: portraitFit,
+      portraitAlignment: portraitAlignment,
+      faceAlignmentY: faceAlignmentY,
     );
   }
 
@@ -139,11 +165,16 @@ class CompanionSpec {
   /// Lía, Teo y Mara (dibujados por código) se retiraron en la versión 0.4.4.
   /// Quien los tuviera elegidos pasa a ver al primero de esta lista
   /// (acompañante) o el emblema (avatar); sus ajustes no se borran.
-  /// Ilustración aportada por el usuario (ver assets/companions/LICENCIA.txt).
+  ///
+  /// Alessandro Salvatore (V3). El id `adam` no cambia: con él se guardan la
+  /// elección y el aspecto propio del usuario. Sus diálogos están en
+  /// `AlessandroV3` (repasa_core). La ilustración es la completa (no un
+  /// recorte 4:5): se encuadra por código, sin deformarla ni recortar la cara
+  /// (ver assets/companions/LICENCIA.txt).
   static const adam = CompanionSpec(
     id: 'adam',
-    name: 'Adam C.',
-    role: 'Subcomandante de la Academia',
+    name: AlessandroV3.name,
+    role: AlessandroV3.role,
     bio: 'Mano derecha en los entrenamientos. Celebra cada racha y no deja que un '
         'error te frene: lo que fallas hoy, lo dominas mañana.',
     skin: Color(0xFFC48A5E),
@@ -154,7 +185,13 @@ class CompanionSpec {
     cut: HairCut.curly,
     gear: Gear.satchel,
     asset: 'assets/companions/adam.png',
-    faceScale: 1.6,
+    faceScale: 1.5,
+    faceAlignmentY: -1,
+    portraitFit: BoxFit.fitWidth,
+    portraitAlignment: Alignment.bottomCenter,
+    age: AlessandroV3.age,
+    pillar: AlessandroV3.pillar,
+    motto: 'Ser un genio tiene sus inconvenientes. Por ejemplo, es terriblemente difícil encontrar competencia.',
   );
 
   static const all = [jei, h, adam];
@@ -375,8 +412,8 @@ class _CompanionPhoto extends ConsumerWidget {
           child: SizedBox.expand(
             child: Image(
               image: image,
-              fit: BoxFit.cover,
-              alignment: bytes != null ? const Alignment(0, -0.35) : Alignment.topCenter,
+              fit: bytes != null ? BoxFit.cover : spec.portraitFit,
+              alignment: bytes != null ? const Alignment(0, -0.35) : spec.portraitAlignment,
               gaplessPlayback: true,
               filterQuality: FilterQuality.medium,
               errorBuilder: (_, _, _) => fallback,
@@ -428,7 +465,7 @@ class CompanionFace extends ConsumerWidget {
         child: OverflowBox(
           maxWidth: size * spec.faceScale,
           maxHeight: size * spec.faceScale * 1.25,
-          alignment: const Alignment(0, -0.87),
+          alignment: Alignment(0, spec.faceAlignmentY),
           child: Image.asset(
             spec.asset!,
             width: size * spec.faceScale,

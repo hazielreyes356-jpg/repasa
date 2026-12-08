@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../district/companion_voice.dart';
 import '../district/companions.dart';
 import '../district/components.dart';
 import '../district/district_providers.dart';
@@ -239,7 +240,7 @@ class _Header extends ConsumerWidget {
             child: CompanionCallout(
               spec: spec,
               expression: CompanionExpression.welcome,
-              message: companionLine(CompanionExpression.welcome, tribute: look.tributeName),
+              message: welcomeLineFor(ref, spec, tribute: look.tributeName),
               size: width >= 1300 ? 200 : 170,
               bubbleFirst: true,
               bubbleMaxWidth: 230,

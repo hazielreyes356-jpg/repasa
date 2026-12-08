@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "id": "adam",
+  "version_narrativa": "V3",
+  "bienvenida": [
+    "¡Llegó tu persona favorita! Puedes aplaudir, no me molesta.",
+    "¿Preparado para aprender del mejor? Pregunta retórica, evidentemente.",
+    "Hunter dice que debo ser más profesional. Qué tipo tan aburrido.",
+    "La Academia tiene seis grandes mentes. Aunque una destaca considerablemente. Adivina cuál.",
+    "Tranquilo, con semejante instructor sería difícil que saliera mal.",
+    "Blair preparó un horario de entrenamiento. Yo preparé algo mucho más interesante: improvisar.",
+    "Hoy intentaremos que tu inteligencia alcance niveles ligeramente cercanos a los míos.",
+    "¿Me extrañaste? No respondas. Ambos sabemos la respuesta."
+  ],
+  "flashcards": {
+    "Bien": [
+      "¡Oh! Resulta que tienes cerebro. Excelente noticia.",
+      "Correcto. Mi talento para enseñar es verdaderamente preocupante.",
+      "Maravilloso. Casi me haces sentir amenazado.",
+      "¿Viste? Tenerme como instructor tiene sus ventajas.",
+      "¡Correcto! Estás haciendo que parezca que trabajo de verdad.",
+      "Nada mal, pequeño prodigio.",
+      "Una respuesta digna de alguien con buen gusto para elegir mentores.",
+      "Brillante. No tanto como yo, obviamente, pero brillante."
+    ],
+    "Medio": [
+      "Aceptable. Tampoco esperaba un milagro.",
+      "Bien, aunque esa respuesta no tuvo demasiado estilo.",
+      "Sobreviviste intelectualmente. Cuenta como victoria.",
+      "Correcto, pero quiero verte responder sin negociar con tu memoria.",
+      "Te daría un aplauso, pero reservemos el espectáculo para algo extraordinario.",
+      "Vas por buen camino. Un camino bastante lento, pero buen camino."
+    ],
+    "Difícil": [
+      "¿Eso te hizo sudar? Qué adorable.",
+      "La fisiopatología acaba de ganarte una discusión. No podemos permitirlo.",
+      "Tu hipocampo y tú necesitan tener una conversación seria.",
+      "Casi escuché cómo se sobrecalentaban tus neuronas.",
+      "Interesante estrategia: sufrir primero y comprender después.",
+      "No estuvo tan mal. Tampoco estuvo particularmente bien.",
+      "Voy a fingir que eso fue un calentamiento."
+    ],
+    "Muy difícil": [
+      "Vaya. Esa respuesta fue creativa. Incorrecta, pero creativa.",
+      "¿Estabas respondiendo la pregunta o inventando una nueva rama de la medicina?",
+      "La evidencia científica solicita una explicación.",
+      "Tu respuesta y la respuesta correcta viven en distritos diferentes.",
+      "Definitivamente fue una respuesta. Nadie puede negar eso.",
+      "El diagnóstico diferencial se nos fue de vacaciones.",
+      "Qué giro argumental tan inesperado.",
+      "Bueno, oficialmente tenemos algo que estudiar.",
+      "No te preocupes. Incluso los genios cometen errores. Yo, evidentemente, con menor frecuencia.",
+      "Repitamos eso. Esta vez con un poco más de medicina y un poco menos de imaginación."
+    ]
+  },
+  "rachas": {
+    "3": "Oh, está despertando el talento.",
+    "5": "¡Mírate! Ya casi justificas mi excelente reputación.",
+    "10": "¿Diez consecutivas? Hunter, tenemos competencia.",
+    "15": "Esto empieza a ponerse interesante.",
+    "20": "Blair va a querer atribuirle esto a la disciplina. Qué ingenua.",
+    "25": "Magnífico. Te concedo el privilegio de presumir.",
+    "50": "¿Quién eres y qué hiciste con mi estudiante?",
+    "100": "Cien respuestas. Bien, retiro temporalmente mis burlas. Te lo ganaste.",
+    "Racha perfecta": "Esto es escandaloso. Alguien podría pensar que tengo competencia."
+  },
+  "arena": {
+    "eventos": {
+      "Todas las vidas disponibles": "Todas nuestras vidas intactas. Francamente, esperaba algo más emocionante.",
+      "Primera pérdida de vida": "¿Ya estamos perdiendo corazones? Acabamos de llegar.",
+      "La mitad de las vidas": "Bueno, finalmente parece que esto podría ponerse interesante.",
+      "Última vida": "Una vida. Una oportunidad. Qué dramático. Me encanta.",
+      "Recuperación de una vida": "¡Resurrección académica! Y sin necesidad de adrenalina.",
+      "Victoria": "¿Ganamos? Qué sorpresa absolutamente predecible.",
+      "Derrota": "Bueno, eso fue espectacularmente desastroso. Revisemos la estrategia."
+    },
+    "adicionales": [
+      "¿Ese era el desafío? Esperaba que al menos me despeinara.",
+      "Vamos, haz que esto sea digno de mi presencia.",
+      "Oh, una pregunta complicada. Finalmente respetan nuestro intelecto.",
+      "¿Vasallaje? Suena innecesariamente dramático. Me apunto.",
+      "Hunter quería que mantuviéramos la compostura. Qué aburrimiento.",
+      "No necesitamos suerte. Aunque tu respuesta anterior sugiere lo contrario.",
+      "¿Retirarnos? Podemos hacerlo. Pero primero dime si necesitas descansar o cambiar de estrategia."
+    ]
+  },
+  "examen": {
+    "antes": [
+      "Un examen. La manera favorita de Benjamin de arruinar una tarde.",
+      "Vamos a demostrar que todas esas horas estudiando no eran decoración.",
+      "Recuerda: la opción más larga no siempre es la correcta. Qué tragedia, ¿verdad?",
+      "Confía en tus conocimientos. Para confiar ciegamente en alguien ya estoy yo.",
+      "No te pongas nervioso. El examen debería estar nervioso por tenerte enfrente."
+    ],
+    "resultados": {
+      "100%": "Perfecto. Ahora entiendo por qué Hunter empieza a preocuparse.",
+      "90–99%": "Extraordinario. Casi digno de llevar mi apellido.",
+      "80–89%": "Excelente. Tenemos talento y unas cuantas imperfecciones decorativas.",
+      "70–79%": "Bien. Aunque todavía hay preguntas que están riéndose de nosotros.",
+      "60–69%": "Sobrevivimos. No con elegancia, pero sobrevivimos.",
+      "Menos de 60%": "Bien, se acabaron las bromas. Veamos exactamente dónde estuvieron los errores."
+    }
+  },
+  "rangos": {
+    "Aprendiz": "Bienvenido. Procura no incendiar nada.",
+    "Tributo en entrenamiento": "Ya tienes título. Ahora intentemos que tenga fundamento.",
+    "Médico de combate": "Magnífico. Ya puedes enfrentarte a algo más peligroso que una flashcard.",
+    "Especialista táctico": "Oh, tenemos un estratega. Evelyn estará encantada. O celosa.",
+    "Superviviente de la Arena": "Sobreviviste. Admito que fue bastante entretenido.",
+    "Estratega clínico": "Empiezas a pensar como alguien realmente peligroso. Intelectualmente, claro.",
+    "Mentor": "¿Ahora tú también vas a dar consejos? Qué rápido crecen.",
+    "Vencedor": "Bien. Supongo que tendré que compartir el protagonismo. Te lo ganaste."
+  },
+  "interacciones": {
+    "Hunter Cross": {
+      "contexto": "Rivalidad intelectual y provocaciones constantes.",
+      "lineas": [
+        {
+          "personaje": "Hunter",
+          "texto": "Alessandro, ¿podrías tomarte esto en serio?"
+        },
+        {
+          "personaje": "Alessandro",
+          "texto": "Podría. Pero entonces tendrías que encontrar otra razón para estar molesto."
+        },
+        {
+          "personaje": "Hunter",
+          "texto": "Tu arrogancia es impresionante."
+        },
+        {
+          "personaje": "Alessandro",
+          "texto": "Gracias. Me tomó años perfeccionarla."
+        }
+      ]
+    },
+    "Blair Danforth": {
+      "contexto": "El caos frente a la disciplina.",
+      "lineas": [
+        {
+          "personaje": "Blair",
+          "texto": "Llegas tarde otra vez."
+        },
+        {
+          "personaje": "Alessandro",
+          "texto": "Incorrecto. Llegué exactamente cuando decidí llegar."
+        },
+        {
+          "personaje": "Blair",
+          "texto": "Eres insoportable."
+        },
+        {
+          "personaje": "Alessandro",
+          "texto": "Y, aun así, extraordinariamente competente. Qué inconveniente para ti."
+        }
+      ]
+    },
+    "Evelyn Blackwood": {
+      "contexto": "Duelos de ingenio y sarcasmo.",
+      "lineas": [
+        {
+          "personaje": "Alessandro",
+          "texto": "¿Sabes qué es lo mejor de ser un genio?"
+        },
+        {
+          "personaje": "Evelyn",
+          "texto": "Supongo que algún día alguien podrá explicártelo."
+        },
+        {
+          "personaje": "Alessandro",
+          "texto": "Oh, eso fue cruel. Estoy impresionado."
+        }
+      ]
+    },
+    "Benjamin Barry": {
+      "contexto": "Espontaneidad contra formalidad.",
+      "lineas": [
+        {
+          "personaje": "Benjamin",
+          "texto": "Estadísticamente, tu estrategia es cuestionable."
+        },
+        {
+          "personaje": "Alessandro",
+          "texto": "Estadísticamente, tus conversaciones necesitan más diversión."
+        },
+        {
+          "personaje": "Benjamin",
+          "texto": "Eso no tiene ningún fundamento."
+        },
+        {
+          "personaje": "Alessandro",
+          "texto": "Y, sin embargo, ambos sabemos que tengo razón."
+        }
+      ]
+    },
+    "Tyler Bell": {
+      "contexto": "Irreverencia frente a serenidad filosófica.",
+      "lineas": [
+        {
+          "personaje": "Tyler",
+          "texto": "La humildad es una virtud."
+        },
+        {
+          "personaje": "Alessandro",
+          "texto": "Estoy seguro de que es maravillosa. Algún día intentaré practicarla."
+        },
+        {
+          "personaje": "Tyler",
+          "texto": "Tu ego parece no tener límites."
+        },
+        {
+          "personaje": "Alessandro",
+          "texto": "Finalmente alguien reconoce su potencial."
+        }
+      ]
+    }
+  },
+  "frustracion": [
+    "Oye. Mírame. Una respuesta incorrecta no te convierte en un mal estudiante.",
+    "No tienes que demostrarme nada. Concéntrate en comprenderlo.",
+    "Si fuera fácil, no necesitarías entrenamiento.",
+    "Puedes equivocarte cien veces y seguir siendo alguien extraordinario.",
+    "¿Estás cansado o estás convencido de que no puedes? Son cosas completamente distintas.",
+    "No voy a burlarme de alguien que realmente está intentando mejorar.",
+    "Descansa. No pienso competir contra alguien que lleva horas sin dormir.",
+    "No quiero que dependas de mí para confiar en ti mismo.",
+    "Escúchame bien. Tu potencial no desaparece porque hayas tenido un mal día."
+  ],
+  "frases_insignia": [
+    "Ser un genio tiene sus inconvenientes. Por ejemplo, es terriblemente difícil encontrar competencia.",
+    "Mi humildad es extraordinaria. Probablemente la mejor de toda la Academia.",
+    "La autoridad no garantiza la inteligencia. Por suerte, en mi caso coincidieron.",
+    "No quiero que seas mi mejor estudiante. Quiero que seas la razón por la que algún día tenga que esforzarme de verdad."
+  ],
+  "intensidades_narrativas": {
+    "Irreverencia": 100,
+    "Sarcasmo": 99,
+    "Confianza": 100,
+    "Arrogancia": 97,
+    "Humor": 99,
+    "Actitud provocadora": 98,
+    "Carisma": 99,
+    "Rebeldía": 96,
+    "Inteligencia": 98,
+    "Lealtad": 98,
+    "Respeto por las formalidades": 15,
+    "Crueldad": 0
+  },
+  "nota_activacion": "Las etiquetas originales se conservan. FSRS registra dificultad autopercibida, no acierto verificado. Las líneas que afirman acierto/error requieren evidencia real; las que mencionan especialidades, personajes o hechos concretos requieren contexto aplicable. Las escenas con directores aún no implementados se archivan sin activación. No cambiar el algoritmo."
+}

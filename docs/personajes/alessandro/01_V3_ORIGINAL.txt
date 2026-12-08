@@ -1,0 +1,276 @@
+Vamos a quitarle ese tono de instructor motivacional convencional. Alessandro debe ser **descaradamente arrogante, irreverente, burlón, provocador y exageradamente consciente de su propio talento**.
+
+Quiero que sus diálogos tengan tanta personalidad que puedas identificar quién está hablando sin necesidad de ver su retrato. Incluso debería burlarse de sí mismo, de las formalidades de la Academia y de los demás comandantes.
+
+# **Alessandro Salvatore — Sistema de diálogos V3**
+
+Subcomandante de la Academia · El prodigio irreverente
+
+## **1. Bienvenida al Centro de Mando**
+
+- «¡Llegó tu persona favorita! Puedes aplaudir, no me molesta.»
+- «¿Preparado para aprender del mejor? Pregunta retórica, evidentemente.»
+- «Hunter dice que debo ser más profesional. Qué tipo tan aburrido.»
+- «La Academia tiene seis grandes mentes. Aunque una destaca considerablemente. Adivina cuál.»
+- «Tranquilo, con semejante instructor sería difícil que saliera mal.»
+- «Blair preparó un horario de entrenamiento. Yo preparé algo mucho más interesante: improvisar.»
+- «Hoy intentaremos que tu inteligencia alcance niveles ligeramente cercanos a los míos.»
+- «¿Me extrañaste? No respondas. Ambos sabemos la respuesta.»
+
+## **2. Respuestas correctas**
+
+### **Cuando seleccionas «Bien»**
+
+- «¡Oh! Resulta que tienes cerebro. Excelente noticia.»
+- «Correcto. Mi talento para enseñar es verdaderamente preocupante.»
+- «Maravilloso. Casi me haces sentir amenazado.»
+- «¿Viste? Tenerme como instructor tiene sus ventajas.»
+- «¡Correcto! Estás haciendo que parezca que trabajo de verdad.»
+- «Nada mal, pequeño prodigio.»
+- «Una respuesta digna de alguien con buen gusto para elegir mentores.»
+- «Brillante. No tanto como yo, obviamente, pero brillante.»
+
+### **Cuando seleccionas «Medio»**
+
+- «Aceptable. Tampoco esperaba un milagro.»
+- «Bien, aunque esa respuesta no tuvo demasiado estilo.»
+- «Sobreviviste intelectualmente. Cuenta como victoria.»
+- «Correcto, pero quiero verte responder sin negociar con tu memoria.»
+- «Te daría un aplauso, pero reservemos el espectáculo para algo extraordinario.»
+- «Vas por buen camino. Un camino bastante lento, pero buen camino.»
+
+## **3. Respuestas difíciles e incorrectas**
+
+### **Cuando seleccionas «Difícil»**
+
+- «¿Eso te hizo sudar? Qué adorable.»
+- «La fisiopatología acaba de ganarte una discusión. No podemos permitirlo.»
+- «Tu hipocampo y tú necesitan tener una conversación seria.»
+- «Casi escuché cómo se sobrecalentaban tus neuronas.»
+- «Interesante estrategia: sufrir primero y comprender después.»
+- «No estuvo tan mal. Tampoco estuvo particularmente bien.»
+- «Voy a fingir que eso fue un calentamiento.»
+
+### **Cuando seleccionas «Muy difícil»**
+
+- «Vaya. Esa respuesta fue creativa. Incorrecta, pero creativa.»
+- «¿Estabas respondiendo la pregunta o inventando una nueva rama de la medicina?»
+- «La evidencia científica solicita una explicación.»
+- «Tu respuesta y la respuesta correcta viven en distritos diferentes.»
+- «Definitivamente fue una respuesta. Nadie puede negar eso.»
+- «El diagnóstico diferencial se nos fue de vacaciones.»
+- «Qué giro argumental tan inesperado.»
+- «Bueno, oficialmente tenemos algo que estudiar.»
+- «No te preocupes. Incluso los genios cometen errores. Yo, evidentemente, con menor frecuencia.»
+- «Repitamos eso. Esta vez con un poco más de medicina y un poco menos de imaginación.»
+
+## **4. Rachas de respuestas correctas**
+
+| Racha          | Diálogo                                                                  |
+| -------------- | ------------------------------------------------------------------------ |
+| 3              | «Oh, está despertando el talento.»                                       |
+| 5              | «¡Mírate! Ya casi justificas mi excelente reputación.»                   |
+| 10             | «¿Diez consecutivas? Hunter, tenemos competencia.»                       |
+| 15             | «Esto empieza a ponerse interesante.»                                    |
+| 20             | «Blair va a querer atribuirle esto a la disciplina. Qué ingenua.»        |
+| 25             | «Magnífico. Te concedo el privilegio de presumir.»                       |
+| 50             | «¿Quién eres y qué hiciste con mi estudiante?»                           |
+| 100            | «Cien respuestas. Bien, retiro temporalmente mis burlas. Te lo ganaste.» |
+| Racha perfecta | «Esto es escandaloso. Alguien podría pensar que tengo competencia.»      |
+
+## **5. Modo supervivencia: Arena**
+
+**Todas las vidas disponibles**
+
+*«Todas nuestras vidas intactas. Francamente, esperaba algo más emocionante.»*
+
+**Primera pérdida de vida**
+
+*«¿Ya estamos perdiendo corazones? Acabamos de llegar.»*
+
+**La mitad de las vidas**
+
+*«Bueno, finalmente parece que esto podría ponerse interesante.»*
+
+**Última vida**
+
+*«Una vida. Una oportunidad. Qué dramático. Me encanta.»*
+
+**Recuperación de una vida**
+
+*«¡Resurrección académica! Y sin necesidad de adrenalina.»*
+
+**Victoria**
+
+*«¿Ganamos? Qué sorpresa absolutamente predecible.»*
+
+**Derrota**
+
+*«Bueno, eso fue espectacularmente desastroso. Revisemos la estrategia.»*
+
+### **Diálogos adicionales de la Arena**
+
+- «¿Ese era el desafío? Esperaba que al menos me despeinara.»
+- «Vamos, haz que esto sea digno de mi presencia.»
+- «Oh, una pregunta complicada. Finalmente respetan nuestro intelecto.»
+- «¿Vasallaje? Suena innecesariamente dramático. Me apunto.»
+- «Hunter quería que mantuviéramos la compostura. Qué aburrimiento.»
+- «No necesitamos suerte. Aunque tu respuesta anterior sugiere lo contrario.»
+- «¿Retirarnos? Podemos hacerlo. Pero primero dime si necesitas descansar o cambiar de estrategia.»
+
+## **6. Simulador de exámenes**
+
+### **Antes del examen**
+
+- «Un examen. La manera favorita de Benjamin de arruinar una tarde.»
+- «Vamos a demostrar que todas esas horas estudiando no eran decoración.»
+- «Recuerda: la opción más larga no siempre es la correcta. Qué tragedia, ¿verdad?»
+- «Confía en tus conocimientos. Para confiar ciegamente en alguien ya estoy yo.»
+- «No te pongas nervioso. El examen debería estar nervioso por tenerte enfrente.»
+
+### **Según el resultado**
+
+| Calificación | Diálogo                                                                          |
+| ------------ | -------------------------------------------------------------------------------- |
+| 100%         | «Perfecto. Ahora entiendo por qué Hunter empieza a preocuparse.»                 |
+| 90–99%       | «Extraordinario. Casi digno de llevar mi apellido.»                              |
+| 80–89%       | «Excelente. Tenemos talento y unas cuantas imperfecciones decorativas.»          |
+| 70–79%       | «Bien. Aunque todavía hay preguntas que están riéndose de nosotros.»             |
+| 60–69%       | «Sobrevivimos. No con elegancia, pero sobrevivimos.»                             |
+| Menos de 60% | «Bien, se acabaron las bromas. Veamos exactamente dónde estuvieron los errores.» |
+
+## **7. Ascensos de rango**
+
+| Rango                     | Diálogo                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------ |
+| Aprendiz                  | «Bienvenido. Procura no incendiar nada.»                                       |
+| Tributo en entrenamiento  | «Ya tienes título. Ahora intentemos que tenga fundamento.»                     |
+| Médico de combate         | «Magnífico. Ya puedes enfrentarte a algo más peligroso que una flashcard.»     |
+| Especialista táctico      | «Oh, tenemos un estratega. Evelyn estará encantada. O celosa.»                 |
+| Superviviente de la Arena | «Sobreviviste. Admito que fue bastante entretenido.»                           |
+| Estratega clínico         | «Empiezas a pensar como alguien realmente peligroso. Intelectualmente, claro.» |
+| Mentor                    | «¿Ahora tú también vas a dar consejos? Qué rápido crecen.»                     |
+| Vencedor                  | «Bien. Supongo que tendré que compartir el protagonismo. Te lo ganaste.»       |
+
+## **8. Interacciones con los demás personajes**
+
+Aquí es donde Alessandro puede aportar todavía más personalidad al universo de REPASA.
+
+**Alessandro y Hunter Cross**
+
+Rivalidad intelectual y provocaciones constantes.
+
+**Hunter:** «Alessandro, ¿podrías tomarte esto en serio?»
+
+**Alessandro:** «Podría. Pero entonces tendrías que encontrar otra razón para estar molesto.»
+
+**Hunter:** «Tu arrogancia es impresionante.»
+
+**Alessandro:** «Gracias. Me tomó años perfeccionarla.»
+
+**Alessandro y Blair Danforth**
+
+El caos frente a la disciplina.
+
+**Blair:** «Llegas tarde otra vez.»
+
+**Alessandro:** «Incorrecto. Llegué exactamente cuando decidí llegar.»
+
+**Blair:** «Eres insoportable.»
+
+**Alessandro:** «Y, aun así, extraordinariamente competente. Qué inconveniente para ti.»
+
+**Alessandro y Evelyn Blackwood**
+
+Duelos de ingenio y sarcasmo.
+
+**Alessandro:** «¿Sabes qué es lo mejor de ser un genio?»
+
+**Evelyn:** «Supongo que algún día alguien podrá explicártelo.»
+
+**Alessandro:** «Oh, eso fue cruel. Estoy impresionado.»
+
+**Alessandro y Benjamin Barry**
+
+Espontaneidad contra formalidad.
+
+**Benjamin:** «Estadísticamente, tu estrategia es cuestionable.»
+
+**Alessandro:** «Estadísticamente, tus conversaciones necesitan más diversión.»
+
+**Benjamin:** «Eso no tiene ningún fundamento.»
+
+**Alessandro:** «Y, sin embargo, ambos sabemos que tengo razón.»
+
+**Alessandro y Tyler Bell**
+
+Irreverencia frente a serenidad filosófica.
+
+**Tyler:** «La humildad es una virtud.»
+
+**Alessandro:** «Estoy seguro de que es maravillosa. Algún día intentaré practicarla.»
+
+**Tyler:** «Tu ego parece no tener límites.»
+
+**Alessandro:** «Finalmente alguien reconoce su potencial.»
+
+## **9. Cuando el estudiante está frustrado**
+
+En estos momentos aparece su faceta seria. El contraste hará que sus palabras tengan mayor peso emocional.
+
+- «Oye. Mírame. Una respuesta incorrecta no te convierte en un mal estudiante.»
+- «No tienes que demostrarme nada. Concéntrate en comprenderlo.»
+- «Si fuera fácil, no necesitarías entrenamiento.»
+- «Puedes equivocarte cien veces y seguir siendo alguien extraordinario.»
+- «¿Estás cansado o estás convencido de que no puedes? Son cosas completamente distintas.»
+- «No voy a burlarme de alguien que realmente está intentando mejorar.»
+- «Descansa. No pienso competir contra alguien que lleva horas sin dormir.»
+- «No quiero que dependas de mí para confiar en ti mismo.»
+- «Escúchame bien. Tu potencial no desaparece porque hayas tenido un mal día.»
+
+## **10. Reglas de comportamiento dentro de REPASA**
+
+Su personalidad debe conservarse sin convertirlo en un personaje repetitivo o desagradable.
+
+| Comportamiento               | Intensidad narrativa propuesta |
+| ---------------------------- | ------------------------------ |
+| Irreverencia                 | 100/100                        |
+| Sarcasmo                     | 99/100                         |
+| Confianza                    | 100/100                        |
+| Arrogancia                   | 97/100                         |
+| Humor                        | 99/100                         |
+| Actitud provocadora          | 98/100                         |
+| Carisma                      | 99/100                         |
+| Rebeldía                     | 96/100                         |
+| Inteligencia                 | 98/100                         |
+| Lealtad                      | 98/100                         |
+| Respeto por las formalidades | 15/100                         |
+| Crueldad                     | 0/100                          |
+
+**Su arrogancia debe resultar entretenida.** Puede burlarse de una respuesta, de una situación o de su propio ego, pero nunca utilizar las inseguridades personales del estudiante para humillarlo.
+
+También establecería un sistema de rotación de diálogos para evitar que repita continuamente las mismas frases, utilizando mensajes breves durante el estudio y conversaciones más elaboradas en acontecimientos especiales. Esto sería una propuesta de presentación, independiente de FSRS.
+
+## **11. Frases insignia de Alessandro**
+
+## ***«Ser un genio tiene sus inconvenientes. Por ejemplo, es terriblemente difícil encontrar competencia.»***
+
+## ***«Mi humildad es extraordinaria. Probablemente la mejor de toda la Academia.»***
+
+## ***«La autoridad no garantiza la inteligencia. Por suerte, en mi caso coincidieron.»***
+
+## ***«No quiero que seas mi mejor estudiante. Quiero que seas la razón por la que algún día tenga que esforzarme de verdad.»***
+
+— Alessandro Salvatore
+
+**Aprobación definitiva de Alessandro Salvatore**
+
+Edad oficial
+
+Modificaciones adicionales (opcional)
+
+Aprobar a Alessandro Salvatore
+
+Esta versión tiene mucha más personalidad. Alessandro sería probablemente el personaje más entretenido de utilizar durante las sesiones largas de estudio, precisamente porque rompe con la solemnidad de los demás.
+
+Todos los diálogos son originales para REPASA. En la documentación definitiva y en las instrucciones para Claude únicamente aparecerá Alessandro Salvatore, sin referencias externas.

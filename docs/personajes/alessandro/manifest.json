@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "package_type": "repasa_character_handoff",
+  "character_id": "adam",
+  "character_name": "Alessandro Salvatore",
+  "version": "V3",
+  "scope": "solo Alessandro",
+  "counts": {
+    "bienvenida": 8,
+    "flashcards": {
+      "Bien": 8,
+      "Medio": 6,
+      "Difícil": 7,
+      "Muy difícil": 10
+    },
+    "rachas": 9,
+    "arena_eventos": 7,
+    "arena_adicionales": 7,
+    "examen_antes": 5,
+    "examen_resultados": 6,
+    "rangos": 8,
+    "interacciones_lineas": 19,
+    "frustracion": 9,
+    "frases_insignia": 4,
+    "total_lineas": 113
+  },
+  "literal_source_sha256": "86eb073e52addd3601ecae05a2b936585e3ee5da6f1a3aa686e23336ea6ab1dc",
+  "image": {
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "original_verified_against": "archivo de Alessandro del paquete oficial anterior V2",
+    "png_conversion": "sin redimensionar"
+  },
+  "completeness": {
+    "dialogues_V3_source": "complete",
+    "independent_previous_profile": "partial_recovered",
+    "additional_approved_images": "not_verified"
+  },
+  "files": [
+    {
+      "path": "00_LEEME.md",
+      "bytes": 1317,
+      "sha256": "de749201229f4134e1f713fdfc4e99eb777f7e9523660a15a9321e2782281c80"
+    },
+    {
+      "path": "01_V3_ORIGINAL.txt",
+      "bytes": 13503,
+      "sha256": "86eb073e52addd3601ecae05a2b936585e3ee5da6f1a3aa686e23336ea6ab1dc"
+    },
+    {
+      "path": "02_DIALOGOS_V3.json",
+      "bytes": 11334,
+      "sha256": "5d2e87e7c0c3bd9f881f07705af4838a7edbdd70c4854a73deb760e8d872e81d"
+    },
+    {
+      "path": "03_PERFIL.json",
+      "bytes": 2235,
+      "sha256": "13ea397bf1de7e74c21b9bb62172fa43623a1a13400b433feb2c2d5aaf9f61e7"
+    },
+    {
+      "path": "03_PERFIL.md",
+      "bytes": 1908,
+      "sha256": "c7488d88977cb6c4bbbb3552ca60e190d46632e8718f95d02eeaa503b47a95a1"
+    },
+    {
+      "path": "04_PROMPT_CLAUDE.md",
+      "bytes": 5194,
+      "sha256": "9ce1e5474ad23a16ce035a6466de277522380d015277cf3d54cf195f704dbd08"
+    },
+    {
+      "path": "assets/adam.png",
+      "bytes": 1509550,
+      "sha256": "e5577e2033941e7f7b500f88a6878029a95127fb571077790e629e24e034c2cd"
+    },
+    {
+      "path": "assets/alessandro_original.webp",
+      "bytes": 273596,
+      "sha256": "f3254c4da9ac66ed71d911d203949ba48e44b8d6da49fd242a1ab4576c8826d8"
+    }
+  ]
+}

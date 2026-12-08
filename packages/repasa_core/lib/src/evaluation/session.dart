@@ -245,6 +245,17 @@ class EvalResult {
 
   bool isIncorrect(EvalAnswer a) => !isBlank(a) && !isCorrect(a);
 
+  /// La racha más larga de aciertos seguidos (en el orden del examen).
+  int get longestCorrectStreak {
+    var best = 0;
+    var run = 0;
+    for (final a in answers) {
+      run = isCorrect(a) ? run + 1 : 0;
+      if (run > best) best = run;
+    }
+    return best;
+  }
+
   /// Acierto con confianza baja (al azar o con dudas).
   bool isDoubtfulHit(EvalAnswer a) => isCorrect(a) && (a.confidence?.isLow ?? false);
 

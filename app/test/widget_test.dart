@@ -237,7 +237,7 @@ void districtTests() {
     expect(find.text('Mara'), findsNothing);
     expect(find.text('Comandante de la Academia'), findsWidgets);
     expect(find.text('Líder de la Academia'), findsWidgets);
-    expect(find.text('Adam C.'), findsWidgets);
+    expect(find.text('Alessandro Salvatore'), findsWidgets);
     expect(find.text('Subcomandante de la Academia'), findsWidgets);
 
     // Música: las pistas Lo-fi originales están en la biblioteca y se elige una.

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../district/companion_voice.dart';
 import '../district/companions.dart';
 import '../district/district_providers.dart';
 import '../survival/survival_providers.dart';
@@ -30,13 +31,33 @@ String examStartLine(EvalMode m) => switch (m) {
             'Cada error de hoy es una pregunta que puedes dominar. Empieza por el archivo de errores.',
           );
 
+/// Frase al preparar un examen según el acompañante: con Alessandro, una de
+/// las suyas (la misma mientras [seed] no cambie).
+String examStartLineFor(CompanionSpec spec, EvalMode m, int seed) =>
+    hasOwnVoice(spec) ? lineFromSeed(AlessandroVoice.examBefore, seed).text : examStartLine(m);
+
+/// Gesto, frase y detalle al ver los resultados. Con Alessandro, la frase de
+/// su tramo y, si la hubo, la de la racha más larga de aciertos (verificados
+/// por el examen). Con nota menor de 60 no bromea: sin frase de racha.
+(CompanionExpression, String, String?) examEndLineFor(CompanionSpec spec, double score, {int longestStreak = 0}) {
+  if (!hasOwnVoice(spec)) {
+    final (e, l) = examEndLine(score);
+    return (e, l, null);
+  }
+  final line = AlessandroVoice.examResult(score);
+  final streak =
+      line.id == AlessandroV3.rachaPerfecta.id || score < 60 ? null : AlessandroVoice.streak(longestStreak);
+  return (line.mood.expression, line.text, streak?.text);
+}
+
 /// Mensaje breve del acompañante en el Centro de Evaluación. Se apaga en
 /// Personalización («Mensajes en exámenes») y no aparece durante el examen.
 class ExamCompanionNote extends ConsumerWidget {
-  const ExamCompanionNote({super.key, required this.expression, required this.message});
+  const ExamCompanionNote({super.key, required this.expression, required this.message, this.detail});
 
   final CompanionExpression expression;
   final String message;
+  final String? detail;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -50,6 +71,7 @@ class ExamCompanionNote extends ConsumerWidget {
           spec: ref.watch(companionProvider),
           expression: expression,
           message: message,
+          detail: detail,
           size: 72,
           bubbleMaxWidth: 420,
         ),

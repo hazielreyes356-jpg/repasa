@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../district/companion_voice.dart';
 import '../district/companions.dart';
 import '../district/components.dart';
+import '../district/district_providers.dart';
 import '../district/district_theme.dart';
 import '../state/providers.dart';
 import '../widgets/common.dart';
@@ -33,6 +35,9 @@ class ExamSetupScreen extends ConsumerStatefulWidget {
 }
 
 class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
+  /// Elige la frase del acompañante una vez por pantalla.
+  late final int _voiceSeed = ref.read(companionRandomProvider).nextInt(1 << 20);
+
   late EvalConfig _config = widget.initial.config.normalized();
   late final TextEditingController _name = TextEditingController(text: widget.initial.name);
   final _random = math.Random();
@@ -213,7 +218,10 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
               const SizedBox(height: 6),
               Text(cfg.mode.description, style: TextStyle(color: c.muted, fontSize: 13)),
               const SizedBox(height: 12),
-              ExamCompanionNote(expression: CompanionExpression.welcome, message: examStartLine(cfg.mode)),
+              ExamCompanionNote(
+                expression: CompanionExpression.welcome,
+                message: examStartLineFor(ref.watch(companionProvider), cfg.mode, _voiceSeed),
+              ),
               TextField(
                 controller: _name,
                 maxLength: 200,

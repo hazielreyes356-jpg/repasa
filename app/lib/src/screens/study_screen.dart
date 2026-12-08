@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../district/companion_voice.dart';
 import '../district/companions.dart';
 import '../district/district_providers.dart';
 import '../district/district_theme.dart';
@@ -283,6 +284,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               rating: rating,
               lapsesBefore: item.card.schedule.lapses,
               stateBefore: item.card.schedule.state,
+              topics: item.note.tags,
             );
       await s.answer(rating, durationMs: _cardWatch.elapsedMilliseconds);
       if (facts != null) _react(facts);
@@ -362,7 +364,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final game = ref.read(gamePrefsProvider).value ?? const GamePreferences();
     if (!game.showCharacter || !mounted) return;
     final settings = ref.read(mentorSettingsProvider).value ?? const MentorSettings();
-    final line = Mentor.onAnswer(facts, settings, _mentorMemory);
+    // Con Alessandro, sus frases de rutina (nunca dicen «correcto» ni
+    // «incorrecto»: la calificación es dificultad percibida).
+    final line = Mentor.onAnswer(
+      facts,
+      settings,
+      _mentorMemory,
+      routine: hasOwnVoice(ref.read(companionProvider))
+          ? (f) => AlessandroVoice.studyPool(f.rating, topics: f.topics)
+          : null,
+    );
     if (line == null) return;
     if (settings.voice) speakMentor(line.text);
     setState(() {
