@@ -221,18 +221,23 @@ class _TextChip extends StatelessWidget {
     return Container(
       constraints: BoxConstraints(minWidth: size, minHeight: size),
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: colors.secondaryContainer,
         border: Border.all(color: colors.outlineVariant),
         borderRadius: BorderRadius.circular(size / 2),
       ),
-      child: Text(
-        text,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: colors.onSecondaryContainer,
-              fontWeight: FontWeight.bold,
-            ),
+      // Sin `alignment` en el Container: con ella se estiraría a todo el ancho
+      // dentro de un ListTile.
+      child: Center(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: Text(
+          text,
+          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: colors.onSecondaryContainer,
+                fontWeight: FontWeight.bold,
+              ),
+        ),
       ),
     );
   }

@@ -5,7 +5,6 @@ import 'package:repasa/src/input/gamepad_input.dart';
 import 'package:repasa/src/input/gamepad_sample.dart';
 import 'package:repasa/src/input/pad_bar.dart';
 import 'package:repasa/src/input/pad_focus_ring.dart';
-import 'package:repasa/src/input/pad_prefs.dart';
 import 'package:repasa/src/input/pad_scope.dart';
 import 'package:repasa_core/repasa_core.dart' show PadButton;
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -511,11 +510,13 @@ void main() {
   testWidgets('←/→ cambian el valor de un deslizador', (tester) async {
     final rig = _Rig(tester);
     var value = 0.5;
+    final node = FocusNode();
+    addTearDown(node.dispose);
     await rig.start(
       Scaffold(
         body: StatefulBuilder(
           builder: (context, setState) => Slider(
-            autofocus: true,
+            focusNode: node,
             value: value,
             divisions: 10,
             onChanged: (v) => setState(() => value = v),
@@ -523,6 +524,9 @@ void main() {
         ),
       ),
     );
+    node.requestFocus();
+    await tester.pump();
+    expect(node.hasPrimaryFocus, isTrue);
     await rig.tap(15); // derecha
     expect(value, closeTo(0.6, 0.001));
     await rig.tap(14); // izquierda
@@ -619,6 +623,7 @@ void main() {
     await rig.tap(0);
     expect(taps, isEmpty);
     PadPrefs.instance.update(enabled: true, save: false);
+    await rig.frame({}); // al volver, lo que estuviera pulsado se descarta
     await rig.tap(13);
     await rig.tap(0);
     expect(taps, ['a']);
