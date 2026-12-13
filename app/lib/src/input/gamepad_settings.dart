@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'gamepad_input.dart';
@@ -74,9 +76,13 @@ class _GamepadSettingsState extends State<GamepadSettingsScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Personalizar controles')),
+    appBar: AppBar(title: const Text('Control')),
     body: ListenableBuilder(
-      listenable: Listenable.merge([profiles, input.family]),
+      listenable: Listenable.merge([
+        profiles,
+        input.family,
+        PadStyleSettings.instance,
+      ]),
       builder: (context, _) {
         final connected = input.family.value;
         final family = editing ?? connected ?? PadFamily.playStation;
@@ -87,6 +93,28 @@ class _GamepadSettingsState extends State<GamepadSettingsScreen> {
               connected == null
                   ? 'Sin mando conectado'
                   : 'Mando conectado · ${connected.label}',
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Estilo de los botones',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            DropdownButton<PadStyle>(
+              value: PadStyleSettings.instance.style,
+              isExpanded: true,
+              items: [
+                for (final style in PadStyle.values)
+                  DropdownMenuItem(value: style, child: Text(style.label)),
+              ],
+              onChanged: (value) {
+                if (value != null) {
+                  unawaited(PadStyleSettings.instance.set(value));
+                }
+              },
+            ),
+            const Text(
+              'Solo cambia el dibujo de los botones en pantalla; no cambia lo '
+              'que hace cada uno.',
             ),
             const SizedBox(height: 12),
             DropdownButton<PadFamily>(

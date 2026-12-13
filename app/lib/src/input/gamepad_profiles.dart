@@ -113,6 +113,10 @@ String padButtonLabel(PadFamily family, int button) {
       'RS',
     ],
   };
+  if (button >= 16) {
+    const extra = ['Inicio', 'Extra', 'Silenciar', 'Emparejar'];
+    return button - 16 < extra.length ? extra[button - 16] : '?';
+  }
   return button >= 12
       ? const ['↑', '↓', '←', '→'][button - 12]
       : labels[family]![button];

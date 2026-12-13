@@ -10,6 +10,9 @@ import 'config/env.dart';
 import 'district/district_providers.dart';
 import 'district/district_theme.dart';
 import 'district/motion.dart';
+import 'input/pad_focus_ring.dart';
+import 'input/pad_icons.dart';
+import 'input/pad_scope.dart';
 import 'router.dart';
 import 'state/providers.dart';
 import 'sync/account_lock.dart';
@@ -34,6 +37,11 @@ class _RepasaAppState extends ConsumerState<RepasaApp> {
     super.initState();
     // Instancia el controlador de sincronización (vive toda la sesión).
     ref.read(syncControllerProvider);
+    // Mando: navegación global y estilo de los medallones.
+    PadScope.instance
+      ..fallbackContext = (() => PadScope.topContextOf(rootNavigatorKey))
+      ..start();
+    unawaited(PadStyleSettings.instance.load());
     _lifecycle = AppLifecycleListener(
       onResume: () => ref.read(syncControllerProvider.notifier).syncNow(),
     );
@@ -54,6 +62,7 @@ class _RepasaAppState extends ConsumerState<RepasaApp> {
 
   @override
   void dispose() {
+    PadScope.instance.stop();
     _recoverySub?.cancel();
     _lifecycle.dispose();
     _router.dispose();
@@ -93,7 +102,7 @@ class _RepasaAppState extends ConsumerState<RepasaApp> {
         level: look.motion,
         particles: look.particles,
         graphics: graphics.profile,
-        child: MaterialUiCompatibilityBridge(child: child!),
+        child: PadFocusRing(child: MaterialUiCompatibilityBridge(child: child!)),
       ),
     );
   }

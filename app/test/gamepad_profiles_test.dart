@@ -81,7 +81,7 @@ void main() {
     }
 
     await frame('x', PadFamily.xbox, {});
-    expect(find.text('A'), findsOneWidget);
+    expect(find.byKey(const ValueKey('pad-icon:assets/pad/xbox_a.png')), findsOneWidget);
     await frame('x', PadFamily.xbox, {0});
     await frame('x', PadFamily.xbox, {0});
     await frame('n', PadFamily.nintendo, {0});
@@ -111,7 +111,12 @@ void main() {
       matching: find.widgetWithText(ListTile, 'Muy difícil'),
     );
     expect(tester.widget<ListTile>(occupied).enabled, isFalse);
-    await tester.tap(find.widgetWithText(ListTile, 'L2').last);
+    await tester.tap(
+      find.ancestor(
+        of: find.byKey(const ValueKey('pad-icon:assets/pad/ps_l2.png')),
+        matching: find.byType(ListTile),
+      ).last,
+    );
     await tester.pumpAndSettle();
     expect(
       PadProfiles.instance.button(PadFamily.playStation, PadAction.reveal),

@@ -3,13 +3,17 @@ import 'dart:ui' show KeyEventDeviceType;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:repasa_core/repasa_core.dart' show PadButton;
 
 import 'gamepad_profiles.dart';
 import 'gamepad_reader_native.dart'
     if (dart.library.js_interop) 'gamepad_reader_web.dart';
 import 'gamepad_sample.dart';
+import 'pad_icons.dart';
+import 'pad_scope.dart';
 
 export 'gamepad_profiles.dart';
+export 'pad_icons.dart';
 
 Future<void> initializeGamepads() async {
   await PadProfiles.instance.load();
@@ -79,7 +83,21 @@ class GamepadInput with WidgetsBindingObserver {
     this.mode = PadMode.cards,
     this.onScroll,
     this.reader = readGamepad,
+    bool Function()? owns,
+    bool Function()? overrides,
+    VoidCallback? onBack,
+    VoidCallback? onMenu,
   }) {
+    // Mientras la pantalla ocupa el mando, la navegación global se aparta.
+    // [owns] es más amplio que [isActive]: incluye los momentos en que la
+    // pantalla ignora los botones a propósito (p. ej. guardando una nota).
+    _claim = PadClaim(
+      owns: owns ?? isActive,
+      overrides: overrides,
+      onBack: onBack,
+      onMenu: onMenu,
+    );
+    PadScope.instance.addClaim(_claim);
     WidgetsBinding.instance.addObserver(this);
     if (canReadGamepads || reader != readGamepad) {
       _timer = Timer.periodic(const Duration(milliseconds: 40), (_) => _poll());
@@ -92,6 +110,7 @@ class GamepadInput with WidgetsBindingObserver {
   final void Function(PadAction action) onPress;
   final void Function(double delta)? onScroll;
   final family = ValueNotifier<PadFamily?>(null);
+  late final PadClaim _claim;
   final _gate = GamepadPressGate();
   Timer? _timer;
 
@@ -121,6 +140,7 @@ class GamepadInput with WidgetsBindingObserver {
   }
 
   void dispose() {
+    PadScope.instance.removeClaim(_claim);
     WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
     family.dispose();
@@ -149,26 +169,34 @@ class PadGlyph extends StatelessWidget {
   final int button;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Container(
-      constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-      decoration: BoxDecoration(
-        color: colors.secondaryContainer,
-        border: Border.all(color: colors.outlineVariant),
-        borderRadius: BorderRadius.circular(button < 4 ? 20 : 6),
-      ),
-      child: Text(
-        padButtonLabel(family, button),
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: colors.onSecondaryContainer,
-          fontWeight: FontWeight.bold,
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: PadStyleSettings.instance,
+    builder: (context, _) {
+      final padButton = PadButton.fromIndex(button);
+      if (padButton != null &&
+          PadStyleSettings.instance.visualFor(family) != null) {
+        return PadIcon(padButton, family: family);
+      }
+      final colors = Theme.of(context).colorScheme;
+      return Container(
+        constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+        decoration: BoxDecoration(
+          color: colors.secondaryContainer,
+          border: Border.all(color: colors.outlineVariant),
+          borderRadius: BorderRadius.circular(button < 4 ? 20 : 6),
         ),
-      ),
-    );
-  }
+        child: Text(
+          padButtonLabel(family, button),
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+            color: colors.onSecondaryContainer,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      );
+    },
+  );
 }
 
 class GamepadHint extends StatelessWidget {

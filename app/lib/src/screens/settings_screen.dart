@@ -55,7 +55,8 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 Card(child: ListTile(
                   leading: const Icon(Icons.sports_esports_outlined),
-                  title: const Text('Personalizar controles'),
+                  title: const Text('Control'),
+                  subtitle: const Text('Mando: estilo de los botones y asignación.'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
                     builder: (_) => const GamepadSettingsScreen())),

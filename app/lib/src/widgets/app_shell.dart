@@ -8,6 +8,8 @@ import '../district/district_theme.dart';
 import '../district/emblem.dart';
 import '../district/motion.dart';
 import '../district/particles.dart';
+import '../input/pad_guide.dart';
+import '../input/pad_scope.dart';
 import '../music/music_widgets.dart';
 
 class _Dest {
@@ -66,6 +68,59 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
   int _lastIndex = 0;
 
   @override
+  void initState() {
+    super.initState();
+    // Mando: L1/R1 cambian de sección y Options abre el menú de secciones.
+    PadScope.instance
+      ..tabHandler = _padTab
+      ..menuHandler = _padMenu;
+  }
+
+  void _padTab(int delta) {
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    final current = widget.navigationShell.currentIndex;
+    final target = (current + delta).clamp(0, _destinations.length - 1).toInt();
+    if (target == current) return;
+    _go(target);
+    PadScope.instance.sectionChanged();
+  }
+
+  void _padMenu() {
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    final current = widget.navigationShell.currentIndex;
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: const Text('Ir a…'),
+        children: [
+          for (var i = 0; i < _destinations.length; i++)
+            ListTile(
+              autofocus: i == current,
+              leading: Icon(_destinations[i].selectedIcon),
+              title: Text(_destinations[i].label),
+              subtitle: Text(_destinations[i].hint),
+              selected: i == current,
+              onTap: () {
+                Navigator.pop(ctx);
+                _go(i);
+                PadScope.instance.sectionChanged();
+              },
+            ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.sports_esports_outlined),
+            title: const Text('Guía del mando'),
+            onTap: () {
+              Navigator.pop(ctx);
+              PadGuide.toggle(context);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
   void didUpdateWidget(AppShell oldWidget) {
     super.didUpdateWidget(oldWidget);
     final index = widget.navigationShell.currentIndex;
@@ -77,6 +132,9 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
 
   @override
   void dispose() {
+    final pad = PadScope.instance;
+    if (pad.tabHandler == _padTab) pad.tabHandler = null;
+    if (pad.menuHandler == _padMenu) pad.menuHandler = null;
     _enter.dispose();
     super.dispose();
   }
@@ -176,7 +234,7 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
         ]),
       );
     }
-    return CallbackShortcuts(bindings: shortcuts, child: Focus(autofocus: true, child: body));
+    return CallbackShortcuts(bindings: shortcuts, child: Focus(autofocus: true, skipTraversal: true, child: body));
   }
 }
 

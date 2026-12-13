@@ -19,6 +19,7 @@ import 'evaluation/question_bank_screen.dart';
 import 'evaluation/question_editor_screen.dart';
 import 'evaluation/question_import_screen.dart';
 import 'exams/exams_screen.dart';
+import 'input/pad_scope.dart';
 import 'knowledge/district_screen.dart';
 import 'knowledge/map_screen.dart';
 import 'learning/errors_screen.dart';
@@ -60,6 +61,7 @@ final rootNavigatorKey = GlobalKey<NavigatorState>();
 /// abierta, solo se ve la pantalla de bloqueo (y la de cuenta para entrar).
 GoRouter buildRouter({AccountLock? lock}) => GoRouter(
       navigatorKey: rootNavigatorKey,
+      observers: [PadFocusObserver()],
       initialLocation: '/',
       refreshListenable: lock,
       // Retorno de un enlace de correo de Supabase (p. ej. «el enlace ya se

@@ -60,6 +60,8 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
       onScroll: (delta) => scrollGamepadCard(_questionScroll, delta),
       isActive: () => mounted && gamepadRouteActive(context) && !_busy && !_padBusy &&
           !_submitting && _session?.isOpen == true && _answers.isNotEmpty && _error == null,
+      owns: () => mounted && gamepadRouteActive(context) && !_submitting &&
+          _session?.isOpen == true && _answers.isNotEmpty && _error == null,
       onPress: (button) => unawaited(_onPad(button)),
     );
     _db = ref.read(databaseProvider);

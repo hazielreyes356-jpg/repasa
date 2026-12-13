@@ -85,6 +85,8 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
     _pad = GamepadInput(
       isActive: () => mounted && gamepadRouteActive(context) && !_busy &&
           _status == SessionStatus.card && _s != null && !_s!.isEnded && !_s!.isDefeated,
+      owns: () => mounted && gamepadRouteActive(context) &&
+          _status == SessionStatus.card && _s != null && !_s!.isEnded && !_s!.isDefeated,
       onPress: _onPad,
       onScroll: (delta) {
         scrollGamepadCard(_cardScroll, delta);

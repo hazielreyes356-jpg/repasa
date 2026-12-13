@@ -93,6 +93,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   bool _showBack = false;
   bool _busy = false;
   bool _paused = false;
+  final _resumeFocus = FocusNode(debugLabel: 'reanudar sesión');
   Map<ReviewRating, ReviewOutcome>? _preview;
   Object? _error;
   String _title = 'Estudiar';
@@ -142,8 +143,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   void initState() {
     super.initState();
     _pad = GamepadInput(
-      isActive: () => mounted && gamepadRouteActive(context) && !_busy &&
+      isActive: () => mounted && gamepadRouteActive(context) && !_busy && !_paused &&
           _status == SessionStatus.card && !_endedByTime && !_battleOver,
+      // La sesión ocupa el mando (también mientras guarda una calificación,
+      // cuando ignora los botones); en pausa la navegación global lo toma:
+      // ○ y Options reanudan.
+      owns: () => mounted && gamepadRouteActive(context) && !_paused &&
+          _status == SessionStatus.card && !_endedByTime && !_battleOver,
+      overrides: () => mounted && _paused,
+      onBack: _togglePause,
+      onMenu: _togglePause,
       onPress: _onPad,
       onScroll: (delta) {
         if (_paused) return;
@@ -174,6 +183,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     _reactTimer?.cancel();
     stopMentorVoice();
     _pad.dispose();
+    _resumeFocus.dispose();
     _cardScroll.dispose();
     _focus.dispose();
     super.dispose();
@@ -452,6 +462,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     if (_paused) {
       _cardWatch.stop();
       _sessionWatch.stop();
+      // El foco va a «Reanudar» para poder seguir solo con el mando.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _paused) _resumeFocus.requestFocus();
+      });
     } else {
       _cardWatch.start();
       _sessionWatch.start();
@@ -739,10 +753,31 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
             icon: Icons.pause_circle_outline,
             title: 'Sesión en pausa',
             message: 'El tiempo no corre mientras está en pausa.',
-            action: FilledButton.icon(
-              onPressed: _togglePause,
-              icon: const Icon(Icons.play_arrow),
-              label: const Text('Reanudar'),
+            action: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
+              children: [
+                FilledButton.icon(
+                  focusNode: _resumeFocus,
+                  onPressed: _togglePause,
+                  icon: const Icon(Icons.play_arrow),
+                  label: const Text('Reanudar'),
+                ),
+                // Sale sin calificar la tarjeta que está en pantalla; lo ya
+                // calificado ya está guardado.
+                OutlinedButton.icon(
+                  onPressed: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go('/');
+                    }
+                  },
+                  icon: const Icon(Icons.logout),
+                  label: const Text('Salir sin calificar'),
+                ),
+              ],
             ),
           );
         }

@@ -45,6 +45,7 @@ export 'src/game/progression.dart';
 export 'src/game/survival_repository.dart';
 export 'src/game/survival_rules.dart';
 export 'src/game/survival_session.dart';
+export 'src/input/pad_engine.dart';
 export 'src/io/backup.dart';
 export 'src/io/content_package.dart';
 export 'src/io/csv.dart';
