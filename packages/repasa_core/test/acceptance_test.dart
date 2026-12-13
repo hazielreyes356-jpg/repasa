@@ -150,5 +150,5 @@ void main() {
 
     a.executor.close();
     await dir.delete(recursive: true);
-  });
+  }, timeout: const Timeout(Duration(minutes: 2))); // recorrido largo: en la CI pasaba de 30 s
 }
