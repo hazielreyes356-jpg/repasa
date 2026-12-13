@@ -32,16 +32,19 @@ String homeGreeting(DateTime now) {
   return 'Buenas noches';
 }
 
-/// Ancho de ventana desde el que se usa este Inicio (con la barra lateral
-/// abierta quedan al menos ~960 px de contenido).
-const homeDesktopMinWidth = 1200.0;
-
 /// Frase que se muestra bajo el saludo cuando el personaje no tiene frase propia.
 const homeFallbackPhrase = 'El conocimiento también es una forma de supervivencia.';
 
-/// Inicio de escritorio «Academia del Distrito»: capas independientes
-/// (fondo, personaje, contenido). Todos los datos son los reales de la app;
-/// lo que aún no tiene destino queda deshabilitado con su motivo visible.
+/// Ancho de contenido desde el que se usa la composición de escritorio.
+const homeWideContentWidth = 960.0;
+
+/// Inicio «Academia del Distrito»: capas independientes (fondo, personaje,
+/// contenido y barra superior). Todos los datos son los reales de la app; lo
+/// que aún no tiene destino queda deshabilitado con su motivo visible.
+///
+/// Por ancho de contenido: escritorio (960 px o más), tableta (600–959: una
+/// columna, personaje pequeño) y teléfono (menos de 600: una columna, botones
+/// principales a todo el ancho y sin personaje).
 class HomeDesktop extends ConsumerWidget {
   const HomeDesktop({
     super.key,
@@ -69,68 +72,103 @@ class HomeDesktop extends ConsumerWidget {
     final look = personalizationOf(ref);
     final t = now ?? DateTime.now();
     final art = homeArtFor(spec.id);
-    final showChar = game.showCharacter;
+    final bubble = game.showCharacter ? welcomeLineFor(ref, spec, tribute: look.tributeName) : '';
     return LayoutBuilder(builder: (context, box) {
       final w = box.maxWidth;
-      final charW = showChar ? (w * 0.27).clamp(250.0, 440.0) : 0.0;
+      final wide = w >= homeWideContentWidth;
+      final phone = w < 600;
+      final showChar = game.showCharacter && !phone;
+      final charW = !showChar ? 0.0 : (wide ? (w * 0.27).clamp(250.0, 440.0) : 210.0);
+      final sidePad = phone ? 12.0 : 24.0;
+
+      final greeting = _Greeting(now: t, name: look.tributeName, spec: spec);
+      final actions = _MainActions(dueNow: summary.due.dueTotal, onStudy: onStudy, stacked: phone);
+      final metrics = _MetricsStrip(summary: summary, prefs: prefs, compact: !wide);
+      const exam = _NextExamPanel();
+      final decksPanel = _DecksPanel(decks: decks);
+      const missions = _MissionsPanel();
+      final twoCols = w >= 760;
+      final panels = twoCols
+          ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Expanded(flex: 11, child: exam),
+              const SizedBox(width: 14),
+              Expanded(
+                flex: 9,
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  decksPanel,
+                  const SizedBox(height: 14),
+                  missions,
+                ]),
+              ),
+            ])
+          : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              exam,
+              const SizedBox(height: 14),
+              decksPanel,
+              const SizedBox(height: 14),
+              missions,
+            ]);
+      final bottom = wide
+          ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Expanded(child: _MedallionRow()),
+              const SizedBox(width: 14),
+              SizedBox(width: 214, child: _QuickSession(onQuick: onQuick)),
+            ])
+          : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              const _MedallionRow(wrap: true),
+              const SizedBox(height: 14),
+              _QuickSession(onQuick: onQuick, oneRow: true),
+            ]);
+
+      final content = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        // En tableta, la cabecera deja libre el lado del personaje.
+        Padding(
+          padding: EdgeInsets.only(right: !wide && showChar ? charW - 24 : 0),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            greeting,
+            const SizedBox(height: 14),
+            actions,
+          ]),
+        ),
+        const LevelUpBanner(),
+        const SizedBox(height: 14),
+        metrics,
+        const SizedBox(height: 14),
+        panels,
+        const SizedBox(height: 14),
+        bottom,
+      ]);
+
       return Stack(fit: StackFit.expand, children: [
         HomeBackdrop(time: homeTimeFor(t)),
         if (showChar)
           Positioned(
             right: 0,
-            bottom: 0,
+            bottom: wide ? 0 : null,
             width: charW,
-            top: 70,
-            child: _CharacterLayer(
-              spec: spec,
-              art: art,
-              bubble: welcomeLineFor(ref, spec, tribute: look.tributeName),
-            ),
+            top: wide ? 70 : 56,
+            height: wide ? null : 440,
+            child: _CharacterLayer(spec: spec, art: art, bubble: bubble),
           ),
-        Positioned(
-          top: 14,
-          right: 20,
-          left: w * 0.42,
-          child: const Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-            SyncBadge(),
-            SizedBox(width: 8),
-            Flexible(child: PlayerStatusBar()),
-          ]),
-        ),
         Positioned.fill(
           child: FocusTraversalGroup(
             policy: ReadingOrderTraversalPolicy(),
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(24, 64, charW > 0 ? charW * 0.72 : 24, 24),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                _Greeting(now: t, name: look.tributeName, spec: spec),
-                const SizedBox(height: 14),
-                _MainActions(dueNow: summary.due.dueTotal, onStudy: onStudy),
-                const LevelUpBanner(),
-                const SizedBox(height: 14),
-                _MetricsStrip(summary: summary, prefs: prefs),
-                const SizedBox(height: 14),
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Expanded(flex: 11, child: _NextExamPanel()),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    flex: 9,
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      _DecksPanel(decks: decks),
-                      const SizedBox(height: 14),
-                      const _MissionsPanel(),
-                    ]),
-                  ),
-                ]),
-                const SizedBox(height: 14),
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Expanded(child: _MedallionRow()),
-                  const SizedBox(width: 14),
-                  SizedBox(width: 214, child: _QuickSession(onQuick: onQuick)),
-                ]),
-              ]),
+              padding: EdgeInsets.fromLTRB(sidePad, phone ? 56 : 64, wide && showChar ? charW * 0.72 : sidePad, 96),
+              child: content,
             ),
           ),
+        ),
+        // La barra superior va encima del contenido para recibir los toques.
+        Positioned(
+          top: phone ? 6 : 14,
+          right: phone ? 8 : 20,
+          left: phone ? 8 : w * 0.42,
+          child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+            const SyncBadge(),
+            const SizedBox(width: 8),
+            Flexible(child: PlayerStatusBar(compact: !wide)),
+          ]),
         ),
       ]);
     });
@@ -271,37 +309,49 @@ class _Greeting extends StatelessWidget {
 }
 
 class _MainActions extends ConsumerWidget {
-  const _MainActions({required this.dueNow, required this.onStudy});
+  const _MainActions({required this.dueNow, required this.onStudy, this.stacked = false});
 
   final int dueNow;
   final VoidCallback onStudy;
 
+  /// Teléfono: los dos botones principales a todo el ancho, uno bajo otro.
+  final bool stacked;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final last = ref.watch(lastSessionProvider).value;
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Wrap(spacing: 14, runSpacing: 10, children: [
-        GlowButton(
-          label: 'ESTUDIAR AHORA',
-          icon: Icons.play_arrow_rounded,
-          variant: GlowVariant.gold,
-          tooltip: dueNow == 0 ? 'Todo al día: elige cómo seguir estudiando' : '$dueNow tarjetas para hoy',
-          onPressed: onStudy,
-        ),
-        GlowButton(
-          label: 'MODO SUPERVIVENCIA',
-          icon: Icons.local_fire_department_rounded,
-          variant: GlowVariant.crimson,
-          tooltip: 'Elige dificultad y entra a la Arena (FSRS no cambia)',
-          onPressed: () => context.push('/supervivencia'),
-        ),
-      ]),
+    final studyButton = GlowButton(
+      label: 'ESTUDIAR AHORA',
+      icon: Icons.play_arrow_rounded,
+      variant: GlowVariant.gold,
+      expand: stacked,
+      tooltip: dueNow == 0 ? 'Todo al día: elige cómo seguir estudiando' : '$dueNow tarjetas para hoy',
+      onPressed: onStudy,
+    );
+    final survivalButton = GlowButton(
+      label: 'MODO SUPERVIVENCIA',
+      icon: Icons.local_fire_department_rounded,
+      variant: GlowVariant.crimson,
+      expand: stacked,
+      tooltip: 'Elige dificultad y entra a la Arena (FSRS no cambia)',
+      onPressed: () => context.push('/supervivencia'),
+    );
+    return Column(crossAxisAlignment: stacked ? CrossAxisAlignment.stretch : CrossAxisAlignment.start, children: [
+      if (stacked)
+        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          studyButton,
+          const SizedBox(height: 10),
+          survivalButton,
+        ])
+      else
+        Wrap(spacing: 14, runSpacing: 10, children: [studyButton, survivalButton]),
       if (last != null)
         Padding(
           padding: const EdgeInsets.only(top: 6),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
             child: TextButton.icon(
+              style: TextButton.styleFrom(foregroundColor: DistrictColors.of(context).gold),
               onPressed: () => context.push(last.location),
               icon: const Icon(Icons.history_rounded, size: 18),
               label: Text('Continuar donde lo dejaste: ${last.label}', maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -315,10 +365,13 @@ class _MainActions extends ConsumerWidget {
 // ------------------------------------------------------------ métricas
 
 class _MetricsStrip extends StatelessWidget {
-  const _MetricsStrip({required this.summary, required this.prefs});
+  const _MetricsStrip({required this.summary, required this.prefs, this.compact = false});
 
   final HomeSummary summary;
   final StudyPreferences prefs;
+
+  /// Tableta y teléfono: tres indicadores por fila en lugar de una sola fila.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -337,7 +390,16 @@ class _MetricsStrip extends StatelessWidget {
     ];
     return BeveledPanel(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      child: Row(children: [for (final cell in cells) Expanded(child: cell)]),
+      child: compact
+          ? LayoutBuilder(builder: (context, box) {
+              final cellW = (box.maxWidth - 16) / 3;
+              return Wrap(
+                spacing: 8,
+                runSpacing: 12,
+                children: [for (final cell in cells) SizedBox(width: cellW, child: cell)],
+              );
+            })
+          : Row(children: [for (final cell in cells) Expanded(child: cell)]),
     );
   }
 }
@@ -671,14 +733,17 @@ class _MissionLine extends ConsumerWidget {
 // ------------------------------------------------------------ medallones
 
 class _MedallionRow extends ConsumerWidget {
-  const _MedallionRow();
+  const _MedallionRow({this.wrap = false});
+
+  /// Tableta y teléfono: los medallones se acomodan en cuadrícula.
+  final bool wrap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final open = ref.watch(openExamsProvider);
     final sessions = open.value;
     final first = (sessions == null || sessions.isEmpty) ? null : sessions.first;
-    return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: [
+    final items = <Widget>[
       MedallionButton(
         asset: 'assets/home/campamento.webp',
         label: 'Campamento',
@@ -704,14 +769,31 @@ class _MedallionRow extends ConsumerWidget {
         onPressed: first == null ? null : () => context.push('/evaluacion/examen/${first.id}'),
         disabledReason: sessions == null ? 'Buscando…' : 'No hay examen en curso',
       ),
-    ]);
+    ];
+    if (wrap) {
+      // Tableta: una fila de cuatro. Teléfono: cuadrícula de 2 × 2.
+      return LayoutBuilder(builder: (context, box) {
+        if (box.maxWidth >= 480) {
+          return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items);
+        }
+        return Column(children: [
+          Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items.sublist(0, 2)),
+          const SizedBox(height: 14),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items.sublist(2)),
+        ]);
+      });
+    }
+    return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items);
   }
 }
 
 class _QuickSession extends StatelessWidget {
-  const _QuickSession({required this.onQuick});
+  const _QuickSession({required this.onQuick, this.oneRow = false});
 
   final ValueChanged<int> onQuick;
+
+  /// Tableta y teléfono: los cuatro tamaños en una sola fila.
+  final bool oneRow;
 
   @override
   Widget build(BuildContext context) {
@@ -729,8 +811,12 @@ class _QuickSession extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         _panelTitle(context, 'Sesión rápida', icon: Icons.bolt_rounded),
         const SizedBox(height: 8),
-        Row(children: [cell(5), cell(10)]),
-        Row(children: [cell(15), cell(25)]),
+        if (oneRow)
+          Row(children: [cell(5), cell(10), cell(15), cell(25)])
+        else ...[
+          Row(children: [cell(5), cell(10)]),
+          Row(children: [cell(15), cell(25)]),
+        ],
       ]),
     );
   }

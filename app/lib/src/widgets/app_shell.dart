@@ -8,7 +8,6 @@ import '../district/district_theme.dart';
 import '../district/emblem.dart';
 import '../district/motion.dart';
 import '../district/particles.dart';
-import '../home/home_desktop.dart' show homeDesktopMinWidth;
 import '../input/pad_guide.dart';
 import '../input/pad_scope.dart';
 import '../music/music_widgets.dart';
@@ -193,9 +192,9 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
         child: KeyedSubtree(key: _contentKey, child: widget.navigationShell),
       ),
     );
-    // En Inicio de escritorio el reproductor va en la barra lateral; en
-    // teléfono y en Personajes no se muestra.
-    final showMini = (index != 0 || width >= homeDesktopMinWidth) && index != 6;
+    // El Inicio ya no tiene panel de música: el reproductor compacto se ve
+    // en todas las pantallas salvo Personajes.
+    final showMini = index != 6;
 
     final Widget body;
     if (width < 600) {

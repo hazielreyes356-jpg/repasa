@@ -1,13 +1,16 @@
 import 'dart:math' as math;
 
 import 'package:drift/native.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa/src/app.dart';
 import 'package:repasa/src/data/drift_executor.dart';
 import 'package:repasa/src/district/companion_voice.dart';
+import 'package:repasa/src/district/components.dart';
 import 'package:repasa/src/home/home_desktop.dart';
+import 'package:repasa/src/home/home_kit.dart';
 import 'package:repasa/src/music/music_controller.dart';
 import 'package:repasa/src/state/providers.dart';
 import 'package:repasa/src/district/companions.dart';
@@ -151,15 +154,6 @@ void main() {
       expect(find.ancestor(of: art, matching: find.byType(ExcludeFocus)), findsWidgets);
     });
 
-    testWidgets('en ventana estrecha se mantiene el Inicio anterior', (tester) async {
-      size(tester, 1000, 900);
-      final db = await seededDb();
-      await tester.pumpWidget(appWith(db));
-      await settle(tester);
-      expect(tester.takeException(), isNull);
-      expect(find.text('Próximo examen'), findsNothing);
-      expect(find.text('ESTUDIAR AHORA'), findsOneWidget);
-    });
   });
 
   group('Personaje activo (fase 3)', () {
@@ -231,6 +225,137 @@ void main() {
       expect(assetImage('assets/companions/jei.png'), findsNothing);
       expect(visibleTexts(tester).intersection(textsOf(BlairVoice.welcome).toSet()), isEmpty);
       expect(find.text('ESTUDIAR AHORA'), findsOneWidget);
+    });
+  });
+
+  group('Adaptación y controles (fase 4)', () {
+    String? focusedLabel() {
+      final ctx = FocusManager.instance.primaryFocus?.context;
+      if (ctx == null) return null;
+      String? out;
+      ctx.visitAncestorElements((e) {
+        final w = e.widget;
+        if (w is MedallionButton) {
+          out = 'medallon:${w.label}';
+          return false;
+        }
+        if (w is GlowButton) {
+          out = 'boton:${w.label}';
+          return false;
+        }
+        return true;
+      });
+      return out;
+    }
+
+    for (final (name, w, h) in const [
+      ('teléfono', 390.0, 844.0),
+      ('tableta vertical', 768.0, 1024.0),
+      ('tableta horizontal', 1024.0, 768.0),
+      ('portátil', 1366.0, 768.0),
+      ('escritorio', 1670.0, 941.0),
+    ]) {
+      testWidgets('$name (${w.toInt()}×${h.toInt()}): sin desbordes y con todo lo esencial', (tester) async {
+        size(tester, w, h);
+        final db = await seededDb();
+        await tester.pumpWidget(appWith(db));
+        await settle(tester);
+        expect(tester.takeException(), isNull);
+        expect(find.text('ESTUDIAR AHORA'), findsOneWidget);
+        expect(find.text('MODO SUPERVIVENCIA'), findsOneWidget);
+        // Estudiar ahora siempre se ve sin desplazarse.
+        expect(tester.getRect(find.text('ESTUDIAR AHORA')).bottom, lessThanOrEqualTo(h), reason: 'visible');
+        // Lo demás está en la pantalla (con desplazamiento) y no se rompe.
+        for (final t in ['Próximo examen', 'Mis mazos', 'Misiones de hoy', 'Sesión rápida', 'CAMPAMENTO', 'MENTOR']) {
+          expect(find.text(t, skipOffstage: false), findsOneWidget, reason: t);
+        }
+        final phone = w < 600;
+        expect(assetImage('assets/companions/jei.png'), phone ? findsNothing : findsOneWidget);
+      });
+    }
+
+    testWidgets('el teléfono muestra los dos botones principales a todo el ancho', (tester) async {
+      size(tester, 390, 844);
+      final db = await seededDb();
+      await tester.pumpWidget(appWith(db));
+      await settle(tester);
+      final study = tester.getRect(find.byType(GlowButton).first);
+      expect(study.width, greaterThan(390 * 0.8));
+    });
+
+    testWidgets('las fichas de la barra superior reciben toques (nivel, XP, dificultad)', (tester) async {
+      size(tester, 1670, 941);
+      final db = await seededDb();
+      await tester.pumpWidget(appWith(db));
+      await settle(tester);
+
+      // Dificultad («Entrenamiento», «Arena», «Vasallaje»): abre su menú.
+      final difficulty = find.byType(PopupMenuButton<SurvivalDifficulty>);
+      expect(difficulty, findsOneWidget);
+      await tester.tap(difficulty);
+      await settle(tester);
+      expect(find.text('Vasallaje'), findsWidgets);
+      expect(find.text('Entrenamiento'), findsWidgets);
+      await tester.tapAt(const Offset(5, 5));
+      await settle(tester);
+
+      // XP: abre Recompensas (sale del Inicio).
+      await tester.tap(find.byIcon(Icons.diamond_rounded));
+      await settle(tester);
+      expect(find.text('ESTUDIAR AHORA'), findsNothing);
+    });
+
+    testWidgets('Tab y Mayús+Tab recorren los botones en orden y no entran al personaje', (tester) async {
+      size(tester, 1670, 941);
+      final db = await seededDb();
+      await tester.pumpWidget(appWith(db));
+      await settle(tester);
+
+      final visited = <String>[];
+      for (var i = 0; i < 90; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        final label = focusedLabel();
+        if (label != null && (visited.isEmpty || visited.last != label)) visited.add(label);
+      }
+      expect(visited, contains('boton:ESTUDIAR AHORA'));
+      expect(visited, contains('boton:MODO SUPERVIVENCIA'));
+      for (final m in ['Campamento', 'Simulador clínico', 'Mentor']) {
+        expect(visited, contains('medallon:$m'));
+      }
+      // «Continuar examen» está deshabilitado: nunca recibe foco.
+      expect(visited, isNot(contains('medallon:Continuar examen')));
+      // Orden lógico: botones principales antes que los medallones.
+      expect(visited.indexOf('boton:ESTUDIAR AHORA'), lessThan(visited.indexOf('medallon:Campamento')));
+      expect(visited.indexOf('boton:ESTUDIAR AHORA'), lessThan(visited.indexOf('boton:MODO SUPERVIVENCIA')));
+      expect(visited.indexOf('medallon:Campamento'), lessThan(visited.indexOf('medallon:Mentor')));
+
+      // Mayús+Tab vuelve al anterior.
+      final before = FocusManager.instance.primaryFocus;
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus, isNot(same(before)));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('el mando (movimiento direccional) sale de Estudiar ahora hacia el resto del Inicio', (tester) async {
+      size(tester, 1670, 941);
+      final db = await seededDb();
+      await tester.pumpWidget(appWith(db));
+      await settle(tester);
+      for (var i = 0; i < 90 && focusedLabel() != 'boton:ESTUDIAR AHORA'; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+      }
+      expect(focusedLabel(), 'boton:ESTUDIAR AHORA');
+      final from = FocusManager.instance.primaryFocus!;
+      expect(from.focusInDirection(TraversalDirection.right), isTrue);
+      expect(FocusManager.instance.primaryFocus, isNot(same(from)));
+      expect(focusedLabel(), 'boton:MODO SUPERVIVENCIA');
+      expect(FocusManager.instance.primaryFocus!.focusInDirection(TraversalDirection.down), isTrue);
+      expect(focusedLabel(), isNot('boton:MODO SUPERVIVENCIA'));
     });
   });
 }
