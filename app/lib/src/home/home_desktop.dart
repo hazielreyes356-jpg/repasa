@@ -8,6 +8,7 @@ import '../district/companions.dart';
 import '../district/components.dart';
 import '../district/district_providers.dart';
 import '../district/district_theme.dart';
+import '../district/motion.dart';
 import '../district/player_status.dart';
 import '../district/subject_art.dart';
 import '../evaluation/eval_providers.dart';
@@ -138,8 +139,13 @@ class HomeDesktop extends ConsumerWidget {
 
 // ------------------------------------------------------------ personaje
 
+/// Alto fijo de la burbuja: el personaje no cambia de tamaño ni de sitio
+/// aunque la frase sea corta o larga.
+const _bubbleSlot = 104.0;
+
 /// Personaje activo de pie y su burbuja. Es solo decoración: no recibe
 /// toques ni foco; el texto de la burbuja sí se lee con lector de pantalla.
+/// Al cambiar de personaje, imagen y burbuja se funden juntas en la misma caja.
 class _CharacterLayer extends StatelessWidget {
   const _CharacterLayer({required this.spec, required this.art, required this.bubble});
 
@@ -150,39 +156,57 @@ class _CharacterLayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = DistrictColors.of(context);
+    // Con arte de cuerpo completo, se ajusta a la caja sin deformarse; sin él
+    // (personajes aún sin imagen propia), su retrato se reduce a la misma caja.
     final Widget figure = art != null
         ? Image.asset(art!.asset, fit: BoxFit.contain, alignment: Alignment.bottomCenter, filterQuality: FilterQuality.medium)
-        : Align(
+        : FittedBox(
+            fit: BoxFit.contain,
             alignment: Alignment.bottomCenter,
             child: CompanionPortrait(spec: spec, expression: CompanionExpression.welcome, size: 220),
           );
     return ExcludeFocus(
       child: IgnorePointer(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Semantics(
-            label: '${spec.name} dice: $bubble',
-            child: ExcludeSemantics(
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 260),
-                  child: BeveledPanel(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                    borderColor: c.gold,
-                    child: Text(
-                      bubble,
-                      maxLines: 4,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: c.text, fontSize: 13.5, height: 1.3, fontStyle: FontStyle.italic),
+        child: AnimatedSwitcher(
+          duration: MotionScope.duration(context, const Duration(milliseconds: 320)),
+          layoutBuilder: (current, previous) => Stack(
+            fit: StackFit.expand,
+            alignment: Alignment.bottomCenter,
+            children: [...previous, ?current],
+          ),
+          child: Column(
+            key: ValueKey('home-character-${spec.id}'),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                height: _bubbleSlot,
+                child: Semantics(
+                  label: '${spec.name} dice: $bubble',
+                  child: ExcludeSemantics(
+                    child: Align(
+                      alignment: Alignment.bottomRight,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 260),
+                        child: BeveledPanel(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          borderColor: c.gold,
+                          child: Text(
+                            bubble,
+                            maxLines: 4,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(color: c.text, fontSize: 13.5, height: 1.3, fontStyle: FontStyle.italic),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
+              const SizedBox(height: 6),
+              Expanded(child: ExcludeSemantics(child: figure)),
+            ],
           ),
-          const SizedBox(height: 6),
-          Expanded(child: ExcludeSemantics(child: figure)),
-        ]),
+        ),
       ),
     );
   }
@@ -213,18 +237,32 @@ class _Greeting extends StatelessWidget {
         style: displayFont(size: 34, weight: 800, spacing: 0.5).copyWith(shadows: shadow),
       ),
       const SizedBox(height: 6),
-      Text(
-        '«$phrase»',
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: DistrictPalette.ivory.withValues(alpha: 0.92),
-          fontSize: 14.5,
-          fontStyle: FontStyle.italic,
-          shadows: shadow,
+      // Alto fijo: cambiar de personaje no mueve lo que hay debajo.
+      SizedBox(
+        height: 62,
+        child: AnimatedSwitcher(
+          duration: MotionScope.duration(context, const Duration(milliseconds: 320)),
+          alignment: Alignment.topLeft,
+          child: Column(
+            key: ValueKey('home-phrase-${spec.id}'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '«$phrase»',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: DistrictPalette.ivory.withValues(alpha: 0.92),
+                  fontSize: 14.5,
+                  fontStyle: FontStyle.italic,
+                  shadows: shadow,
+                ),
+              ),
+              Text('— ${spec.name}', style: TextStyle(color: c.gold, fontSize: 12.5, fontWeight: FontWeight.w700, shadows: shadow)),
+            ],
+          ),
         ),
       ),
-      Text('— ${spec.name}', style: TextStyle(color: c.gold, fontSize: 12.5, fontWeight: FontWeight.w700, shadows: shadow)),
     ]);
   }
 }

@@ -10,6 +10,7 @@ import 'package:repasa/src/district/companion_voice.dart';
 import 'package:repasa/src/home/home_desktop.dart';
 import 'package:repasa/src/music/music_controller.dart';
 import 'package:repasa/src/state/providers.dart';
+import 'package:repasa/src/district/companions.dart';
 import 'package:repasa_core/repasa_core.dart';
 
 /// Inicio de escritorio «Academia del Distrito» (fase 2): se monta con datos
@@ -116,7 +117,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(assetImage('assets/companions/h_cuerpo.webp'), findsOneWidget);
       expect(assetImage('assets/companions/jei.png'), findsNothing);
-      expect(find.text('— Hunter Cross'), findsOneWidget);
+      expect(find.text('— ${CompanionSpec.h.name}'), findsOneWidget);
       expect(find.text('ESTUDIAR AHORA'), findsOneWidget);
     });
 
@@ -160,4 +161,78 @@ void main() {
       expect(find.text('ESTUDIAR AHORA'), findsOneWidget);
     });
   });
+
+  group('Personaje activo (fase 3)', () {
+    Set<String> visibleTexts(WidgetTester tester) => {
+          for (final t in tester.widgetList<Text>(find.byType(Text)))
+            if (t.data != null) t.data!,
+        };
+
+    Future<void> choose(WidgetTester tester, RepasaDatabase db, String id) async {
+      await tester.runAsync(() => db.settings.savePersonalization(PersonalizationPreferences(companion: id)));
+      await settle(tester);
+    }
+
+    testWidgets('al cambiar de personaje cambian juntos arte, frase, autor y burbuja, sin mover los controles',
+        (tester) async {
+      size(tester, 1366, 768);
+      final db = await seededDb();
+      await tester.pumpWidget(appWith(db));
+      await settle(tester);
+
+      final study = tester.getTopLeft(find.text('ESTUDIAR AHORA'));
+      final exam = tester.getTopLeft(find.text('Próximo examen'));
+      final steps = <(String, String, String, String, Set<String>)>[
+        ('jei', 'assets/companions/jei.png', '— ${CompanionSpec.jei.name}', CompanionSpec.jei.motto!, textsOf(BlairVoice.welcome).toSet()),
+        ('h', 'assets/companions/h_cuerpo.webp', '— ${CompanionSpec.h.name}', CompanionSpec.h.motto!, textsOf(HunterVoice.welcome).toSet()),
+        ('adam', 'assets/companions/adam_cuerpo.webp', '— ${CompanionSpec.adam.name}', CompanionSpec.adam.motto!, textsOf(AlessandroVoice.welcome).toSet()),
+      ];
+      Size? artBox;
+      for (final (id, asset, author, phrase, welcomes) in steps) {
+        await choose(tester, db, id);
+        expect(tester.takeException(), isNull, reason: id);
+        expect(assetImage(asset), findsOneWidget, reason: id);
+        for (final other in steps.where((o) => o.$1 != id)) {
+          expect(assetImage(other.$2), findsNothing, reason: '$id: no queda el arte de ${other.$1}');
+        }
+        expect(find.textContaining(author), findsWidgets, reason: id);
+        expect(find.text('«$phrase»'), findsOneWidget, reason: id);
+        expect(visibleTexts(tester).intersection(welcomes), hasLength(1), reason: '$id: una sola burbuja');
+        // La caja del personaje y los controles no se mueven.
+        final box = tester.getSize(assetImage(asset));
+        artBox ??= box;
+        expect(box, artBox, reason: '$id: misma caja para el arte');
+        expect(tester.getTopLeft(find.text('ESTUDIAR AHORA')), study, reason: id);
+        expect(tester.getTopLeft(find.text('Próximo examen')), exam, reason: id);
+      }
+    });
+
+    testWidgets('la elección persiste al volver a abrir la app', (tester) async {
+      size(tester, 1670, 941);
+      final db = await seededDb(companion: 'h');
+      await tester.pumpWidget(appWith(db));
+      await settle(tester);
+      expect(assetImage('assets/companions/h_cuerpo.webp'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpWidget(appWith(db));
+      await settle(tester);
+      expect(assetImage('assets/companions/h_cuerpo.webp'), findsOneWidget);
+      expect(find.text('— ${CompanionSpec.h.name}'), findsOneWidget);
+    });
+
+    testWidgets('con el personaje desactivado no hay arte ni burbuja y no hay desbordes', (tester) async {
+      size(tester, 1366, 768);
+      final db = await seededDb();
+      await db.survival.savePreferences(const GamePreferences(showCharacter: false));
+      await tester.pumpWidget(appWith(db));
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      expect(assetImage('assets/companions/jei.png'), findsNothing);
+      expect(visibleTexts(tester).intersection(textsOf(BlairVoice.welcome).toSet()), isEmpty);
+      expect(find.text('ESTUDIAR AHORA'), findsOneWidget);
+    });
+  });
 }
+
+List<String> textsOf(Iterable<CharacterLine> lines) => [for (final l in lines) l.text];
