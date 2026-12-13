@@ -296,7 +296,7 @@ void main() {
       await settle(tester);
       expect(find.textContaining('Vasallaje'), findsWidgets);
       expect(find.textContaining('Entrenamiento'), findsWidgets);
-      await tester.tapAt(const Offset(5, 5));
+      await tester.tapAt(const Offset(900, 700)); // el telón del menú cubre solo la zona de contenido
       await settle(tester);
 
       // XP: abre Recompensas (sale del Inicio).
@@ -357,11 +357,11 @@ void main() {
         await tester.pump();
       }
       expect(focusedLabel(), 'boton:ESTUDIAR AHORA');
-      final from = FocusManager.instance.primaryFocus!;
-      expect(from.focusInDirection(TraversalDirection.right), isTrue);
-      expect(FocusManager.instance.primaryFocus, isNot(same(from)));
+      expect(FocusManager.instance.primaryFocus!.focusInDirection(TraversalDirection.right), isTrue);
+      await tester.pump();
       expect(focusedLabel(), 'boton:MODO SUPERVIVENCIA');
       expect(FocusManager.instance.primaryFocus!.focusInDirection(TraversalDirection.down), isTrue);
+      await tester.pump();
       expect(focusedLabel(), isNot('boton:MODO SUPERVIVENCIA'));
     });
   });
