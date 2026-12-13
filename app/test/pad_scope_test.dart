@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:repasa/src/input/gamepad_input.dart';
 import 'package:repasa/src/input/gamepad_sample.dart';
 import 'package:repasa/src/input/pad_focus_ring.dart';
-import 'package:repasa/src/input/pad_icons.dart';
 import 'package:repasa/src/input/pad_scope.dart';
 import 'package:repasa_core/repasa_core.dart' show PadButton;
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';

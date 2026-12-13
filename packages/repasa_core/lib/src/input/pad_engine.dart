@@ -26,19 +26,19 @@ enum PadButton {
   mute(18),
   pair(19);
 
-  const PadButton(this.index);
+  const PadButton(this.code);
 
   /// Índice del botón en el mapeo estándar.
-  final int index;
+  final int code;
 
   static PadButton? fromIndex(int index) {
     for (final b in values) {
-      if (b.index == index) return b;
+      if (b.code == index) return b;
     }
     return null;
   }
 
-  bool get isDpad => index >= 12 && index <= 15;
+  bool get isDpad => code >= 12 && code <= 15;
 }
 
 enum PadDirection { up, down, left, right }
@@ -203,18 +203,18 @@ class PadEngine {
     // Botones, con los gatillos analógicos y su histéresis.
     final now = <int>{
       for (final i in frame.pressed)
-        if (i != PadButton.leftTrigger.index && i != PadButton.rightTrigger.index) i,
+        if (i != PadButton.leftTrigger.code && i != PadButton.rightTrigger.code) i,
     };
     final hasAnalogTriggers = frame.leftTrigger > 0 || frame.rightTrigger > 0 || _leftTriggerDown || _rightTriggerDown;
     if (hasAnalogTriggers) {
       _leftTriggerDown = _hysteresis(frame.leftTrigger, _leftTriggerDown);
       _rightTriggerDown = _hysteresis(frame.rightTrigger, _rightTriggerDown);
     } else {
-      _leftTriggerDown = frame.pressed.contains(PadButton.leftTrigger.index);
-      _rightTriggerDown = frame.pressed.contains(PadButton.rightTrigger.index);
+      _leftTriggerDown = frame.pressed.contains(PadButton.leftTrigger.code);
+      _rightTriggerDown = frame.pressed.contains(PadButton.rightTrigger.code);
     }
-    if (_leftTriggerDown) now.add(PadButton.leftTrigger.index);
-    if (_rightTriggerDown) now.add(PadButton.rightTrigger.index);
+    if (_leftTriggerDown) now.add(PadButton.leftTrigger.code);
+    if (_rightTriggerDown) now.add(PadButton.rightTrigger.code);
 
     if (fresh) {
       _ignoreUntilReleased.addAll(now);
@@ -271,10 +271,10 @@ class PadEngine {
   }
 
   PadDirection? _wantedDirection(PadFrame frame, Set<int> now) {
-    if (now.contains(PadButton.dpadUp.index)) return PadDirection.up;
-    if (now.contains(PadButton.dpadDown.index)) return PadDirection.down;
-    if (now.contains(PadButton.dpadLeft.index)) return PadDirection.left;
-    if (now.contains(PadButton.dpadRight.index)) return PadDirection.right;
+    if (now.contains(PadButton.dpadUp.code)) return PadDirection.up;
+    if (now.contains(PadButton.dpadDown.code)) return PadDirection.down;
+    if (now.contains(PadButton.dpadLeft.code)) return PadDirection.left;
+    if (now.contains(PadButton.dpadRight.code)) return PadDirection.right;
     if (_ignoreStick) return null;
     final x = frame.leftX.isFinite ? frame.leftX : 0.0;
     final y = frame.leftY.isFinite ? frame.leftY : 0.0;

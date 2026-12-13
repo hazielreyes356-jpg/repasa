@@ -60,7 +60,7 @@ PadReading? readGamepadFull() {
     GamepadType.xbox => PadFamily.xbox,
     _ => detectPadFamily(info.name),
   };
-  double axis(GamepadAxis a) => state.axes[a] ?? 0;
+  double axis(String a) => state.axes[a] ?? 0;
   return (
     id: '$_generation:${info.id}',
     family: family,
