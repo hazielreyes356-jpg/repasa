@@ -294,8 +294,8 @@ class _KeyboardDialogState extends State<_KeyboardDialog> {
       (PadButton.rightBumper, 'Cursor ▶'),
       (PadButton.leftTrigger, 'Teclas ◂'),
       (PadButton.rightTrigger, 'Teclas ▸'),
-      (PadButton.start, 'Aceptar'),
-      (PadButton.east, 'Cancelar'),
+      (PadButton.start, 'Listo'),
+      (PadButton.east, 'Salir sin cambios'),
     ];
     return Wrap(
       spacing: 10,
