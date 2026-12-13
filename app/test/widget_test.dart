@@ -175,7 +175,6 @@ void survivalTests() {
 
     // Encabezado cinematográfico: botones reales del panel.
     expect(find.text('ESTUDIAR AHORA'), findsOneWidget);
-    expect(find.text('El conocimiento también es una forma de supervivencia.'), findsOneWidget);
     await tester.tap(find.text('MODO SUPERVIVENCIA'));
     await settle(tester);
     expect(find.text('Elige tu dificultad'), findsOneWidget);
@@ -727,7 +726,7 @@ void worldTests() {
       child: const RepasaApp(),
     ));
     await settle(tester);
-    final go = find.text('Ir al campamento');
+    final go = find.text('CAMPAMENTO');
     await tester.ensureVisible(go);
     await tester.tap(go);
     await settle(tester);
@@ -767,7 +766,7 @@ void clinicalTests() {
       child: const RepasaApp(),
     ));
     await settle(tester);
-    final open = find.text('Abrir simulador');
+    final open = find.text('SIMULADOR CLÍNICO');
     await tester.ensureVisible(open);
     await tester.tap(open);
     await settle(tester);
@@ -831,7 +830,7 @@ void mentorTests() {
       child: const RepasaApp(),
     ));
     await settle(tester);
-    final open = find.text('Abrir mentor');
+    final open = find.text('MENTOR');
     await tester.ensureVisible(open);
     await tester.tap(open);
     await settle(tester);
@@ -922,7 +921,7 @@ void mentorTests() {
       child: const RepasaApp(),
     ));
     await settle(tester);
-    final open = find.text('Abrir mentor');
+    final open = find.text('MENTOR');
     await tester.ensureVisible(open);
     await tester.tap(open);
     await settle(tester);

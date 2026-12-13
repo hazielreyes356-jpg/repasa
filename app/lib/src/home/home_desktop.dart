@@ -15,6 +15,7 @@ import '../exams/exam_providers.dart';
 import '../exams/exams_screen.dart';
 import '../game/progress_providers.dart';
 import '../game/progress_widgets.dart';
+import '../screens/deck_actions.dart';
 import '../screens/extra_study.dart';
 import '../state/providers.dart';
 import '../survival/survival_providers.dart';
@@ -89,10 +90,10 @@ class HomeDesktop extends ConsumerWidget {
           top: 14,
           right: 20,
           left: w * 0.42,
-          child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-            const SyncBadge(),
-            const SizedBox(width: 8),
-            const Flexible(child: PlayerStatusBar()),
+          child: const Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+            SyncBadge(),
+            SizedBox(width: 8),
+            Flexible(child: PlayerStatusBar()),
           ]),
         ),
         Positioned.fill(
@@ -204,7 +205,7 @@ class _Greeting extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text.rich(
         TextSpan(children: [
-          TextSpan(text: '${homeGreeting(now)}, ', style: TextStyle(color: DistrictPalette.ivory)),
+          TextSpan(text: '${homeGreeting(now)}, ', style: const TextStyle(color: DistrictPalette.ivory)),
           TextSpan(text: name, style: TextStyle(color: c.gold)),
         ]),
         maxLines: 2,
@@ -421,7 +422,7 @@ class _NextExamPanel extends ConsumerWidget {
           const SizedBox(height: 6),
           Text(
             'Con ${e.minutesPerDay} min al día no alcanza: hoy harían falta unos ${plan.estimatedMinutes} min.',
-            style: TextStyle(color: DistrictPalette.crimson, fontSize: 12.5, fontWeight: FontWeight.w700),
+            style: const TextStyle(color: DistrictPalette.crimson, fontSize: 12.5, fontWeight: FontWeight.w700),
           ),
         ],
         if (plan.unseenWarning > 0) ...[
@@ -552,6 +553,11 @@ class _DeckRow extends ConsumerWidget {
           tooltip: counts.dueTotal == 0 ? 'Seguir estudiando ${d.name}' : 'Estudiar ${d.name}',
           onPressed: study,
           icon: Icon(Icons.play_circle_outline_rounded, color: counts.dueTotal > 0 ? c.fire : c.muted),
+        ),
+        PopupMenuButton<String>(
+          tooltip: 'Opciones de ${d.name}',
+          onSelected: (v) => runDeckAction(context, ref, overview, v),
+          itemBuilder: (_) => deckMenuEntries(d),
         ),
       ]),
     );

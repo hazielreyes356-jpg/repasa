@@ -156,7 +156,7 @@ void main() {
       await tester.pumpWidget(appWith(db));
       await settle(tester);
       expect(tester.takeException(), isNull);
-      expect(find.text('Sesión rápida'), findsNothing);
+      expect(find.text('Próximo examen'), findsNothing);
       expect(find.text('ESTUDIAR AHORA'), findsOneWidget);
     });
   });
