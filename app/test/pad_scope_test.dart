@@ -351,7 +351,10 @@ void main() {
     rig.scope.fallbackContext = () => tester.element(find.byType(Scaffold));
     await rig.frame({});
     expect(find.byKey(const ValueKey('pad-focus-ring')), findsNothing);
-    await rig.tap(13);
+    // Sin pumpAndSettle: mientras se usa el mando el anillo sigue al foco
+    // fotograma a fotograma, así que la animación nunca «se asienta».
+    await rig.frame({13});
+    await rig.frame({});
     await tester.pump(const Duration(milliseconds: 50));
     expect(find.byKey(const ValueKey('pad-focus-ring')), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
