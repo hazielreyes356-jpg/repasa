@@ -515,11 +515,13 @@ void main() {
     await rig.start(
       Scaffold(
         body: StatefulBuilder(
-          builder: (context, setState) => Slider(
-            focusNode: node,
-            value: value,
-            divisions: 10,
-            onChanged: (v) => setState(() => value = v),
+          builder: (context, setState) => Center(
+            child: Slider(
+              focusNode: node,
+              value: value,
+              divisions: 10,
+              onChanged: (v) => setState(() => value = v),
+            ),
           ),
         ),
       ),

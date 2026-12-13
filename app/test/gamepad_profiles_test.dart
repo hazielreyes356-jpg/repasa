@@ -167,6 +167,9 @@ void main() {
     expect(PadProfiles.instance.button(family, PadAction.reveal), 1);
     expect(PadProfiles.instance.button(family, PadAction.again), 0);
 
+    // El aviso del intercambio tapa el pie de la pantalla unos segundos.
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
     final restore = find.text('Restaurar predeterminados de PlayStation');
     await tester.scrollUntilVisible(restore, 300);
     await tester.tap(restore);
