@@ -242,7 +242,10 @@ class _Greeting extends StatelessWidget {
         height: 62,
         child: AnimatedSwitcher(
           duration: MotionScope.duration(context, const Duration(milliseconds: 320)),
-          alignment: Alignment.topLeft,
+          layoutBuilder: (current, previous) => Stack(
+            alignment: Alignment.topLeft,
+            children: [...previous, ?current],
+          ),
           child: Column(
             key: ValueKey('home-phrase-${spec.id}'),
             crossAxisAlignment: CrossAxisAlignment.start,
