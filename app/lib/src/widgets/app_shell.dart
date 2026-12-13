@@ -8,6 +8,7 @@ import '../district/district_theme.dart';
 import '../district/emblem.dart';
 import '../district/motion.dart';
 import '../district/particles.dart';
+import '../home/home_desktop.dart' show homeDesktopMinWidth;
 import '../input/pad_guide.dart';
 import '../input/pad_scope.dart';
 import '../music/music_widgets.dart';
@@ -192,7 +193,9 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
         child: KeyedSubtree(key: _contentKey, child: widget.navigationShell),
       ),
     );
-    final showMini = index != 0 && index != 6;
+    // En Inicio de escritorio el reproductor va en la barra lateral; en
+    // teléfono y en Personajes no se muestra.
+    final showMini = (index != 0 || width >= homeDesktopMinWidth) && index != 6;
 
     final Widget body;
     if (width < 600) {
@@ -413,7 +416,7 @@ class _NavItemState extends State<_NavItem> {
   Widget build(BuildContext context) {
     final c = DistrictColors.of(context);
     final sel = widget.selected;
-    final glow = sel ? c.accent : c.gold;
+    final glow = sel ? (c.cinematic ? c.crimson : c.accent) : c.gold;
     final item = FocusableActionDetector(
       mouseCursor: SystemMouseCursors.click,
       onShowHoverHighlight: (value) => setState(() => _hover = value),

@@ -14,6 +14,7 @@ import '../district/subject_art.dart';
 import '../exams/exam_providers.dart';
 import '../exams/exams_screen.dart';
 import '../game/progress_widgets.dart';
+import '../home/home_desktop.dart';
 import '../music/music_widgets.dart';
 import '../state/providers.dart';
 import '../survival/survival_providers.dart';
@@ -71,6 +72,17 @@ class HomeScreen extends ConsumerWidget {
           final list = decks.value ?? const <DeckOverview>[];
           final dueNow = s.due.dueTotal;
           final wide = width >= 1100;
+          // Escritorio ancho: Inicio «Academia del Distrito» (fase 2). Por
+          // debajo se mantiene el Inicio anterior hasta la fase 4.
+          if (width >= homeDesktopMinWidth) {
+            return HomeDesktop(
+              summary: s,
+              decks: list,
+              prefs: prefs,
+              onStudy: () => _study(context, ref, list, dueNow),
+              onQuick: (m) => _study(context, ref, list, dueNow, minutes: m),
+            );
+          }
           return ListView(
             padding: const EdgeInsets.only(bottom: 96),
             children: [

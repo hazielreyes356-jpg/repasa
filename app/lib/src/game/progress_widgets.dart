@@ -359,6 +359,9 @@ IconData _missionIcon(MissionKind k) => switch (k) {
       MissionKind.examWeak => Icons.trending_up_rounded,
     };
 
+/// Abre la actividad de una misión (la usa también el Inicio de escritorio).
+Future<void> startMission(BuildContext context, WidgetRef ref, Mission m) => _startMission(context, ref, m);
+
 Future<void> _startMission(BuildContext context, WidgetRef ref, Mission m) async {
   switch (m.kind) {
     case MissionKind.survival:

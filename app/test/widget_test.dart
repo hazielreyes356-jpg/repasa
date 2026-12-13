@@ -341,7 +341,7 @@ void examTests() {
     ));
     await settle(tester);
     // Inicio: el examen más cercano y la sesión rápida.
-    expect(find.text('Examen: Final de cardiología'), findsOneWidget);
+    expect(find.text('Final de cardiología'), findsOneWidget);
     expect(find.text('Sesión rápida'), findsOneWidget);
 
     // Plan del examen: 3 nuevas en 3-4 días de estudio → 1 al día.
