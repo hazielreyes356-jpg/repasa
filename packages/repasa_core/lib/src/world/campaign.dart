@@ -88,7 +88,7 @@ abstract final class Campaign {
       briefing: [
         StoryLine(null, 'Las antorchas de la Academia del Distrito siguen encendidas aunque ya es tarde.'),
         StoryLine('h', 'Bienvenido. Aquí nadie entra sabiéndolo todo, y nadie se queda atrás.'),
-        StoryLine('jei', 'Menos discursos, Tyler. Primera orden: un repaso. Uno solo. Hoy.'),
+        StoryLine('jei', 'Menos discursos, Hunter. Primera orden: un repaso. Uno solo. Hoy.'),
       ],
       ending: [
         StoryLine('jei', 'Hecho. Así empieza todo: una tarjeta, con honestidad.'),

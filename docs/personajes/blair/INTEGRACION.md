@@ -115,7 +115,8 @@ modo sin conexión, las rutas ni los perfiles de Hunter y Alessandro.
 Blair es la primera de la lista: quien no ha elegido acompañante (o tenía uno
 retirado) la ve a ella, ahora con su voz en lugar de los mensajes genéricos.
 
-## Pendiente de decidir
+## Decidido
 
 - En la campaña (contenido anterior de la app, no del paquete), Blair dice
-  «Menos discursos, Tyler.» a quien ahora es Hunter. No se cambió.
+  ahora «Menos discursos, Hunter.» (antes «Tyler», el nombre anterior de
+  Hunter). Decisión de Haziel, dic 2026.

@@ -87,7 +87,7 @@ conexión, las rutas ni los demás personajes.
 - 8 dic 2026: biografía V6 aprobada; las 4 frases de Alessandro que
   mencionan a Hunter se activan (ver `docs/personajes/alessandro/`).
 
-## Pendiente de decidir
+## Decidido
 
-- En la campaña, Blair dice «Menos discursos, Tyler.» a quien ahora es
-  Hunter. No se cambió (es una frase de Blair).
+- En la campaña, Blair dice ahora «Menos discursos, Hunter.» (antes decía
+  «Tyler», el nombre anterior de Hunter). Decisión de Haziel, dic 2026.
