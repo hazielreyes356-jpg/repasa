@@ -34,6 +34,57 @@ const homeAssets = <String>[
   'assets/home/continuar_examen.webp',
 ];
 
+/// Aparición suave de una imagen que aún no estaba en memoria (en la web
+/// tarda más en llegar): evita que el Inicio «salte» al cargar.
+Widget homeFadeIn(BuildContext context, Widget child, int? frame, bool wasSynchronouslyLoaded) {
+  if (wasSynchronouslyLoaded) return child;
+  return AnimatedOpacity(
+    opacity: frame == null ? 0 : 1,
+    duration: const Duration(milliseconds: 320),
+    curve: Curves.easeOut,
+    child: child,
+  );
+}
+
+/// Pide con antelación las imágenes del Inicio para que estén listas al
+/// mostrarse. No cambia lo que se ve: solo adelanta la descarga y el decodificado.
+class HomePrecache extends StatefulWidget {
+  const HomePrecache({super.key, required this.assets, required this.child});
+
+  final List<String> assets;
+  final Widget child;
+
+  @override
+  State<HomePrecache> createState() => _HomePrecacheState();
+}
+
+class _HomePrecacheState extends State<HomePrecache> {
+  final _asked = <String>{};
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _ask();
+  }
+
+  @override
+  void didUpdateWidget(HomePrecache oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _ask();
+  }
+
+  void _ask() {
+    for (final a in widget.assets) {
+      if (_asked.add(a)) {
+        precacheImage(AssetImage(a), context, onError: (_, _) {});
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 /// Arte de cuerpo completo de un personaje de la Academia y su proporción
 /// (ancho / alto), para reservarle un espacio estable.
 class HomeArt {
@@ -45,7 +96,7 @@ class HomeArt {
 
 /// Arte de cuerpo completo por id de personaje; `null` si no tiene.
 HomeArt? homeArtFor(String id) => switch (id) {
-  'jei' => const HomeArt('assets/companions/jei.png', 1024 / 1536),
+  'jei' => const HomeArt('assets/companions/jei_cuerpo.webp', 1024 / 1536),
   'h' => const HomeArt('assets/companions/h_cuerpo.webp', 1024 / 1536),
   'adam' => const HomeArt('assets/companions/adam_cuerpo.webp', 1122 / 1402),
   _ => null,
@@ -76,6 +127,7 @@ class HomeBackdrop extends StatelessWidget {
               fit: BoxFit.cover,
               alignment: alignment,
               gaplessPlayback: true,
+              frameBuilder: homeFadeIn,
               errorBuilder: (_, _, _) => const ColoredBox(color: Color(0xFF0A0E17)),
             ),
             DecoratedBox(
@@ -174,6 +226,7 @@ class _MedallionButtonState extends State<MedallionButton> {
       width: widget.size,
       height: widget.size,
       filterQuality: FilterQuality.medium,
+      frameBuilder: homeFadeIn,
       errorBuilder: (_, _, _) => SizedBox.square(dimension: widget.size),
     );
     final button = FocusableActionDetector(

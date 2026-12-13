@@ -52,7 +52,8 @@ flutter:
     - assets/companions/h.png
     - assets/companions/h_pose.png
     - assets/companions/adam.png
-    # Arte de cuerpo completo de Hunter y Alessandro para el Inicio (WebP con transparencia).
+    # Arte de cuerpo completo de Blair, Hunter y Alessandro para el Inicio (WebP con transparencia).
+    - assets/companions/jei_cuerpo.webp
     - assets/companions/h_cuerpo.webp
     - assets/companions/adam_cuerpo.webp
     # Inicio: fondos (día, atardecer, noche) y medallones.

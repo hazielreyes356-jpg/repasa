@@ -139,7 +139,16 @@ class HomeDesktop extends ConsumerWidget {
         bottom,
       ]);
 
-      return Stack(fit: StackFit.expand, children: [
+      return HomePrecache(
+        assets: [
+          homeBackdropAsset(homeTimeFor(t)),
+          'assets/home/campamento.webp',
+          'assets/home/simulador_clinico.webp',
+          'assets/home/mentor.webp',
+          'assets/home/continuar_examen.webp',
+          if (art != null && showChar) art.asset,
+        ],
+        child: Stack(fit: StackFit.expand, children: [
         HomeBackdrop(time: homeTimeFor(t)),
         if (showChar)
           Positioned(
@@ -170,7 +179,7 @@ class HomeDesktop extends ConsumerWidget {
             Flexible(child: PlayerStatusBar(compact: !wide)),
           ]),
         ),
-      ]);
+      ]));
     });
   }
 }
@@ -197,7 +206,7 @@ class _CharacterLayer extends StatelessWidget {
     // Con arte de cuerpo completo, se ajusta a la caja sin deformarse; sin él
     // (personajes aún sin imagen propia), su retrato se reduce a la misma caja.
     final Widget figure = art != null
-        ? Image.asset(art!.asset, fit: BoxFit.contain, alignment: Alignment.bottomCenter, filterQuality: FilterQuality.medium)
+        ? Image.asset(art!.asset, fit: BoxFit.contain, alignment: Alignment.bottomCenter, filterQuality: FilterQuality.medium, frameBuilder: homeFadeIn)
         : FittedBox(
             fit: BoxFit.contain,
             alignment: Alignment.bottomCenter,
@@ -320,31 +329,59 @@ class _MainActions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final last = ref.watch(lastSessionProvider).value;
-    final studyButton = GlowButton(
-      label: 'ESTUDIAR AHORA',
-      icon: Icons.play_arrow_rounded,
-      variant: GlowVariant.gold,
-      expand: stacked,
-      tooltip: dueNow == 0 ? 'Todo al día: elige cómo seguir estudiando' : '$dueNow tarjetas para hoy',
-      onPressed: onStudy,
-    );
-    final survivalButton = GlowButton(
-      label: 'MODO SUPERVIVENCIA',
-      icon: Icons.local_fire_department_rounded,
-      variant: GlowVariant.crimson,
-      expand: stacked,
-      tooltip: 'Elige dificultad y entra a la Arena (FSRS no cambia)',
-      onPressed: () => context.push('/supervivencia'),
-    );
-    return Column(crossAxisAlignment: stacked ? CrossAxisAlignment.stretch : CrossAxisAlignment.start, children: [
-      if (stacked)
-        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          studyButton,
+    GlowButton study(bool fill) => GlowButton(
+          label: 'ESTUDIAR AHORA',
+          icon: Icons.play_arrow_rounded,
+          variant: GlowVariant.gold,
+          expand: fill,
+          height: 56,
+          tooltip: dueNow == 0 ? 'Todo al día: elige cómo seguir estudiando' : '$dueNow tarjetas para hoy',
+          onPressed: onStudy,
+        );
+    GlowButton survival(bool fill) => GlowButton(
+          label: 'MODO SUPERVIVENCIA',
+          icon: Icons.local_fire_department_rounded,
+          variant: GlowVariant.crimson,
+          expand: fill,
+          height: 56,
+          tooltip: 'Elige dificultad y entra a la Arena (FSRS no cambia)',
+          onPressed: () => context.push('/supervivencia'),
+        );
+    // Los dos botones miden lo mismo y llevan su contenido centrado:
+    // lado a lado si caben, y si no, uno bajo otro con el mismo ancho.
+    final buttons = LayoutBuilder(builder: (context, box) {
+      const gap = 14.0;
+      const minEach = 320.0;
+      if (stacked) {
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          study(true),
           const SizedBox(height: 10),
-          survivalButton,
-        ])
-      else
-        Wrap(spacing: 14, runSpacing: 10, children: [studyButton, survivalButton]),
+          survival(true),
+        ]);
+      }
+      if (box.maxWidth >= minEach * 2 + gap) {
+        final each = ((box.maxWidth - gap) / 2).clamp(minEach, 340.0);
+        return Row(mainAxisSize: MainAxisSize.min, children: [
+          SizedBox(width: each, child: study(true)),
+          const SizedBox(width: gap),
+          SizedBox(width: each, child: survival(true)),
+        ]);
+      }
+      final each = box.maxWidth.clamp(0.0, 360.0);
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: SizedBox(
+          width: each,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            study(true),
+            const SizedBox(height: 10),
+            survival(true),
+          ]),
+        ),
+      );
+    });
+    return Column(crossAxisAlignment: stacked ? CrossAxisAlignment.stretch : CrossAxisAlignment.start, children: [
+      buttons,
       if (last != null)
         Padding(
           padding: const EdgeInsets.only(top: 6),

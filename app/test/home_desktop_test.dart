@@ -101,7 +101,7 @@ void main() {
         // Datos reales: el examen, el mazo y el personaje activo.
         expect(find.text('Final de cardiología'), findsOneWidget);
         expect(find.text('Cardiología'), findsWidgets);
-        expect(assetImage('assets/companions/jei.png'), findsOneWidget);
+        expect(assetImage('assets/companions/jei_cuerpo.webp'), findsOneWidget);
         expect(find.textContaining('Cariño, si vamos a hacer historia'), findsOneWidget);
         // Sin examen en curso, «Continuar examen» queda deshabilitado con su motivo.
         expect(find.text('No hay examen en curso'), findsOneWidget);
@@ -119,7 +119,7 @@ void main() {
       await settle(tester);
       expect(tester.takeException(), isNull);
       expect(assetImage('assets/companions/h_cuerpo.webp'), findsOneWidget);
-      expect(assetImage('assets/companions/jei.png'), findsNothing);
+      expect(assetImage('assets/companions/jei_cuerpo.webp'), findsNothing);
       expect(find.text('— ${CompanionSpec.h.name}'), findsOneWidget);
       expect(find.text('ESTUDIAR AHORA'), findsOneWidget);
     });
@@ -149,7 +149,7 @@ void main() {
       final db = await seededDb();
       await tester.pumpWidget(appWith(db));
       await settle(tester);
-      final art = assetImage('assets/companions/jei.png');
+      final art = assetImage('assets/companions/jei_cuerpo.webp');
       expect(find.ancestor(of: art, matching: find.byType(IgnorePointer)), findsWidgets);
       expect(find.ancestor(of: art, matching: find.byType(ExcludeFocus)), findsWidgets);
     });
@@ -177,7 +177,7 @@ void main() {
       final study = tester.getTopLeft(find.text('ESTUDIAR AHORA'));
       final exam = tester.getTopLeft(find.text('Próximo examen'));
       final steps = <(String, String, String, String, Set<String>)>[
-        ('jei', 'assets/companions/jei.png', '— ${CompanionSpec.jei.name}', CompanionSpec.jei.motto!, textsOf(BlairVoice.welcome).toSet()),
+        ('jei', 'assets/companions/jei_cuerpo.webp', '— ${CompanionSpec.jei.name}', CompanionSpec.jei.motto!, textsOf(BlairVoice.welcome).toSet()),
         ('h', 'assets/companions/h_cuerpo.webp', '— ${CompanionSpec.h.name}', CompanionSpec.h.motto!, textsOf(HunterVoice.welcome).toSet()),
         ('adam', 'assets/companions/adam_cuerpo.webp', '— ${CompanionSpec.adam.name}', CompanionSpec.adam.motto!, textsOf(AlessandroVoice.welcome).toSet()),
       ];
@@ -222,7 +222,7 @@ void main() {
       await tester.pumpWidget(appWith(db));
       await settle(tester);
       expect(tester.takeException(), isNull);
-      expect(assetImage('assets/companions/jei.png'), findsNothing);
+      expect(assetImage('assets/companions/jei_cuerpo.webp'), findsNothing);
       expect(visibleTexts(tester).intersection(textsOf(BlairVoice.welcome).toSet()), isEmpty);
       expect(find.text('ESTUDIAR AHORA'), findsOneWidget);
     });
@@ -270,7 +270,7 @@ void main() {
           expect(find.text(t, skipOffstage: false), findsOneWidget, reason: t);
         }
         final phone = w < 600;
-        expect(assetImage('assets/companions/jei.png'), phone ? findsNothing : findsOneWidget);
+        expect(assetImage('assets/companions/jei_cuerpo.webp'), phone ? findsNothing : findsOneWidget);
       });
     }
 
@@ -282,6 +282,37 @@ void main() {
       final study = tester.getRect(find.byType(GlowButton).first);
       expect(study.width, greaterThan(390 * 0.8));
     });
+
+    for (final (name, w, h) in const [
+      ('teléfono', 390.0, 844.0),
+      ('tableta vertical', 768.0, 1024.0),
+      ('portátil', 1366.0, 768.0),
+      ('escritorio', 1670.0, 941.0),
+    ]) {
+      testWidgets('$name: los dos botones principales miden lo mismo y su texto está centrado', (tester) async {
+        size(tester, w, h);
+        final db = await seededDb();
+        await tester.pumpWidget(appWith(db));
+        await settle(tester);
+        final buttons = find.byType(GlowButton);
+        final a = tester.getRect(buttons.at(0));
+        final b = tester.getRect(buttons.at(1));
+        expect(a.width, closeTo(b.width, 0.5), reason: 'mismo ancho');
+        expect(a.height, closeTo(b.height, 0.5), reason: 'mismo alto');
+        for (final (i, label) in [(0, 'ESTUDIAR AHORA'), (1, 'MODO SUPERVIVENCIA')]) {
+          final box = tester.getRect(buttons.at(i));
+          final text = tester.getRect(find.text(label));
+          // Icono + texto forman un bloque: el bloque queda centrado.
+          final icon = tester.getRect(find.descendant(of: buttons.at(i), matching: find.byType(Icon)));
+          final block = icon.expandToInclude(text);
+          expect(block.center.dx, closeTo(box.center.dx, 3), reason: label);
+          expect(block.center.dy, closeTo(box.center.dy, 3), reason: label);
+          // Sin recortes con puntos suspensivos.
+          expect(text.width, greaterThan(0));
+        }
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     testWidgets('las fichas de la barra superior reciben toques (nivel, XP, dificultad)', (tester) async {
       size(tester, 1670, 941);

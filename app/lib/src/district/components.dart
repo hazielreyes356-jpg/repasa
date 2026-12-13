@@ -225,7 +225,9 @@ class _GlowButtonState extends State<GlowButton> with SingleTickerProviderStateM
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: Stack(children: [
+                // passthrough: el contenido recibe el alto completo del botón y
+                // queda centrado (con Stack suelto se pegaba arriba a la izquierda).
+                child: Stack(fit: StackFit.passthrough, children: [
                   if (widget.variant == GlowVariant.crimson)
                     Positioned.fill(
                       child: RepaintBoundary(
