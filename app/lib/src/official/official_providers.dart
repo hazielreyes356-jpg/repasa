@@ -5,11 +5,18 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config/env.dart';
 import '../state/providers.dart';
 import 'supabase_catalog.dart';
+import 'supabase_suggestions.dart';
 
 /// Catálogo de casos oficiales del servidor (`null` sin servidor). Las
 /// pruebas lo reemplazan por uno en memoria.
 final officialSourceProvider = Provider<OfficialCatalogSource?>(
   (ref) => Env.hasBackend ? SupabaseOfficialCatalog(Supabase.instance.client) : null,
+);
+
+/// Sugerencias de casos y estadísticas anónimas (`null` sin servidor). Las
+/// pruebas lo reemplazan por uno en memoria.
+final suggestionSourceProvider = Provider<CaseSuggestionSource?>(
+  (ref) => Env.hasBackend ? SupabaseCaseSuggestions(Supabase.instance.client) : null,
 );
 
 /// Cuenta con sesión iniciada (su id), leída en el momento.

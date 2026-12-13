@@ -11,6 +11,7 @@ import '../evaluation/eval_common.dart';
 import '../state/providers.dart';
 import '../widgets/common.dart';
 import 'official_providers.dart';
+import 'suggestion_screens.dart';
 
 /// Texto corto de un caso: especialidad, tema, preguntas y etapas.
 String officialSummary(QuestionCase data, int questions) => [
@@ -68,6 +69,25 @@ class _DistrictCasesScreenState extends ConsumerState<DistrictCasesScreen> {
       appBar: AppBar(
         title: const Text('Casos del Distrito'),
         actions: [
+          PopupMenuButton<String>(
+            tooltip: 'Sugerencias',
+            icon: const Icon(Icons.lightbulb_outline_rounded),
+            onSelected: (v) {
+              switch (v) {
+                case 'request':
+                  unawaited(requestNewCase(context, ref));
+                case 'full':
+                  unawaited(sendFullCase(context, ref));
+                case 'mine':
+                  unawaited(context.push('/evaluacion/distrito/sugerencias'));
+              }
+            },
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: 'request', child: Text('Pedir un caso nuevo')),
+              PopupMenuItem(value: 'full', child: Text('Enviar un caso completo')),
+              PopupMenuItem(value: 'mine', child: Text('Mis sugerencias')),
+            ],
+          ),
           IconButton(
             tooltip: 'Actualizar',
             onPressed: _refreshing ? null : () => unawaited(_refresh()),
@@ -125,15 +145,22 @@ class _DistrictCasesScreenState extends ConsumerState<DistrictCasesScreen> {
                         ),
                         trailing: x.retired
                             ? null
-                            : Tooltip(
-                                message: x.hidden ? 'Oculto en tus exámenes' : 'Aparece en tus exámenes',
-                                child: Switch(
-                                  value: !x.hidden,
-                                  onChanged: (on) => unawaited(
-                                    ref.read(databaseProvider).officialCases.setHidden(x.data.id, !on),
+                            : Row(mainAxisSize: MainAxisSize.min, children: [
+                                IconButton(
+                                  tooltip: 'Sugerir una mejora',
+                                  onPressed: () => unawaited(suggestImprovement(context, ref, x)),
+                                  icon: const Icon(Icons.rate_review_outlined),
+                                ),
+                                Tooltip(
+                                  message: x.hidden ? 'Oculto en tus exámenes' : 'Aparece en tus exámenes',
+                                  child: Switch(
+                                    value: !x.hidden,
+                                    onChanged: (on) => unawaited(
+                                      ref.read(databaseProvider).officialCases.setHidden(x.data.id, !on),
+                                    ),
                                   ),
                                 ),
-                              ),
+                              ]),
                         onTap: () => context.push('/evaluacion/caso/${x.data.id}'),
                       ),
                     ),
@@ -364,7 +391,23 @@ class _OfficialAdminScreenState extends ConsumerState<OfficialAdminScreen> {
     final pad = width < 600 ? 12.0 : 24.0;
     final isAdmin = admin.value ?? false;
     return Scaffold(
-      appBar: AppBar(title: const Text('Administrar casos oficiales')),
+      appBar: AppBar(
+        title: const Text('Administrar casos oficiales'),
+        actions: [
+          if (isAdmin) ...[
+            IconButton(
+              tooltip: 'Sugerencias de usuarios',
+              onPressed: () => unawaited(context.push('/evaluacion/distrito/admin/sugerencias')),
+              icon: const Icon(Icons.inbox_outlined),
+            ),
+            IconButton(
+              tooltip: 'Estadísticas anónimas',
+              onPressed: () => unawaited(context.push('/evaluacion/distrito/admin/estadisticas')),
+              icon: const Icon(Icons.bar_chart_rounded),
+            ),
+          ],
+        ],
+      ),
       floatingActionButton: isAdmin && _cases != null
           ? FloatingActionButton.extended(
               heroTag: 'official-admin-fab',

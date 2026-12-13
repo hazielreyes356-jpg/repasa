@@ -26,6 +26,7 @@ import 'learning/recovery_screen.dart';
 import 'mentor/feynman_screen.dart';
 import 'mentor/mentor_screen.dart';
 import 'official/official_screens.dart';
+import 'official/suggestion_screens.dart';
 import 'stats/analysis_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/browse_screen.dart';
@@ -266,6 +267,21 @@ GoRouter buildRouter({AccountLock? lock}) => GoRouter(
           path: '/evaluacion/distrito/admin',
           parentNavigatorKey: rootNavigatorKey,
           builder: (_, _) => const OfficialAdminScreen(),
+        ),
+        GoRoute(
+          path: '/evaluacion/distrito/sugerencias',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const MySuggestionsScreen(),
+        ),
+        GoRoute(
+          path: '/evaluacion/distrito/admin/sugerencias',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const SuggestionInboxScreen(),
+        ),
+        GoRoute(
+          path: '/evaluacion/distrito/admin/estadisticas',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const OfficialStatsScreen(),
         ),
         GoRoute(
           path: '/evaluacion/importar',

@@ -31,6 +31,7 @@ export 'src/evaluation/evaluation_repository.dart';
 export 'src/evaluation/exam_rewards.dart';
 export 'src/evaluation/official_cases.dart';
 export 'src/evaluation/case_stages.dart';
+export 'src/evaluation/case_suggestions.dart';
 export 'src/evaluation/import_format.dart';
 export 'src/evaluation/insights.dart';
 export 'src/evaluation/question.dart';
