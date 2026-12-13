@@ -154,7 +154,7 @@ class PadProfiles extends ChangeNotifier {
           final value = values[action.name] ?? action.defaultButton;
           if (value is! int ||
               value < 0 ||
-              value > 15 ||
+              value > 19 ||
               mapping.entries.any(
                 (e) => e.key.mode == action.mode && e.value == value,
               )) {
@@ -171,12 +171,23 @@ class PadProfiles extends ChangeNotifier {
   }
 
   Future<void> assign(PadFamily family, PadAction action, int physical) {
-    RangeError.checkValueInInterval(physical, 0, 15);
+    RangeError.checkValueInInterval(physical, 0, 19);
     final used = actionFor(family, action.mode, physical);
     if (used != null && used != action) {
       throw StateError('El botón ya se usa para ${used.label}.');
     }
     return _save(family, {...?_profiles[family], action: physical});
+  }
+
+  /// Asigna [physical] a [action]; si otra acción del mismo modo lo usaba,
+  /// esa recibe el botón que [action] tenía (intercambio).
+  Future<void> swap(PadFamily family, PadAction action, int physical) {
+    RangeError.checkValueInInterval(physical, 0, 19);
+    final other = actionFor(family, action.mode, physical);
+    final previous = button(family, action);
+    final next = {...?_profiles[family], action: physical};
+    if (other != null && other != action) next[other] = previous;
+    return _save(family, next);
   }
 
   Future<void> reset(PadFamily family) => _save(family, {});

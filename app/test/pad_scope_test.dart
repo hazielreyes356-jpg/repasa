@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa/src/input/gamepad_input.dart';
 import 'package:repasa/src/input/gamepad_sample.dart';
+import 'package:repasa/src/input/pad_bar.dart';
 import 'package:repasa/src/input/pad_focus_ring.dart';
+import 'package:repasa/src/input/pad_prefs.dart';
 import 'package:repasa/src/input/pad_scope.dart';
 import 'package:repasa_core/repasa_core.dart' show PadButton;
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -504,5 +506,149 @@ void main() {
     final reloaded = PadStyleSettings();
     await reloaded.load();
     expect(reloaded.style, PadStyle.playStation);
+  });
+
+  testWidgets('←/→ cambian el valor de un deslizador', (tester) async {
+    final rig = _Rig(tester);
+    var value = 0.5;
+    await rig.start(
+      Scaffold(
+        body: StatefulBuilder(
+          builder: (context, setState) => Slider(
+            autofocus: true,
+            value: value,
+            divisions: 10,
+            onChanged: (v) => setState(() => value = v),
+          ),
+        ),
+      ),
+    );
+    await rig.tap(15); // derecha
+    expect(value, closeTo(0.6, 0.001));
+    await rig.tap(14); // izquierda
+    await rig.tap(14);
+    expect(value, closeTo(0.4, 0.001));
+  });
+
+  testWidgets('una barra excluida no recibe el foco del mando', (tester) async {
+    final rig = _Rig(tester);
+    final taps = <String>[];
+    await rig.start(
+      Scaffold(
+        appBar: PadExcludedBar(
+          excluding: true,
+          child: AppBar(
+            actions: [
+              IconButton(
+                onPressed: () => taps.add('barra'),
+                icon: const Icon(Icons.close),
+              ),
+            ],
+          ),
+        ),
+        body: ElevatedButton(
+          onPressed: () => taps.add('cuerpo'),
+          child: const Text('A'),
+        ),
+      ),
+    );
+    await rig.tap(13);
+    await rig.tap(0);
+    expect(taps, ['cuerpo']);
+  });
+
+  testWidgets('sin foco, el mando entra por el contenido y no por la barra lateral', (
+    tester,
+  ) async {
+    final rig = _Rig(tester);
+    final taps = <String>[];
+    final content = GlobalKey();
+    await rig.start(
+      Scaffold(
+        body: Row(
+          children: [
+            ElevatedButton(
+              onPressed: () => taps.add('lateral'),
+              child: const Text('S'),
+            ),
+            Expanded(
+              child: KeyedSubtree(
+                key: content,
+                child: Center(
+                  child: ElevatedButton(
+                    onPressed: () => taps.add('contenido'),
+                    child: const Text('C'),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    rig.scope.contentContext = () => content.currentContext;
+    await rig.tap(13);
+    await rig.tap(0);
+    expect(taps, ['contenido']);
+  });
+
+  testWidgets('el atajo de L3 abre la guía y «ninguno» no hace nada', (
+    tester,
+  ) async {
+    final rig = _Rig(tester);
+    addTearDown(() => PadPrefs.instance.update(l3: PadShortcut.none, save: false));
+    await rig.start(const Scaffold(body: Center(child: Text('Pantalla'))));
+    await rig.tap(10);
+    expect(find.text('Guía del mando'), findsNothing);
+    PadPrefs.instance.update(l3: PadShortcut.guide, save: false);
+    await rig.tap(10);
+    expect(find.text('Guía del mando'), findsOneWidget);
+  });
+
+  testWidgets('con el mando apagado en ajustes no se mueve el foco', (tester) async {
+    final rig = _Rig(tester);
+    final taps = <String>[];
+    addTearDown(() => PadPrefs.instance.update(enabled: true, save: false));
+    await rig.start(
+      Scaffold(
+        body: ElevatedButton(onPressed: () => taps.add('a'), child: const Text('A')),
+      ),
+    );
+    PadPrefs.instance.update(enabled: false, save: false);
+    await rig.tap(13);
+    await rig.tap(0);
+    expect(taps, isEmpty);
+    PadPrefs.instance.update(enabled: true, save: false);
+    await rig.tap(13);
+    await rig.tap(0);
+    expect(taps, ['a']);
+  });
+
+  test('los ajustes del mando se guardan y se aplican al motor', () async {
+    final prefs = PadPrefs();
+    prefs.update(
+      deadzone: 0.5,
+      scrollSpeed: 1200,
+      l3: PadShortcut.home,
+      r3: PadShortcut.explore,
+      save: false,
+    );
+    await prefs.persist();
+    final restored = PadPrefs();
+    await restored.load();
+    expect(restored.deadzone, 0.5);
+    expect(restored.scrollSpeed, 1200);
+    expect(restored.l3, PadShortcut.home);
+    expect(restored.r3, PadShortcut.explore);
+    expect(restored.engineConfig.stickDeadzone, 0.5);
+    expect(restored.engineConfig.scrollPixelsPerSecond, 1200);
+    restored.update(deadzone: 5, save: false);
+    expect(restored.deadzone, 0.7);
+    restored.resetSensitivity();
+    expect(restored.isDefault, isTrue);
+    final scope = PadScope(reader: () => null);
+    addTearDown(() => PadPrefs.instance.resetSensitivity());
+    PadPrefs.instance.update(deadzone: 0.6, save: false);
+    expect(scope.engine.config.stickDeadzone, 0.6);
   });
 }

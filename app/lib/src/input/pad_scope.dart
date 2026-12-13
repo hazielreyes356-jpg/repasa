@@ -20,6 +20,7 @@ import 'gamepad_reader_native.dart'
     if (dart.library.js_interop) 'gamepad_reader_web.dart';
 import 'gamepad_sample.dart';
 import 'pad_guide.dart';
+import 'pad_prefs.dart';
 
 /// «Abre las acciones del elemento enfocado» (□/X). Una pantalla puede
 /// registrar una acción para esta intención; si no, se busca el menú
@@ -53,7 +54,11 @@ class PadScope {
     : _reader = reader ?? readGamepadFull {
     final clock = Stopwatch()..start();
     _nowMs = nowMs ?? () => clock.elapsedMilliseconds;
+    _applyPrefs();
+    PadPrefs.instance.addListener(_applyPrefs);
   }
+
+  void _applyPrefs() => engine.config = PadPrefs.instance.engineConfig;
 
   static final instance = PadScope();
 
@@ -78,6 +83,10 @@ class PadScope {
   /// Contexto de la ruta superior, para cuando nada tiene foco. Se calcula
   /// con [topContextOf].
   BuildContext? Function()? fallbackContext;
+
+  /// Zona de contenido del menú principal (sin la barra lateral). Al cambiar
+  /// de sección o empezar sin foco, el foco entra primero por aquí.
+  BuildContext? Function()? contentContext;
 
   /// Contexto dentro de la ruta que está encima en [key] (sin cerrarla).
   static BuildContext? topContextOf(GlobalKey<NavigatorState> key) {
@@ -121,7 +130,7 @@ class PadScope {
     PadReading? reading;
     final lifecycle = WidgetsBinding.instance.lifecycleState;
     final foreground = lifecycle == null || lifecycle == AppLifecycleState.resumed;
-    if (foreground) {
+    if (foreground && PadPrefs.instance.enabled) {
       try {
         reading = _reader();
       } on Object {
@@ -226,11 +235,73 @@ class PadScope {
   /// elemento quedó en una sección oculta) y se limpia el foco.
   void sectionChanged() {
     _restore = null;
-    WidgetsBinding.instance.addPostFrameCallback((_) => clearFocus());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      clearFocus();
+      if (!padActive.value) return;
+      // Con el mando, el foco entra solo al contenido de la nueva sección.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_item() == null) _focusFirst();
+      });
+      WidgetsBinding.instance.scheduleFrame();
+    });
+  }
+
+  static bool _inside(BuildContext child, BuildContext ancestor) {
+    var found = false;
+    child.visitAncestorElements((element) {
+      if (identical(element, ancestor)) {
+        found = true;
+        return false;
+      }
+      return true;
+    });
+    return found;
+  }
+
+  /// Enfoca el primer elemento visible del contenido (arriba a la izquierda),
+  /// sin pasar por la barra lateral.
+  bool _focusInContent() {
+    final content = contentContext?.call();
+    if (content == null || !content.mounted || !isLive(content)) return false;
+    final screen = MediaQuery.maybeSizeOf(content);
+    FocusNode? best;
+    Rect? bestRect;
+    for (final node in FocusScope.of(content).traversalDescendants) {
+      final context = node.context;
+      if (context == null || !context.mounted) continue;
+      if (!_inside(context, content) || !isLive(context)) continue;
+      final render = context.findRenderObject();
+      if (render is! RenderBox || !render.attached || !render.hasSize) continue;
+      final rect = node.rect;
+      if (screen != null) {
+        if (rect.bottom <= 0 ||
+            rect.top >= screen.height ||
+            rect.right <= 0 ||
+            rect.left >= screen.width) {
+          continue;
+        }
+        if (rect.width * rect.height > screen.width * screen.height * 0.6) {
+          continue;
+        }
+      }
+      final current = bestRect;
+      final better =
+          current == null ||
+          rect.top < current.top - 4 ||
+          ((rect.top - current.top).abs() <= 4 && rect.left < current.left);
+      if (better) {
+        best = node;
+        bestRect = rect;
+      }
+    }
+    if (best == null) return false;
+    best.requestFocus();
+    return true;
   }
 
   /// Pone el foco en el primer elemento (como Tab) cuando no hay ninguno.
   void _focusFirst() {
+    if (_focusInContent()) return;
     final live = _liveScope();
     if (live != null && live.nextFocus()) return;
     final node = FocusManager.instance.primaryFocus;
@@ -302,6 +373,10 @@ class PadScope {
       );
       return;
     }
+    if ((direction == PadDirection.left || direction == PadDirection.right) &&
+        _adjustSlider(context, forward: direction == PadDirection.right)) {
+      return;
+    }
     final traversal = switch (direction) {
       PadDirection.up => TraversalDirection.up,
       PadDirection.down => TraversalDirection.down,
@@ -321,6 +396,25 @@ class PadScope {
         });
       }
     }
+  }
+
+  /// ←/→ sobre un deslizador cambian su valor (no mueven el foco).
+  bool _adjustSlider(BuildContext context, {required bool forward}) {
+    final widget = context.widget;
+    final slider = widget is Slider
+        ? widget
+        : context.findAncestorWidgetOfExactType<Slider>();
+    final onChanged = slider?.onChanged;
+    if (slider == null || onChanged == null) return false;
+    final step = (slider.max - slider.min) / (slider.divisions ?? 20);
+    final value = (slider.value + (forward ? step : -step))
+        .clamp(slider.min, slider.max)
+        .toDouble();
+    if (value != slider.value) {
+      onChanged(value);
+      slider.onChangeEnd?.call(value);
+    }
+    return true;
   }
 
   bool _jump(ScrollableState scrollable, double delta) {
@@ -439,8 +533,34 @@ class PadScope {
         _page(1);
       case PadButton.start:
         if (press.isolated) _menu();
+      case PadButton.leftStick:
+        if (press.isolated) _shortcut(PadPrefs.instance.l3);
+      case PadButton.rightStick:
+        if (press.isolated) _shortcut(PadPrefs.instance.r3);
       default:
-        break; // Create, panel táctil, PS, Silenciar…: se asignan en la fase 3.
+        break; // Create, panel táctil, PS, Silenciar…: solo se detectan.
+    }
+  }
+
+  /// Atajo configurado en L3 / R3 (Ajustes → Control).
+  void _shortcut(PadShortcut shortcut) {
+    if (shortcut == PadShortcut.none) return;
+    final context = fallbackContext?.call() ?? _anyContext();
+    if (context == null || !context.mounted || _popupOnTop(context)) return;
+    final router = GoRouter.maybeOf(context);
+    switch (shortcut) {
+      case PadShortcut.none:
+        break;
+      case PadShortcut.guide:
+        PadGuide.toggle(context, family: family.value);
+      case PadShortcut.menu:
+        menuHandler?.call();
+      case PadShortcut.home:
+        router?.go('/');
+      case PadShortcut.explore:
+        router?.go('/explorar');
+      case PadShortcut.newCard:
+        if (router != null) unawaited(router.push<void>('/nota/nueva'));
     }
   }
 

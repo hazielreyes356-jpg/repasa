@@ -161,7 +161,8 @@ class PadScroll extends PadEvent {
 class PadEngine {
   PadEngine({this.config = const PadEngineConfig()});
 
-  final PadEngineConfig config;
+  /// Se puede cambiar en marcha (p. ej. al ajustar la sensibilidad).
+  PadEngineConfig config;
 
   String? _device;
   int? _lastTimeMs;

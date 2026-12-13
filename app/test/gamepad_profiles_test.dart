@@ -100,17 +100,40 @@ void main() {
     await PadProfiles.instance.reset(PadFamily.nintendo);
   });
 
-  testWidgets('personalización sin mando permite elegir y bloquea duplicados', (
+  test('intercambiar dos botones y asignar los botones extra', () async {
+    final profiles = PadProfiles();
+    const family = PadFamily.playStation;
+    await profiles.swap(family, PadAction.reveal, 1);
+    expect(profiles.button(family, PadAction.reveal), 1);
+    expect(profiles.button(family, PadAction.again), 0);
+    final restored = PadProfiles();
+    await restored.load();
+    expect(restored.button(family, PadAction.reveal), 1);
+    expect(restored.button(family, PadAction.again), 0);
+    await restored.assign(family, PadAction.pause, 17);
+    expect(restored.button(family, PadAction.pause), 17);
+    expect(() => restored.assign(family, PadAction.pause, 20), throwsRangeError);
+  });
+
+  testWidgets('personalización sin mando permite elegir y avisa que intercambia', (
     tester,
   ) async {
     await tester.pumpWidget(const MaterialApp(home: GamepadSettingsScreen()));
+    await tester.scrollUntilVisible(find.text('Mostrar'), 300);
     await tester.tap(find.text('Mostrar'));
     await tester.pumpAndSettle();
     final occupied = find.descendant(
       of: find.byType(SimpleDialog),
       matching: find.widgetWithText(ListTile, 'Muy difícil'),
     );
-    expect(tester.widget<ListTile>(occupied).enabled, isFalse);
+    expect(tester.widget<ListTile>(occupied).enabled, isTrue);
+    expect(
+      find.descendant(
+        of: occupied,
+        matching: find.text('En uso · al elegirlo se intercambian'),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(
       find.ancestor(
         of: find.byKey(const ValueKey('pad-icon:assets/pad/ps_l2.png')),
@@ -123,6 +146,40 @@ void main() {
       6,
     );
     await PadProfiles.instance.reset(PadFamily.playStation);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('elegir un botón en uso lo intercambia y restaurar pide confirmación', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: GamepadSettingsScreen()));
+    await tester.scrollUntilVisible(find.text('Mostrar'), 300);
+    await tester.tap(find.text('Mostrar'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(SimpleDialog),
+        matching: find.widgetWithText(ListTile, 'Muy difícil'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    const family = PadFamily.playStation;
+    expect(PadProfiles.instance.button(family, PadAction.reveal), 1);
+    expect(PadProfiles.instance.button(family, PadAction.again), 0);
+
+    final restore = find.text('Restaurar predeterminados de PlayStation');
+    await tester.scrollUntilVisible(restore, 300);
+    await tester.tap(restore);
+    await tester.pumpAndSettle();
+    expect(find.text('¿Restaurar PlayStation?'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(PadProfiles.instance.button(family, PadAction.reveal), 1);
+    await tester.tap(restore);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Restaurar'));
+    await tester.pumpAndSettle();
+    expect(PadProfiles.instance.button(family, PadAction.reveal), 0);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }

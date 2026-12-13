@@ -24,6 +24,7 @@ import '../mentor/mentor_providers.dart';
 import '../mentor/mentor_voice.dart';
 import '../mentor/mentor_widgets.dart';
 import '../input/gamepad_input.dart';
+import '../input/pad_bar.dart';
 import '../music/music_controller.dart';
 import '../state/providers.dart';
 import '../survival/survival_providers.dart';
@@ -619,7 +620,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       onKeyEvent: _onKey,
       child: Scaffold(
         backgroundColor: colors.background,
-        appBar: AppBar(
+        appBar: PadExcludedBar(
+          excluding: _paused,
+          child: AppBar(
           leading: IconButton(
             tooltip: 'Salir (Esc)',
             icon: const Icon(Icons.close),
@@ -691,6 +694,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               semanticsLabel: 'Progreso de la sesión',
             ),
           ),
+        ),
         ),
         body: Stack(fit: StackFit.expand, children: [
           if (colors.cinematic)

@@ -68,7 +68,7 @@ Desde la versión 0.21.0 se puede recorrer toda la aplicación con el mando, sin
 | L2 / R2 (LT / RT) | Página anterior / siguiente |
 | Options / Menú | Menú de la pantalla (ir a otra sección) o pausa de la sesión |
 
-Create, panel táctil, PS, Silenciar y los botones extra de Xbox se detectan, pero aún no tienen acción: se podrán asignar en la fase 3. L3 y R3 tampoco hacen nada todavía.
+Create, panel táctil, PS, Silenciar y los botones extra de Xbox se detectan y se pueden asignar a las acciones de estudio en **Ajustes → Control** cuando la plataforma los exponga. L3 y R3 abren el atajo que se elija ahí (por omisión, ninguno).
 
 **Estilo de los botones.** En **Ajustes → Control → Estilo de los botones** se elige PlayStation, Xbox o Automático (según el mando conectado). Es solo el dibujo: no cambia lo que hace cada botón. Nintendo y los mandos genéricos conservan los nombres en texto en modo Automático, porque sus botones no coinciden con los medallones; se les puede forzar PlayStation o Xbox. Los medallones están en `app/assets/pad/` (160 px; los de cruceta se comparten entre estilos).
 
@@ -83,11 +83,26 @@ Create, panel táctil, PS, Silenciar y los botones extra de Xbox se detectan, pe
 | `app/lib/src/input/pad_focus_ring.dart` | Anillo visible alrededor del elemento enfocado, solo mientras se usa el mando. |
 | `app/lib/src/input/pad_icons.dart` | Estilo de los medallones y su widget `PadIcon`. |
 | `app/lib/src/input/pad_guide.dart` | Guía de atajos (△/Y). |
+| `app/lib/src/input/pad_prefs.dart` | Ajustes del mando: encendido, sensibilidad (zona muerta, velocidad de desplazamiento, repetición) y atajos L3/R3. |
+| `app/lib/src/input/pad_bar.dart` | Barra superior que el mando no puede enfocar (por ejemplo, con la sesión en pausa). |
+| `app/lib/src/input/gamepad_settings.dart` | Ajustes → Control. |
 
 ### Límites conocidos de esta fase
 
-- Los deslizadores (por ejemplo, el volumen) no se pueden ajustar con la cruceta: esta mueve el foco. Pendiente.
 - Solo se llega a lo que Flutter considera enfocable. Los elementos que solo responden a un gesto táctil (`GestureDetector` sin foco) no reciben el foco; hay pocos y se irán corrigiendo.
 - Sin teclado en pantalla (fase 2), un campo de texto enfocado con el mando no permite escribir; ○ sale del campo.
 - La entrada nativa (`just_gamepads`) no expone el botón PS, el panel táctil ni Silenciar; en web, el navegador suele no exponer Silenciar y el sistema captura PS/Xbox. Se asignarán «cuando la plataforma los exponga».
 - Verificación: pruebas automáticas con eventos simulados (pulsar, soltar, ejes, reconexión). **Pendiente probar con un mando físico** en cada destino (Windows web desde localhost, iPhone/iPad con Safari y un mando MFi/DualSense/Xbox, Android, Windows nativo).
+
+### Ajustes → Control
+
+- **Mando:** interruptor para usar o no el mando en Repasa y acceso a la guía.
+- **Probar el mando:** muestra en vivo los botones pulsados (con su número), las palancas y los gatillos. Sirve para saber qué número manda cada botón extra.
+- **Sensibilidad:** zona muerta de las palancas, velocidad de desplazamiento y repetición de direcciones. Los deslizadores se mueven con ←/→ de la cruceta.
+- **Atajos de las palancas:** L3 y R3 pueden abrir la guía, el menú de secciones, Inicio, Explorar o «Nueva tarjeta». No actúan dentro de las sesiones de estudio.
+- **Botones de estudio:** se reasigna cualquier botón detectable (también pulsándolo en el mando). Si ya lo usa otra acción del mismo modo, las dos intercambian botón. Restaurar los predeterminados pide confirmación.
+
+### Foco en el menú lateral y en pausa
+
+- Los elementos del menú lateral ya reciben el foco; al cambiar de sección con L1/R1 o Options, el foco entra por el primer elemento visible del contenido.
+- Con la sesión en pausa, la barra superior no recibe el foco: solo **Reanudar** y **Salir sin calificar**.

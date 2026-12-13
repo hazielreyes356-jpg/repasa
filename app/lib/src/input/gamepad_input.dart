@@ -10,13 +10,16 @@ import 'gamepad_reader_native.dart'
     if (dart.library.js_interop) 'gamepad_reader_web.dart';
 import 'gamepad_sample.dart';
 import 'pad_icons.dart';
+import 'pad_prefs.dart';
 import 'pad_scope.dart';
 
 export 'gamepad_profiles.dart';
+export 'pad_prefs.dart';
 export 'pad_icons.dart';
 
 Future<void> initializeGamepads() async {
   await PadProfiles.instance.load();
+  await PadPrefs.instance.load();
   try {
     await startGamepads();
   } on PlatformException {
@@ -115,7 +118,7 @@ class GamepadInput with WidgetsBindingObserver {
   Timer? _timer;
 
   void _poll() {
-    final pad = reader();
+    final pad = PadPrefs.instance.enabled ? reader() : null;
     family.value = pad?.family;
     final active = pad != null && isActive();
     final button = _gate.update(

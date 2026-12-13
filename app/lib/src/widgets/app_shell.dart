@@ -66,6 +66,7 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
   late final AnimationController _enter =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 320), value: 1);
   int _lastIndex = 0;
+  final _contentKey = GlobalKey();
 
   @override
   void initState() {
@@ -73,7 +74,8 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
     // Mando: L1/R1 cambian de sección y Options abre el menú de secciones.
     PadScope.instance
       ..tabHandler = _padTab
-      ..menuHandler = _padMenu;
+      ..menuHandler = _padMenu
+      ..contentContext = () => _contentKey.currentContext;
   }
 
   void _padTab(int delta) {
@@ -135,6 +137,7 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
     final pad = PadScope.instance;
     if (pad.tabHandler == _padTab) pad.tabHandler = null;
     if (pad.menuHandler == _padMenu) pad.menuHandler = null;
+    pad.contentContext = null;
     _enter.dispose();
     super.dispose();
   }
@@ -186,7 +189,7 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
       child: SlideTransition(
         position: Tween(begin: const Offset(0, 0.015), end: Offset.zero)
             .animate(CurvedAnimation(parent: _enter, curve: Curves.easeOutCubic)),
-        child: widget.navigationShell,
+        child: KeyedSubtree(key: _contentKey, child: widget.navigationShell),
       ),
     );
     final showMini = index != 0 && index != 6;
@@ -411,10 +414,17 @@ class _NavItemState extends State<_NavItem> {
     final c = DistrictColors.of(context);
     final sel = widget.selected;
     final glow = sel ? c.accent : c.gold;
-    final item = MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
+    final item = FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowHoverHighlight: (value) => setState(() => _hover = value),
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onTap();
+            return null;
+          },
+        ),
+      },
       child: GestureDetector(
         onTap: widget.onTap,
         child: AnimatedContainer(
