@@ -37,7 +37,7 @@ const padGuideRows = <({List<PadButton> buttons, String text})>[
     text: 'Mover el foco (también la palanca izquierda)',
   ),
   (buttons: [PadButton.rightStick], text: 'Desplazar la pantalla (palanca derecha)'),
-  (buttons: [PadButton.south], text: 'Confirmar, seleccionar o abrir'),
+  (buttons: [PadButton.south], text: 'Confirmar, seleccionar o abrir (en un campo de texto, abre el teclado)'),
   (buttons: [PadButton.east], text: 'Volver, cancelar o cerrar'),
   (buttons: [PadButton.west], text: 'Acciones del elemento (menú ⋮)'),
   (buttons: [PadButton.north], text: 'Mostrar u ocultar esta guía'),

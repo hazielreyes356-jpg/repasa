@@ -20,6 +20,7 @@ import 'gamepad_reader_native.dart'
     if (dart.library.js_interop) 'gamepad_reader_web.dart';
 import 'gamepad_sample.dart';
 import 'pad_guide.dart';
+import 'pad_keyboard.dart';
 import 'pad_prefs.dart';
 
 /// «Abre las acciones del elemento enfocado» (□/X). Una pantalla puede
@@ -34,8 +35,21 @@ class PadItemActionsIntent extends Intent {
 ///
 /// Cuando [overrides] es verdadero (p. ej. la sesión está en pausa), ○ y
 /// Options llaman a [onBack] y [onMenu] en vez de la acción global.
+///
+/// [onPress] recibe antes que la capa global cada botón (salvo la cruceta,
+/// que mueve el foco) mientras [overrides] sea verdadero; si devuelve
+/// verdadero, el botón queda consumido. Así el teclado en pantalla usa □, △,
+/// L1/R1, L2/R2 y Options sin que la capa global los tome.
 class PadClaim {
-  PadClaim({required this.owns, this.overrides, this.onBack, this.onMenu});
+  PadClaim({
+    required this.owns,
+    this.overrides,
+    this.onBack,
+    this.onMenu,
+    this.onPress,
+  });
+
+  final bool Function(PadButton button)? onPress;
 
   final bool Function() owns;
   final bool Function()? overrides;
@@ -511,6 +525,15 @@ class PadScope {
   void _press(PadPress press) {
     final button = press.button;
     if (button.isDpad) return; // la cruceta llega como movimiento
+    for (final claim in _claims.reversed) {
+      final handler = claim.onPress;
+      if (handler == null) continue;
+      try {
+        if ((claim.overrides?.call() ?? false) && handler(button)) return;
+      } on Object {
+        continue;
+      }
+    }
     switch (button) {
       case PadButton.south:
         if (press.isolated) _activate();
@@ -571,7 +594,10 @@ class PadScope {
       return;
     }
     final context = focus.context!;
-    if (inTextField(context)) return; // el teclado en pantalla llega en la fase 2
+    if (inTextField(context)) {
+      PadKeyboard.open(context, this);
+      return;
+    }
     Actions.maybeInvoke(context, const ActivateIntent());
   }
 

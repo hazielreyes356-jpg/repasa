@@ -90,7 +90,6 @@ Create, panel táctil, PS, Silenciar y los botones extra de Xbox se detectan y s
 ### Límites conocidos de esta fase
 
 - Solo se llega a lo que Flutter considera enfocable. Los elementos que solo responden a un gesto táctil (`GestureDetector` sin foco) no reciben el foco; hay pocos y se irán corrigiendo.
-- Sin teclado en pantalla (fase 2), un campo de texto enfocado con el mando no permite escribir; ○ sale del campo.
 - La entrada nativa (`just_gamepads`) no expone el botón PS, el panel táctil ni Silenciar; en web, el navegador suele no exponer Silenciar y el sistema captura PS/Xbox. Se asignarán «cuando la plataforma los exponga».
 - Verificación: pruebas automáticas con eventos simulados (pulsar, soltar, ejes, reconexión). **Pendiente probar con un mando físico** en cada destino (Windows web desde localhost, iPhone/iPad con Safari y un mando MFi/DualSense/Xbox, Android, Windows nativo).
 
@@ -106,3 +105,12 @@ Create, panel táctil, PS, Silenciar y los botones extra de Xbox se detectan y s
 
 - Los elementos del menú lateral ya reciben el foco; al cambiar de sección con L1/R1 o Options, el foco entra por el primer elemento visible del contenido.
 - Con la sesión en pausa, la barra superior no recibe el foco: solo **Reanudar** y **Salir sin calificar**.
+
+## Teclado en pantalla (fase 2)
+
+Con el mando, ✕/A sobre un campo de texto abre un teclado en pantalla (`app/lib/src/input/pad_keyboard.dart`). Escribe en el propio campo —su controlador, sus formateadores y su `onChanged`—, así que las validaciones de cada pantalla siguen igual. Teclado, ratón y táctil no cambian.
+
+- **Teclas:** letras (con ñ), mayúsculas, acentos y signos (á é í ó ú ü ¿ ¡ ° ± µ ≥ ≤ →…), números y símbolos, espacio, borrar, cursor y salto de línea (solo en campos de varias líneas). Un campo numérico o de teléfono muestra solo números. Las contraseñas se ven como puntos.
+- **Botones:** cruceta o palanca izquierda mueven entre teclas; ✕/A pulsa; □/X borra; △/Y espacio; L1/R1 cursor; L2/R2 cambia de teclas; Options/Menú acepta; ○/B cancela y deja el texto como estaba.
+- **Aceptar** en un campo de una línea con `onSubmitted` lo llama, como pulsar Intro.
+- **Límites:** mantener □ no repite el borrado (una pulsación, un carácter). En iPhone/iPad, al cerrar el teclado el campo recupera el foco y Safari puede mostrar su teclado del sistema. Los campos de texto enriquecido del editor de notas usan el mismo campo de Flutter y deberían funcionar, pero hay que probarlos con un mando físico.
