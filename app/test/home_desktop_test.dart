@@ -294,8 +294,8 @@ void main() {
       expect(difficulty, findsOneWidget);
       await tester.tap(difficulty);
       await settle(tester);
-      expect(find.text('Vasallaje'), findsWidgets);
-      expect(find.text('Entrenamiento'), findsWidgets);
+      expect(find.textContaining('Vasallaje'), findsWidgets);
+      expect(find.textContaining('Entrenamiento'), findsWidgets);
       await tester.tapAt(const Offset(5, 5));
       await settle(tester);
 
@@ -330,13 +330,20 @@ void main() {
       expect(visited.indexOf('boton:ESTUDIAR AHORA'), lessThan(visited.indexOf('boton:MODO SUPERVIVENCIA')));
       expect(visited.indexOf('medallon:Campamento'), lessThan(visited.indexOf('medallon:Mentor')));
 
-      // Mayús+Tab vuelve al anterior.
-      final before = FocusManager.instance.primaryFocus;
+      // Mayús+Tab vuelve al botón anterior.
+      for (var i = 0; i < 90 && focusedLabel() != 'boton:ESTUDIAR AHORA'; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+      }
+      expect(focusedLabel(), 'boton:ESTUDIAR AHORA');
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(focusedLabel(), isNot('boton:ESTUDIAR AHORA'));
       await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
       await tester.pump();
-      expect(FocusManager.instance.primaryFocus, isNot(same(before)));
+      expect(focusedLabel(), 'boton:ESTUDIAR AHORA');
       expect(tester.takeException(), isNull);
     });
 

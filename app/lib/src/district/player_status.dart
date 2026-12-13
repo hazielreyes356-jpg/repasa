@@ -158,7 +158,12 @@ class PlayerStatusBar extends ConsumerWidget {
             child: Row(children: [
               Icon(d == game.difficulty ? Icons.radio_button_checked : Icons.radio_button_off, size: 18),
               const SizedBox(width: 10),
-              Text('${d.label} · ${formatHalfHearts(d.rules.startHalfHearts)} ♥'),
+              Flexible(
+                child: Text(
+                  '${d.label} · ${formatHalfHearts(d.rules.startHalfHearts)} ♥',
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ]),
           ),
       ],

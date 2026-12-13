@@ -773,7 +773,7 @@ class _MedallionRow extends ConsumerWidget {
     if (wrap) {
       // Tableta: una fila de cuatro. Teléfono: cuadrícula de 2 × 2.
       return LayoutBuilder(builder: (context, box) {
-        if (box.maxWidth >= 480) {
+        if (box.maxWidth >= 580) {
           return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items);
         }
         return Column(children: [
