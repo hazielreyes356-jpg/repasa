@@ -33,6 +33,7 @@ import '../widgets/card_view.dart';
 import '../widgets/charts.dart';
 import '../widgets/common.dart';
 import 'extra_study.dart';
+import 'study_pause_menu.dart';
 
 /// Repaso personalizado: tarjetas concretas, sin alterar intervalos salvo
 /// que el usuario lo autorice ([reschedule]).
@@ -458,6 +459,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     showMessage(context, 'Última respuesta deshecha');
   }
 
+  /// Sale de la sesión sin calificar la tarjeta en pantalla.
+  void _exitSession() {
+    if (!mounted) return;
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/');
+    }
+  }
+
   void _togglePause() {
     setState(() => _paused = !_paused);
     if (_paused) {
@@ -753,35 +764,13 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       case SessionStatus.card:
         final item = s.current!;
         if (_paused) {
-          return EmptyState(
-            icon: Icons.pause_circle_outline,
-            title: 'Sesión en pausa',
-            message: 'El tiempo no corre mientras está en pausa.',
-            action: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 12,
-              runSpacing: 8,
-              children: [
-                FilledButton.icon(
-                  focusNode: _resumeFocus,
-                  onPressed: _togglePause,
-                  icon: const Icon(Icons.play_arrow),
-                  label: const Text('Reanudar'),
-                ),
-                // Sale sin calificar la tarjeta que está en pantalla; lo ya
-                // calificado ya está guardado.
-                OutlinedButton.icon(
-                  onPressed: () {
-                    if (context.canPop()) {
-                      context.pop();
-                    } else {
-                      context.go('/');
-                    }
-                  },
-                  icon: const Icon(Icons.logout),
-                  label: const Text('Salir sin calificar'),
-                ),
-              ],
+          return ValueListenableBuilder(
+            valueListenable: _pad.family,
+            builder: (context, family, _) => StudyPauseMenu(
+              resumeFocus: _resumeFocus,
+              onResume: _togglePause,
+              onExit: _exitSession,
+              showPadHints: family != null,
             ),
           );
         }

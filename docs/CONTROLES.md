@@ -72,7 +72,7 @@ Create, panel táctil, PS, Silenciar y los botones extra de Xbox se detectan y s
 
 **Estilo de los botones.** En **Ajustes → Control → Estilo de los botones** se elige PlayStation, Xbox o Automático (según el mando conectado). Es solo el dibujo: no cambia lo que hace cada botón. Nintendo y los mandos genéricos conservan los nombres en texto en modo Automático, porque sus botones no coinciden con los medallones; se les puede forzar PlayStation o Xbox. Los medallones están en `app/assets/pad/` (160 px; los de cruceta se comparten entre estilos).
 
-**Durante el estudio** la sesión conserva su propio manejo del mando: ✕/A muestra la respuesta y las calificaciones usan el mapeo existente (○ Muy difícil, R1 Difícil, □ Medio, △ Bien; con otro mando, los botones equivalentes de la tabla anterior) y se muestran al pie. La pulsación que revela se consume: hay que soltar y pulsar otra vez para calificar, y mientras se guarda una calificación se ignoran los demás botones. Options/Menú pausa también con la respuesta visible; el menú de pausa ofrece **Reanudar** y **Salir sin calificar**, y ○ o Options reanudan.
+**Durante el estudio** la sesión conserva su propio manejo del mando: ✕/A muestra la respuesta y las calificaciones usan el mapeo existente (○ Muy difícil, R1 Difícil, □ Medio, △ Bien; con otro mando, los botones equivalentes de la tabla anterior) y se muestran al pie. La pulsación que revela se consume: hay que soltar y pulsar otra vez para calificar, y mientras se guarda una calificación se ignoran los demás botones. Options/Menú pausa también con la respuesta visible; el menú de pausa ofrece **Reanudar** y **Salir sin calificar** (en columna: cruceta ↓ y ✕). ○ y Options reanudan, y **Select** (Create/Ver) sale directamente sin calificar.
 
 ### Cómo funciona
 
@@ -104,7 +104,7 @@ Create, panel táctil, PS, Silenciar y los botones extra de Xbox se detectan y s
 ### Foco en el menú lateral y en pausa
 
 - Los elementos del menú lateral ya reciben el foco; al cambiar de sección con L1/R1 o Options, el foco entra por el primer elemento visible del contenido.
-- Con la sesión en pausa, la barra superior no recibe el foco: solo **Reanudar** y **Salir sin calificar**.
+- Con la sesión en pausa, la barra superior no recibe el foco: solo **Reanudar** y **Salir sin calificar**; Select sale directo.
 
 ## Teclado en pantalla (fase 2)
 
