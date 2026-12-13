@@ -58,6 +58,8 @@ void main() {
           return ok ? null : 'no parece MP3';
         case 'wav':
           return starts(b, ascii.encode('RIFF')) && starts(b, ascii.encode('WAVE'), 8) ? null : 'no parece WAV';
+        case 'webp':
+          return starts(b, ascii.encode('RIFF')) && starts(b, ascii.encode('WEBP'), 8) ? null : 'no parece WebP';
         case 'png':
           return starts(b, [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]) ? null : 'no parece PNG';
         case 'ttf' || 'otf':
