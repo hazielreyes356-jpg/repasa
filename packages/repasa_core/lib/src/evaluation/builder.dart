@@ -110,6 +110,8 @@ abstract final class ExamBuilder {
       }
     }
 
+    chosen = groupProgressive(chosen);
+
     if (chosen.length < want) {
       notes.add('Solo hay ${chosen.length} preguntas que cumplen los filtros '
           '(pediste $want). No se rellena con preguntas repetidas ni inventadas.');
@@ -257,8 +259,44 @@ abstract final class ExamBuilder {
     return null;
   }
 
+  /// Orden dentro de un caso: etapa, posición y fecha de creación.
+  static int _inCase(ExamCandidate a, ExamCandidate b) {
+    final s = a.snapshot.caseStage.compareTo(b.snapshot.caseStage);
+    if (s != 0) return s;
+    final o = a.snapshot.caseOrder.compareTo(b.snapshot.caseOrder);
+    return o != 0 ? o : a.createdAt.compareTo(b.createdAt);
+  }
+
+  /// Las preguntas de un mismo caso progresivo van juntas y por etapas, en
+  /// el lugar de la primera: la información de una etapa no debe aparecer
+  /// antes que las preguntas de la etapa anterior.
+  static List<ExamCandidate> groupProgressive(List<ExamCandidate> list) {
+    final groups = <String, List<ExamCandidate>>{};
+    for (final c in list) {
+      final id = c.caseId ?? c.snapshot.caseData?.id;
+      if (id == null || !c.snapshot.progressiveCase) continue;
+      groups.putIfAbsent(id, () => []).add(c);
+    }
+    if (groups.values.every((g) => g.length < 2)) return list;
+    for (final g in groups.values) {
+      g.sort(_inCase);
+    }
+    final out = <ExamCandidate>[];
+    final placed = <String>{};
+    for (final c in list) {
+      final id = c.caseId ?? c.snapshot.caseData?.id;
+      final g = id == null ? null : groups[id];
+      if (g == null || id == null) {
+        out.add(c);
+      } else if (placed.add(id)) {
+        out.addAll(g);
+      }
+    }
+    return out;
+  }
+
   /// Tribunal Clínico: casos completos, cada uno con sus preguntas seguidas
-  /// en su orden original.
+  /// en su orden original (por etapas en los casos progresivos).
   static List<ExamCandidate> _byCases(
     List<ExamCandidate> pool,
     int want,
@@ -273,7 +311,7 @@ abstract final class ExamBuilder {
       byCase.putIfAbsent(id, () => []).add(c);
     }
     for (final g in byCase.values) {
-      g.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+      g.sort(_inCase);
     }
     final caseIds = byCase.keys.toList()
       ..sort((a, b) => byCase[a]!.first.createdAt.compareTo(byCase[b]!.first.createdAt));

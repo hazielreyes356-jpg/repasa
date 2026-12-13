@@ -72,6 +72,9 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
   List<String> _keys = ['A', 'B', 'C', 'D'];
   String _answer = 'A';
   String? _caseId;
+
+  /// Etapa del caso progresivo (0 = presentación).
+  int _stage = 0;
   String? _deckId;
   QuestionDifficulty? _difficulty;
   CognitiveLevel? _level;
@@ -118,6 +121,7 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
     }
     _original = q;
     _caseId = q?.caseId ?? widget.initialCaseId;
+    _stage = q?.caseStage ?? 0;
     _deckId = q?.deckId;
     if (q != null) {
       _keys = [for (final o in q.options) o.key];
@@ -152,6 +156,7 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
       options: [for (final k in _keys) QuestionOption(k, _ctl('opt_$k').text)],
       answer: _answer,
       caseId: () => _caseId,
+      caseStage: _caseId == null ? 0 : _stage,
       deckId: () => _deckId,
       explanation: _ctl('explanation').text,
       justification: _ctl('justification').text.trim(),
@@ -356,6 +361,13 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
     final width = MediaQuery.sizeOf(context).width;
     final pad = width < 600 ? 12.0 : 24.0;
     final editing = _original != null;
+    // Copia de un caso oficial: solo se lee.
+    final official = _original?.isOfficial ?? false;
+    QuestionCase? selectedCase;
+    for (final x in cases) {
+      if (x.id == _caseId) selectedCase = x;
+    }
+    final stageCount = selectedCase?.stages.length ?? 0;
 
     Widget title(String t) => Padding(
           padding: const EdgeInsets.only(top: 14, bottom: 8),
@@ -373,10 +385,10 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(editing ? 'Editar pregunta' : 'Nueva pregunta'),
+          title: Text(official ? 'Pregunta del Distrito' : (editing ? 'Editar pregunta' : 'Nueva pregunta')),
           actions: [
             IconButton(tooltip: 'Vista previa', icon: const Icon(Icons.visibility_outlined), onPressed: _preview),
-            if (editing)
+            if (editing && !official)
               IconButton(
                 tooltip: 'Borrar',
                 icon: const Icon(Icons.delete_outline),
@@ -387,7 +399,23 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
         body: ListView(
           padding: EdgeInsets.fromLTRB(pad, 12, pad, 32),
           children: [
-            ReadingWidth(
+            if (official)
+              ReadingWidth(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: GlassPanel(
+                    highlighted: true,
+                    child: Row(children: [
+                      Icon(Icons.verified_rounded, color: c.gold),
+                      const SizedBox(width: 10),
+                      const Expanded(child: Text(EvaluationRepository.officialReadOnly)),
+                    ]),
+                  ),
+                ),
+              ),
+            IgnorePointer(
+              ignoring: official,
+              child: ReadingWidth(
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 if (editing)
                   Text(
@@ -421,13 +449,31 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
                   value: cases.any((x) => x.id == _caseId) ? _caseId : null,
                   items: [
                     const DropdownMenuItem<String?>(value: null, child: Text('Sin caso')),
-                    for (final x in cases) DropdownMenuItem<String?>(value: x.id, child: Text(x.title)),
+                    for (final x in cases)
+                      if (!x.isOfficial || x.id == _caseId)
+                        DropdownMenuItem<String?>(value: x.id, child: Text(x.title)),
                   ],
                   onChanged: (v) => setState(() {
                     _caseId = v;
+                    _stage = 0;
                     _dirty = true;
                   }),
                 ),
+                if (selectedCase != null && stageCount > 0) ...[
+                  const SizedBox(height: 12),
+                  LabeledDropdown<int>(
+                    label: 'Etapa del caso',
+                    value: _stage > stageCount ? stageCount : _stage,
+                    items: [
+                      for (var st = 0; st <= stageCount; st++)
+                        DropdownMenuItem<int>(value: st, child: Text(selectedCase.stageLabel(st))),
+                    ],
+                    onChanged: (v) => setState(() {
+                      _stage = v ?? 0;
+                      _dirty = true;
+                    }),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 _field('stem', 'Enunciado', minLines: 3, images: true),
                 title('Opciones (marca la correcta)'),
@@ -620,9 +666,12 @@ class _QuestionEditorScreenState extends ConsumerState<QuestionEditorScreen> {
                 ),
               ]),
             ),
+            ),
           ],
         ),
-        bottomNavigationBar: SafeArea(
+        bottomNavigationBar: official
+            ? null
+            : SafeArea(
           child: Padding(
             padding: EdgeInsets.fromLTRB(pad, 8, pad, 12),
             child: ReadingWidth(

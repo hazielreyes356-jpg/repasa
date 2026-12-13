@@ -6,6 +6,7 @@ import 'package:repasa_core/repasa_core.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/env.dart';
+import '../official/official_providers.dart';
 import '../state/providers.dart';
 import 'account_lock.dart';
 import 'supabase_transport.dart';
@@ -150,6 +151,7 @@ class SyncController extends Notifier<SyncStatus> {
     try {
       final report = await engine.sync(userId: user.id);
       _failures = 0;
+      await _refreshOfficial(user.id);
       final pending = await engine.pendingChanges();
       if (!ref.mounted) return;
       state = SyncStatus(
@@ -173,6 +175,17 @@ class SyncController extends Notifier<SyncStatus> {
         message: 'No se pudo sincronizar: $e',
         nextRetry: DateTime.now().add(delay),
       );
+    }
+  }
+
+  /// Casos oficiales del Distrito: trae solo lo que cambió. Si falla (sin
+  /// conexión o el servidor aún no tiene la migración), la sincronización
+  /// normal no se ve afectada; se reintenta en la siguiente.
+  Future<void> _refreshOfficial(String userId) async {
+    try {
+      await refreshOfficialCatalog(ref.read(databaseProvider), ref.read(officialSourceProvider), userId);
+    } on Object {
+      // Se reintenta en la siguiente sincronización.
     }
   }
 

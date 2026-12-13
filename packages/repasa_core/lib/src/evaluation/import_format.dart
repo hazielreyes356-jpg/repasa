@@ -19,13 +19,16 @@ class QuestionImportException implements Exception {
 /// Caso clínico leído del archivo (aún sin guardar).
 @immutable
 class ImportedCase {
-  const ImportedCase({required this.fileId, required this.data});
+  const ImportedCase({required this.fileId, required this.data, this.references = const []});
 
   /// Identificador que usa el archivo (solo para enlazar sus preguntas).
   final String fileId;
 
   /// Caso con `id` vacío: al importar recibe un UUID nuevo.
   final QuestionCase data;
+
+  /// Bibliografía del caso completo (la usan los casos oficiales).
+  final List<QuestionReference> references;
 }
 
 /// Pregunta válida leída del archivo.
@@ -189,7 +192,9 @@ abstract final class QuestionImporter {
           images: _text(c['images']),
           specialty: _text(c['specialty']),
           topic: _text(c['topic']),
+          stages: CaseStage.parseList(c['stages'] ?? c['etapas']),
         ),
+        references: parseReferences(c['references']),
       ));
     }
 
@@ -243,6 +248,17 @@ abstract final class QuestionImporter {
       if (caseFileId != null && !caseIds.contains(caseFileId)) {
         reasons.add('El caso "$caseFileId" no está en "cases".');
       }
+      // Etapa del caso progresivo: 1 = presentación, 2 = primera etapa…
+      final rawStage = j['stage'] ?? j['etapa'];
+      var caseStage = 0;
+      if (rawStage != null) {
+        final n = rawStage is num ? rawStage.toInt() : int.tryParse(_text(rawStage));
+        if (n == null || n < 1 || n > QuestionCase.maxStages + 1) {
+          reasons.add('Etapa no válida: $rawStage (usa 1 para la presentación, 2, 3…).');
+        } else {
+          caseStage = n - 1;
+        }
+      }
 
       final status = j['review_status'];
       if (status != null && status != 'pending' && status != 'reviewed') {
@@ -285,6 +301,8 @@ abstract final class QuestionImporter {
         cognitiveLevel: level,
         reviewStatus: QuestionReviewStatus.parse(status),
         origin: QuestionOrigin.imported,
+        caseStage: caseStage,
+        caseOrder: index,
       );
       for (final p in question.validate()) {
         // Sin respuesta ya se informó arriba.

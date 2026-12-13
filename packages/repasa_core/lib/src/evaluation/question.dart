@@ -216,7 +216,10 @@ enum QuestionReviewStatus {
 enum QuestionOrigin {
   manual('manual', 'Escrita a mano'),
   imported('import', 'Importada'),
-  generated('generated', 'Generada desde tarjetas');
+  generated('generated', 'Generada desde tarjetas'),
+
+  /// Copia de un caso oficial del Distrito (solo lectura en la app).
+  official('official', 'Caso oficial del Distrito');
 
   const QuestionOrigin(this.id, this.label);
 
@@ -261,10 +264,26 @@ class BankQuestion {
     this.revision = 1,
     this.createdAt = 0,
     this.updatedAt = 0,
+    this.caseStage = 0,
+    this.caseOrder = 0,
+    this.officialId,
   });
 
   final String id;
   final String? caseId;
+
+  /// Etapa del caso progresivo en la que aparece (0 = presentación; 1 = tras
+  /// la primera etapa del caso…). Se guarda en `details`.
+  final int caseStage;
+
+  /// Orden dentro del caso (se guarda en `details`).
+  final int caseOrder;
+
+  /// Pregunta del catálogo oficial de la que es copia (en `details`).
+  final String? officialId;
+
+  /// Copia de un caso oficial: no se edita en la app.
+  bool get isOfficial => origin == QuestionOrigin.official;
   final String? deckId;
   final String stem;
 
@@ -327,6 +346,9 @@ class BankQuestion {
         if (clinicalPearl.isNotEmpty) 'clinical_pearl': clinicalPearl,
         if (references.isNotEmpty)
           'references': [for (final r in references) r.toJson()],
+        if (caseStage > 0) 'case_stage': caseStage,
+        if (caseOrder != 0) 'case_order': caseOrder,
+        'official_id': ?officialId,
       };
 
   BankQuestion copyWith({
@@ -356,6 +378,9 @@ class BankQuestion {
     int? revision,
     int? createdAt,
     int? updatedAt,
+    int? caseStage,
+    int? caseOrder,
+    String? Function()? officialId,
   }) =>
       BankQuestion(
         id: id ?? this.id,
@@ -386,6 +411,9 @@ class BankQuestion {
         revision: revision ?? this.revision,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
+        caseStage: caseStage ?? this.caseStage,
+        caseOrder: caseOrder ?? this.caseOrder,
+        officialId: officialId == null ? this.officialId : officialId(),
       );
 
   /// Límites (los mismos que exige el servidor, para que una pregunta
@@ -421,6 +449,9 @@ class BankQuestion {
       }
     }
     if (tags.join(' ').length > maxTagsChars) problems.add('Hay demasiadas etiquetas.');
+    if (caseStage < 0 || caseStage > QuestionCase.maxStages) {
+      problems.add('La etapa del caso no es válida.');
+    }
     if (options.length < 4 || options.length > 5) {
       problems.add('Debe tener 4 o 5 opciones (tiene ${options.length}).');
     }
@@ -464,8 +495,50 @@ abstract final class QuestionHash {
   }
 }
 
+/// Etapa de un caso progresivo: información nueva que aparece después de
+/// responder las preguntas de la etapa anterior (laboratorios, evolución…).
+@immutable
+class CaseStage {
+  const CaseStage({this.title = '', this.content = ''});
+
+  final String title;
+
+  /// Texto con el formato de marcado (puede llevar imágenes).
+  final String content;
+
+  Map<String, Object?> toJson() => {
+        if (title.isNotEmpty) 'title': title,
+        if (content.isNotEmpty) 'content': content,
+      };
+
+  static CaseStage? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final title = j['title'] ?? j['titulo'];
+    final content = j['content'] ?? j['contenido'] ?? j['text'];
+    if (title is! String? || content is! String?) return null;
+    if ((title ?? '').trim().isEmpty && (content ?? '').trim().isEmpty) return null;
+    return CaseStage(title: title ?? '', content: content ?? '');
+  }
+
+  static List<CaseStage> parseList(Object? raw) {
+    if (raw is! List) return const [];
+    return [
+      for (final s in raw)
+        if (CaseStage.fromJson(s) case final CaseStage stage) stage,
+    ];
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is CaseStage && other.title == title && other.content == content;
+
+  @override
+  int get hashCode => Object.hash(title, content);
+}
+
 /// Caso clínico del banco. Todos los campos usan el formato de marcado (así
-/// pueden llevar imágenes). Los casos progresivos son de la fase 2B.
+/// pueden llevar imágenes). Un caso con [stages] es progresivo: sus
+/// preguntas se responden por etapas (Fase 2B).
 @immutable
 class QuestionCase {
   const QuestionCase({
@@ -483,7 +556,13 @@ class QuestionCase {
     this.revision = 1,
     this.createdAt = 0,
     this.updatedAt = 0,
+    this.stages = const [],
+    this.officialId,
+    this.officialRevision = 0,
   });
+
+  /// Máximo de etapas de un caso progresivo.
+  static const maxStages = 20;
 
   final String id;
   final String title;
@@ -500,7 +579,27 @@ class QuestionCase {
   final int createdAt;
   final int updatedAt;
 
+  /// Etapas que aparecen después de la presentación (vacío = caso normal).
+  final List<CaseStage> stages;
+
+  /// Caso del catálogo oficial del que es copia (solo lectura en la app).
+  final String? officialId;
+
+  /// Versión del caso oficial copiada.
+  final int officialRevision;
+
   bool get archived => archivedAt != null;
+
+  bool get progressive => stages.isNotEmpty;
+
+  bool get isOfficial => officialId != null;
+
+  /// Nombre de la etapa [stage] (0 = presentación).
+  String stageLabel(int stage) {
+    if (stage <= 0) return 'Presentación';
+    final title = stage <= stages.length ? stages[stage - 1].title.trim() : '';
+    return title.isEmpty ? 'Etapa ${stage + 1}' : 'Etapa ${stage + 1}: $title';
+  }
 
   /// Secciones con contenido, en el orden en que se presentan.
   List<(String, String)> get sections => [
@@ -519,7 +618,22 @@ class QuestionCase {
         if (vitalSigns.isNotEmpty) 'vital_signs': vitalSigns,
         if (labs.isNotEmpty) 'labs': labs,
         if (images.isNotEmpty) 'images': images,
+        if (stages.isNotEmpty) 'stages': [for (final s in stages) s.toJson()],
+        if (officialId != null) 'official': {'id': officialId, 'revision': officialRevision},
       };
+
+  /// Lee las claves de `content` (etapas y referencia al caso oficial).
+  static (List<CaseStage>, String?, int) parseExtras(Map<Object?, Object?> c) {
+    final stages = CaseStage.parseList(c['stages'] ?? c['etapas']);
+    final o = c['official'];
+    String? officialId;
+    var officialRevision = 0;
+    if (o is Map && o['id'] is String) {
+      officialId = o['id']! as String;
+      officialRevision = (o['revision'] as num?)?.toInt() ?? 0;
+    }
+    return (stages, officialId, officialRevision);
+  }
 
   /// Copia completa (para la instantánea de un examen).
   Map<String, Object?> toJson() => {
@@ -536,9 +650,13 @@ class QuestionCase {
     final id = j['id'];
     final title = j['title'];
     if (id is! String || title is! String) return null;
+    final (stages, officialId, officialRevision) = parseExtras(j);
     return QuestionCase(
       id: id,
       title: title,
+      stages: stages,
+      officialId: officialId,
+      officialRevision: officialRevision,
       description: _str(j['description']),
       history: _str(j['history']),
       physicalExam: _str(j['physical_exam']),
@@ -561,6 +679,8 @@ class QuestionCase {
     String? images,
     String? specialty,
     String? topic,
+    List<CaseStage>? stages,
+    int? Function()? archivedAt,
   }) =>
       QuestionCase(
         id: id,
@@ -573,10 +693,13 @@ class QuestionCase {
         images: images ?? this.images,
         specialty: specialty ?? this.specialty,
         topic: topic ?? this.topic,
-        archivedAt: archivedAt,
+        archivedAt: archivedAt == null ? this.archivedAt : archivedAt(),
         revision: revision,
         createdAt: createdAt,
         updatedAt: updatedAt,
+        stages: stages ?? this.stages,
+        officialId: officialId,
+        officialRevision: officialRevision,
       );
 }
 
@@ -607,6 +730,9 @@ class QuestionSnapshot {
     this.origin = QuestionOrigin.manual,
     this.questionRevision = 1,
     this.caseData,
+    this.caseStage = 0,
+    this.caseOrder = 0,
+    this.officialId,
   });
 
   factory QuestionSnapshot.of(BankQuestion q, {QuestionCase? questionCase}) =>
@@ -630,6 +756,9 @@ class QuestionSnapshot {
         origin: q.origin,
         questionRevision: q.revision,
         caseData: questionCase,
+        caseStage: q.caseStage,
+        caseOrder: q.caseOrder,
+        officialId: q.officialId,
       );
 
   final String stem;
@@ -653,6 +782,16 @@ class QuestionSnapshot {
 
   /// Caso clínico al que pertenecía (copia), si tenía.
   final QuestionCase? caseData;
+
+  /// Etapa del caso progresivo (0 = presentación).
+  final int caseStage;
+  final int caseOrder;
+
+  /// Pregunta oficial de la que era copia.
+  final String? officialId;
+
+  /// Pertenece a un caso progresivo (se responde por etapas).
+  bool get progressiveCase => caseData?.progressive ?? false;
 
   QuestionOption? option(String key) {
     for (final o in options) {
@@ -695,6 +834,9 @@ class QuestionSnapshot {
         'origin': origin.id,
         'question_revision': questionRevision,
         'case': ?caseData?.toJson(),
+        if (caseStage > 0) 'case_stage': caseStage,
+        if (caseOrder != 0) 'case_order': caseOrder,
+        'official_id': ?officialId,
       };
 
   static QuestionSnapshot fromJson(Map<String, Object?> j) => QuestionSnapshot(
@@ -717,6 +859,9 @@ class QuestionSnapshot {
         origin: QuestionOrigin.parse(j['origin']),
         questionRevision: (j['question_revision'] as num?)?.toInt() ?? 1,
         caseData: QuestionCase.fromJson(j['case']),
+        caseStage: (j['case_stage'] as num?)?.toInt() ?? 0,
+        caseOrder: (j['case_order'] as num?)?.toInt() ?? 0,
+        officialId: j['official_id'] is String ? j['official_id']! as String : null,
       );
 }
 

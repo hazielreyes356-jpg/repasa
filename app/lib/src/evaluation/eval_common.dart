@@ -159,22 +159,31 @@ class OptionTile extends StatelessWidget {
 
 /// Caso clínico (plegable) encima de sus preguntas.
 class CasePanel extends StatelessWidget {
-  const CasePanel({super.key, required this.data, this.initiallyExpanded = true});
+  const CasePanel({super.key, required this.data, this.initiallyExpanded = true, this.revealUpTo});
 
   final QuestionCase data;
   final bool initiallyExpanded;
 
+  /// En un examen, última etapa que ya se ve (0 = solo la presentación).
+  /// `null` muestra todas (resultados, banco, archivo de errores).
+  final int? revealUpTo;
+
   @override
   Widget build(BuildContext context) {
     final c = DistrictColors.of(context);
+    final upTo = revealUpTo ?? data.stages.length;
+    final more = upTo < data.stages.length;
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: GlassPanel(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
         child: ExpansionTile(
           initiallyExpanded: initiallyExpanded,
-          leading: Icon(Icons.folder_shared_rounded, color: c.gold),
+          leading: Icon(data.isOfficial ? Icons.verified_rounded : Icons.folder_shared_rounded, color: c.gold),
           title: Text('Caso: ${data.title}', style: const TextStyle(fontWeight: FontWeight.w700)),
+          subtitle: data.progressive && revealUpTo != null
+              ? Text(data.stageLabel(upTo), style: TextStyle(color: c.muted, fontSize: 12.5))
+              : null,
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -183,6 +192,17 @@ class CasePanel extends StatelessWidget {
               Text(label, style: TextStyle(color: c.gold, fontWeight: FontWeight.w700, fontSize: 13)),
               const SizedBox(height: 4),
               MarkupView(text),
+            ],
+            for (var i = 0; i < upTo && i < data.stages.length; i++) ...[
+              const SizedBox(height: 12),
+              Text(data.stageLabel(i + 1), style: TextStyle(color: c.gold, fontWeight: FontWeight.w700, fontSize: 13)),
+              const SizedBox(height: 4),
+              MarkupView(data.stages[i].content),
+            ],
+            if (more) ...[
+              const SizedBox(height: 10),
+              Text('El caso continúa: la siguiente etapa aparece al pulsar «Continuar el caso».',
+                  style: TextStyle(color: c.muted, fontSize: 12.5, fontStyle: FontStyle.italic)),
             ],
           ],
         ),

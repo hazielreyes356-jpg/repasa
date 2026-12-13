@@ -496,10 +496,10 @@ void main() {
       expect((await upgraded.db.insights.errorNotes()).values.single.note, 'Nota de prueba');
     });
 
-    test('el esquema local llega a la versión 6 sin cambiar la versión mínima de lectura', () async {
-      expect(Schema.latestVersion, 6);
+    test('el esquema local llega a la versión 6 (o posterior) sin cambiar la versión mínima de lectura', () async {
+      expect(Schema.latestVersion, greaterThanOrEqualTo(6));
       final rows = await d.executor.select("SELECT value FROM sync_meta WHERE key = 'schema_version'");
-      expect(rows.single['value'], '6');
+      expect(rows.single['value'], '${Schema.latestVersion}');
       final min = await d.executor.select(
           "SELECT value FROM sync_meta WHERE key = '${Schema.minReaderKey}'");
       expect(min.single['value'], '3');

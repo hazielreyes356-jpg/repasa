@@ -16,7 +16,7 @@ import 'sql_executor.dart';
 /// integridad se mantiene en los repositorios (borrado lógico en cascada) y
 /// las consultas usan JOIN, que ignora huérfanos temporales.
 class Schema {
-  static const latestVersion = 6;
+  static const latestVersion = 7;
 
   /// Clave de `sync_meta` con la versión mínima de la app que puede abrir la
   /// base tal como quedó.
@@ -35,6 +35,9 @@ class Schema {
     // v6 solo agrega la tabla de notas del archivo de errores: la versión 3
     // sigue abriendo la base.
     6: 3,
+    // v7 solo agrega la caché local de imágenes del catálogo oficial: la
+    // versión 3 sigue abriendo la base.
+    7: 3,
   };
 
   static const createMetaTable = '''
@@ -405,6 +408,17 @@ CREATE TABLE exam_error_notes (
       // que ya está igual se ignora (última escritura gana) y no se borra
       // nada. Clave = SyncEngine.cursorKey.
       "DELETE FROM sync_meta WHERE key = 'pull_cursor'",
+    ],
+    // v7 — Casos oficiales (Fase 2B): caché local, NO sincronizada, de las
+    // imágenes del catálogo (se descargan del bucket del catálogo).
+    7: [
+      '''
+CREATE TABLE official_media (
+  id TEXT PRIMARY KEY NOT NULL,
+  mime TEXT NOT NULL DEFAULT '',
+  data BLOB NOT NULL,
+  fetched_at INTEGER NOT NULL
+)''',
     ],
   };
 

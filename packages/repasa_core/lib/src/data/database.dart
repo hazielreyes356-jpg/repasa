@@ -15,6 +15,7 @@ import '../knowledge/skill_tree.dart';
 import '../evaluation/evaluation_repository.dart';
 import '../evaluation/exam_rewards.dart';
 import '../evaluation/insights.dart';
+import '../evaluation/official_cases.dart';
 import '../learning/error_log.dart';
 import '../mentor/mentor.dart';
 import '../stats/learning_analysis.dart';
@@ -160,6 +161,9 @@ class RepasaDatabase {
   /// XP y logros de los exámenes terminados (Fase 6). Derivados: no escribe.
   late final ExamRewardsRepository examRewards = ExamRewardsRepository(this);
 
+  /// Copias de los casos oficiales del Distrito (Fase 2B).
+  late final OfficialCatalogRepository officialCases = OfficialCatalogRepository(this);
+
   int nowMs() => clock.nowUtc().millisecondsSinceEpoch;
 
   Future<T> transaction<T>(Future<T> Function() action) =>
@@ -217,6 +221,7 @@ class RepasaDatabase {
         'decks',
         'settings',
         'media',
+        'official_media',
         'local_assets',
       ]) {
         await executor.execute('DELETE FROM $t');

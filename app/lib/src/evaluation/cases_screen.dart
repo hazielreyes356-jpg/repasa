@@ -54,13 +54,18 @@ class QuestionCasesScreen extends ConsumerWidget {
                           child: GlassPanel(
                             padding: EdgeInsets.zero,
                             child: ListTile(
-                              leading: Icon(Icons.folder_shared_rounded, color: c.gold),
+                              leading: Icon(
+                                x.isOfficial ? Icons.verified_rounded : Icons.folder_shared_rounded,
+                                color: c.gold,
+                              ),
                               title: Text(x.title),
                               subtitle: Text(
                                 [
+                                  if (x.isOfficial) 'Caso del Distrito',
                                   if (x.specialty.isNotEmpty) x.specialty,
                                   if (x.topic.isNotEmpty) x.topic,
                                   '${counts[x.id] ?? 0} preguntas',
+                                  if (x.progressive) '${x.stages.length + 1} etapas',
                                 ].join(' · '),
                               ),
                               onTap: () => context.push('/evaluacion/caso/${x.id}'),
@@ -102,6 +107,9 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
   final Map<String, TextEditingController> _c = {
     for (final (k, _) in _fields) k: TextEditingController(),
   };
+
+  /// Etapas del caso progresivo (información que se revela después).
+  final List<_StageFields> _stages = [];
   QuestionCase? _original;
   bool _loaded = false;
   bool _saving = false;
@@ -117,6 +125,9 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
   void dispose() {
     for (final c in _c.values) {
       c.dispose();
+    }
+    for (final s in _stages) {
+      s.dispose();
     }
     super.dispose();
   }
@@ -137,6 +148,7 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
         _c['vital_signs']!.text = x.vitalSigns;
         _c['labs']!.text = x.labs;
         _c['images']!.text = x.images;
+        _stages.addAll([for (final s in x.stages) _StageFields(s)]);
       }
     }
     setState(() => _loaded = true);
@@ -156,6 +168,10 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
         vitalSigns: _c['vital_signs']!.text.trim(),
         labs: _c['labs']!.text.trim(),
         images: _c['images']!.text.trim(),
+        stages: [
+          for (final s in _stages)
+            if (!s.isBlank) s.value,
+        ],
       );
       final saved = await ref.read(databaseProvider).evaluation.saveCase(input);
       if (!mounted) return;
@@ -189,13 +205,15 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
     }
   }
 
-  Future<void> _addImage(String key, {int? replaceIndex}) async {
+  /// Copia de un caso oficial: solo se lee.
+  bool get _readOnly => _original?.isOfficial ?? false;
+
+  Future<void> _addImage(TextEditingController c, {int? replaceIndex}) async {
     final file = await pickFile(image: true);
     if (file == null || !mounted) return;
     setState(() => _busyImage = true);
     try {
       final rec = await ImageIntake(ref.read(databaseProvider)).add(file.bytes, fileName: file.name, hd: false);
-      final c = _c[key]!;
       c.text = replaceIndex != null
           ? Markup.replaceImageAt(c.text, replaceIndex, mediaId: rec.id)
           : Markup.appendImage(c.text, Markup.imageRef(rec.id));
@@ -208,10 +226,10 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
     }
   }
 
-  Future<void> _imageAction(String key, int index, FieldImageAction action) async {
-    final c = _c[key]!;
+  Future<void> _imageAction(TextEditingController c, int index, FieldImageAction action) async {
     final images = Markup.images(c.text);
     if (index < 0 || index >= images.length) return;
+    if (_readOnly && action != FieldImageAction.view) return;
     switch (action) {
       case FieldImageAction.view:
         viewFieldImages(context, c.text, index);
@@ -224,7 +242,7 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
         if (res == null || !mounted) return;
         c.text = Markup.replaceImageAt(c.text, index, alt: res.alt, caption: res.caption);
       case FieldImageAction.replace:
-        await _addImage(key, replaceIndex: index);
+        await _addImage(c, replaceIndex: index);
       case FieldImageAction.delete:
         c.text = Markup.removeImageAt(c.text, index);
     }
@@ -238,11 +256,12 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
     final width = MediaQuery.sizeOf(context).width;
     final pad = width < 600 ? 12.0 : 24.0;
     final x = _original;
+    final ro = _readOnly;
     return Scaffold(
       appBar: AppBar(
-        title: Text(x == null ? 'Nuevo caso' : 'Editar caso'),
+        title: Text(x == null ? 'Nuevo caso' : (ro ? 'Caso del Distrito' : 'Editar caso')),
         actions: [
-          if (x != null)
+          if (x != null && !ro)
             IconButton(tooltip: 'Borrar', icon: const Icon(Icons.delete_outline), onPressed: () => unawaited(_delete())),
         ],
       ),
@@ -251,8 +270,18 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
         children: [
           ReadingWidth(
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('Usa datos ficticios. Las secciones vacías no se muestran.',
-                  style: TextStyle(color: c.muted, fontSize: 12.5)),
+              if (ro)
+                GlassPanel(
+                  highlighted: true,
+                  child: Row(children: [
+                    Icon(Icons.verified_rounded, color: c.gold),
+                    const SizedBox(width: 10),
+                    const Expanded(child: Text(EvaluationRepository.officialReadOnly)),
+                  ]),
+                )
+              else
+                Text('Usa datos ficticios. Las secciones vacías no se muestran.',
+                    style: TextStyle(color: c.muted, fontSize: 12.5)),
               const SizedBox(height: 12),
               for (final (key, label) in _fields)
                 Padding(
@@ -260,17 +289,18 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     TextField(
                       controller: _c[key],
+                      readOnly: ro,
                       minLines: key == 'title' || key == 'specialty' || key == 'topic' ? 1 : 2,
                       maxLines: key == 'title' || key == 'specialty' || key == 'topic' ? 1 : null,
                       decoration: InputDecoration(
                         labelText: label,
                         alignLabelWithHint: true,
-                        suffixIcon: key == 'title' || key == 'specialty' || key == 'topic'
+                        suffixIcon: ro || key == 'title' || key == 'specialty' || key == 'topic'
                             ? null
                             : IconButton(
                                 tooltip: 'Agregar imagen',
                                 icon: const Icon(Icons.add_photo_alternate_outlined),
-                                onPressed: _busyImage ? null : () => unawaited(_addImage(key)),
+                                onPressed: _busyImage ? null : () => unawaited(_addImage(_c[key]!)),
                               ),
                       ),
                     ),
@@ -278,12 +308,13 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
                       listenable: _c[key]!,
                       builder: (context, _) => FieldImageStrip(
                         text: _c[key]!.text,
-                        onAction: (i, a) => unawaited(_imageAction(key, i, a)),
+                        onAction: (i, a) => unawaited(_imageAction(_c[key]!, i, a)),
                       ),
                     ),
                   ]),
                 ),
-              if (x != null)
+              ..._stagesSection(context, ro),
+              if (x != null && !ro)
                 Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
@@ -296,18 +327,137 @@ class _CaseEditorScreenState extends ConsumerState<CaseEditorScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(pad, 8, pad, 12),
-          child: ReadingWidth(
-            child: FilledButton.icon(
-              onPressed: _saving ? null : () => unawaited(_save()),
-              icon: const Icon(Icons.save_outlined),
-              label: const Text('Guardar caso'),
+      bottomNavigationBar: ro
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(pad, 8, pad, 12),
+                child: ReadingWidth(
+                  child: FilledButton.icon(
+                    onPressed: _saving ? null : () => unawaited(_save()),
+                    icon: const Icon(Icons.save_outlined),
+                    label: const Text('Guardar caso'),
+                  ),
+                ),
+              ),
             ),
+    );
+  }
+
+  /// Etapas: información que el examen revela después, en orden.
+  List<Widget> _stagesSection(BuildContext context, bool ro) {
+    final c = DistrictColors.of(context);
+    if (ro && _stages.isEmpty) return const [];
+    void move(int i, int to) => setState(() {
+          final s = _stages.removeAt(i);
+          _stages.insert(to, s);
+        });
+    return [
+      const SizedBox(height: 4),
+      Text('Etapas del caso', style: TextStyle(color: c.gold, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 4),
+      if (!ro)
+        Text(
+          'Opcional. Información que llega después (estudios, evolución…). En el examen se muestra al '
+          'pulsar «Continuar el caso»; en cada pregunta eliges en qué etapa va.',
+          style: TextStyle(color: c.muted, fontSize: 12.5),
+        ),
+      const SizedBox(height: 8),
+      for (var i = 0; i < _stages.length; i++)
+        Padding(
+          key: ObjectKey(_stages[i]),
+          padding: const EdgeInsets.only(bottom: 10),
+          child: GlassPanel(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                Expanded(
+                  child: Text('Etapa ${i + 2}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                ),
+                if (!ro) ...[
+                  IconButton(
+                    tooltip: 'Subir',
+                    onPressed: i == 0 ? null : () => move(i, i - 1),
+                    icon: const Icon(Icons.arrow_upward_rounded),
+                  ),
+                  IconButton(
+                    tooltip: 'Bajar',
+                    onPressed: i == _stages.length - 1 ? null : () => move(i, i + 1),
+                    icon: const Icon(Icons.arrow_downward_rounded),
+                  ),
+                  IconButton(
+                    tooltip: 'Quitar etapa',
+                    onPressed: () {
+                      final removed = _stages.removeAt(i);
+                      setState(() {});
+                      // Se libera cuando el campo ya salió de la pantalla.
+                      WidgetsBinding.instance.addPostFrameCallback((_) => removed.dispose());
+                    },
+                    icon: const Icon(Icons.delete_outline),
+                  ),
+                ],
+              ]),
+              TextField(
+                controller: _stages[i].title,
+                readOnly: ro,
+                decoration: const InputDecoration(labelText: 'Título de la etapa (opcional)'),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _stages[i].content,
+                readOnly: ro,
+                minLines: 2,
+                maxLines: null,
+                decoration: InputDecoration(
+                  labelText: 'Información de la etapa',
+                  alignLabelWithHint: true,
+                  suffixIcon: ro
+                      ? null
+                      : IconButton(
+                          tooltip: 'Agregar imagen',
+                          icon: const Icon(Icons.add_photo_alternate_outlined),
+                          onPressed: _busyImage ? null : () => unawaited(_addImage(_stages[i].content)),
+                        ),
+                ),
+              ),
+              ListenableBuilder(
+                listenable: _stages[i].content,
+                builder: (context, _) => FieldImageStrip(
+                  text: _stages[i].content.text,
+                  onAction: (k, a) => unawaited(_imageAction(_stages[i].content, k, a)),
+                ),
+              ),
+            ]),
           ),
         ),
-      ),
-    );
+      if (!ro && _stages.length < QuestionCase.maxStages)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: OutlinedButton.icon(
+            onPressed: () => setState(() => _stages.add(_StageFields(const CaseStage()))),
+            icon: const Icon(Icons.add),
+            label: const Text('Agregar etapa'),
+          ),
+        ),
+      const SizedBox(height: 8),
+    ];
+  }
+}
+
+/// Campos de una etapa en el editor.
+class _StageFields {
+  _StageFields(CaseStage s)
+      : title = TextEditingController(text: s.title),
+        content = TextEditingController(text: s.content);
+
+  final TextEditingController title;
+  final TextEditingController content;
+
+  bool get isBlank => title.text.trim().isEmpty && content.text.trim().isEmpty;
+
+  CaseStage get value => CaseStage(title: title.text.trim(), content: content.text.trim());
+
+  void dispose() {
+    title.dispose();
+    content.dispose();
   }
 }

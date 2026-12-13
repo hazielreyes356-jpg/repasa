@@ -447,7 +447,7 @@ class _QuestionTile extends ConsumerWidget {
             },
             itemBuilder: (_) => [
               const PopupMenuItem(value: 'preview', child: Text('Vista previa y estadística')),
-              const PopupMenuItem(value: 'edit', child: Text('Editar')),
+              PopupMenuItem(value: 'edit', child: Text(q.isOfficial ? 'Ver' : 'Editar')),
               const PopupMenuItem(value: 'duplicate', child: Text('Duplicar')),
               PopupMenuItem(value: 'archive', child: Text(q.archived ? 'Desarchivar' : 'Archivar')),
             ],
@@ -500,7 +500,7 @@ class _QuestionTile extends ConsumerWidget {
                 Navigator.pop(ctx);
                 unawaited(context.push('/evaluacion/pregunta/${question.id}'));
               },
-              child: const Text('Editar'),
+              child: Text(question.isOfficial ? 'Abrir' : 'Editar'),
             ),
             FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cerrar')),
           ],

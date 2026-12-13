@@ -132,7 +132,11 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
     return per != null && _spent(a) >= per * 1000;
   }
 
-  bool _locked(EvalAnswer a) => _lockedByTime(a) || (_immediate && a.firstSelectedKey != null);
+  /// Etapas de los casos progresivos (se deduce de las respuestas).
+  CaseStageGate get _gate => CaseStageGate.of(_answers);
+
+  bool _locked(EvalAnswer a) =>
+      _lockedByTime(a) || (_immediate && a.firstSelectedKey != null) || _gate.frozen(a);
 
   void _tick() {
     final s = _session;
@@ -257,7 +261,31 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
 
   bool _canGoTo(int pos) {
     if (pos < 0 || pos >= _answers.length || pos == _pos) return false;
+    // Una etapa del caso que aún no se revela se abre con «Continuar el caso».
+    if (_gate.hidden(_answers[pos])) return false;
     return _cfg.freeNavigation || pos > _pos;
+  }
+
+  /// Revela la siguiente etapa del caso actual y va a su primera pregunta.
+  /// Las respuestas de la etapa anterior ya no se cambian.
+  Future<void> _continueCase() async {
+    final a = _current;
+    final gate = _gate;
+    final next = gate.nextStage(a);
+    if (next == null) return;
+    final target = CaseStageGate.firstPositionOf(_answers, a, next);
+    if (target == null) return;
+    final blanks = CaseStageGate.blanksInStage(_answers, a, gate.revealedFor(a));
+    final ok = await confirmDialog(
+      context,
+      title: 'Continuar el caso',
+      message: '${blanks == 0 ? '' : 'Te ${blanks == 1 ? 'queda 1 pregunta' : 'quedan $blanks preguntas'} '
+          'de esta etapa en blanco. '}Verás información nueva del caso y ya no podrás cambiar '
+          'las respuestas de esta etapa.',
+      confirmLabel: 'Continuar',
+    );
+    if (!ok || !mounted) return;
+    await _goTo(target, force: true);
   }
 
   Future<void> _goTo(int pos, {bool force = false}) async {
@@ -267,6 +295,17 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
     if (pos < 0 || pos >= _answers.length) return;
     await _flushTime();
     if (!mounted) return;
+    if (_gate.hidden(_answers[pos])) {
+      // Revelar la etapa queda guardado (un instante de tiempo en su primera
+      // pregunta), así sigue igual al volver o en otro dispositivo.
+      try {
+        await _ev.addTime(s.id, pos, 1);
+        await _refreshAnswer(pos);
+      } on EvalStateException {
+        return;
+      }
+      if (!mounted) return;
+    }
     setState(() {
       _pos = pos;
       _padPosition = -1;
@@ -535,7 +574,8 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
               padding: const EdgeInsets.only(bottom: 8),
               child: _QuestionClock(spentMs: _spent(a), limitMs: per * 1000),
             ),
-          if (snap.caseData != null) CasePanel(data: snap.caseData!),
+          if (snap.caseData != null)
+            CasePanel(data: snap.caseData!, revealUpTo: snap.progressiveCase ? _gate.revealedFor(a) : null),
           MarkupView(snap.stem, style: const TextStyle(fontSize: 18, height: 1.4)),
           const SizedBox(height: 16),
           if (_cfg.confidenceEnabled) ...[
@@ -579,6 +619,8 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
             ),
           if (_lockedByTime(a) && !revealed)
             Text('Se acabó el tiempo de esta pregunta.', style: TextStyle(color: c.muted)),
+          if (_gate.frozen(a))
+            Text('Esta etapa del caso ya pasó: su respuesta queda como estaba.', style: TextStyle(color: c.muted)),
           if (revealed) ...[
             const SizedBox(height: 6),
             ExplanationPanel(snapshot: snap, selectedKey: graded, letterOf: a.displayLetter),
@@ -590,6 +632,8 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
 
   Widget _bottomBar(BuildContext context) {
     final last = _pos == _answers.length - 1;
+    // La siguiente pregunta es de una etapa del caso que aún no se ve.
+    final nextStage = !last && _gate.hidden(_answers[_pos + 1]);
     // En teléfonos los botones de navegación quedan solo con icono.
     final narrow = MediaQuery.sizeOf(context).width < 560;
     return SafeArea(
@@ -609,7 +653,13 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> with WidgetsBindi
                     label: const Text('Anterior'),
                   ),
           const Spacer(),
-          if (!last)
+          if (nextStage)
+            FilledButton.tonalIcon(
+              onPressed: () => unawaited(_continueCase()),
+              icon: const Icon(Icons.fast_forward_rounded),
+              label: Text(narrow ? 'Continuar' : 'Continuar el caso'),
+            )
+          else if (!last)
             narrow
                 ? Tooltip(
                     message: 'Siguiente (→)',

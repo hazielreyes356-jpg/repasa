@@ -193,7 +193,11 @@ class MediaRepository {
   Future<Uint8List?> bytes(String id) async {
     final rows =
         await _x.select('SELECT data FROM media WHERE id = ? AND deleted = 0', [id]);
-    return rows.isEmpty ? null : rows.first.bytesOrNull('data');
+    final own = rows.isEmpty ? null : rows.first.bytesOrNull('data');
+    if (own != null) return own;
+    // Imágenes de los casos oficiales (caché local del catálogo).
+    final official = await _x.select('SELECT data FROM official_media WHERE id = ?', [id]);
+    return official.isEmpty ? null : official.first.bytesOrNull('data');
   }
 
   /// Guarda bytes descargados de la nube (no marca la fila como modificada).

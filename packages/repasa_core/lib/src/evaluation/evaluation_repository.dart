@@ -229,6 +229,10 @@ class EvaluationRepository {
   final RepasaDatabase _db;
   SqlExecutor get _x => _db.executor;
 
+  /// Motivo cuando se intenta editar una copia de un caso oficial.
+  static const officialReadOnly =
+      'Los casos oficiales del Distrito no se editan aquí: los escribe y revisa el administrador de Repasa.';
+
   static const _qCols = 'id, case_id, deck_id, stem, options, answer, explanation, '
       'details, specialty, subject, topic, subtopic, tags, difficulty, '
       'cognitive_level, review_status, origin, source_card_id, content_hash, '
@@ -278,6 +282,9 @@ class EvaluationRepository {
       revision: r.intOrNull('revision') ?? 1,
       createdAt: r.int_('created_at'),
       updatedAt: r.int_('updated_at'),
+      caseStage: (details['case_stage'] as num?)?.toInt() ?? 0,
+      caseOrder: (details['case_order'] as num?)?.toInt() ?? 0,
+      officialId: details['official_id'] is String ? details['official_id']! as String : null,
     );
   }
 
@@ -290,6 +297,9 @@ class EvaluationRepository {
       return const {};
     }
   }
+
+  /// Texto de búsqueda de una pregunta (también para las copias oficiales).
+  static String searchTextOf(BankQuestion q) => _searchText(q);
 
   static String _searchText(BankQuestion q) {
     final sb = StringBuffer()
@@ -467,6 +477,7 @@ class EvaluationRepository {
         throw const QuestionValidationException(['El mazo ya no existe.']);
       }
       final current = q.id.isEmpty ? null : await question(q.id);
+      if (current != null && current.isOfficial) throw const QuestionValidationException([officialReadOnly]);
       final id = current?.id ?? (q.id.isEmpty ? _db.ids.newId() : q.id);
       saved = q.copyWith(
         id: id,
@@ -519,10 +530,14 @@ class EvaluationRepository {
       origin: QuestionOrigin.manual,
       reviewStatus: QuestionReviewStatus.pending,
       archivedAt: () => null,
+      // La copia de una pregunta oficial es tuya: queda fuera del caso oficial.
+      caseId: q.isOfficial ? () => null : null,
+      caseStage: q.isOfficial ? 0 : null,
+      officialId: () => null,
     ));
   }
 
-  Future<void> _touchQuestions(List<String> ids, String set, List<Object?> args) async {
+  Future<void> _touchQuestions(List<String> ids, String set, List<Object?> args, {bool skipOfficial = false}) async {
     if (ids.isEmpty) return;
     final now = _db.nowMs();
     await _x.transaction(() async {
@@ -530,7 +545,7 @@ class EvaluationRepository {
         await _x.execute(
           'UPDATE exam_questions SET $set, revision = revision + 1, '
           'updated_at = MAX(updated_at + 1, ?), device_id = ?, dirty = 1 '
-          'WHERE id = ? AND deleted = 0',
+          "WHERE id = ? AND deleted = 0${skipOfficial ? " AND origin <> 'official'" : ''}",
           [...args, now, _db.deviceId, id],
         );
       }
@@ -541,8 +556,9 @@ class EvaluationRepository {
   Future<void> setArchived(List<String> ids, bool archived) =>
       _touchQuestions(ids, 'archived_at = ?', [archived ? _db.nowMs() : null]);
 
+  /// Las copias oficiales siempre están revisadas (no cambian).
   Future<void> setReviewStatus(List<String> ids, QuestionReviewStatus status) =>
-      _touchQuestions(ids, 'review_status = ?', [status.name]);
+      _touchQuestions(ids, 'review_status = ?', [status.name], skipOfficial: true);
 
   /// Borrado lógico (se propaga y se puede deshacer). El historial conserva
   /// sus instantáneas.
@@ -553,7 +569,7 @@ class EvaluationRepository {
       for (final id in ids) {
         await _x.execute(
           'UPDATE exam_questions SET deleted = 1, updated_at = MAX(updated_at + 1, ?), '
-          'device_id = ?, dirty = 1 WHERE id = ? AND deleted = 0',
+          "device_id = ?, dirty = 1 WHERE id = ? AND deleted = 0 AND origin <> 'official'",
           [now, _db.deviceId, id],
         );
       }
@@ -586,7 +602,8 @@ class EvaluationRepository {
     await _x.transaction(() async {
       for (final id in ids) {
         final q = await question(id);
-        if (q == null) continue;
+        // Las copias oficiales llevan las etiquetas del administrador.
+        if (q == null || q.isOfficial) continue;
         final lower = {for (final t in norm) t.toLowerCase()};
         final next = remove
             ? [for (final t in q.tags) if (!lower.contains(t.toLowerCase())) t]
@@ -641,9 +658,13 @@ class EvaluationRepository {
   static QuestionCase caseFromRow(Map<String, Object?> r) {
     final c = _decodeMap(r['content']);
     String s(String k) => c[k] is String ? c[k]! as String : '';
+    final (stages, officialId, officialRevision) = QuestionCase.parseExtras(c);
     return QuestionCase(
       id: r.str('id'),
       title: r.str('title'),
+      stages: stages,
+      officialId: officialId,
+      officialRevision: officialRevision,
       description: s('description'),
       history: s('history'),
       physicalExam: s('physical_exam'),
@@ -695,6 +716,7 @@ class EvaluationRepository {
     }
     final now = _db.nowMs();
     final current = input.id.isEmpty ? null : await caseById(input.id);
+    if (current != null && current.isOfficial) throw const QuestionValidationException([officialReadOnly]);
     final id = current?.id ?? (input.id.isEmpty ? _db.ids.newId() : input.id);
     final content = jsonEncode(input.copyWith(title: title).contentJson());
     if (current == null) {
@@ -718,6 +740,9 @@ class EvaluationRepository {
 
   /// Borrado lógico del caso. Sus preguntas siguen en el banco, sin caso.
   Future<void> deleteCase(String id) async {
+    if ((await caseById(id))?.isOfficial ?? false) {
+      throw const QuestionValidationException([officialReadOnly]);
+    }
     final now = _db.nowMs();
     await _x.transaction(() async {
       await _x.execute(

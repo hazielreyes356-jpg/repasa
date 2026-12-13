@@ -112,6 +112,11 @@ class EvaluationHomeScreen extends ConsumerWidget {
                   icon: const Icon(Icons.folder_shared_outlined),
                   label: const Text('Casos clínicos'),
                 ),
+                OutlinedButton.icon(
+                  onPressed: () => context.push('/evaluacion/distrito'),
+                  icon: const Icon(Icons.verified_outlined),
+                  label: const Text('Casos del Distrito'),
+                ),
               ]),
               if (templates.isNotEmpty) ...[
                 const SizedBox(height: 22),

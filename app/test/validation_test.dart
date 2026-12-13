@@ -143,6 +143,8 @@ void main() {
       '/evaluacion/pregunta/nueva',
       '/evaluacion/casos',
       '/evaluacion/caso/nuevo',
+      '/evaluacion/distrito',
+      '/evaluacion/distrito/admin',
       '/evaluacion/importar',
     ];
 
