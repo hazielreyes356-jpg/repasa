@@ -162,6 +162,7 @@ void main() {
     await rig.tap(5); // R1: cursor a la derecha
     await rig.tap(3); // △ espacio
     expect(controller.text, 'axb ');
+    await rig.tap(9);
   });
 
   testWidgets('○ cancela y deja el texto como estaba', (tester) async {

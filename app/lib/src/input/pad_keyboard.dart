@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart' show PadButton;
 
@@ -120,6 +119,8 @@ class _KeyboardDialogState extends State<_KeyboardDialog> {
 
   @override
   void dispose() {
+    // Si el árbol se destruye con el teclado abierto, no queda «abierto».
+    PadKeyboard._open = false;
     widget.scope.removeClaim(_claim);
     _controller.removeListener(_changed);
     super.dispose();
