@@ -11,7 +11,7 @@ import 'home_desktop_test.dart' hide main;
 /// Capturas del Inicio para compararlas con las maquetas (fase 5).
 ///
 /// Solo se generan en tu PC cuando existe la variable REPASA_CAPTURAS con la
-/// carpeta de salida (la crea SUBIR_inicio_fase5.bat). En la CI se omiten:
+/// carpeta de salida (la define SUBIR_inicio_fase5.bat). Sin ella se omiten:
 /// no comparan contra imágenes guardadas porque la tipografía y el
 /// antialiasing cambian entre sistemas.
 ///
@@ -55,6 +55,6 @@ void main() {
       });
       final dir = Directory(_salida!)..createSync(recursive: true);
       File('${dir.path}${Platform.pathSeparator}$nombre.png').writeAsBytesSync(bytes!);
-    }, skip: _salida == null ? 'Solo se ejecuta con REPASA_CAPTURAS' : false);
+    }, skip: _salida == null);
   }
 }
