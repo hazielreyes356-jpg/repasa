@@ -47,8 +47,8 @@ class SupabaseCaseSuggestions implements CaseSuggestionSource {
   Future<List<OfficialQuestionStats>> stats() async {
     final rows = await client.rpc<List<dynamic>>('repasa_official_stats');
     return [
-      for (final r in rows)
-        if (r is Map && OfficialQuestionStats.fromRow(r.cast<String, Object?>()) case final OfficialQuestionStats s) s,
+      for (final r in rows.whereType<Map<dynamic, dynamic>>())
+        if (OfficialQuestionStats.fromRow(r.cast<String, Object?>()) case final OfficialQuestionStats s) s,
     ];
   }
 }

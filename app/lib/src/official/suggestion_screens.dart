@@ -328,10 +328,12 @@ class _MySuggestionsScreenState extends ConsumerState<MySuggestionsScreen> {
     }
     try {
       final items = await source.mine();
-      if (mounted) setState(() {
-        _items = items;
-        _error = null;
-      });
+      if (mounted) {
+        setState(() {
+          _items = items;
+          _error = null;
+        });
+      }
     } on Object {
       if (mounted) setState(() => _error = offlineSuggestions);
     }
@@ -436,11 +438,13 @@ class _SuggestionInboxScreenState extends ConsumerState<SuggestionInboxScreen> {
     try {
       final items = await source.all();
       final titles = {for (final oc in await catalog.all()) oc.id: oc.title};
-      if (mounted) setState(() {
-        _items = items;
-        _caseTitles = titles;
-        _error = null;
-      });
+      if (mounted) {
+        setState(() {
+          _items = items;
+          _caseTitles = titles;
+          _error = null;
+        });
+      }
     } on Object {
       if (mounted) setState(() => _error = 'No se pudieron leer las sugerencias. Revisa tu conexión.');
     }
@@ -656,11 +660,13 @@ class _OfficialStatsScreenState extends ConsumerState<OfficialStatsScreen> {
         for (final oc in await catalog.all())
           if (oc.publishedAt != null) oc,
       ]..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
-      if (mounted) setState(() {
-        _cases = cases;
-        _stats = stats;
-        _error = null;
-      });
+      if (mounted) {
+        setState(() {
+          _cases = cases;
+          _stats = stats;
+          _error = null;
+        });
+      }
     } on Object {
       if (mounted) setState(() => _error = 'No se pudieron leer las estadísticas. Revisa tu conexión.');
     }
