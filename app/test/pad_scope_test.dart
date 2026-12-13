@@ -188,6 +188,40 @@ void main() {
     expect(find.text('Ir'), findsOneWidget);
   });
 
+  testWidgets('con una pantalla abierta encima, el mando usa la visible y no la de atrás', (
+    tester,
+  ) async {
+    final rig = _Rig(tester);
+    final taps = <String>[];
+    await rig.start(
+      Scaffold(
+        body: Builder(
+          builder: (context) => ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => Scaffold(
+                  body: Column(
+                    children: [
+                      ElevatedButton(onPressed: () => taps.add('x'), child: const Text('X')),
+                      ElevatedButton(onPressed: () => taps.add('y'), child: const Text('Y')),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            child: const Text('Ir'),
+          ),
+        ),
+      ),
+    );
+    await rig.tap(13); // foco en «Ir»
+    await rig.tap(0); // abre la segunda pantalla
+    await rig.tap(13); // primero de la pantalla visible
+    await rig.tap(13); // segundo
+    await rig.tap(0);
+    expect(taps, ['y']);
+  });
+
   testWidgets('L1/R1 cambian de sección y Options abre el menú; no con un diálogo', (
     tester,
   ) async {

@@ -71,7 +71,9 @@ class _PadFocusRingState extends State<PadFocusRing> with SingleTickerProviderSt
     final node = FocusManager.instance.primaryFocus;
     if (node == null || node is FocusScopeNode) return null;
     final context = node.context;
-    if (context == null || !context.mounted) return null;
+    if (context == null || !context.mounted || !PadScope.isLive(context)) {
+      return null;
+    }
     final own = this.context.findRenderObject();
     final target = context.findRenderObject();
     if (own is! RenderBox || target is! RenderBox || !target.attached || !target.hasSize) {
@@ -98,14 +100,22 @@ class _PadFocusRingState extends State<PadFocusRing> with SingleTickerProviderSt
           widget.child,
           if (rect != null)
             Positioned.fromRect(
-              rect: rect.inflate(3),
+              rect: rect.inflate(4),
               child: IgnorePointer(
                 child: DecoratedBox(
-                  key: const ValueKey('pad-focus-ring'),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: colors.primary, width: 3),
-                    boxShadow: const [BoxShadow(color: Color(0xCCFFFFFF), spreadRadius: 1)],
+                    borderRadius: BorderRadius.circular(11),
+                    border: Border.all(color: const Color(0xE6FFFFFF)),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(1),
+                    child: DecoratedBox(
+                      key: const ValueKey('pad-focus-ring'),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: colors.primary, width: 3),
+                      ),
+                    ),
                   ),
                 ),
               ),

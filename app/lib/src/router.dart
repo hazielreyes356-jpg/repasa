@@ -442,9 +442,14 @@ Widget shellBranchContainer(BuildContext context, StatefulNavigationShell shell,
         for (final (i, child) in children.indexed)
           Offstage(
             offstage: i != shell.currentIndex,
-            child: TickerMode(
-              enabled: i == shell.currentIndex,
-              child: Semantics(container: true, child: child),
+            // Las secciones ocultas siguen montadas, pero no deben recibir el
+            // foco (teclado o mando).
+            child: ExcludeFocus(
+              excluding: i != shell.currentIndex,
+              child: TickerMode(
+                enabled: i == shell.currentIndex,
+                child: Semantics(container: true, child: child),
+              ),
             ),
           ),
       ],

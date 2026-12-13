@@ -190,6 +190,9 @@ class PadScope {
     if (node == null || node is FocusScopeNode) return null;
     final context = node.context;
     if (context == null || !context.mounted) return null;
+    // Un foco que quedó en una pantalla tapada (p. ej. la que abrió la actual)
+    // ya no cuenta: se empieza de nuevo en lo que se ve.
+    if (!isLive(context)) return null;
     try {
       // Un foco que quedó en una sección oculta no tiene tamaño: se ignora.
       final render = context.findRenderObject();
@@ -228,6 +231,8 @@ class PadScope {
 
   /// Pone el foco en el primer elemento (como Tab) cuando no hay ninguno.
   void _focusFirst() {
+    final live = _liveScope();
+    if (live != null && live.nextFocus()) return;
     final node = FocusManager.instance.primaryFocus;
     if (node != null && node.context?.mounted == true && node.nextFocus()) {
       return;
@@ -239,6 +244,39 @@ class PadScope {
   }
 
   bool _popupOnTop(BuildContext context) => ModalRoute.of(context) is PopupRoute;
+
+  /// Verdadero si [context] está en lo que se ve: ninguna ruta (de su
+  /// navegador ni de los que lo contienen) está tapada por otra encima.
+  static bool isLive(BuildContext context) {
+    var current = context;
+    for (var i = 0; i < 8; i++) {
+      final route = ModalRoute.of(current);
+      if (route == null) return true;
+      if (!route.isCurrent) return false;
+      final navigator = Navigator.maybeOf(current);
+      if (navigator == null || !navigator.mounted) return true;
+      current = navigator.context;
+    }
+    return true;
+  }
+
+  /// El ámbito de foco más profundo que está a la vista (una pantalla, un
+  /// diálogo o un menú abierto encima).
+  FocusScopeNode? _liveScope() {
+    FocusScopeNode? best;
+    var depth = -1;
+    for (final node in FocusManager.instance.rootScope.descendants) {
+      if (node is! FocusScopeNode || !node.canRequestFocus) continue;
+      final context = node.context;
+      if (context == null || !context.mounted || !isLive(context)) continue;
+      final nodeDepth = node.ancestors.length;
+      if (nodeDepth > depth) {
+        depth = nodeDepth;
+        best = node;
+      }
+    }
+    return best;
+  }
 
   static bool inTextField(BuildContext context) =>
       context.widget is EditableText ||
