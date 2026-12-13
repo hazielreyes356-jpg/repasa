@@ -52,6 +52,11 @@ flutter:
     - assets/companions/h.png
     - assets/companions/h_pose.png
     - assets/companions/adam.png
+    # Arte de cuerpo completo de Hunter y Alessandro para el Inicio (WebP con transparencia).
+    - assets/companions/h_cuerpo.webp
+    - assets/companions/adam_cuerpo.webp
+    # Inicio: fondos (día, atardecer, noche) y medallones.
+    - assets/home/
     # Medallones de botones del mando (PlayStation y Xbox), reducidos a 160 px.
     - assets/pad/
     # Casos clínicos FICTICIOS con fuentes Vancouver; se usan solo tras tu revisión.

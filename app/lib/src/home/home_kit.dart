@@ -1,0 +1,260 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../district/district_theme.dart';
+
+/// Piezas compartidas del Inicio «Academia del Distrito»: el fondo según la
+/// hora, el arte de cuerpo completo del personaje, el panel biselado y el
+/// botón de medallón. No leen datos de la app: reciben todo por parámetros.
+
+/// Momento del día del fondo de Inicio.
+enum HomeTime { day, dusk, night }
+
+/// Día de 5:00 a 16:59, atardecer de 17:00 a 19:59 y noche el resto.
+HomeTime homeTimeFor(DateTime now) {
+  final h = now.hour;
+  if (h >= 5 && h < 17) return HomeTime.day;
+  if (h >= 17 && h < 20) return HomeTime.dusk;
+  return HomeTime.night;
+}
+
+String homeBackdropAsset(HomeTime time) => switch (time) {
+  HomeTime.day => 'assets/home/fondo_dia.webp',
+  HomeTime.dusk => 'assets/home/fondo_atardecer.webp',
+  HomeTime.night => 'assets/home/fondo_noche.webp',
+};
+
+/// Todas las imágenes que usa el Inicio (para pruebas y precarga).
+const homeAssets = <String>[
+  'assets/home/fondo_dia.webp',
+  'assets/home/fondo_atardecer.webp',
+  'assets/home/fondo_noche.webp',
+  'assets/home/campamento.webp',
+  'assets/home/simulador_clinico.webp',
+  'assets/home/mentor.webp',
+  'assets/home/continuar_examen.webp',
+];
+
+/// Arte de cuerpo completo de un personaje de la Academia y su proporción
+/// (ancho / alto), para reservarle un espacio estable.
+class HomeArt {
+  const HomeArt(this.asset, this.aspect);
+
+  final String asset;
+  final double aspect;
+}
+
+/// Arte de cuerpo completo por id de personaje; `null` si no tiene.
+HomeArt? homeArtFor(String id) => switch (id) {
+  'jei' => const HomeArt('assets/companions/jei.png', 1024 / 1536),
+  'h' => const HomeArt('assets/companions/h_cuerpo.webp', 1024 / 1536),
+  'adam' => const HomeArt('assets/companions/adam_cuerpo.webp', 1122 / 1402),
+  _ => null,
+};
+
+/// Fondo decorativo: imagen según la hora, con un velo oscuro para que el
+/// texto se lea también de día. No recibe toques, no entra en el recorrido
+/// de foco y no se lee con lector de pantalla.
+class HomeBackdrop extends StatelessWidget {
+  const HomeBackdrop({super.key, required this.time, this.alignment = Alignment.topCenter});
+
+  final HomeTime time;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final veil = switch (time) {
+      HomeTime.night => 0.25,
+      HomeTime.dusk => 0.5,
+      HomeTime.day => 0.6,
+    };
+    return ExcludeFocus(
+      child: ExcludeSemantics(
+        child: IgnorePointer(
+          child: Stack(fit: StackFit.expand, children: [
+            Image.asset(
+              homeBackdropAsset(time),
+              fit: BoxFit.cover,
+              alignment: alignment,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const ColoredBox(color: Color(0xFF0A0E17)),
+            ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    const Color(0xFF05070C).withValues(alpha: veil),
+                    const Color(0xFF05070C).withValues(alpha: veil + 0.25),
+                  ],
+                ),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Bronce de los contornos del Inicio.
+const homeBronze = Color(0xFF9A6A38);
+
+/// Superficie oscura translúcida con contorno fino y esquinas biseladas.
+class BeveledPanel extends StatelessWidget {
+  const BeveledPanel({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(14),
+    this.bevel = 12,
+    this.borderColor,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final double bevel;
+  final Color? borderColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        shape: BeveledRectangleBorder(
+          borderRadius: BorderRadius.circular(bevel),
+          side: BorderSide(color: (borderColor ?? homeBronze).withValues(alpha: 0.75)),
+        ),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            const Color(0xFF0E131E).withValues(alpha: 0.86),
+            const Color(0xFF07090F).withValues(alpha: 0.92),
+          ],
+        ),
+      ),
+      child: Padding(padding: padding, child: child),
+    );
+  }
+}
+
+/// Medallón con su etiqueta: un solo botón (ratón, táctil, teclado y mando).
+/// Sin [onPressed] queda deshabilitado, fuera del recorrido de foco, y
+/// muestra [disabledReason] debajo de la etiqueta.
+class MedallionButton extends StatefulWidget {
+  const MedallionButton({
+    super.key,
+    required this.asset,
+    required this.label,
+    required this.onPressed,
+    this.disabledReason,
+    this.size = 112,
+  });
+
+  final String asset;
+  final String label;
+  final VoidCallback? onPressed;
+  final String? disabledReason;
+  final double size;
+
+  @override
+  State<MedallionButton> createState() => _MedallionButtonState();
+}
+
+class _MedallionButtonState extends State<MedallionButton> {
+  bool _hover = false;
+  bool _focus = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = widget.onPressed != null;
+    final lit = enabled && (_hover || _focus);
+    final reason = enabled ? null : widget.disabledReason;
+    final image = Image.asset(
+      widget.asset,
+      width: widget.size,
+      height: widget.size,
+      filterQuality: FilterQuality.medium,
+      errorBuilder: (_, _, _) => SizedBox.square(dimension: widget.size),
+    );
+    final button = FocusableActionDetector(
+      enabled: enabled,
+      mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+      onShowHoverHighlight: (v) => setState(() => _hover = v),
+      onShowFocusHighlight: (v) => setState(() => _focus = v),
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
+          widget.onPressed?.call();
+          return null;
+        }),
+      },
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onPressed,
+        child: ExcludeSemantics(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 140),
+              width: widget.size + 8,
+              height: widget.size + 8,
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: _focus && enabled ? DistrictPalette.gold : Colors.transparent,
+                  width: 2,
+                ),
+                boxShadow: lit
+                    ? [BoxShadow(color: DistrictPalette.gold.withValues(alpha: 0.35), blurRadius: 18)]
+                    : const [],
+              ),
+              child: AnimatedScale(
+                duration: const Duration(milliseconds: 140),
+                scale: lit ? 1.05 : 1,
+                child: Opacity(opacity: enabled ? 1 : 0.45, child: image),
+              ),
+            ),
+            const SizedBox(height: 4),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: widget.size + 36),
+              child: Text(
+                widget.label.toUpperCase(),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: displayFont(
+                  size: 13,
+                  weight: 700,
+                  color: enabled
+                      ? (lit ? DistrictPalette.gold : DistrictPalette.ivory)
+                      : DistrictPalette.muted,
+                  spacing: 0.6,
+                ),
+              ),
+            ),
+            if (reason != null)
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: widget.size + 36),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(
+                    reason,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    style: const TextStyle(fontSize: 11, color: DistrictPalette.muted),
+                  ),
+                ),
+              ),
+          ]),
+        ),
+      ),
+    );
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: widget.label,
+      hint: reason,
+      excludeSemantics: true,
+      onTap: widget.onPressed,
+      child: button,
+    );
+  }
+}
