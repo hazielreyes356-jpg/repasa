@@ -77,7 +77,7 @@ class HomeDesktop extends ConsumerWidget {
       final wide = w >= homeWideContentWidth;
       final phone = w < 600;
       final showChar = game.showCharacter && !phone;
-      final charW = !showChar ? 0.0 : (wide ? (w * 0.27).clamp(250.0, 440.0) : 210.0);
+      final charW = !showChar ? 0.0 : (wide ? (w * 0.30).clamp(260.0, 480.0) : 210.0);
       final sidePad = phone ? 12.0 : 24.0;
 
       final greeting = _Greeting(now: t, name: look.tributeName, spec: spec, size: phone ? 28 : (wide ? (w >= 1180 ? 46 : 38) : 34));
@@ -120,11 +120,11 @@ class HomeDesktop extends ConsumerWidget {
           ]),
         ),
         const LevelUpBanner(),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         metrics,
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         panels,
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         bottom,
       ]);
 
@@ -144,7 +144,7 @@ class HomeDesktop extends ConsumerWidget {
             right: 0,
             bottom: wide ? 0 : null,
             width: charW,
-            top: wide ? 70 : 56,
+            top: wide ? 60 : 56,
             height: wide ? null : 440,
             child: _CharacterLayer(spec: spec, art: art, bubble: bubble),
           ),
@@ -152,7 +152,7 @@ class HomeDesktop extends ConsumerWidget {
           child: FocusTraversalGroup(
             policy: ReadingOrderTraversalPolicy(),
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(sidePad, phone ? 56 : 64, wide && showChar ? charW * 0.72 : sidePad, 96),
+              padding: EdgeInsets.fromLTRB(sidePad, phone ? 56 : (wide ? 56 : 64), wide && showChar ? charW * 0.72 : sidePad, wide ? 28 : 96),
               child: content,
             ),
           ),
@@ -269,7 +269,7 @@ class _Greeting extends StatelessWidget {
       const SizedBox(height: 8),
       // Alto fijo: cambiar de personaje no mueve lo que hay debajo.
       SizedBox(
-        height: quoteSize * 2.5 + 26,
+        height: quoteSize * 2.2 + 24,
         child: AnimatedSwitcher(
           duration: MotionScope.duration(context, const Duration(milliseconds: 320)),
           layoutBuilder: (current, previous) => Stack(
@@ -411,7 +411,7 @@ class _MetricsStrip extends StatelessWidget {
       _MetricCell(Icons.flag_outlined, '${today.reviews} / $goal', 'Meta diaria'),
     ];
     return BeveledPanel(
-      padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 6, vertical: compact ? 12 : 14),
+      padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 6, vertical: compact ? 12 : 12),
       child: compact
           ? LayoutBuilder(builder: (context, box) {
               final cellW = (box.maxWidth - 16) / 3;
@@ -791,9 +791,9 @@ class _DeckRow extends ConsumerWidget {
         ? context.push('/estudiar?deck=${Uri.encodeQueryComponent(d.id)}')
         : showExtraStudySheet(context, ref, deckIds: [d.id]);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(children: [
-        SubjectBadge(subject: subject, size: 48),
+        SubjectBadge(subject: subject, size: 46),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -886,7 +886,7 @@ class _MissionLine extends ConsumerWidget {
     return InkWell(
       onTap: done ? null : () => startMission(context, ref, mission),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: 4),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
             Icon(done ? Icons.check_circle_rounded : Icons.radio_button_unchecked, size: 19, color: done ? c.gold : c.muted),
@@ -930,7 +930,7 @@ class _BottomStrip extends ConsumerWidget {
     final open = ref.watch(openExamsProvider);
     final sessions = open.value;
     final first = (sessions == null || sessions.isEmpty) ? null : sessions.first;
-    final double size = wide ? 124 : 104;
+    final double size = wide ? 108 : 104;
     final items = <Widget>[
       MedallionButton(
         asset: 'assets/home/campamento.webp',
@@ -960,11 +960,11 @@ class _BottomStrip extends ConsumerWidget {
     ];
     if (wide) {
       return BeveledPanel(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
           for (final item in items) ...[
             Expanded(child: Center(child: item)),
-            const _VDivider(height: 150),
+            const _VDivider(height: 136),
           ],
           SizedBox(width: 216, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: _QuickSession(onQuick: onQuick))),
         ]),
