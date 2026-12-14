@@ -131,8 +131,8 @@ void main() {
     late TestDevice d;
     setUp(() async => d = await TestDevice.open());
 
-    test('el esquema llega a la versión 7 y una app con el esquema 3 aún la abre', () async {
-      expect(Schema.latestVersion, 7);
+    test('el esquema llega a la versión 8 y una app con el esquema 3 aún la abre', () async {
+      expect(Schema.latestVersion, 8);
       final rows = await d.executor.select(
           "SELECT value FROM sync_meta WHERE key = 'schema_version'");
       expect(rows.single['value'], '${Schema.latestVersion}');

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../characters/bond_repository.dart';
 import '../clinical/clinical_run.dart';
 import '../db/schema.dart';
 import '../db/sql_executor.dart';
@@ -53,6 +54,8 @@ abstract final class Tables {
   static const examTemplates = 'exam_templates';
   /// Notas del archivo de errores (Fase 4, sincronizada).
   static const examErrorNotes = 'exam_error_notes';
+  /// Vínculo con el acompañante (Personajes, fase 3, sincronizada).
+  static const companionBondEvents = 'companion_bond_events';
   /// Biblioteca local (no sincronizada); no forma parte de [all].
   static const localAssets = 'local_assets';
   /// Ajustes de este dispositivo (`sync_meta`, no sincronizados); no forma
@@ -61,7 +64,7 @@ abstract final class Tables {
   static const all = {
     decks, noteTypes, notes, cards, reviewLogs, settings, media, gameRuns,
     gameEvents, examCases, examQuestions, examSessions, examAnswers,
-    examTemplates, examErrorNotes,
+    examTemplates, examErrorNotes, companionBondEvents,
   };
 }
 
@@ -158,6 +161,10 @@ class RepasaDatabase {
   /// notas del archivo de errores.
   late final InsightsRepository insights = InsightsRepository(this);
 
+  /// Vínculo con el acompañante (Personajes, fase 3). Solo LEE el historial
+  /// de estudio; escribe únicamente sus propios eventos. No toca FSRS.
+  late final BondRepository bond = BondRepository(this);
+
   /// XP y logros de los exámenes terminados (Fase 6). Derivados: no escribe.
   late final ExamRewardsRepository examRewards = ExamRewardsRepository(this);
 
@@ -206,6 +213,7 @@ class RepasaDatabase {
   Future<void> wipeAllData() async {
     await executor.transaction(() async {
       for (final t in [
+        'companion_bond_events',
         'exam_error_notes',
         'exam_answers',
         'exam_sessions',

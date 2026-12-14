@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthChangeEvent, Supabase;
 
+import 'characters/bond_providers.dart';
 import 'config/env.dart';
 import 'district/district_providers.dart';
 import 'district/district_theme.dart';
@@ -37,6 +38,8 @@ class _RepasaAppState extends ConsumerState<RepasaApp> {
     super.initState();
     // Instancia el controlador de sincronización (vive toda la sesión).
     ref.read(syncControllerProvider);
+    // Vínculo con el acompañante: da los puntos de lo que se estudia.
+    ref.read(bondTrackerProvider);
     // Mando: navegación global y estilo de los medallones.
     PadScope.instance
       ..fallbackContext = (() => PadScope.topContextOf(rootNavigatorKey))

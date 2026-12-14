@@ -38,6 +38,16 @@ Widget appWith(RepasaDatabase db, {int seed = 1}) => ProviderScope(
     );
 
 /// Textos visibles en pantalla.
+Future<void> tapKey(WidgetTester tester, String key) async {
+  final f = find.byKey(ValueKey(key));
+  await tester.ensureVisible(f);
+  await tester.pump();
+  await tester.tap(f);
+  await settle(tester);
+}
+
+String textByKey(WidgetTester tester, String key) => tester.widget<Text>(find.byKey(ValueKey(key))).data!;
+
 Set<String> visibleTexts(WidgetTester tester) => {
       for (final t in tester.widgetList<Text>(find.byType(Text)))
         if (t.data != null) t.data!,
@@ -155,21 +165,23 @@ void main() {
       await tester.tap(find.text('Personajes').first);
       await settle(tester);
 
-      expect(find.text('Alessandro Salvatore'), findsWidgets);
-      expect(find.text('23 años · Resiliencia'), findsOneWidget);
+      // Inspeccionarlo muestra su expediente y NO lo elige.
+      await tapKey(tester, 'card-adam');
+      expect((await db.settings.personalization()).companion, 'jei');
+      expect(textByKey(tester, 'exp-nombre'), 'Alessandro Salvatore');
+      expect(textByKey(tester, 'exp-edad'), '23 años');
+      expect(textByKey(tester, 'exp-valor'), 'Resiliencia');
+      expect(textByKey(tester, 'exp-frase'), AlessandroV3.insignia.first.text);
       expect(find.text('«${AlessandroV3.insignia.first.text}»'), findsOneWidget);
       expect(find.text('Blair Danforth'), findsWidgets);
       expect(find.text('Hunter Cross'), findsWidgets);
 
       // Elegirlo: se guarda con el id de siempre.
-      final choose = find.text('Elegir a Alessandro Salvatore');
-      await tester.ensureVisible(choose);
-      await tester.pump(); // que el desplazamiento se aplique antes de pulsar
-      await tester.tap(choose);
-      await settle(tester);
+      await tapKey(tester, 'elegir-adam');
       expect((await db.settings.personalization()).companion, 'adam');
 
-      // Su bienvenida en la prueba de reacciones.
+      // Su bienvenida en la prueba de reacciones (pestaña Diálogos).
+      await tapKey(tester, 'tab-dialogos');
       expect(visibleTexts(tester).intersection(textsOf(AlessandroVoice.welcome).toSet()), isNotEmpty);
 
       // Cada calificación: una frase literal de su grupo, nunca «correcto».

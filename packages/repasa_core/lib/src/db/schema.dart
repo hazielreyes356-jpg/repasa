@@ -16,7 +16,7 @@ import 'sql_executor.dart';
 /// integridad se mantiene en los repositorios (borrado lógico en cascada) y
 /// las consultas usan JOIN, que ignora huérfanos temporales.
 class Schema {
-  static const latestVersion = 7;
+  static const latestVersion = 8;
 
   /// Clave de `sync_meta` con la versión mínima de la app que puede abrir la
   /// base tal como quedó.
@@ -38,6 +38,9 @@ class Schema {
     // v7 solo agrega la caché local de imágenes del catálogo oficial: la
     // versión 3 sigue abriendo la base.
     7: 3,
+    // v8 solo agrega la tabla del vínculo con el acompañante: la versión 3
+    // sigue abriendo la base.
+    8: 3,
   };
 
   static const createMetaTable = '''
@@ -419,6 +422,37 @@ CREATE TABLE official_media (
   data BLOB NOT NULL,
   fetched_at INTEGER NOT NULL
 )''',
+    ],
+    // v8 — Personajes, fase 3: vínculo con el acompañante. Tabla NUEVA con un
+    // evento por actividad real de estudio y los puntos que dio. El id se
+    // deriva de la etiqueta de la actividad (`source_key`), que es única: dos
+    // dispositivos no duplican. No toca FSRS ni las tarjetas.
+    8: [
+      '''
+CREATE TABLE companion_bond_events (
+  id TEXT PRIMARY KEY NOT NULL,
+  companion_id TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  source_key TEXT NOT NULL,
+  points INTEGER NOT NULL CHECK (points BETWEEN 1 AND 100),
+  occurred_at INTEGER NOT NULL,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+  device_id TEXT NOT NULL DEFAULT '',
+  dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
+)''',
+      // No único a propósito: si la sincronización trajera una fila repetida, no
+      // debe bloquearse. La unicidad la garantizan el id derivado de source_key
+      // y el índice único del servidor.
+      'CREATE INDEX idx_companion_bond_source ON companion_bond_events (source_key)',
+      'CREATE INDEX idx_companion_bond_companion ON companion_bond_events (companion_id, occurred_at)',
+      'CREATE INDEX idx_companion_bond_dirty ON companion_bond_events (dirty) WHERE dirty = 1',
+      // Una versión anterior pudo sincronizar con un servidor que ya tenía
+      // esta tabla: ignoró sus filas pero avanzó el cursor. Se vuelve a pedir
+      // todo UNA vez; lo ya igual se ignora (última escritura gana) y no se
+      // borra nada. Clave = SyncEngine.cursorKey.
+      "DELETE FROM sync_meta WHERE key = 'pull_cursor'",
     ],
   };
 

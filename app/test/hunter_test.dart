@@ -37,6 +37,16 @@ Widget appWith(RepasaDatabase db, {int seed = 1}) => ProviderScope(
       child: const RepasaApp(),
     );
 
+Future<void> tapKey(WidgetTester tester, String key) async {
+  final f = find.byKey(ValueKey(key));
+  await tester.ensureVisible(f);
+  await tester.pump();
+  await tester.tap(f);
+  await settle(tester);
+}
+
+String textByKey(WidgetTester tester, String key) => tester.widget<Text>(find.byKey(ValueKey(key))).data!;
+
 Set<String> visibleTexts(WidgetTester tester) => {
       for (final t in tester.widgetList<Text>(find.byType(Text)))
         if (t.data != null) t.data!,
@@ -122,20 +132,22 @@ void main() {
       await tester.tap(find.text('Personajes').first);
       await settle(tester);
 
-      expect(find.text('Hunter Cross'), findsWidgets);
-      expect(find.text('Líder Supremo de la Academia del Distrito'), findsOneWidget);
-      expect(find.text('26 años · Excelencia'), findsOneWidget);
-      expect(find.text('La excelencia no se negocia.'), findsOneWidget);
+      // Inspeccionar a Hunter muestra su expediente y NO lo elige.
+      await tapKey(tester, 'card-h');
+      expect((await db.settings.personalization()).companion, 'jei');
+      expect(textByKey(tester, 'exp-nombre'), 'Hunter Cross');
+      expect(textByKey(tester, 'exp-cargo'), 'Líder Supremo de la Academia del Distrito');
+      expect(textByKey(tester, 'exp-edad'), '26 años');
+      expect(textByKey(tester, 'exp-valor'), 'Excelencia');
+      expect(textByKey(tester, 'exp-lema'), 'La excelencia no se negocia.');
+      expect(textByKey(tester, 'exp-frase'), HunterV61.fraseEmblematica);
       expect(find.text('«${HunterV61.fraseEmblematica}»'), findsOneWidget);
       expect(find.text('Alessandro Salvatore'), findsWidgets);
       expect(find.text('Tyler Bell'), findsNothing);
 
-      final choose = find.text('Elegir a Hunter Cross');
-      await tester.ensureVisible(choose);
-      await tester.pump();
-      await tester.tap(choose);
-      await settle(tester);
+      await tapKey(tester, 'elegir-h');
       expect((await db.settings.personalization()).companion, 'h');
+      await tapKey(tester, 'tab-dialogos');
       expect(visibleTexts(tester).intersection(textsOf(HunterVoice.welcome).toSet()), isNotEmpty);
 
       for (final (label, rating) in [

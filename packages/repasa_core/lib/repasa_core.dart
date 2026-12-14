@@ -3,6 +3,8 @@ library;
 
 export 'src/characters/alessandro.dart';
 export 'src/characters/blair.dart';
+export 'src/characters/bond_repository.dart';
+export 'src/characters/bond_rules.dart';
 export 'src/characters/character_line.dart';
 export 'src/characters/hunter.dart';
 export 'src/characters/voices.dart';

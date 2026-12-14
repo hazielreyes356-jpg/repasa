@@ -291,8 +291,9 @@ void companionLookTests() {
     expect(find.text('Comandante Blair'), findsWidgets);
     expect(find.text('Hunter Cross'), findsWidgets);
     expect(find.byType(Image), findsWidgets);
+    // El expediente del acompañante actual (Blair) tiene su botón «Personalizar».
     final edit = find.text('Personalizar');
-    expect(edit, findsNWidgets(3));
+    expect(edit, findsOneWidget);
 
     // El editor permite volver al dibujo y al nombre originales.
     await tester.ensureVisible(edit.first);
@@ -301,6 +302,11 @@ void companionLookTests() {
     expect(find.text('Personalizar a Blair Danforth'), findsOneWidget);
     expect(find.text('Usar el dibujo original'), findsOneWidget);
     await tester.tap(find.text('Restablecer original'));
+    await settle(tester);
+    // Pide confirmación antes de restablecer.
+    expect(find.text('¿Restablecer a Blair Danforth?'), findsOneWidget);
+    expect((await db.settings.personalization()).companionLooks, isNotEmpty);
+    await tester.tap(find.text('Restablecer'));
     await settle(tester);
     expect((await db.settings.personalization()).companionLooks, isEmpty);
     await settle(tester);

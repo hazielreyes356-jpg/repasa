@@ -43,6 +43,16 @@ Set<String> visibleTexts(WidgetTester tester) => {
         if (t.data != null) t.data!,
     };
 
+Future<void> tapKey(WidgetTester tester, String key) async {
+  final f = find.byKey(ValueKey(key));
+  await tester.ensureVisible(f);
+  await tester.pump();
+  await tester.tap(f);
+  await settle(tester);
+}
+
+String textByKey(WidgetTester tester, String key) => tester.widget<Text>(find.byKey(ValueKey(key))).data!;
+
 List<String> textsOf(Iterable<CharacterLine> lines) => [for (final l in lines) l.text];
 
 Set<String> poolTexts(Iterable<MentorLine> lines) => {for (final l in lines) l.text};
@@ -152,20 +162,25 @@ void main() {
       await tester.tap(find.text('Personajes').first);
       await settle(tester);
 
-      expect(find.text('Blair Danforth'), findsWidgets);
-      expect(find.text('23 años · Disciplina'), findsOneWidget);
-      expect(find.text('La reina estratega'), findsOneWidget);
+      // Inspeccionar a Blair muestra su expediente y NO la elige.
+      await tapKey(tester, 'card-jei');
+      expect((await db.settings.personalization()).companion, 'adam');
+      expect(textByKey(tester, 'exp-nombre'), 'Blair Danforth');
+      expect(textByKey(tester, 'exp-cargo'), 'Comandante de la Academia');
+      expect(textByKey(tester, 'exp-edad'), '23 años');
+      expect(textByKey(tester, 'exp-valor'), 'Disciplina');
+      expect(textByKey(tester, 'exp-arquetipo'), 'La reina estratega');
+      expect(textByKey(tester, 'exp-frase'), BlairV6.fraseInsignia);
       expect(find.text('«${BlairV6.fraseInsignia}»'), findsOneWidget);
       expect(find.text('Blair L.'), findsNothing);
       // Su ficha usa la pose sentada; el resto de la app, la de pie.
-      expect(assetImage('assets/companions/jei_sentada.png'), findsOneWidget);
+      expect(assetImage('assets/companions/jei_sentada.png'), findsWidgets);
 
-      final choose = find.text('Elegir a Blair Danforth');
-      await tester.ensureVisible(choose);
-      await tester.pump();
-      await tester.tap(choose);
-      await settle(tester);
+      await tapKey(tester, 'elegir-jei');
       expect((await db.settings.personalization()).companion, 'jei');
+
+      // Sus reacciones, en la pestaña Diálogos.
+      await tapKey(tester, 'tab-dialogos');
       expect(visibleTexts(tester).intersection(textsOf(BlairVoice.welcome).toSet()), hasLength(1));
       expect(assetImage('assets/companions/jei.png'), findsWidgets);
 
@@ -204,17 +219,16 @@ void main() {
         'h': textsOf(HunterVoice.welcome).toSet(),
         'adam': textsOf(AlessandroVoice.welcome).toSet(),
       };
-      for (final (name, id) in [('Blair Danforth', 'jei'), ('Hunter Cross', 'h'), ('Alessandro Salvatore', 'adam')]) {
-        final choose = find.text('Elegir a $name');
-        await tester.ensureVisible(choose);
-        await tester.pump();
-        await tester.tap(choose);
-        await settle(tester);
+      for (final id in ['jei', 'h', 'adam']) {
+        await tapKey(tester, 'elegir-$id');
         expect((await db.settings.personalization()).companion, id);
         expect(find.text('Acompañante actual'), findsOneWidget);
+        // Su bienvenida (solo la suya) en la pestaña Diálogos.
+        await tapKey(tester, 'tab-dialogos');
         for (final MapEntry(key: other, value: texts) in welcomes.entries) {
           expect(visibleTexts(tester).intersection(texts), other == id ? hasLength(1) : isEmpty, reason: '$id / $other');
         }
+        await tapKey(tester, 'tab-academia');
       }
 
       await tester.pumpWidget(const SizedBox.shrink());

@@ -96,7 +96,7 @@ class SyncTableSpec {
     'archived_at', 'revision', 'difficulty', 'cognitive_level', 'expires_at',
     'finished_at', 'current_position', 'total', 'correct_count',
     'incorrect_count', 'blank_count', 'total_time_ms', 'is_correct', 'flagged',
-    'confidence', 'time_spent_ms', 'answered_at',
+    'confidence', 'time_spent_ms', 'answered_at', 'points', 'occurred_at',
   };
 }
 
@@ -271,11 +271,23 @@ abstract final class SyncTables {
     serverMayLack: true,
   );
 
+  /// Vínculo con el acompañante (Personajes, fase 3): un evento por actividad
+  /// real de estudio. El id se deriva de `source_key`, así dos dispositivos
+  /// que terminan la misma actividad no duplican.
+  static const companionBondEvents = SyncTableSpec(
+    name: 'companion_bond_events',
+    columns: [
+      'id', 'companion_id', 'kind', 'source_key', 'points', 'occurred_at',
+      'created_at', 'updated_at', 'deleted', 'device_id',
+    ],
+    serverMayLack: true,
+  );
+
   /// Orden de envío: padres antes que hijos.
   static const ordered = [
     settings, decks, noteTypes, notes, cards, reviewLogs, media, gameRuns,
     gameEvents, examCases, examQuestions, examSessions, examAnswers,
-    examTemplates, examErrorNotes,
+    examTemplates, examErrorNotes, companionBondEvents,
   ];
 
   static SyncTableSpec? byName(String name) {
