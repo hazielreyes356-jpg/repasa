@@ -205,7 +205,8 @@ void main() {
           expect(find.text(a), findsWidgets, reason: '$id / $a');
         }
       }
-      expect(textByKey(tester, 'exp-arquetipo'), AlessandroV3.archetype);
+      // Alessandro no muestra arquetipo en la ficha (blair_test lo fija así).
+      expect(find.byKey(const ValueKey('exp-arquetipo')), findsNothing);
       await tapKey(tester, 'card-h');
       expect(textByKey(tester, 'exp-lema'), HunterV61.lema);
       await closeScreen(tester);
