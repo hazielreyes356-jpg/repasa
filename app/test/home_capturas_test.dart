@@ -37,6 +37,10 @@ void main() {
       await tester.runAsync(() async {
         final loader = FontLoader('Cinzel')..addFont(rootBundle.load('assets/fonts/Cinzel-Variable.ttf'));
         await loader.load();
+        final serif = FontLoader('Cormorant')
+          ..addFont(rootBundle.load('assets/fonts/CormorantGaramond-Variable.ttf'))
+          ..addFont(rootBundle.load('assets/fonts/CormorantGaramond-Italic-Variable.ttf'));
+        await serif.load();
       });
       final db = await seededDb(companion: personaje);
       final key = GlobalKey();

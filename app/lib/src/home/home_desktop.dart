@@ -20,7 +20,6 @@ import '../screens/deck_actions.dart';
 import '../screens/extra_study.dart';
 import '../state/providers.dart';
 import '../survival/survival_providers.dart';
-import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'home_kit.dart';
 
@@ -81,7 +80,7 @@ class HomeDesktop extends ConsumerWidget {
       final charW = !showChar ? 0.0 : (wide ? (w * 0.27).clamp(250.0, 440.0) : 210.0);
       final sidePad = phone ? 12.0 : 24.0;
 
-      final greeting = _Greeting(now: t, name: look.tributeName, spec: spec);
+      final greeting = _Greeting(now: t, name: look.tributeName, spec: spec, size: phone ? 28 : (wide ? (w >= 1180 ? 46 : 38) : 34));
       final actions = _MainActions(dueNow: summary.due.dueTotal, onStudy: onStudy, stacked: phone);
       final metrics = _MetricsStrip(summary: summary, prefs: prefs, compact: !wide);
       const exam = _NextExamPanel();
@@ -108,17 +107,7 @@ class HomeDesktop extends ConsumerWidget {
               const SizedBox(height: 14),
               missions,
             ]);
-      final bottom = wide
-          ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Expanded(child: _MedallionRow()),
-              const SizedBox(width: 14),
-              SizedBox(width: 214, child: _QuickSession(onQuick: onQuick)),
-            ])
-          : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              const _MedallionRow(wrap: true),
-              const SizedBox(height: 14),
-              _QuickSession(onQuick: onQuick, oneRow: true),
-            ]);
+      final bottom = _BottomStrip(onQuick: onQuick, wide: wide);
 
       final content = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         // En tableta, la cabecera deja libre el lado del personaje.
@@ -126,7 +115,7 @@ class HomeDesktop extends ConsumerWidget {
           padding: EdgeInsets.only(right: !wide && showChar ? charW - 24 : 0),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             greeting,
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
             actions,
           ]),
         ),
@@ -186,13 +175,13 @@ class HomeDesktop extends ConsumerWidget {
 
 // ------------------------------------------------------------ personaje
 
-/// Alto fijo de la burbuja: el personaje no cambia de tamaño ni de sitio
+/// Alto fijo del globo: el personaje no cambia de tamaño ni de sitio
 /// aunque la frase sea corta o larga.
-const _bubbleSlot = 104.0;
+const _bubbleSlot = 150.0;
 
-/// Personaje activo de pie y su burbuja. Es solo decoración: no recibe
-/// toques ni foco; el texto de la burbuja sí se lee con lector de pantalla.
-/// Al cambiar de personaje, imagen y burbuja se funden juntas en la misma caja.
+/// Personaje activo de pie y su globo de diálogo. Es solo decoración: no
+/// recibe toques ni foco; el texto del globo sí se lee con lector de pantalla.
+/// Al cambiar de personaje, imagen y globo se funden juntos en la misma caja.
 class _CharacterLayer extends StatelessWidget {
   const _CharacterLayer({required this.spec, required this.art, required this.bubble});
 
@@ -202,7 +191,6 @@ class _CharacterLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = DistrictColors.of(context);
     // Con arte de cuerpo completo, se ajusta a la caja sin deformarse; sin él
     // (personajes aún sin imagen propia), su retrato se reduce a la misma caja.
     final Widget figure = art != null
@@ -232,24 +220,15 @@ class _CharacterLayer extends StatelessWidget {
                   child: ExcludeSemantics(
                     child: Align(
                       alignment: Alignment.bottomRight,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 260),
-                        child: BeveledPanel(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                          borderColor: c.gold,
-                          child: Text(
-                            bubble,
-                            maxLines: 4,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(color: c.text, fontSize: 13.5, height: 1.3, fontStyle: FontStyle.italic),
-                          ),
-                        ),
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: SpeechBubble(text: bubble),
                       ),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 2),
               Expanded(child: ExcludeSemantics(child: figure)),
             ],
           ),
@@ -262,17 +241,21 @@ class _CharacterLayer extends StatelessWidget {
 // ------------------------------------------------------------ cabecera
 
 class _Greeting extends StatelessWidget {
-  const _Greeting({required this.now, required this.name, required this.spec});
+  const _Greeting({required this.now, required this.name, required this.spec, this.size = 34});
 
   final DateTime now;
   final String name;
   final CompanionSpec spec;
 
+  /// Tamaño del saludo: grande en escritorio, más chico en tableta y teléfono.
+  final double size;
+
   @override
   Widget build(BuildContext context) {
     final c = DistrictColors.of(context);
-    const shadow = [Shadow(color: Colors.black, blurRadius: 14)];
+    const shadow = [Shadow(color: Colors.black, blurRadius: 16)];
     final phrase = spec.motto ?? homeFallbackPhrase;
+    final quoteSize = size >= 40 ? 23.0 : (size >= 34 ? 21.0 : 19.0);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text.rich(
         TextSpan(children: [
@@ -281,12 +264,12 @@ class _Greeting extends StatelessWidget {
         ]),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        style: displayFont(size: 34, weight: 800, spacing: 0.5).copyWith(shadows: shadow),
+        style: displayFont(size: size, weight: 800, spacing: 0.6).copyWith(shadows: shadow),
       ),
-      const SizedBox(height: 6),
+      const SizedBox(height: 8),
       // Alto fijo: cambiar de personaje no mueve lo que hay debajo.
       SizedBox(
-        height: 62,
+        height: quoteSize * 2.5 + 26,
         child: AnimatedSwitcher(
           duration: MotionScope.duration(context, const Duration(milliseconds: 320)),
           layoutBuilder: (current, previous) => Stack(
@@ -301,14 +284,15 @@ class _Greeting extends StatelessWidget {
                 '«$phrase»',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: DistrictPalette.ivory.withValues(alpha: 0.92),
-                  fontSize: 14.5,
-                  fontStyle: FontStyle.italic,
-                  shadows: shadow,
-                ),
+                style: serifFont(
+                  size: quoteSize,
+                  weight: 600,
+                  italic: true,
+                  color: DistrictPalette.ivory.withValues(alpha: 0.95),
+                ).copyWith(shadows: shadow),
               ),
-              Text('— ${spec.name}', style: TextStyle(color: c.gold, fontSize: 12.5, fontWeight: FontWeight.w700, shadows: shadow)),
+              const SizedBox(height: 2),
+              Text('— ${spec.name}', style: TextStyle(color: c.gold, fontSize: 13.5, fontWeight: FontWeight.w700, shadows: shadow)),
             ],
           ),
         ),
@@ -334,7 +318,7 @@ class _MainActions extends ConsumerWidget {
           icon: Icons.play_arrow_rounded,
           variant: GlowVariant.gold,
           expand: fill,
-          height: 56,
+          height: 60,
           tooltip: dueNow == 0 ? 'Todo al día: elige cómo seguir estudiando' : '$dueNow tarjetas para hoy',
           onPressed: onStudy,
         );
@@ -343,14 +327,14 @@ class _MainActions extends ConsumerWidget {
           icon: Icons.local_fire_department_rounded,
           variant: GlowVariant.crimson,
           expand: fill,
-          height: 56,
+          height: 60,
           tooltip: 'Elige dificultad y entra a la Arena (FSRS no cambia)',
           onPressed: () => context.push('/supervivencia'),
         );
     // Los dos botones miden lo mismo y llevan su contenido centrado:
     // lado a lado si caben, y si no, uno bajo otro con el mismo ancho.
     final buttons = LayoutBuilder(builder: (context, box) {
-      const gap = 14.0;
+      const gap = 16.0;
       const minEach = 320.0;
       if (stacked) {
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -360,7 +344,7 @@ class _MainActions extends ConsumerWidget {
         ]);
       }
       if (box.maxWidth >= minEach * 2 + gap) {
-        final each = ((box.maxWidth - gap) / 2).clamp(minEach, 340.0);
+        final each = ((box.maxWidth - gap) / 2).clamp(minEach, 380.0);
         return Row(mainAxisSize: MainAxisSize.min, children: [
           SizedBox(width: each, child: study(true)),
           const SizedBox(width: gap),
@@ -401,6 +385,8 @@ class _MainActions extends ConsumerWidget {
 
 // ------------------------------------------------------------ métricas
 
+/// Barra de seis indicadores: iconos dorados grandes, cifra grande y la
+/// etiqueta debajo, separados por filetes finos.
 class _MetricsStrip extends StatelessWidget {
   const _MetricsStrip({required this.summary, required this.prefs, this.compact = false});
 
@@ -412,21 +398,20 @@ class _MetricsStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final q = QueueColors.of(context);
     final s = summary;
     final today = s.stats.today;
     final goal = prefs.newPerDay + prefs.reviewsPerDay;
     final streak = s.stats.currentStreak;
     final cells = <_MetricCell>[
-      _MetricCell(Icons.fiber_new_rounded, q.newCard, '${s.due.newCount}', 'Nuevas'),
-      _MetricCell(Icons.auto_stories_rounded, q.learning, '${s.due.learning}', 'Aprendiendo'),
-      _MetricCell(Icons.autorenew_rounded, q.review, '${s.due.review}', 'Repasos'),
-      _MetricCell(Icons.local_fire_department_rounded, DistrictPalette.fire, '$streak ${streak == 1 ? 'día' : 'días'}', 'Racha'),
-      _MetricCell(Icons.timer_rounded, const Color(0xFF9A7FD1), Fmt.minutes(today.durationMs), 'Estudio'),
-      _MetricCell(Icons.flag_rounded, DistrictPalette.gold, '${today.reviews} / $goal', 'Meta diaria'),
+      _MetricCell(Icons.style_outlined, '${s.due.newCount}', 'Nuevas'),
+      _MetricCell(Icons.auto_stories_outlined, '${s.due.learning}', 'Aprendiendo'),
+      _MetricCell(Icons.autorenew_rounded, '${s.due.review}', 'Repasos'),
+      _MetricCell(Icons.local_fire_department_outlined, '$streak ${streak == 1 ? 'día' : 'días'}', 'Racha'),
+      _MetricCell(Icons.hourglass_empty_rounded, Fmt.minutes(today.durationMs), 'Estudio'),
+      _MetricCell(Icons.flag_outlined, '${today.reviews} / $goal', 'Meta diaria'),
     ];
     return BeveledPanel(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 6, vertical: compact ? 12 : 14),
       child: compact
           ? LayoutBuilder(builder: (context, box) {
               final cellW = (box.maxWidth - 16) / 3;
@@ -436,16 +421,43 @@ class _MetricsStrip extends StatelessWidget {
                 children: [for (final cell in cells) SizedBox(width: cellW, child: cell)],
               );
             })
-          : Row(children: [for (final cell in cells) Expanded(child: cell)]),
+          : Row(children: [
+              for (var i = 0; i < cells.length; i++) ...[
+                if (i > 0) const _VDivider(height: 46),
+                Expanded(child: cells[i]),
+              ],
+            ]),
     );
   }
 }
 
+/// Filete vertical fino y dorado entre elementos de una misma tira.
+class _VDivider extends StatelessWidget {
+  const _VDivider({required this.height});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: Container(
+          width: 1,
+          height: height,
+          margin: const EdgeInsets.symmetric(horizontal: 2),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [homeBronze.withValues(alpha: 0), homeBronze.withValues(alpha: 0.9), homeBronze.withValues(alpha: 0)],
+            ),
+          ),
+        ),
+      );
+}
+
 class _MetricCell extends StatelessWidget {
-  const _MetricCell(this.icon, this.color, this.value, this.label);
+  const _MetricCell(this.icon, this.value, this.label);
 
   final IconData icon;
-  final Color color;
   final String value;
   final String label;
 
@@ -456,15 +468,17 @@ class _MetricCell extends StatelessWidget {
       label: '$label: $value',
       excludeSemantics: true,
       child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Icon(icon, color: color, size: 22),
-        const SizedBox(width: 8),
+        Icon(icon, color: c.gold, size: 30),
+        const SizedBox(width: 10),
         Flexible(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            Text(value,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: displayFont(size: 17, weight: 800, color: c.text)),
-            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.muted, fontSize: 11.5)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(value, maxLines: 1, style: displayFont(size: 24, weight: 800, color: c.text, spacing: 0.4)),
+            ),
+            const SizedBox(height: 2),
+            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.muted, fontSize: 12.5)),
           ]),
         ),
       ]),
@@ -477,18 +491,21 @@ class _MetricCell extends StatelessWidget {
 Widget _panelTitle(BuildContext context, String text, {IconData? icon, Widget? trailing}) {
   final c = DistrictColors.of(context);
   return Row(children: [
-    if (icon != null) ...[Icon(icon, color: c.gold, size: 20), const SizedBox(width: 8)],
+    if (icon != null) ...[Icon(icon, color: c.gold, size: 22), const SizedBox(width: 9)],
     Expanded(
       child: Text(
         text,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: displayFont(size: 15, weight: 700, color: c.gold, spacing: 1.2),
+        style: displayFont(size: 17, weight: 700, color: c.gold, spacing: 1.4),
       ),
     ),
     ?trailing,
   ]);
 }
+
+/// Primera letra en mayúscula («faltan 2 días» → «Faltan 2 días»).
+String _cap(String t) => t.isEmpty ? t : '${t[0].toUpperCase()}${t.substring(1)}';
 
 /// Próximo examen: el primero cuya fecha no ha pasado. Sin examen, un
 /// estado vacío con el acceso para crear el plan.
@@ -499,6 +516,7 @@ class _NextExamPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = DistrictColors.of(context);
     final plans = ref.watch(examPlansProvider).value;
+    final visuals = ref.watch(deckVisualsProvider).value ?? const DeckVisuals();
     ExamPlan? plan;
     for (final p in plans ?? const <ExamPlan>[]) {
       if (p.daysLeft >= 0) {
@@ -508,11 +526,12 @@ class _NextExamPanel extends ConsumerWidget {
     }
     final body = plan == null
         ? _noExam(context, c, loading: plans == null)
-        : _examBody(context, ref, c, plan);
+        : _examBody(context, ref, c, plan, visuals.subjectFor('', plan.exam.subject));
     return BeveledPanel(
+      padding: const EdgeInsets.all(18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         _panelTitle(context, 'Próximo examen', icon: Icons.event_note_rounded),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         body,
       ]),
     );
@@ -522,10 +541,10 @@ class _NextExamPanel extends ConsumerWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text(
         loading ? 'Buscando tus exámenes…' : 'No tienes un examen próximo. Crea un plan para ver aquí el conteo y tus tareas de hoy.',
-        style: TextStyle(color: c.muted, fontSize: 13),
+        style: TextStyle(color: c.muted, fontSize: 14, height: 1.35),
       ),
       if (!loading) ...[
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         Align(
           alignment: Alignment.centerLeft,
           child: OutlinedButton(onPressed: () => context.go('/examenes'), child: const Text('Ver plan')),
@@ -534,52 +553,80 @@ class _NextExamPanel extends ConsumerWidget {
     ]);
   }
 
-  Widget _examBody(BuildContext context, WidgetRef ref, DistrictColors c, ExamPlan plan) {
+  Widget _examBody(BuildContext context, WidgetRef ref, DistrictColors c, ExamPlan plan, DeckSubject subject) {
     final e = plan.exam;
     final f = plan.facts;
     final study = plan.task(ExamTaskKind.learnNew) ?? plan.task(ExamTaskKind.review);
     final studyPending =
         (plan.task(ExamTaskKind.learnNew)?.remaining ?? 0) + (plan.task(ExamTaskKind.review)?.remaining ?? 0);
     final practice = plan.task(ExamTaskKind.practice);
+    final stats = <_ExamStat>[
+      _ExamStat('Temario', '${f.total} tarjetas'),
+      _ExamStat('Vistas', '${(f.coverage * 100).round()} %'),
+      _ExamStat('Recuerdo estimado', f.recallNow == null ? '—' : '${(f.recallNow! * 100).round()} %'),
+      _ExamStat('Hoy', plan.tasks.isEmpty ? 'nada pendiente' : '~${plan.estimatedMinutes} min de ${e.minutesPerDay}',
+          alert: plan.tasks.isNotEmpty && !plan.fitsBudget),
+    ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(e.subject, maxLines: 2, overflow: TextOverflow.ellipsis, style: displayFont(size: 20, color: c.text)),
-      const SizedBox(height: 2),
-      Text('${examDateLabel(e.date)} · ${daysLeftLabel(plan.daysLeft)}', style: TextStyle(color: c.gold, fontWeight: FontWeight.w700, fontSize: 13)),
-      const SizedBox(height: 8),
-      if (f.total == 0)
-        Text('Este examen no tiene tarjetas: edítalo y elige mazos o etiquetas con tarjetas.', style: TextStyle(color: c.fire, fontSize: 12.5))
-      else ...[
-        Wrap(spacing: 14, runSpacing: 4, children: [
-          Text('Temario: ${f.total} · vistas ${(f.coverage * 100).round()} %', style: TextStyle(color: c.muted, fontSize: 12.5)),
-          if (f.recallNow != null)
-            Text('Recuerdo estimado: ${(f.recallNow! * 100).round()} %', style: TextStyle(color: c.muted, fontSize: 12.5)),
-          Text(
-            plan.tasks.isEmpty ? 'Hoy: nada pendiente' : 'Hoy: ~${plan.estimatedMinutes} min de ${e.minutesPerDay}',
-            style: TextStyle(color: plan.fitsBudget ? c.muted : c.fire, fontSize: 12.5),
+      LayoutBuilder(builder: (context, box) {
+        return Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          SubjectBadge(subject: subject, size: 64),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(e.subject, maxLines: 2, overflow: TextOverflow.ellipsis, style: displayFont(size: 22, color: c.text, spacing: 0.8)),
+              const SizedBox(height: 6),
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                Flexible(child: _DateChip(label: examDateLabel(e.date))),
+              ]),
+            ]),
           ),
-        ]),
-        if (!plan.fitsBudget) ...[
-          const SizedBox(height: 6),
-          Text(
-            'Con ${e.minutesPerDay} min al día no alcanza: hoy harían falta unos ${plan.estimatedMinutes} min.',
-            style: const TextStyle(color: DistrictPalette.crimson, fontSize: 12.5, fontWeight: FontWeight.w700),
+          const SizedBox(width: 10),
+          // Nunca desborda: si no cabe, la etiqueta se reduce.
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: box.maxWidth * 0.34),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Text(
+                _cap(daysLeftLabel(plan.daysLeft)),
+                maxLines: 1,
+                style: displayFont(size: 19, weight: 800, color: plan.daysLeft <= 3 ? c.fire : c.gold, spacing: 0.6),
+              ),
+            ),
+          ),
+        ]);
+      }),
+      const SizedBox(height: 14),
+      if (f.total == 0)
+        Text('Este examen no tiene tarjetas: edítalo y elige mazos o etiquetas con tarjetas.', style: TextStyle(color: c.fire, fontSize: 13.5))
+      else ...[
+        LayoutBuilder(builder: (context, box) {
+          final perRow = box.maxWidth >= 430 ? 4 : 2;
+          final each = box.maxWidth / perRow;
+          return Wrap(runSpacing: 10, children: [for (final st in stats) SizedBox(width: each, child: st)]);
+        }),
+        if (!plan.fitsBudget && plan.tasks.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          _WarningBanner(
+            text: 'Con ${e.minutesPerDay} min al día no alcanza: hoy harían falta unos ${plan.estimatedMinutes} min.',
           ),
         ],
         if (plan.unseenWarning > 0) ...[
-          const SizedBox(height: 6),
-          Text('Quedan ${plan.unseenWarning} tarjetas sin ver.', style: TextStyle(color: c.fire, fontSize: 12.5)),
+          const SizedBox(height: 8),
+          Text('Quedan ${plan.unseenWarning} tarjetas sin ver.', style: TextStyle(color: c.fire, fontSize: 13)),
         ],
         for (final t in plan.tasks) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           _TaskLine(task: t),
         ],
         if (plan.tasks.isNotEmpty && plan.allDone) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           Text('Plan de hoy completado.', style: TextStyle(color: c.gold, fontWeight: FontWeight.w700)),
         ],
       ],
-      const SizedBox(height: 12),
-      Wrap(spacing: 8, runSpacing: 8, children: [
+      const SizedBox(height: 16),
+      Wrap(spacing: 10, runSpacing: 8, children: [
         if (study != null && studyPending > 0)
           FilledButton(
             onPressed: () => context.push(studyLocation(const [], examId: e.id)),
@@ -596,6 +643,82 @@ class _NextExamPanel extends ConsumerWidget {
   }
 }
 
+class _DateChip extends StatelessWidget {
+  const _DateChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = DistrictColors.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.white.withValues(alpha: 0.06),
+        border: Border.all(color: homeBronze.withValues(alpha: 0.8)),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(Icons.calendar_month_outlined, size: 15, color: c.gold),
+        const SizedBox(width: 6),
+        Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.text, fontSize: 13, fontWeight: FontWeight.w600))),
+      ]),
+    );
+  }
+}
+
+class _ExamStat extends StatelessWidget {
+  const _ExamStat(this.label, this.value, {this.alert = false});
+
+  final String label;
+  final String value;
+  final bool alert;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = DistrictColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.muted, fontSize: 12)),
+        const SizedBox(height: 2),
+        Text(
+          value,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(color: alert ? const Color(0xFFFF8A80) : c.text, fontSize: 15, fontWeight: FontWeight.w800),
+        ),
+      ]),
+    );
+  }
+}
+
+/// Aviso rojo: el tiempo diario del examen no alcanza.
+class _WarningBanner extends StatelessWidget {
+  const _WarningBanner({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: DistrictPalette.crimson.withValues(alpha: 0.22),
+        border: Border.all(color: DistrictPalette.crimson.withValues(alpha: 0.9)),
+      ),
+      child: Row(children: [
+        const Icon(Icons.warning_amber_rounded, size: 20, color: Color(0xFFFF8A80)),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(text, style: const TextStyle(color: Color(0xFFFFB4AB), fontSize: 13, fontWeight: FontWeight.w700, height: 1.3)),
+        ),
+      ]),
+    );
+  }
+}
+
 class _TaskLine extends StatelessWidget {
   const _TaskLine({required this.task});
 
@@ -605,16 +728,16 @@ class _TaskLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = DistrictColors.of(context);
     return Row(children: [
-      Icon(task.done ? Icons.check_circle_rounded : Icons.radio_button_unchecked, size: 16, color: task.done ? c.gold : c.muted),
+      Icon(task.done ? Icons.check_circle_rounded : Icons.radio_button_unchecked, size: 18, color: task.done ? c.gold : c.muted),
+      const SizedBox(width: 9),
+      Expanded(flex: 5, child: Text(task.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.text, fontSize: 13.5))),
       const SizedBox(width: 8),
-      Expanded(child: Text(task.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.text, fontSize: 12.5))),
-      const SizedBox(width: 8),
-      SizedBox(
-        width: 70,
-        child: AnimatedBar(value: task.fraction, color: c.gold, height: 5, semanticsLabel: 'Progreso de ${task.title}'),
+      Expanded(
+        flex: 3,
+        child: AnimatedBar(value: task.fraction, color: c.gold, height: 6, semanticsLabel: 'Progreso de ${task.title}'),
       ),
       const SizedBox(width: 8),
-      Text('${task.progress}/${task.target}', style: TextStyle(color: c.muted, fontSize: 12)),
+      Text('${task.progress}/${task.target}', style: TextStyle(color: c.muted, fontSize: 12.5)),
     ]);
   }
 }
@@ -631,6 +754,7 @@ class _DecksPanel extends ConsumerWidget {
     final visuals = ref.watch(deckVisualsProvider).value ?? const DeckVisuals();
     final roots = decks.where((d) => d.node.depth == 0).take(2).toList();
     return BeveledPanel(
+      padding: const EdgeInsets.fromLTRB(18, 14, 14, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         _panelTitle(
           context,
@@ -643,7 +767,7 @@ class _DecksPanel extends ConsumerWidget {
         ),
         const SizedBox(height: 6),
         if (roots.isEmpty)
-          Text('Aún no tienes mazos. Crea el primero desde «Ver todos».', style: TextStyle(color: c.muted, fontSize: 13))
+          Text('Aún no tienes mazos. Crea el primero desde «Ver todos».', style: TextStyle(color: c.muted, fontSize: 13.5))
         else
           for (final d in roots) _DeckRow(overview: d, subject: visuals.subjectFor(d.node.deck.id, d.node.deck.name)),
       ]),
@@ -667,32 +791,45 @@ class _DeckRow extends ConsumerWidget {
         ? context.push('/estudiar?deck=${Uri.encodeQueryComponent(d.id)}')
         : showExtraStudySheet(context, ref, deckIds: [d.id]);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(children: [
-        SubjectBadge(subject: subject, size: 38),
-        const SizedBox(width: 10),
+        SubjectBadge(subject: subject, size: 48),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(d.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.text, fontWeight: FontWeight.w800, fontSize: 14)),
+            Text(d.name,
+                maxLines: 1, overflow: TextOverflow.ellipsis, style: displayFont(size: 14.5, weight: 700, color: c.text, spacing: 0.8)),
+            const SizedBox(height: 2),
             Text(
               '${counts.total} tarjetas · ${counts.dueTotal} para hoy',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: c.muted, fontSize: 11.5),
+              style: TextStyle(color: c.muted, fontSize: 12),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 5),
             Row(children: [
-              Expanded(child: AnimatedBar(value: overview.progress, color: c.gold, height: 5, semanticsLabel: 'Progreso de ${d.name}')),
-              const SizedBox(width: 8),
-              Text('$pct %', style: TextStyle(color: c.text, fontSize: 12, fontWeight: FontWeight.w700)),
+              Expanded(child: AnimatedBar(value: overview.progress, color: c.gold, height: 6, semanticsLabel: 'Progreso de ${d.name}')),
+              const SizedBox(width: 10),
+              Text('$pct %', style: TextStyle(color: c.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
             ]),
           ]),
         ),
-        const SizedBox(width: 6),
-        IconButton(
-          tooltip: counts.dueTotal == 0 ? 'Seguir estudiando ${d.name}' : 'Estudiar ${d.name}',
-          onPressed: study,
-          icon: Icon(Icons.play_circle_outline_rounded, color: counts.dueTotal > 0 ? c.fire : c.muted),
+        const SizedBox(width: 8),
+        Tooltip(
+          message: counts.dueTotal == 0 ? 'Seguir estudiando ${d.name}' : 'Estudiar ${d.name}',
+          child: InkResponse(
+            onTap: study,
+            radius: 28,
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: counts.dueTotal > 0 ? c.fire : homeBronze, width: 1.6),
+              ),
+              child: Icon(Icons.play_arrow_rounded, size: 24, color: counts.dueTotal > 0 ? c.fire : c.muted),
+            ),
+          ),
         ),
         PopupMenuButton<String>(
           tooltip: 'Opciones de ${d.name}',
@@ -714,6 +851,7 @@ class _MissionsPanel extends ConsumerWidget {
     final m = ref.watch(missionsProvider).value;
     final missions = m?.missions ?? const <Mission>[];
     return BeveledPanel(
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         _panelTitle(
           context,
@@ -721,13 +859,13 @@ class _MissionsPanel extends ConsumerWidget {
           icon: Icons.flag_circle_rounded,
           trailing: m == null || missions.isEmpty
               ? null
-              : Text('${m.completed}/${missions.length}', style: TextStyle(color: c.gold, fontWeight: FontWeight.w800)),
+              : Text('${m.completed}/${missions.length}', style: TextStyle(color: c.gold, fontWeight: FontWeight.w800, fontSize: 15)),
         ),
         const SizedBox(height: 8),
         if (m == null)
-          Text('Calculando misiones…', style: TextStyle(color: c.muted, fontSize: 13))
+          Text('Calculando misiones…', style: TextStyle(color: c.muted, fontSize: 13.5))
         else if (missions.isEmpty)
-          Text('Hoy no hay misiones: descansar también cuenta.', style: TextStyle(color: c.muted, fontSize: 13))
+          Text('Hoy no hay misiones: descansar también cuenta.', style: TextStyle(color: c.muted, fontSize: 13.5))
         else
           for (final mission in missions.take(3)) _MissionLine(mission: mission),
       ]),
@@ -744,23 +882,32 @@ class _MissionLine extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = DistrictColors.of(context);
     final done = mission.done;
+    final fraction = mission.target <= 0 ? 0.0 : (mission.progress / mission.target).clamp(0.0, 1.0);
     return InkWell(
       onTap: done ? null : () => startMission(context, ref, mission),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 5),
-        child: Row(children: [
-          Icon(done ? Icons.check_circle_rounded : Icons.radio_button_unchecked, size: 18, color: done ? c.gold : c.muted),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              mission.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: done ? c.muted : c.text, fontSize: 13, decoration: done ? TextDecoration.lineThrough : null),
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Icon(done ? Icons.check_circle_rounded : Icons.radio_button_unchecked, size: 19, color: done ? c.gold : c.muted),
+            const SizedBox(width: 9),
+            Expanded(
+              child: Text(
+                mission.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: done ? c.muted : c.text, fontSize: 14, decoration: done ? TextDecoration.lineThrough : null),
+              ),
             ),
+            const SizedBox(width: 8),
+            Text(done ? 'Hecha' : '${mission.progress}/${mission.target}',
+                style: TextStyle(color: done ? c.gold : c.muted, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          ]),
+          const SizedBox(height: 5),
+          Padding(
+            padding: const EdgeInsets.only(left: 28),
+            child: AnimatedBar(value: fraction, color: c.gold, height: 5, semanticsLabel: 'Progreso de ${mission.title}'),
           ),
-          const SizedBox(width: 8),
-          Text(done ? 'Hecha' : '${mission.progress}/${mission.target}', style: TextStyle(color: done ? c.gold : c.muted, fontSize: 12, fontWeight: FontWeight.w700)),
         ]),
       ),
     );
@@ -769,61 +916,84 @@ class _MissionLine extends ConsumerWidget {
 
 // ------------------------------------------------------------ medallones
 
-class _MedallionRow extends ConsumerWidget {
-  const _MedallionRow({this.wrap = false});
+/// Tira inferior: los cuatro medallones y la sesión rápida, en un solo
+/// marco y separados por filetes. En tableta y teléfono se acomodan en
+/// cuadrícula.
+class _BottomStrip extends ConsumerWidget {
+  const _BottomStrip({required this.onQuick, this.wide = true});
 
-  /// Tableta y teléfono: los medallones se acomodan en cuadrícula.
-  final bool wrap;
+  final ValueChanged<int> onQuick;
+  final bool wide;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final open = ref.watch(openExamsProvider);
     final sessions = open.value;
     final first = (sessions == null || sessions.isEmpty) ? null : sessions.first;
+    final double size = wide ? 124 : 104;
     final items = <Widget>[
       MedallionButton(
         asset: 'assets/home/campamento.webp',
         label: 'Campamento',
-        size: 104,
+        size: size,
         onPressed: () => context.push('/campamento'),
       ),
       MedallionButton(
         asset: 'assets/home/simulador_clinico.webp',
         label: 'Simulador clínico',
-        size: 104,
+        size: size,
         onPressed: () => context.push('/simulador'),
       ),
       MedallionButton(
         asset: 'assets/home/mentor.webp',
         label: 'Mentor',
-        size: 104,
+        size: size,
         onPressed: () => context.push('/mentor'),
       ),
       MedallionButton(
         asset: 'assets/home/continuar_examen.webp',
         label: 'Continuar examen',
-        size: 104,
+        size: size,
         onPressed: first == null ? null : () => context.push('/evaluacion/examen/${first.id}'),
         disabledReason: sessions == null ? 'Buscando…' : 'No hay examen en curso',
       ),
     ];
-    if (wrap) {
-      // Tableta: una fila de cuatro. Teléfono: cuadrícula de 2 × 2.
-      return LayoutBuilder(builder: (context, box) {
-        if (box.maxWidth >= 580) {
-          return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items);
-        }
-        return Column(children: [
-          Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items.sublist(0, 2)),
-          const SizedBox(height: 14),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items.sublist(2)),
-        ]);
-      });
+    if (wide) {
+      return BeveledPanel(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          for (final item in items) ...[
+            Expanded(child: Center(child: item)),
+            const _VDivider(height: 150),
+          ],
+          SizedBox(width: 216, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: _QuickSession(onQuick: onQuick))),
+        ]),
+      );
     }
-    return Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items);
+    return BeveledPanel(
+      padding: const EdgeInsets.all(14),
+      child: LayoutBuilder(builder: (context, box) {
+        final Widget grid;
+        if (box.maxWidth >= 580) {
+          grid = Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items);
+        } else {
+          grid = Column(children: [
+            Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items.sublist(0, 2)),
+            const SizedBox(height: 14),
+            Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, crossAxisAlignment: CrossAxisAlignment.start, children: items.sublist(2)),
+          ]);
+        }
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          grid,
+          const SizedBox(height: 14),
+          _QuickSession(onQuick: onQuick, oneRow: true),
+        ]);
+      }),
+    );
   }
 }
 
+/// Sesión rápida: cuatro duraciones. Va dentro de la tira inferior.
 class _QuickSession extends StatelessWidget {
   const _QuickSession({required this.onQuick, this.oneRow = false});
 
@@ -839,22 +1009,20 @@ class _QuickSession extends StatelessWidget {
             padding: const EdgeInsets.all(3),
             child: OutlinedButton(
               onPressed: () => onQuick(m),
-              style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12)),
+              style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 13)),
               child: Text('$m min'),
             ),
           ),
         );
-    return BeveledPanel(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        _panelTitle(context, 'Sesión rápida', icon: Icons.bolt_rounded),
-        const SizedBox(height: 8),
-        if (oneRow)
-          Row(children: [cell(5), cell(10), cell(15), cell(25)])
-        else ...[
-          Row(children: [cell(5), cell(10)]),
-          Row(children: [cell(15), cell(25)]),
-        ],
-      ]),
-    );
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _panelTitle(context, 'Sesión rápida', icon: Icons.bolt_rounded),
+      const SizedBox(height: 10),
+      if (oneRow)
+        Row(children: [cell(5), cell(10), cell(15), cell(25)])
+      else ...[
+        Row(children: [cell(5), cell(10)]),
+        Row(children: [cell(15), cell(25)]),
+      ],
+    ]);
   }
 }

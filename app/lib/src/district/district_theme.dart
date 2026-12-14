@@ -39,6 +39,18 @@ TextStyle displayFont({double size = 24, double weight = 700, Color? color, doub
       height: 1.1,
     );
 
+/// Fuente de frases y diálogos (Cormorant Garamond, variable 300–700).
+TextStyle serifFont({double size = 18, double weight = 500, Color? color, bool italic = false, double height = 1.25}) =>
+    TextStyle(
+      fontFamily: 'Cormorant',
+      fontSize: size,
+      fontVariations: [FontVariation('wght', weight)],
+      fontWeight: weight >= 600 ? FontWeight.w700 : FontWeight.w500,
+      fontStyle: italic ? FontStyle.italic : FontStyle.normal,
+      color: color,
+      height: height,
+    );
+
 /// Colores y decisiones de estilo compartidos por los componentes, en el tema
 /// cinematográfico y en el clásico.
 class DistrictColors extends ThemeExtension<DistrictColors> {
