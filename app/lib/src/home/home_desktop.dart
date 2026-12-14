@@ -269,7 +269,7 @@ class _Greeting extends StatelessWidget {
       const SizedBox(height: 8),
       // Alto fijo: cambiar de personaje no mueve lo que hay debajo.
       SizedBox(
-        height: quoteSize * 2.2 + 24,
+        height: quoteSize * 2.5 + 30,
         child: AnimatedSwitcher(
           duration: MotionScope.duration(context, const Duration(milliseconds: 320)),
           layoutBuilder: (current, previous) => Stack(
