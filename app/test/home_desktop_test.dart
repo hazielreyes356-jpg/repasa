@@ -14,6 +14,7 @@ import 'package:repasa/src/home/home_kit.dart';
 import 'package:repasa/src/music/music_controller.dart';
 import 'package:repasa/src/state/providers.dart';
 import 'package:repasa/src/district/companions.dart';
+import 'package:repasa/src/district/subject_art.dart';
 import 'package:repasa_core/repasa_core.dart';
 
 /// Inicio de escritorio «Academia del Distrito» (fase 2): se monta con datos
@@ -111,6 +112,33 @@ void main() {
         }
       });
     }
+
+    testWidgets('el panel del próximo examen muestra materia, fecha, conteo y acciones', (tester) async {
+      size(tester, 1670, 941);
+      final db = await seededDb();
+      await tester.pumpWidget(appWith(db));
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      expect(find.textContaining('altan'), findsWidgets);
+      for (final t in ['Temario', 'Vistas', 'Recuerdo estimado']) {
+        expect(find.text(t), findsOneWidget, reason: t);
+      }
+      expect(find.text('Hoy'), findsWidgets);
+      expect(find.byIcon(Icons.calendar_month_outlined), findsOneWidget);
+      expect(find.byType(SubjectBadge), findsWidgets);
+      expect(find.text('Ver plan'), findsOneWidget);
+    });
+
+    testWidgets('el globo de diálogo se dibuja con su cola y cabe en su espacio', (tester) async {
+      size(tester, 1366, 768);
+      final db = await seededDb();
+      await tester.pumpWidget(appWith(db));
+      await settle(tester);
+      expect(find.byType(HomeSpeechBubble), findsOneWidget);
+      final bubble = tester.getRect(find.byType(HomeSpeechBubble));
+      expect(bubble.height, lessThanOrEqualTo(150));
+      expect(bubble.right, lessThanOrEqualTo(1366));
+    });
 
     testWidgets('Hunter: cambia el arte y la frase, y el diseño sigue sin desbordes', (tester) async {
       size(tester, 1366, 768);

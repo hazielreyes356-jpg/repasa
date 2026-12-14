@@ -67,3 +67,10 @@ flutter:
     - family: Cinzel
       fonts:
         - asset: assets/fonts/Cinzel-Variable.ttf
+    # Cormorant Garamond (SIL Open Font License 1.1, ver assets/fonts/Cormorant-OFL.txt):
+    # frases y burbujas en cursiva, como en las maquetas del Inicio.
+    - family: Cormorant
+      fonts:
+        - asset: assets/fonts/CormorantGaramond-Variable.ttf
+        - asset: assets/fonts/CormorantGaramond-Italic-Variable.ttf
+          style: italic

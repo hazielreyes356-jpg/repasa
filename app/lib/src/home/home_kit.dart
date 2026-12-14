@@ -311,3 +311,78 @@ class _MedallionButtonState extends State<MedallionButton> {
     );
   }
 }
+
+/// Globo de diálogo con cola hacia abajo y a la derecha (hacia el personaje).
+/// El texto va en cursiva serif, como en las maquetas.
+class HomeSpeechBubble extends StatelessWidget {
+  const HomeSpeechBubble({super.key, required this.text, this.maxWidth = 300, this.fontSize = 20});
+
+  final String text;
+  final double maxWidth;
+  final double fontSize;
+
+  /// Alto de la cola (no forma parte del cuerpo del globo).
+  static const tail = 16.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: maxWidth),
+      child: CustomPaint(
+        painter: const _BubblePainter(color: DistrictPalette.gold),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 14 + tail),
+          child: Text(
+            text,
+            maxLines: 4,
+            overflow: TextOverflow.ellipsis,
+            style: serifFont(size: fontSize, weight: 600, italic: true, color: DistrictPalette.ivory, height: 1.2),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BubblePainter extends CustomPainter {
+  const _BubblePainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const r = 16.0;
+    final body = Rect.fromLTWH(0, 0, size.width, size.height - HomeSpeechBubble.tail);
+    final tx = size.width - 46;
+    final tailPath = Path()
+      ..moveTo(tx - 12, body.bottom - 2)
+      ..lineTo(tx + 14, size.height)
+      ..lineTo(tx + 14, body.bottom - 2)
+      ..close();
+    final path = Path.combine(
+      PathOperation.union,
+      Path()..addRRect(RRect.fromRectAndRadius(body, const Radius.circular(r))),
+      tailPath,
+    );
+    canvas.drawPath(
+      path,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xE60E131E), Color(0xEB07090F)],
+        ).createShader(Offset.zero & size),
+    );
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.3
+        ..strokeJoin = StrokeJoin.round
+        ..color = color.withValues(alpha: 0.85),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BubblePainter old) => old.color != color;
+}
