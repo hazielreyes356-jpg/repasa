@@ -222,7 +222,7 @@ class _CharacterLayer extends StatelessWidget {
                       alignment: Alignment.bottomRight,
                       child: Padding(
                         padding: const EdgeInsets.only(right: 6),
-                        child: SpeechBubble(text: bubble),
+                        child: HomeSpeechBubble(text: bubble),
                       ),
                     ),
                   ),

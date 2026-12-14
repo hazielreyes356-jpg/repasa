@@ -314,8 +314,8 @@ class _MedallionButtonState extends State<MedallionButton> {
 
 /// Globo de diálogo con cola hacia abajo y a la derecha (hacia el personaje).
 /// El texto va en cursiva serif, como en las maquetas.
-class SpeechBubble extends StatelessWidget {
-  const SpeechBubble({super.key, required this.text, this.maxWidth = 300, this.fontSize = 20});
+class HomeSpeechBubble extends StatelessWidget {
+  const HomeSpeechBubble({super.key, required this.text, this.maxWidth = 300, this.fontSize = 20});
 
   final String text;
   final double maxWidth;
@@ -329,7 +329,7 @@ class SpeechBubble extends StatelessWidget {
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: maxWidth),
       child: CustomPaint(
-        painter: _BubblePainter(color: DistrictPalette.gold),
+        painter: const _BubblePainter(color: DistrictPalette.gold),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 14 + tail),
           child: Text(
@@ -352,7 +352,7 @@ class _BubblePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const r = 16.0;
-    final body = Rect.fromLTWH(0, 0, size.width, size.height - SpeechBubble.tail);
+    final body = Rect.fromLTWH(0, 0, size.width, size.height - HomeSpeechBubble.tail);
     final tx = size.width - 46;
     final tailPath = Path()
       ..moveTo(tx - 12, body.bottom - 2)

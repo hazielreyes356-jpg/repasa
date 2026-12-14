@@ -134,8 +134,8 @@ void main() {
       final db = await seededDb();
       await tester.pumpWidget(appWith(db));
       await settle(tester);
-      expect(find.byType(SpeechBubble), findsOneWidget);
-      final bubble = tester.getRect(find.byType(SpeechBubble));
+      expect(find.byType(HomeSpeechBubble), findsOneWidget);
+      final bubble = tester.getRect(find.byType(HomeSpeechBubble));
       expect(bubble.height, lessThanOrEqualTo(150));
       expect(bubble.right, lessThanOrEqualTo(1366));
     });
