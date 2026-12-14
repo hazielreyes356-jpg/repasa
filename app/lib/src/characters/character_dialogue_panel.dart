@@ -35,7 +35,7 @@ enum CharacterEvent {
 Widget _topLeftLayout(Widget? current, List<Widget> previous) => Stack(
       alignment: Alignment.topLeft,
       fit: StackFit.passthrough,
-      children: [...previous, if (current != null) current],
+      children: [...previous, ?current],
     );
 
 /// Panel de diálogos al estilo de un videojuego: el personaje, su cuadro de

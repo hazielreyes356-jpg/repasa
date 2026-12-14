@@ -120,14 +120,15 @@ class _CompanionEditorState extends ConsumerState<_CompanionEditor> {
   Future<void> _pickImage() async {
     setState(() => _busy = true);
     try {
-      PickedFile? f;
+      final PickedFile? picked;
       try {
-        f = await pickFile(image: true);
+        picked = await pickFile(image: true);
       } on Exception {
         if (mounted) showMessage(context, 'No se pudo abrir el selector de imágenes.');
         return;
       }
-      if (f == null || !mounted) return;
+      if (picked == null || !mounted) return;
+      final f = picked;
       // La misma revisión que hace «Guardar», para avisar antes.
       if (f.bytes.isEmpty) {
         showMessage(context, 'El archivo está vacío.');

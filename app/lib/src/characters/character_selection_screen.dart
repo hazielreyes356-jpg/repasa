@@ -111,7 +111,7 @@ class _CharacterSelectionScreenState extends ConsumerState<CharacterSelectionScr
                         layoutBuilder: (cur, prev) => Stack(
                           alignment: Alignment.topCenter,
                           fit: StackFit.passthrough,
-                          children: [...prev, if (cur != null) cur],
+                          children: [...prev, ?cur],
                         ),
                         child: KeyedSubtree(
                           key: ValueKey(_tab),
@@ -212,7 +212,7 @@ class _CharacterSelectionScreenState extends ConsumerState<CharacterSelectionScr
       layoutBuilder: (cur, prev) => Stack(
         alignment: Alignment.topCenter,
         fit: StackFit.passthrough,
-        children: [...prev, if (cur != null) cur],
+        children: [...prev, ?cur],
       ),
       child: CharacterDetailsPanel(
         key: ValueKey('expediente-${inspected.id}'),
