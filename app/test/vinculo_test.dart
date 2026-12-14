@@ -71,7 +71,14 @@ void main() {
       expect(find.byKey(const ValueKey('vinculo-vacio')), findsNothing);
       expect(find.byKey(const ValueKey('evento-0')), findsOneWidget);
       expect(find.byKey(const ValueKey('evento-5')), findsOneWidget);
-      expect(find.text('Examen terminado'), findsNWidgets(6));
+      // Una línea por evento (el texto también es el nombre de una regla).
+      for (var i = 0; i < 6; i++) {
+        expect(
+          find.descendant(of: find.byKey(ValueKey('evento-$i')), matching: find.text('Examen terminado')),
+          findsOneWidget,
+          reason: 'evento-$i',
+        );
+      }
       expect(tester.takeException(), isNull);
       await closeScreen(tester);
     });

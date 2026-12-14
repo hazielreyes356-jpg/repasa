@@ -61,8 +61,7 @@ void main() {
       expect(tester.takeException(), isNull);
 
       // Los puntos llevan a cada personaje y el carrusel los sigue.
-      await tester.tap(find.byKey(const ValueKey('punto-2')));
-      await settle(tester);
+      await tapKey(tester, 'punto-2');
       expect(textByKey(tester, 'exp-nombre'), 'Alessandro Salvatore');
       expect(find.byKey(const ValueKey('card-adam')), findsOneWidget);
       expect((await db.settings.personalization()).companion, 'jei');
@@ -102,8 +101,7 @@ void main() {
         await tester.pumpWidget(screenWith(await dbWith('jei')));
         await settle(tester);
         for (final id in _ids) {
-          await tester.tap(find.byKey(ValueKey('punto-${_ids.indexOf(id)}')));
-          await settle(tester);
+          await tapKey(tester, 'punto-${_ids.indexOf(id)}');
           expect(tester.takeException(), isNull, reason: '$w / $id');
           expect(find.byKey(ValueKey('card-$id')), findsOneWidget);
           final sizes = [
@@ -133,7 +131,7 @@ void main() {
       await tester.enterText(find.widgetWithText(TextField, 'Nombre'), 'Comandante Blair');
       await tester.pump();
       // Se ve en la vista previa (el expediente de atrás sigue con el original).
-      expect(find.text('Comandante Blair'), findsOneWidget);
+      expect(textWidgets('Comandante Blair'), findsOneWidget);
       await tester.tap(find.text('Cancelar'));
       await settle(tester);
       expect(find.text('Comandante Blair'), findsNothing);

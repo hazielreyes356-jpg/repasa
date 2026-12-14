@@ -208,7 +208,14 @@ class _ActiveTag extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.star, size: 13, color: color),
           const SizedBox(width: 5),
-          Text('Tu acompañante', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: color)),
+          Flexible(
+            child: Text(
+              'Tu acompañante',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: color),
+            ),
+          ),
         ]),
       ),
     );

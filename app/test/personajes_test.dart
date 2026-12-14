@@ -62,6 +62,9 @@ Future<void> tapKey(WidgetTester tester, String key) async {
   await settle(tester);
 }
 
+/// Solo los `Text` con ese texto (`find.text` también encuentra el campo de edición).
+Finder textWidgets(String text) => find.byWidgetPredicate((w) => w is Text && w.data == text);
+
 String textByKey(WidgetTester tester, String key) => tester.widget<Text>(find.byKey(ValueKey(key))).data!;
 
 Set<String> visibleTexts(WidgetTester tester) => {

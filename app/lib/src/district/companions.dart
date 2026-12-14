@@ -239,6 +239,7 @@ class CompanionSpec {
     portraitAlignment: Alignment.bottomCenter,
     age: AlessandroV3.age,
     pillar: AlessandroV3.pillar,
+    archetype: AlessandroV3.archetype,
     motto: 'Ser un genio tiene sus inconvenientes. Por ejemplo, es terriblemente difícil encontrar competencia.',
   );
 

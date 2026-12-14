@@ -72,26 +72,31 @@ class CharacterDialoguePanel extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(18, 14, 18, 10),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          Row(children: [
-            DecoratedBox(
-              decoration: ShapeDecoration(
-                gradient: const LinearGradient(colors: [characterBurgundy, characterBurgundyDeep]),
-                shape: BeveledRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
-                  side: BorderSide(color: c.gold.withValues(alpha: 0.8)),
+          // Nombre y cargo: si no caben en una línea, el cargo pasa a la siguiente.
+          LayoutBuilder(builder: (context, bx) {
+            return Wrap(spacing: 10, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: bx.maxWidth),
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(
+                    gradient: const LinearGradient(colors: [characterBurgundy, characterBurgundyDeep]),
+                    shape: BeveledRectangleBorder(
+                      borderRadius: BorderRadius.circular(6),
+                      side: BorderSide(color: c.gold.withValues(alpha: 0.8)),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    child: Text(spec.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: displayFont(size: 15, color: c.gold)),
+                  ),
                 ),
               ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                child: Text(spec.name, style: displayFont(size: 15, color: c.gold)),
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: bx.maxWidth),
+                child: Text(spec.role, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: c.muted)),
               ),
-            ),
-            const SizedBox(width: 10),
-            Flexible(
-              child: Text(spec.role,
-                  maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: c.muted)),
-            ),
-          ]),
+            ]);
+          }),
           const SizedBox(height: 12),
           ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 92),
