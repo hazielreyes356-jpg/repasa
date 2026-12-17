@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -5,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa/src/app.dart';
 import 'package:repasa/src/music/music_controller.dart';
@@ -62,11 +64,9 @@ void main() {
         ),
       ));
       await settle(tester);
-      // En teléfono la fila del mazo queda bajo el pliegue: se desplaza hasta verla.
-      final estudiar = find.byTooltip('Estudiar Fisiología cardiovascular');
-      await tester.ensureVisible(estudiar);
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(estudiar);
+      // Se abre la sesión por su ruta: así no depende de dónde caiga la fila
+      // del mazo en cada tamaño de pantalla.
+      unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push('/estudiar?deck=${deck.id}'));
       await settle(tester);
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
       await settle(tester);
