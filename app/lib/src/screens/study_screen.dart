@@ -28,6 +28,7 @@ import '../input/pad_bar.dart';
 import '../music/music_controller.dart';
 import '../state/providers.dart';
 import '../study/study_card_face.dart';
+import '../study/study_focus.dart';
 import '../study/study_kit.dart';
 import '../survival/survival_providers.dart';
 import '../theme/app_theme.dart';
@@ -104,6 +105,19 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   /// Árbol de mazos, para mostrar el tema (mazo) de cada tarjeta.
   DeckTree? _tree;
+
+  /// Modo concentración: oculta al personaje y sus frases, los hitos y oscurece
+  /// el fondo. Se recuerda mientras la app sigue abierta.
+  static bool _focusPref = false;
+  bool _focusMode = _focusPref;
+
+  /// Racha e hitos de esta sesión (solo visuales; no tocan FSRS ni la XP).
+  final _streak = StudyStreak();
+  final _milestones = StudyMilestones();
+  int _xpGain = 0;
+  int _xpSerial = 0;
+  int _milestone = 0;
+  int _milestoneSerial = 0;
   final _cardWatch = Stopwatch();
   final _sessionWatch = Stopwatch();
   int? _xpAtStart;
@@ -325,6 +339,12 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               hour: DateTime.fromMillisecondsSinceEpoch(ref.read(databaseProvider).nowMs()).hour,
             );
       await s.answer(rating, durationMs: _cardWatch.elapsedMilliseconds);
+      _streak.answer(forgot: rating == ReviewRating.again);
+      final hit = _milestones.reached(s.summary.answered);
+      if (hit != null) {
+        _milestone = hit;
+        _milestoneSerial++;
+      }
       if (facts != null) _react(facts);
       final ask = ref.read(askErrorReasonProvider).value ?? true;
       _askNoteId = rating == ReviewRating.again && ask ? item?.note.id : null;
@@ -400,7 +420,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   void _react(AnswerFacts facts) {
     if (Mentor.isHardRecovered(facts)) _hardRecovered++;
     final game = ref.read(gamePrefsProvider).value ?? const GamePreferences();
-    if (!game.showCharacter || !mounted) return;
+    if (!game.showCharacter || _focusMode || !mounted) return;
     final settings = ref.read(mentorSettingsProvider).value ?? const MentorSettings();
     // Con un personaje con voz propia (Alessandro, Hunter, Blair), sus frases
     // (nunca dicen «correcto» ni «incorrecto»: la calificación es
@@ -450,6 +470,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     if (s == null || !_canUndo || _busy) return;
     setState(() => _busy = true);
     final ok = await s.undo();
+    if (ok) _streak.undo();
     if (!mounted) return;
     if (ok && _endedByTime) {
       // Deshacer tras cumplirse el tiempo vuelve a esa tarjeta.
@@ -477,6 +498,15 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     } else {
       context.go('/');
     }
+  }
+
+  void _toggleFocus() {
+    setState(() {
+      _focusMode = !_focusMode;
+      _focusPref = _focusMode;
+      if (_focusMode) _mentorLine = null;
+    });
+    _focus.requestFocus();
   }
 
   void _togglePause() {
@@ -593,6 +623,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       unawaited(_editCurrent());
       return KeyEventResult.handled;
     }
+    if (key == LogicalKeyboardKey.keyF) {
+      _toggleFocus();
+      return KeyEventResult.handled;
+    }
     if (key == LogicalKeyboardKey.escape) {
       context.pop();
       return KeyEventResult.handled;
@@ -667,6 +701,34 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     ref.watch(askErrorReasonProvider);
     // Igual con los ajustes del mentor, para la primera respuesta.
     ref.watch(mentorSettingsProvider);
+    // La XP se deriva del historial y se recalcula tras cada respuesta: lo
+    // que sube es lo que se muestra como «+N XP» (nunca se inventa).
+    ref.listen<AsyncValue<Progression>>(progressionProvider, (prev, next) {
+      final before = prev?.value?.totalXp;
+      final after = next.value?.totalXp;
+      if (before == null || after == null || after <= before) return;
+      if (!mounted || _status != SessionStatus.card || _endedByTime || _battleOver) return;
+      if (!personalizationOf(ref).showGameElements) return;
+      setState(() {
+        _xpGain = after - before;
+        _xpSerial++;
+      });
+    });
+    final narrow = MediaQuery.sizeOf(context).width < 520;
+    final showStats = s != null && _status != SessionStatus.finished && !_endedByTime && !_battleOver;
+    final progressBar = LinearProgressIndicator(
+      // En una sesión por tiempo, la barra muestra el tiempo.
+      value: s == null
+          ? null
+          : _limit != null
+              ? (_sessionWatch.elapsed.inMilliseconds / _limit!.inMilliseconds).clamp(0.0, 1.0)
+              : s.progress,
+      minHeight: 4,
+      color: colors.cinematic ? DistrictPalette.fire : null,
+      backgroundColor: colors.cinematic ? DistrictPalette.gold.withValues(alpha: 0.16) : null,
+      semanticsLabel: 'Progreso de la sesión',
+    );
+    final statsBelow = narrow && showStats;
     return Focus(
       focusNode: _focus,
       autofocus: true,
@@ -700,8 +762,14 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 icon: Icon(musicPlaying ? Icons.music_note_rounded : Icons.music_off_rounded),
                 onPressed: ref.read(musicControllerProvider.notifier).toggle,
               ),
-            if (s != null && _status != SessionStatus.finished && !_endedByTime && !_battleOver)
-              _barStats(context, s, q, colors.cinematic),
+            if (s != null && showStats && !narrow) _barStats(context, s, q, colors.cinematic),
+            if (!narrow)
+              IconButton(
+                tooltip: _focusMode ? 'Salir del modo concentración (F)' : 'Modo concentración (F)',
+                icon: Icon(_focusMode ? Icons.center_focus_strong : Icons.center_focus_weak),
+                isSelected: _focusMode,
+                onPressed: _toggleFocus,
+              ),
             IconButton(
               tooltip: _battle != null ? 'En un combate no se puede deshacer' : 'Deshacer (Ctrl+Z)',
               icon: const Icon(Icons.undo),
@@ -717,37 +785,72 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               onSelected: (v) {
                 if (v == 'edit') unawaited(_editCurrent());
                 if (v == 'suspend') unawaited(_suspendCurrent());
+                if (v == 'focus') _toggleFocus();
               },
               itemBuilder: (_) => [
                 const PopupMenuItem(value: 'edit', child: Text('Editar nota (E)')),
                 const PopupMenuItem(value: 'suspend', child: Text('Suspender tarjeta')),
+                if (narrow)
+                  PopupMenuItem(
+                    value: 'focus',
+                    child: Text(_focusMode ? 'Salir del modo concentración' : 'Modo concentración'),
+                  ),
               ],
             ),
           ],
           bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4),
-            child: LinearProgressIndicator(
-              // En una sesión por tiempo, la barra muestra el tiempo.
-              value: s == null
-                  ? null
-                  : _limit != null
-                      ? (_sessionWatch.elapsed.inMilliseconds / _limit!.inMilliseconds).clamp(0.0, 1.0)
-                      : s.progress,
-              minHeight: 4,
-              color: colors.cinematic ? DistrictPalette.fire : null,
-              backgroundColor: colors.cinematic ? DistrictPalette.gold.withValues(alpha: 0.16) : null,
-              semanticsLabel: 'Progreso de la sesión',
-            ),
+            preferredSize: Size.fromHeight(statsBelow ? 34 : 4),
+            child: statsBelow && s != null
+                ? Column(mainAxisSize: MainAxisSize.min, children: [
+                    SizedBox(height: 30, child: Center(child: _barStats(context, s, q, colors.cinematic))),
+                    progressBar,
+                  ])
+                : progressBar,
           ),
         ),
         ),
         body: Stack(fit: StackFit.expand, children: [
           if (colors.cinematic)
-            CinematicScene(background: personalizationOf(ref).background, particles: false, dim: 0.72),
+            CinematicScene(background: personalizationOf(ref).background, particles: false, dim: _focusMode ? 0.9 : 0.72),
           SafeArea(child: _body(context, appearance)),
         ]),
       ),
     );
+  }
+
+  /// Racha, «+N XP» e hitos sobre la zona de la tarjeta (sin bloquear toques).
+  List<Widget> _overlays() {
+    if (!personalizationOf(ref).showGameElements) return const [];
+    return [
+      if (_streak.current >= 3)
+        Positioned(
+          left: 16,
+          bottom: 10,
+          child: IgnorePointer(child: StudyStreakChip(streak: _streak.current)),
+        ),
+      Positioned(
+        left: 0,
+        right: 0,
+        bottom: 12,
+        child: Center(
+          child: StudyFlash(serial: _xpSerial, child: StudyXpGain(amount: _xpGain)),
+        ),
+      ),
+      if (!_focusMode)
+        Positioned(
+          left: 16,
+          right: 16,
+          top: 4,
+          child: Center(
+            child: StudyFlash(
+              serial: _milestoneSerial,
+              duration: const Duration(milliseconds: 2600),
+              rise: 0,
+              child: StudyMilestoneBanner(count: _milestone, best: _streak.best),
+            ),
+          ),
+        ),
+    ];
   }
 
   /// Superficie de la tarjeta: en el tema cinematográfico, el marco oscuro con
@@ -783,6 +886,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         remaining: s.remaining.dueTotal,
         onExtend: _extendTime,
         mentor: _closingLine(s, finished: false),
+        bestStreak: _streak.best,
       );
     }
     switch (_status!) {
@@ -794,6 +898,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           xpAtStart: _xpAtStart,
           timeLimit: _limit,
           mentor: _closingLine(s, finished: true),
+          bestStreak: _streak.best,
         );
       case SessionStatus.waitingForLearning:
         final due = s.nextLearningDueMs;
@@ -824,7 +929,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         final spec = ref.watch(companionProvider);
         final wide = MediaQuery.sizeOf(context).width >= 1100;
         final mentorLine = _mentorLine;
-        final reaction = mentorLine == null
+        final reaction = mentorLine == null || _focusMode
             ? null
             : CompanionCallout(
                 spec: spec,
@@ -848,7 +953,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                   : Padding(padding: const EdgeInsets.fromLTRB(12, 8, 12, 0), child: Align(alignment: Alignment.centerLeft, child: reaction)),
             ),
           Expanded(
-            child: Row(children: [
+            child: Stack(children: [
+              Positioned.fill(child: Row(children: [
               if (wide) SizedBox(width: 300, child: Align(alignment: Alignment.bottomCenter, child: reaction)),
               Expanded(child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -905,6 +1011,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               ),
             )),
               if (wide) const SizedBox(width: 300),
+            ])),
+              ..._overlays(),
             ]),
           ),
           if (askNote != null)
@@ -1105,8 +1213,12 @@ class _Summary extends ConsumerWidget {
     this.remaining = 0,
     this.onExtend,
     this.mentor,
+    this.bestStreak = 0,
   });
   final SessionSummary summary;
+
+  /// Mejor racha de la sesión (tarjetas recordadas seguidas).
+  final int bestStreak;
 
   /// Comentario del mentor (null = sin comentario).
   final MentorLine? mentor;
@@ -1174,6 +1286,7 @@ class _Summary extends ConsumerWidget {
                     _line('En aprendizaje', '${summary.learningSeen}'),
                     _line('Tiempo', '${elapsed.inMinutes} min ${elapsed.inSeconds % 60} s'),
                     _line('Aciertos', rate == null ? '—' : '${(rate * 100).round()} %'),
+                    if (game && bestStreak >= 2) _line('Mejor racha', '$bestStreak seguidas'),
                     if (elapsed.inSeconds >= 30)
                       _line('Ritmo',
                           '${(summary.answered * 60 / elapsed.inSeconds).toStringAsFixed(1)} tarjetas/min'),
@@ -1230,6 +1343,9 @@ class _Summary extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
             ],
+            if (!endedByTime) ...[
+              _TenMore(deckIds: deckIds),
+            ],
             if (onExtend != null && remaining > 0) ...[
               FilledButton.icon(
                 onPressed: onExtend,
@@ -1259,6 +1375,59 @@ class _Summary extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(children: [Expanded(child: Text(a)), Text(b, style: const TextStyle(fontWeight: FontWeight.w600))]),
       );
+}
+
+/// «Seguir: 10 más». Solo aparece si de verdad quedan tarjetas: primero
+/// nuevas que el límite diario dejó fuera y, si no hay, repasos por encima
+/// del límite. Amplía solo la siguiente sesión; el límite diario no cambia.
+class _TenMore extends ConsumerStatefulWidget {
+  const _TenMore({required this.deckIds});
+
+  final List<String> deckIds;
+
+  @override
+  ConsumerState<_TenMore> createState() => _TenMoreState();
+}
+
+class _TenMoreState extends ConsumerState<_TenMore> {
+  late final Future<ExtraStudyScope> _scope = loadExtraStudyScope(ref.read(databaseProvider), widget.deckIds);
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<ExtraStudyScope>(
+      future: _scope,
+      builder: (context, snap) {
+        final d = snap.data;
+        if (d == null) return const SizedBox.shrink();
+        final newMore = d.counts.newBeyondLimit < 10 ? d.counts.newBeyondLimit : 10;
+        final reviewsMore = d.counts.reviewsBeyondLimit < 10 ? d.counts.reviewsBeyondLimit : 10;
+        final String label;
+        final String location;
+        if (newMore > 0) {
+          label = newMore == 1 ? 'Seguir: 1 nueva más' : 'Seguir: $newMore nuevas más';
+          location = studyLocation(d.roots, extraNew: newMore);
+        } else if (reviewsMore > 0) {
+          label = reviewsMore == 1 ? 'Seguir: 1 repaso más' : 'Seguir: $reviewsMore repasos más';
+          location = studyLocation(d.roots, extraReviews: reviewsMore);
+        } else {
+          return const SizedBox.shrink();
+        }
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: SizedBox(
+            width: double.infinity,
+            height: 54,
+            child: FilledButton.icon(
+              key: const Key('diez-mas'),
+              onPressed: () => runExtraStudyLaunch(context, ref, ExtraStudyLaunch.route(location), replace: true),
+              icon: const Icon(Icons.local_fire_department_rounded),
+              label: Text(label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
 
 /// Diálogo para configurar un repaso personalizado.

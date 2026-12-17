@@ -73,8 +73,10 @@ Future<void> showExtraStudySheet(BuildContext context, WidgetRef ref, {List<Stri
   if (launch != null && context.mounted) await runExtraStudyLaunch(context, ref, launch);
 }
 
-class _ExtraData {
-  const _ExtraData({
+/// Alcance de «Seguir estudiando»: mazos, preferencias y cuántas tarjetas
+/// hay para cada opción.
+class ExtraStudyScope {
+  const ExtraStudyScope({
     required this.roots,
     required this.expanded,
     required this.prefs,
@@ -88,6 +90,28 @@ class _ExtraData {
   final StudyPreferences prefs;
   final ExtraStudyCounts counts;
   final String scopeName;
+}
+
+/// Calcula el alcance de «Seguir estudiando» para [deckIds] (vacío = todos
+/// los mazos no archivados).
+Future<ExtraStudyScope> loadExtraStudyScope(RepasaDatabase db, List<String> deckIds) async {
+  final prefs = await db.settings.study();
+  final tree = await db.decks.tree();
+  var roots = deckIds.where((id) => tree.deck(id) != null).toList();
+  if (roots.isEmpty) {
+    roots = [
+      for (final n in tree.flatten())
+        if (n.depth == 0 && !n.deck.archived) n.deck.id,
+    ];
+  }
+  final expanded = <String>{for (final id in roots) ...tree.subtreeIds(id)};
+  // Mismos límites que la sesión normal: los del mazo si es uno solo.
+  final limitDeck = roots.length == 1 ? tree.deck(roots.first) : null;
+  final counts = await ExtraStudy(db).counts(deckIds: expanded, prefs: prefs, limitDeck: limitDeck);
+  final scopeName = roots.length == 1
+      ? '«${tree.deck(roots.first)?.name ?? ''}»'
+      : (deckIds.isEmpty ? 'todos tus mazos' : '${roots.length} mazos');
+  return ExtraStudyScope(roots: roots, expanded: expanded, prefs: prefs, counts: counts, scopeName: scopeName);
 }
 
 /// Opciones para seguir estudiando cuando ya no quedan pendientes. Las que
@@ -104,29 +128,10 @@ class ExtraStudyPanel extends ConsumerStatefulWidget {
 }
 
 class _ExtraStudyPanelState extends ConsumerState<ExtraStudyPanel> {
-  late final Future<_ExtraData> _data = _load();
+  late final Future<ExtraStudyScope> _data = _load();
   bool _busy = false;
 
-  Future<_ExtraData> _load() async {
-    final db = ref.read(databaseProvider);
-    final prefs = await db.settings.study();
-    final tree = await db.decks.tree();
-    var roots = widget.deckIds.where((id) => tree.deck(id) != null).toList();
-    if (roots.isEmpty) {
-      roots = [
-        for (final n in tree.flatten())
-          if (n.depth == 0 && !n.deck.archived) n.deck.id,
-      ];
-    }
-    final expanded = <String>{for (final id in roots) ...tree.subtreeIds(id)};
-    // Mismos límites que la sesión normal: los del mazo si es uno solo.
-    final limitDeck = roots.length == 1 ? tree.deck(roots.first) : null;
-    final counts = await ExtraStudy(db).counts(deckIds: expanded, prefs: prefs, limitDeck: limitDeck);
-    final scopeName = roots.length == 1
-        ? '«${tree.deck(roots.first)?.name ?? ''}»'
-        : (widget.deckIds.isEmpty ? 'todos tus mazos' : '${roots.length} mazos');
-    return _ExtraData(roots: roots, expanded: expanded, prefs: prefs, counts: counts, scopeName: scopeName);
-  }
+  Future<ExtraStudyScope> _load() => loadExtraStudyScope(ref.read(databaseProvider), widget.deckIds);
 
   /// Tamaños ofrecidos: los de [options] menores que [n] y, si cabe, [n].
   static List<int> _sizes(int n, List<int> options) {
@@ -136,7 +141,7 @@ class _ExtraStudyPanelState extends ConsumerState<ExtraStudyPanel> {
     return out;
   }
 
-  Future<void> _custom(_ExtraData d, Future<List<String>> Function(ExtraStudy x) ids,
+  Future<void> _custom(ExtraStudyScope d, Future<List<String>> Function(ExtraStudy x) ids,
       {required String title, required bool reschedule}) async {
     if (_busy) return;
     setState(() => _busy = true);
@@ -158,7 +163,7 @@ class _ExtraStudyPanelState extends ConsumerState<ExtraStudyPanel> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<_ExtraData>(
+    return FutureBuilder<ExtraStudyScope>(
       future: _data,
       builder: (context, snap) {
         if (snap.hasError) {
@@ -176,7 +181,7 @@ class _ExtraStudyPanelState extends ConsumerState<ExtraStudyPanel> {
     );
   }
 
-  Widget _content(BuildContext context, _ExtraData d) {
+  Widget _content(BuildContext context, ExtraStudyScope d) {
     final c = d.counts;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;

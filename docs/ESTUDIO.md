@@ -38,9 +38,30 @@ ni las reglas de vidas. Los exámenes siguen sin escribir en FSRS ni quitar vida
   pregunta se dibujan con la tipografía de reserva del sistema. Hay que revisarlo en
   la web con una tarjeta real que los use.
 
+## Fase 3
+
+- `app/lib/src/study/study_focus.dart`:
+  - `StudyStreak`: tarjetas recordadas seguidas (todo menos «Muy difícil»); deshacer
+    vuelve exactamente a los valores de antes. Solo vive durante la sesión.
+  - `StudyMilestones`: un hito cada 10 respuestas, sin repetirse tras deshacer.
+  - `StudyFlash`, `StudyXpGain`, `StudyStreakChip`, `StudyMilestoneBanner`.
+- «+N XP» flotante: la XP se sigue derivando del historial; la pantalla escucha
+  `progressionProvider` (que ya se recalcula tras cada respuesta) y muestra lo que subió.
+  Si no subió (p. ej. la misma tarjeta otra vez el mismo día), no se muestra nada.
+- Racha («N seguidas») desde 3, abajo a la izquierda; hito cada 10 tarjetas arriba.
+  Con «Mostrar elementos de juego» apagado no aparece nada de esto.
+- Modo concentración (tecla F, botón en la barra o «Más» en teléfono): oculta al
+  personaje y sus frases y los hitos, y oscurece el fondo. Se recuerda mientras la app
+  sigue abierta (no se guarda en la base de datos).
+- Teléfono (< 520 px): los contadores y el cronómetro pasan a una franja bajo la barra,
+  para que quepa el nombre del mazo.
+- Resumen: «Mejor racha» y un botón «Seguir: N nuevas más» (hasta 10) si el límite
+  diario dejó nuevas fuera; si no, «Seguir: N repasos más». Solo amplía esa sesión.
+  `extra_study.dart` expone `loadExtraStudyScope` para compartir el cálculo.
+- Con movimiento reducido, los avisos aparecen y se van sin desplazarse.
+
 ## Pendiente
 
-- Fase 3: modo concentración, XP flotante, racha, hitos, resumen con «10 más».
 - Fase 4: lista de Mazos y detalle de mazo.
 - Fase 5: pruebas, capturas web y pulido.
 - Herramientas de la maqueta que aún no existen en la app: marcar tarjeta,
