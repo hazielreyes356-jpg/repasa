@@ -3,7 +3,6 @@ import 'package:repasa_core/repasa_core.dart';
 
 import '../district/district_theme.dart';
 import '../widgets/card_view.dart';
-import '../widgets/image_viewer.dart';
 import '../widgets/markup_view.dart';
 import '../widgets/media_image.dart';
 import 'study_kit.dart';

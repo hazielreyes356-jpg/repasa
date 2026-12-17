@@ -8,7 +8,6 @@ import 'package:repasa/src/music/music_controller.dart';
 import 'package:repasa/src/state/providers.dart';
 import 'package:repasa/src/study/study_card_face.dart';
 import 'package:repasa/src/study/study_kit.dart';
-import 'package:repasa/src/widgets/image_viewer.dart';
 import 'package:repasa/src/widgets/media_image.dart';
 import 'package:repasa_core/repasa_core.dart';
 
@@ -139,7 +138,7 @@ void main() {
           updatedAt: 0,
         );
 
-    final card = CardRecord(id: 'c1', noteId: 'n1', deckId: 'd', ord: 0, createdAt: 0, updatedAt: 0);
+    const card = CardRecord(id: 'c1', noteId: 'n1', deckId: 'd', ord: 0, createdAt: 0, updatedAt: 0);
 
     Future<void> pumpFace(WidgetTester tester, NoteRecord n, {required bool showBack, double width = 800}) async {
       final db = await memoryDb();
