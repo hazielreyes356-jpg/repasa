@@ -318,16 +318,22 @@ class _CompanionPortraitState extends State<CompanionPortrait> with TickerProvid
     }
   }
 
+  static const _blinkFrames = [0.5, 0.05, 0.5, 1.0];
+
   void _scheduleBlink() {
-    _blinkTimer = Timer(Duration(milliseconds: 2600 + _rng.nextInt(3200)), () async {
-      if (!mounted) return;
-      for (final v in [0.5, 0.05, 0.5, 1.0]) {
-        _blink.value = v;
-        await Future<void>.delayed(const Duration(milliseconds: 45));
-        if (!mounted) return;
-      }
+    _blinkTimer = Timer(Duration(milliseconds: 2600 + _rng.nextInt(3200)), () => _blinkStep(0));
+  }
+
+  /// Un cuadro del parpadeo. Cada espera es el mismo temporizador que se
+  /// cancela al cerrar la pantalla (antes quedaba una espera suelta).
+  void _blinkStep(int i) {
+    if (!mounted) return;
+    if (i >= _blinkFrames.length) {
       _scheduleBlink();
-    });
+      return;
+    }
+    _blink.value = _blinkFrames[i];
+    _blinkTimer = Timer(const Duration(milliseconds: 45), () => _blinkStep(i + 1));
   }
 
   @override

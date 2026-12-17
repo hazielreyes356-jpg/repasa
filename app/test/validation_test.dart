@@ -62,6 +62,8 @@ void main() {
           return starts(b, ascii.encode('RIFF')) && starts(b, ascii.encode('WEBP'), 8) ? null : 'no parece WebP';
         case 'png':
           return starts(b, [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]) ? null : 'no parece PNG';
+        case 'gif':
+          return starts(b, ascii.encode('GIF87a')) || starts(b, ascii.encode('GIF89a')) ? null : 'no parece GIF';
         case 'ttf' || 'otf':
           return starts(b, [0, 1, 0, 0]) || starts(b, ascii.encode('OTTO')) || starts(b, ascii.encode('true'))
               ? null
