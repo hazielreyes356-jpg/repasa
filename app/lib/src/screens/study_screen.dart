@@ -118,6 +118,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   int _xpSerial = 0;
   int _milestone = 0;
   int _milestoneSerial = 0;
+  int _streakTier = 0;
+  int _streakSerial = 0;
   final _cardWatch = Stopwatch();
   final _sessionWatch = Stopwatch();
   int? _xpAtStart;
@@ -339,7 +341,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               hour: DateTime.fromMillisecondsSinceEpoch(ref.read(databaseProvider).nowMs()).hour,
             );
       await s.answer(rating, durationMs: _cardWatch.elapsedMilliseconds);
-      _streak.answer(forgot: rating == ReviewRating.again);
+      final tier = _streak.answer(rating);
+      if (tier != null) {
+        _streakTier = tier;
+        _streakSerial++;
+      }
       final hit = _milestones.reached(s.summary.answered);
       if (hit != null) {
         _milestone = hit;
@@ -821,7 +827,27 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   /// Racha, «+N XP» e hitos sobre la zona de la tarjeta (sin bloquear toques).
   List<Widget> _overlays() {
     if (!personalizationOf(ref).showGameElements) return const [];
+    final wide = MediaQuery.sizeOf(context).width >= 1100;
     return [
+      // Al alcanzar 5, 15, 30, 50, 100 o 200 seguidas: la llama grande. En
+      // pantallas anchas va en la columna libre de la derecha; en las demás,
+      // abajo, sin tapar los botones.
+      if (!_focusMode)
+        Positioned(
+          right: 0,
+          left: wide ? null : 0,
+          width: wide ? 300 : null,
+          top: wide ? 0 : null,
+          bottom: wide ? 0 : 52,
+          child: Center(
+            child: StudyFlash(
+              serial: _streakSerial,
+              duration: const Duration(milliseconds: 2800),
+              rise: 0,
+              child: StudyStreakCelebration(tier: _streakTier, flameSize: wide ? 150 : 96),
+            ),
+          ),
+        ),
       if (_streak.current >= 3)
         Positioned(
           left: 16,

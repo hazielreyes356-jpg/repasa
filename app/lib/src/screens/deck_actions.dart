@@ -134,7 +134,7 @@ Future<void> showDeckLookDialog(BuildContext context, WidgetRef ref, Deck d) asy
             const SizedBox(height: 12),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: SubjectBadge(subject: DeckSubject.guess(d.name), size: 44),
+              leading: SubjectMedallion(subject: DeckSubject.guess(d.name), size: 48),
               title: const Text('Automática según el nombre'),
               subtitle: Text(DeckSubject.guess(d.name).label),
               trailing: custom == null ? const Icon(Icons.check_circle) : null,
@@ -158,7 +158,7 @@ Future<void> showDeckLookDialog(BuildContext context, WidgetRef ref, Deck d) asy
                         ),
                       ),
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        SubjectBadge(subject: s, size: 56),
+                        SubjectMedallion(subject: s, size: 60),
                         const SizedBox(height: 4),
                         SizedBox(
                           width: 72,

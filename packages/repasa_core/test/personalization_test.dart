@@ -94,6 +94,14 @@ void main() {
       expect(DeckSubject.guess('Biología'), DeckSubject.biologia);
       expect(DeckSubject.guess('Derecho'), DeckSubject.derecho);
       expect(DeckSubject.guess('Historia'), DeckSubject.general);
+      // Materias añadidas con los medallones del dueño.
+      expect(DeckSubject.guess('OBSTETRICIA'), DeckSubject.obstetricia);
+      expect(DeckSubject.guess('Ordi de obstetricia'), DeckSubject.obstetricia);
+      expect(DeckSubject.guess('Ginecología'), DeckSubject.ginecologia);
+      expect(DeckSubject.guess('Histología'), DeckSubject.histologia);
+      expect(DeckSubject.guess('Fisiopatología'), DeckSubject.fisiopatologia);
+      expect(DeckSubject.guess('Medicina interna'), DeckSubject.medicinaInterna);
+      expect(DeckSubject.guess('Anatomía'), DeckSubject.anatomia);
       var v = const DeckVisuals();
       expect(v.subjectFor('a', 'Derecho'), DeckSubject.derecho);
       v = v.withSubject('a', DeckSubject.cardiologia);
@@ -102,6 +110,19 @@ void main() {
       expect(back.subjectFor('a', 'x'), DeckSubject.cardiologia);
       expect(DeckVisuals.fromJson({'subjects': {'b': 'inventada', 3: 'cirugia'}}).subjects, isEmpty);
       expect(back.withSubject('a', null).subjectFor('a', 'Derecho'), DeckSubject.derecho);
+    });
+
+    test('mazos favoritos: se marcan, se guardan y no se pierden al cambiar la materia', () {
+      var v = const DeckVisuals().withFavorite('a', true).withFavorite('b', true);
+      expect(v.isFavorite('a'), isTrue);
+      v = v.withSubject('a', DeckSubject.cirugia).withFavorite('b', false);
+      final back = DeckVisuals.fromJson(v.toJson());
+      expect(back.favorites, {'a'});
+      expect(back.subjects['a'], DeckSubject.cirugia);
+      // Datos antiguos (sin favoritos) o raros: se ignoran sin fallar.
+      expect(DeckVisuals.fromJson({'subjects': {'x': 'urgencias'}}).favorites, isEmpty);
+      expect(DeckVisuals.fromJson({'favorites': [1, '', 'z']}).favorites, {'z'});
+      expect(const DeckVisuals().toJson().containsKey('favorites'), isFalse);
     });
 
     test('música: volúmenes acotados, listas válidas y repetición', () {

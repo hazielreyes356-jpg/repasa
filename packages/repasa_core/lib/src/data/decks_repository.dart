@@ -28,6 +28,33 @@ class DeckValidationException implements Exception {
   String toString() => message;
 }
 
+/// Momentos de un mazo: su repaso más cercano y su último estudio (en ms
+/// desde la época, UTC). `null` = no hay.
+class DeckTimes {
+  const DeckTimes({this.nextDue, this.lastStudied});
+
+  /// Vencimiento más cercano de sus tarjetas ya estudiadas (no suspendidas).
+  final int? nextDue;
+
+  /// Último repaso (de cualquier tipo, sin contar los deshechos).
+  final int? lastStudied;
+
+  /// Momentos de [deckId] contando sus submazos.
+  static DeckTimes rollUp(DeckTree tree, Map<String, DeckTimes> own, String deckId) {
+    int? next;
+    int? last;
+    for (final id in tree.subtreeIds(deckId)) {
+      final t = own[id];
+      if (t == null) continue;
+      final n = t.nextDue;
+      final l = t.lastStudied;
+      if (n != null && (next == null || n < next)) next = n;
+      if (l != null && (last == null || l > last)) last = l;
+    }
+    return DeckTimes(nextDue: next, lastStudied: last);
+  }
+}
+
 /// Contadores de un mazo con y sin límites diarios aplicados.
 class DeckOverview {
   const DeckOverview({
@@ -440,6 +467,34 @@ class DecksRepository {
       ));
     }
     return out;
+  }
+
+  /// Momentos de cada mazo, sin sus submazos (ver [DeckTimes.rollUp]).
+  Future<Map<String, DeckTimes>> times() async {
+    final next = <String, int>{};
+    final rows = await _x.select(
+      'SELECT deck_id, MIN(due) AS next_due FROM cards c '
+      'WHERE deleted = 0 AND suspended = 0 AND state <> 0 AND EXISTS (SELECT 1 FROM notes n '
+      'WHERE n.id = c.note_id AND n.deleted = 0) GROUP BY deck_id',
+      const [],
+    );
+    for (final r in rows) {
+      final v = r.intOrNull('next_due');
+      if (v != null) next[r.str('deck_id')] = v;
+    }
+    final last = <String, int>{};
+    final logs = await _x.select(
+      'SELECT c.deck_id, MAX(l.reviewed_at) AS last_at FROM review_logs l '
+      'JOIN cards c ON c.id = l.card_id WHERE l.undone = 0 GROUP BY c.deck_id',
+      const [],
+    );
+    for (final r in logs) {
+      final v = r.intOrNull('last_at');
+      if (v != null) last[r.str('deck_id')] = v;
+    }
+    return {
+      for (final id in {...next.keys, ...last.keys}) id: DeckTimes(nextDue: next[id], lastStudied: last[id]),
+    };
   }
 
   /// Tarjetas vivas cuyo mazo fue borrado en otro dispositivo: se mueven a

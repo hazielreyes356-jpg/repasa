@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,24 +18,38 @@ import 'widget_test.dart' show memoryDb, settle;
 /// concentración y «Seguir: 10 más».
 void main() {
   group('StudyStreak', () {
-    test('cuenta las recordadas seguidas y se reinicia con «Muy difícil»', () {
+    test('suman Medio y Bien; Difícil y Muy difícil la cortan', () {
       final s = StudyStreak();
       for (var i = 0; i < 4; i++) {
-        s.answer(forgot: false);
+        s.answer(i.isEven ? ReviewRating.good : ReviewRating.easy);
       }
       expect((s.current, s.best), (4, 4));
-      s.answer(forgot: true);
+      s.answer(ReviewRating.hard);
       expect((s.current, s.best), (0, 4));
-      s.answer(forgot: false);
-      expect((s.current, s.best), (1, 4));
+      s.answer(ReviewRating.easy);
+      s.answer(ReviewRating.again);
+      expect((s.current, s.best), (0, 4));
+    });
+
+    test('avisa al alcanzar 5, 15, 30, 50, 100 y 200 (y solo entonces)', () {
+      final s = StudyStreak();
+      final reached = <int>[];
+      for (var i = 0; i < 205; i++) {
+        final t = s.answer(ReviewRating.easy);
+        if (t != null) reached.add(t);
+      }
+      expect(reached, studyStreakTiers);
+      expect(streakTierFor(4), isNull);
+      expect(streakTierFor(5), 5);
+      expect(streakTierFor(49), 30);
+      expect(streakTierFor(999), 200);
     });
 
     test('deshacer vuelve exactamente a lo de antes', () {
-      final s = StudyStreak();
-      s
-        ..answer(forgot: false)
-        ..answer(forgot: false)
-        ..answer(forgot: true);
+      final s = StudyStreak()
+        ..answer(ReviewRating.easy)
+        ..answer(ReviewRating.good)
+        ..answer(ReviewRating.again);
       s.undo();
       expect((s.current, s.best), (2, 2));
       s.undo();
@@ -43,6 +58,15 @@ void main() {
         ..undo()
         ..undo(); // de más: no falla
       expect((s.current, s.best), (0, 0));
+    });
+
+    test('cada nivel tiene su llama animada y su cuadro fijo', () {
+      for (final t in studyStreakTiers) {
+        expect(File('assets/racha/racha_${t.toString().padLeft(3, '0')}.gif').existsSync(), isTrue, reason: '$t');
+        expect(streakFlameAsset(t, animated: false), endsWith('.png'));
+        expect(File(streakFlameAsset(t, animated: false)).existsSync(), isTrue, reason: '$t');
+        expect(File(streakFlameAsset(t, animated: true)).existsSync(), isTrue, reason: '$t');
+      }
     });
   });
 
@@ -81,14 +105,19 @@ void main() {
           child: SizedBox(
             width: 320,
             child: Column(children: [
+              StudyStreakChip(streak: 3),
               StudyStreakChip(streak: 12),
+              StudyStreakChip(streak: 230),
               StudyMilestoneBanner(count: 120, best: 37),
+              StudyStreakCelebration(tier: 200, flameSize: 96),
             ]),
           ),
         ),
       ),
     ));
     expect(find.text('12 seguidas'), findsOneWidget);
+    expect(find.byType(StudyFlame), findsNWidgets(3)); // 12, 230 y la celebración
+    expect(find.text('¡Racha de 200!'), findsOneWidget);
     expect(find.text('120 tarjetas en esta sesión'), findsOneWidget);
     expect(find.text('Mejor racha: 37 seguidas'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -131,7 +160,7 @@ void main() {
   }
 
   testWidgets('sesión: «+N XP» al calificar, racha desde 3 y modo concentración con F', (tester) async {
-    final db = await dbWithCards(5);
+    final db = await dbWithCards(6);
     await openSession(tester, db, const Size(1400, 1000));
 
     await answerGood(tester);
@@ -149,6 +178,19 @@ void main() {
     await answerGood(tester);
     await settle(tester);
     expect(find.text('3 seguidas'), findsOneWidget);
+
+    // A las 5 seguidas sale la llama del primer nivel.
+    await answerGood(tester);
+    await settle(tester);
+    await answerGood(tester);
+    var sawFlame = false;
+    for (var i = 0; i < 20 && !sawFlame; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      sawFlame = find.text('¡Racha de 5!').evaluate().isNotEmpty;
+    }
+    expect(sawFlame, isTrue);
+    await settle(tester);
+    expect(find.text('5 seguidas'), findsOneWidget);
 
     // Modo concentración: el botón cambia y la tecla F lo alterna.
     expect(find.byTooltip('Modo concentración (F)'), findsOneWidget);

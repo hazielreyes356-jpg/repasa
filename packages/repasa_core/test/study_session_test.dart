@@ -140,4 +140,29 @@ void main() {
     final s = await start();
     expect(s.remaining.newCount, 1);
   });
+
+  test('momentos del mazo: próximo repaso y último estudio, contando submazos', () async {
+    final sub = await d.deck('Hernias', parentId: deck.id);
+    final r = await d.basic(sub.id, 'Pregunta sub', 'Respuesta sub');
+    final subCard = (await d.cardsOf(r.note.id)).single.id;
+    await addCards(1);
+    expect(await d.db.decks.times(), isEmpty); // nada estudiado aún
+
+    final s = await StudySession.start(db: d.db, deckIds: {sub.id}, prefs: prefs, limitDeck: sub);
+    expect(await s.next(), SessionStatus.card);
+    await s.answer(ReviewRating.easy);
+    final now = d.clock.nowUtc().millisecondsSinceEpoch;
+
+    final own = await d.db.decks.times();
+    expect(own.keys, [sub.id]);
+    final card = await d.db.cards.byId(subCard);
+    expect(own[sub.id]!.nextDue, card!.schedule.dueMs);
+    expect(own[sub.id]!.nextDue, greaterThan(now));
+    expect(own[sub.id]!.lastStudied, now);
+
+    final tree = await d.db.decks.tree();
+    final parent = DeckTimes.rollUp(tree, own, deck.id);
+    expect(parent.nextDue, card.schedule.dueMs);
+    expect(parent.lastStudied, now);
+  });
 }

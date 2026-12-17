@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:repasa_core/repasa_core.dart';
 
 import '../district/district_theme.dart';
 import '../district/motion.dart';
@@ -8,18 +9,51 @@ import '../district/motion.dart';
 /// Piezas de foco y motivación de la sesión de estudio (fase 3). Solo
 /// muestran datos reales de la sesión; no cambian FSRS ni la XP.
 
-/// Racha: tarjetas recordadas seguidas (cualquier calificación menos
-/// «Muy difícil»). Se lleva solo durante la sesión.
+/// Niveles de racha, cada uno con su llama (arte del dueño de Repasa).
+const studyStreakTiers = [5, 15, 30, 50, 100, 200];
+
+/// Nivel alcanzado con [streak] seguidas (el mayor que no lo supera), o null.
+int? streakTierFor(int streak) {
+  int? tier;
+  for (final t in studyStreakTiers) {
+    if (streak >= t) tier = t;
+  }
+  return tier;
+}
+
+/// Color de cada nivel (igual que su llama).
+Color streakTierColor(int? tier) {
+  if (tier == null) return DistrictPalette.gold;
+  if (tier < 15) return const Color(0xFFFFB13B);
+  if (tier < 30) return const Color(0xFFFF7A1A);
+  if (tier < 50) return const Color(0xFFE8392F);
+  if (tier < 100) return const Color(0xFF3E8EFF);
+  if (tier < 200) return const Color(0xFFB458FF);
+  return const Color(0xFF4FD65C);
+}
+
+/// Ruta de la llama del nivel [tier]: GIF animado o, con movimiento
+/// reducido, un cuadro fijo en PNG.
+String streakFlameAsset(int tier, {required bool animated}) =>
+    'assets/racha/racha_${tier.toString().padLeft(3, '0')}.${animated ? 'gif' : 'png'}';
+
+/// Racha: tarjetas seguidas calificadas «Medio» o «Bien». «Difícil» y
+/// «Muy difícil» la cortan. Se lleva solo durante la sesión.
 class StudyStreak {
   int current = 0;
   int best = 0;
   final List<(int, int)> _before = [];
 
-  /// Registra una respuesta. [forgot]: se calificó «Muy difícil».
-  void answer({required bool forgot}) {
+  /// ¿Esta calificación suma a la racha?
+  static bool counts(ReviewRating r) => r == ReviewRating.good || r == ReviewRating.easy;
+
+  /// Registra una respuesta. Devuelve el nivel recién alcanzado (5, 15, 30…)
+  /// o null si no llegó a ninguno.
+  int? answer(ReviewRating rating) {
     _before.add((current, best));
-    current = forgot ? 0 : current + 1;
+    current = counts(rating) ? current + 1 : 0;
     if (current > best) best = current;
+    return studyStreakTiers.contains(current) ? current : null;
   }
 
   /// Deshace la última respuesta (vuelve a los valores de antes).
@@ -47,7 +81,33 @@ class StudyMilestones {
   }
 }
 
-/// Distintivo de racha («N seguidas»). Aparece desde 3.
+/// Llama del nivel [tier] (animada salvo con movimiento reducido).
+class StudyFlame extends StatelessWidget {
+  const StudyFlame({super.key, required this.tier, required this.size});
+
+  final int tier;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final animated = MotionScope.functional(context);
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Image.asset(
+        streakFlameAsset(tier, animated: animated),
+        fit: BoxFit.contain,
+        gaplessPlayback: true,
+        excludeFromSemantics: true,
+        filterQuality: FilterQuality.medium,
+        errorBuilder: (_, _, _) => Icon(Icons.local_fire_department_rounded, size: size, color: streakTierColor(tier)),
+      ),
+    );
+  }
+}
+
+/// Distintivo de racha («N seguidas»). Aparece desde 3; desde 5 lleva la
+/// llama del nivel alcanzado.
 class StudyStreakChip extends StatelessWidget {
   const StudyStreakChip({super.key, required this.streak});
 
@@ -55,27 +115,67 @@ class StudyStreakChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hot = streak >= 10;
-    final color = hot ? DistrictPalette.fire : DistrictPalette.gold;
+    final tier = streakTierFor(streak);
+    final color = streakTierColor(tier);
     return Semantics(
-      label: 'Racha: $streak tarjetas recordadas seguidas',
+      label: 'Racha: $streak tarjetas seguidas en Medio o Bien',
       child: ExcludeSemantics(
         child: DecoratedBox(
           decoration: ShapeDecoration(
             color: const Color(0xE60B0F18),
-            shape: StadiumBorder(side: BorderSide(color: color.withValues(alpha: 0.8))),
-            shadows: [if (hot) BoxShadow(color: color.withValues(alpha: 0.35), blurRadius: 12)],
+            shape: StadiumBorder(side: BorderSide(color: color.withValues(alpha: 0.85))),
+            shadows: [if (tier != null) BoxShadow(color: color.withValues(alpha: 0.35), blurRadius: 12)],
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            padding: EdgeInsets.fromLTRB(tier == null ? 10 : 4, 3, 12, 3),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.local_fire_department_rounded, size: 18, color: color),
+              if (tier == null)
+                Icon(Icons.local_fire_department_rounded, size: 18, color: color)
+              else
+                StudyFlame(tier: tier, size: 28),
               const SizedBox(width: 4),
               Text('$streak seguidas',
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: DistrictPalette.ivory)),
             ]),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Celebración al alcanzar un nivel de racha: la llama grande y el número.
+class StudyStreakCelebration extends StatelessWidget {
+  const StudyStreakCelebration({super.key, required this.tier, this.flameSize = 140});
+
+  final int tier;
+  final double flameSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = streakTierColor(tier);
+    return Semantics(
+      liveRegion: true,
+      label: 'Racha de $tier tarjetas seguidas',
+      child: ExcludeSemantics(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          StudyFlame(tier: tier, size: flameSize),
+          Text(
+            '¡Racha de $tier!',
+            style: displayFont(size: 22, weight: 700, color: color, spacing: 1.4).copyWith(
+              shadows: const [Shadow(color: Colors.black, blurRadius: 12)],
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            '$tier seguidas en Medio o Bien',
+            style: const TextStyle(
+              fontSize: 13,
+              color: DistrictPalette.ivory,
+              shadows: [Shadow(color: Colors.black, blurRadius: 8)],
+            ),
+          ),
+        ]),
       ),
     );
   }

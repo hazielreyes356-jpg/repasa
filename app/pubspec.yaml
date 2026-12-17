@@ -60,6 +60,10 @@ flutter:
     - assets/home/
     # Medallones de botones del mando (PlayStation y Xbox), reducidos a 160 px.
     - assets/pad/
+    # Llamas de racha de la sesión de estudio (arte del dueño), reducidas a 160 px.
+    - assets/racha/
+    # Medallones de materias (arte del dueño), 384 px en WebP con transparencia.
+    - assets/materias/
     # Casos clínicos FICTICIOS con fuentes Vancouver; se usan solo tras tu revisión.
     - assets/clinical/casos_base.json
   fonts:

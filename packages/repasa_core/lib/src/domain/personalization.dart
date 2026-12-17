@@ -365,12 +365,18 @@ enum DeckSubject {
   cirugia('Cirugía', ['cirug', 'quirurg', 'quirúrg', 'anestesi', 'ortoped', 'trauma']),
   farmacologia('Farmacología', ['farmac', 'fármac', 'medicament', 'antibiot', 'antibiót']),
   biologia('Biología', ['biolog', 'genet', 'genét', 'celul', 'célul', 'bioquim', 'bioquím', 'molecular']),
-  anatomia('Anatomía', ['anatom', 'histolog', 'embriolog', 'fisiolog']),
+  anatomia('Anatomía', ['anatom', 'embriolog', 'fisiolog']),
   pediatria('Pediatría', ['pediatr', 'neonat']),
-  ginecologia('Ginecología y obstetricia', ['gineco', 'obstet', 'embaraz']),
+  ginecologia('Ginecología', ['gineco']),
   infectologia('Infectología', ['infecto', 'microbio', 'parasito', 'virolog', 'inmuno']),
   derecho('Derecho', ['derecho', 'legal', 'leyes', 'bioética', 'bioetica', 'jurídic', 'juridic']),
-  idiomas('Idiomas', ['ingl', 'english', 'idioma', 'vocab', 'franc', 'alem']);
+  idiomas('Idiomas', ['ingl', 'english', 'idioma', 'vocab', 'franc', 'alem']),
+  // Añadidas con los medallones del dueño (dic 2026). Van al final para no
+  // cambiar el orden de las que ya existían.
+  fisiopatologia('Fisiopatología', ['fisiopat']),
+  histologia('Histología', ['histolog']),
+  medicinaInterna('Medicina interna', ['medicina interna', 'internist']),
+  obstetricia('Obstetricia', ['obstet', 'embaraz', 'puerper', 'perinat']);
 
   const DeckSubject(this.label, this.keywords);
   final String label;
@@ -399,12 +405,17 @@ enum DeckSubject {
 /// Aspecto elegido para cada mazo (id → materia). Los mazos sin entrada usan
 /// [DeckSubject.guess] con su nombre.
 class DeckVisuals {
-  const DeckVisuals([this.subjects = const {}]);
+  const DeckVisuals([this.subjects = const {}, this.favorites = const {}]);
 
   final Map<String, DeckSubject> subjects;
 
+  /// Mazos marcados con estrella (salen primero en la lista de Mazos).
+  final Set<String> favorites;
+
   DeckSubject subjectFor(String deckId, String deckName) =>
       subjects[deckId] ?? DeckSubject.guess(deckName);
+
+  bool isFavorite(String deckId) => favorites.contains(deckId);
 
   DeckVisuals withSubject(String deckId, DeckSubject? subject) {
     final m = Map<String, DeckSubject>.of(subjects);
@@ -413,22 +424,40 @@ class DeckVisuals {
     } else {
       m[deckId] = subject;
     }
-    return DeckVisuals(m);
+    return DeckVisuals(m, favorites);
+  }
+
+  DeckVisuals withFavorite(String deckId, bool favorite) {
+    final f = Set<String>.of(favorites);
+    if (favorite) {
+      f.add(deckId);
+    } else {
+      f.remove(deckId);
+    }
+    return DeckVisuals(subjects, f);
   }
 
   Map<String, Object?> toJson() => {
         'subjects': {for (final e in subjects.entries) e.key: e.value.name},
+        if (favorites.isNotEmpty) 'favorites': (favorites.toList()..sort()),
       };
 
   static DeckVisuals fromJson(Map<String, Object?> j) {
     final raw = j['subjects'];
-    if (raw is! Map) return const DeckVisuals();
     final m = <String, DeckSubject>{};
-    raw.forEach((k, v) {
-      final s = DeckSubject.fromName(v);
-      if (k is String && s != null) m[k] = s;
-    });
-    return DeckVisuals(m);
+    if (raw is Map) {
+      raw.forEach((k, v) {
+        final s = DeckSubject.fromName(v);
+        if (k is String && s != null) m[k] = s;
+      });
+    }
+    final rawFav = j['favorites'];
+    final f = <String>{
+      if (rawFav is List)
+        for (final id in rawFav)
+          if (id is String && id.isNotEmpty) id,
+    };
+    return DeckVisuals(m, f);
   }
 }
 

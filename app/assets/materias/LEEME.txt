@@ -1,0 +1,4 @@
+Medallones de materias (arte aportado por el dueno de Repasa), recortados y
+reducidos a 384 x 384 px en WebP con transparencia. El nombre del archivo es la
+materia (DeckSubject) que ilustra; "idiomas" es el medallon de ingles
+estadounidense. Las materias sin archivo usan su icono dibujado.

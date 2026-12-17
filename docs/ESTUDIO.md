@@ -60,9 +60,20 @@ ni las reglas de vidas. Los exámenes siguen sin escribir en FSRS ni quitar vida
   `extra_study.dart` expone `loadExtraStudyScope` para compartir el cálculo.
 - Con movimiento reducido, los avisos aparecen y se van sin desplazarse.
 
+## Racha con llamas (después de la fase 3)
+
+- Decisión del dueño: la racha suma con «Medio» y «Bien»; «Difícil» y «Muy difícil» la
+  cortan (`StudyStreak.counts`).
+- Niveles 5, 15, 30, 50, 100 y 200 (`studyStreakTiers`), cada uno con su llama
+  (`app/assets/racha/`, arte del dueño reducido a 160 px de alto: GIF animado y PNG
+  fijo para movimiento reducido).
+- Al alcanzar un nivel aparece `StudyStreakCelebration` 2,8 s (en pantallas anchas en
+  la columna libre de la derecha; en las demás, abajo). No aparece en modo concentración.
+- El distintivo «N seguidas» lleva la llama del nivel alcanzado desde 5.
+
 ## Pendiente
 
-- Fase 4: lista de Mazos y detalle de mazo.
+- Fase 4: lista de Mazos y detalle de mazo (esperando la maqueta del dueño).
 - Fase 5: pruebas, capturas web y pulido.
 - Herramientas de la maqueta que aún no existen en la app: marcar tarjeta,
   agregar imagen desde la sesión, etiquetas. «Puntos clave» no es un campo de las

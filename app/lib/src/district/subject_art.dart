@@ -20,7 +20,98 @@ Color subjectHue(DeckSubject s) => switch (s) {
       DeckSubject.derecho => const Color(0xFF6A5A3A),
       DeckSubject.idiomas => const Color(0xFF3A5A8A),
       DeckSubject.general => const Color(0xFF4A4458),
+      DeckSubject.fisiopatologia => const Color(0xFF8A3A3A),
+      DeckSubject.histologia => const Color(0xFF9A5A4A),
+      DeckSubject.medicinaInterna => const Color(0xFF5A4A3A),
+      DeckSubject.obstetricia => const Color(0xFFA0604A),
     };
+
+/// Medallón ilustrado de la materia (arte del dueño de Repasa), o `null` si
+/// esa materia aún no tiene uno.
+String? subjectArtAsset(DeckSubject s) => switch (s) {
+      DeckSubject.anatomia => 'assets/materias/anatomia.webp',
+      DeckSubject.cardiologia => 'assets/materias/cardiologia.webp',
+      DeckSubject.cirugia => 'assets/materias/cirugia.webp',
+      DeckSubject.farmacologia => 'assets/materias/farmacologia.webp',
+      DeckSubject.fisiopatologia => 'assets/materias/fisiopatologia.webp',
+      DeckSubject.ginecologia => 'assets/materias/ginecologia.webp',
+      DeckSubject.histologia => 'assets/materias/histologia.webp',
+      DeckSubject.idiomas => 'assets/materias/idiomas.webp',
+      DeckSubject.medicinaInterna => 'assets/materias/medicina_interna.webp',
+      DeckSubject.obstetricia => 'assets/materias/obstetricia.webp',
+      DeckSubject.pediatria => 'assets/materias/pediatria.webp',
+      DeckSubject.urgencias => 'assets/materias/urgencias.webp',
+      DeckSubject.general ||
+      DeckSubject.neurologia ||
+      DeckSubject.biologia ||
+      DeckSubject.infectologia ||
+      DeckSubject.derecho =>
+        null,
+    };
+
+/// Medallón redondo de la materia: su ilustración si la tiene; si no, el
+/// icono dorado sobre su tono, dentro de un aro de bronce.
+class SubjectMedallion extends StatelessWidget {
+  const SubjectMedallion({super.key, required this.subject, this.size = 96});
+
+  final DeckSubject subject;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final art = subjectArtAsset(subject);
+    final Widget body;
+    if (art != null) {
+      body = Image.asset(
+        art,
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => _ring(),
+      );
+    } else {
+      body = _ring();
+    }
+    return Semantics(
+      label: 'Medallón de ${subject.label}',
+      image: true,
+      child: SizedBox.square(dimension: size, child: body),
+    );
+  }
+
+  Widget _ring() {
+    final hue = subjectHue(subject);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: const SweepGradient(colors: [
+          Color(0xFF8A5A2B),
+          Color(0xFFE6B55A),
+          Color(0xFF8A5A2B),
+          Color(0xFFCF9A4A),
+          Color(0xFF8A5A2B),
+        ]),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: size * 0.08)],
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(size * 0.07),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(
+              colors: [Color.lerp(hue, Colors.black, 0.25)!, Color.lerp(hue, Colors.black, 0.7)!],
+            ),
+          ),
+          child: Center(
+            child: ExcludeSemantics(child: SubjectGlyph(subject: subject, size: size * 0.5)),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// Icono temático dibujado en trazo dorado.
 class SubjectGlyph extends StatelessWidget {
@@ -107,7 +198,7 @@ class SubjectGlyphPainter extends CustomPainter {
           ..lineTo(0.56, 0.7)
           ..lineTo(0.8, 0.7);
         canvas.drawPath(ecg, st..strokeWidth = 0.04);
-      case DeckSubject.cardiologia:
+      case DeckSubject.cardiologia || DeckSubject.fisiopatologia:
         // Corazón anatómico estilizado: aurículas, ventrículos y grandes vasos.
         final heart = Path()
           ..moveTo(0.46, 0.34)
@@ -207,7 +298,7 @@ class SubjectGlyphPainter extends CustomPainter {
         for (final o in [const Offset(0.72, 0.2), const Offset(0.86, 0.32), const Offset(0.8, 0.48)]) {
           canvas.drawCircle(o, 0.05, fill);
         }
-      case DeckSubject.biologia:
+      case DeckSubject.biologia || DeckSubject.histologia:
         // Doble hélice.
         final a = Path();
         final b = Path();
@@ -241,7 +332,7 @@ class SubjectGlyphPainter extends CustomPainter {
           canvas.drawCircle(Offset(0.08, y), 0.08, st);
         }
         canvas.restore();
-      case DeckSubject.pediatria:
+      case DeckSubject.pediatria || DeckSubject.medicinaInterna:
         // Estetoscopio.
         final tube = Path()
           ..moveTo(0.3, 0.1)
@@ -256,7 +347,7 @@ class SubjectGlyphPainter extends CustomPainter {
         canvas.drawCircle(const Offset(0.74, 0.84), 0.08, st);
         canvas.drawCircle(const Offset(0.3, 0.1), 0.03, fill);
         canvas.drawCircle(const Offset(0.7, 0.1), 0.03, fill);
-      case DeckSubject.ginecologia:
+      case DeckSubject.ginecologia || DeckSubject.obstetricia:
         // Luna creciente que abraza una pequeña semilla (vida).
         final moon = Path()
           ..addOval(Rect.fromCircle(center: const Offset(0.48, 0.5), radius: 0.36))
