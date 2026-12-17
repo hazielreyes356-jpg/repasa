@@ -800,7 +800,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           ],
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(statsBelow ? 34 : 4),
-            child: statsBelow && s != null
+            child: statsBelow
                 ? Column(mainAxisSize: MainAxisSize.min, children: [
                     SizedBox(height: 30, child: Center(child: _barStats(context, s, q, colors.cinematic))),
                     progressBar,
