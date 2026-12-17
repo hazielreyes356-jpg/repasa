@@ -62,7 +62,11 @@ void main() {
         ),
       ));
       await settle(tester);
-      await tester.tap(find.byTooltip('Estudiar Fisiología cardiovascular'));
+      // En teléfono la fila del mazo queda bajo el pliegue: se desplaza hasta verla.
+      final estudiar = find.byTooltip('Estudiar Fisiología cardiovascular');
+      await tester.ensureVisible(estudiar);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(estudiar);
       await settle(tester);
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
       await settle(tester);

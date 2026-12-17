@@ -60,7 +60,7 @@ class StudyCardFrame extends StatelessWidget {
           top: -18,
           left: 24,
           right: 24,
-          child: Center(child: StudyTopicBadge(label: topic!)),
+          child: Center(child: StudyTopicBadge(label: topic)),
         ),
     ]);
   }
