@@ -2,6 +2,7 @@ import 'package:meta/meta.dart';
 
 import '../data/cards_repository.dart';
 import '../data/database.dart';
+import '../db/sql_executor.dart';
 import '../domain/deck_tree.dart';
 import '../domain/models.dart';
 import '../domain/preferences.dart';

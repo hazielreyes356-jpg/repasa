@@ -129,7 +129,8 @@ class SubjectGlyph extends StatelessWidget {
       );
 }
 
-/// Miniatura ilustrada de la materia: fondo con su tono, viñeta y el icono.
+/// Miniatura de la materia: su medallón si lo tiene; si no, fondo con su
+/// tono, viñeta y el icono.
 class SubjectBadge extends StatelessWidget {
   const SubjectBadge({super.key, required this.subject, this.size = 52});
 
@@ -138,6 +139,8 @@ class SubjectBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Con medallón del dueño, se usa en todas partes (Inicio, mapa, Mazos…).
+    if (subjectArtAsset(subject) != null) return SubjectMedallion(subject: subject, size: size);
     final hue = subjectHue(subject);
     return Container(
       width: size,

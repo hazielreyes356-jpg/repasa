@@ -33,6 +33,8 @@ FSRS, las tarjetas ni el esquema de la base de datos (no hay SQL).
   Obstetricia; las materias elegidas a mano no cambian.
 - Neurología, Biología, Infectología, Derecho y General usan su icono dibujado en un
   aro de bronce (`SubjectMedallion`) hasta tener medallón.
+- `SubjectBadge` (Inicio, mapa, distritos) muestra el medallón cuando la materia lo
+  tiene; las demás siguen con su icono en el cuadro de color.
 
 ## Fase 4B: ficha del mazo (`/mazos/<id>`)
 

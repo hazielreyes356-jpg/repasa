@@ -136,6 +136,16 @@ class _DeckDetailScreenState extends ConsumerState<DeckDetailScreen> {
         onSurvival: () => _act(context, e, 'survival'),
         onCustom: () => _act(context, e, 'custom'),
       );
+      final Widget tabBody = switch (_tab) {
+        DeckTab.content => _ContentTab(
+            entry: e,
+            wide: wide,
+            onSeeHistory: () => setState(() => _tab = DeckTab.activity),
+          ),
+        DeckTab.stats => _StatsTab(entry: e, onOpenStats: () => _act(context, e, 'stats')),
+        DeckTab.activity => _ActivityTab(deckId: e.deck.id),
+        DeckTab.manage => _ManageTab(entry: e, onAction: (a) => _act(context, e, a)),
+      };
       return SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(pad, 0, pad, 32),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -154,16 +164,7 @@ class _DeckDetailScreenState extends ConsumerState<DeckDetailScreen> {
           const SizedBox(height: 18),
           _Tabs(selected: _tab, onSelected: (t) => setState(() => _tab = t)),
           const SizedBox(height: 14),
-          switch (_tab) {
-            DeckTab.content => _ContentTab(
-                entry: e,
-                wide: wide,
-                onSeeHistory: () => setState(() => _tab = DeckTab.activity),
-              ),
-            DeckTab.stats => _StatsTab(entry: e, onOpenStats: () => _act(context, e, 'stats')),
-            DeckTab.activity => _ActivityTab(deckId: e.deck.id),
-            DeckTab.manage => _ManageTab(entry: e, onAction: (a) => _act(context, e, a)),
-          },
+          tabBody,
           const SizedBox(height: 18),
           _ActionBar(entry: e, onAction: (a) => _act(context, e, a), onImport: () => context.push('/importar')),
         ]),
