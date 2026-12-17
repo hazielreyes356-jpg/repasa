@@ -5,6 +5,7 @@ import 'package:repasa_core/repasa_core.dart';
 import 'auth_callback.dart';
 import 'clinical/clinical_run_screen.dart';
 import 'clinical/clinical_screen.dart';
+import 'decks/deck_detail_screen.dart';
 import 'evaluation/cases_screen.dart';
 import 'evaluation/convert_cards_screen.dart';
 import 'evaluation/error_archive_screen.dart';
@@ -85,7 +86,14 @@ GoRouter buildRouter({AccountLock? lock}) => GoRouter(
               GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
             ]),
             StatefulShellBranch(routes: [
-              GoRoute(path: '/mazos', builder: (_, _) => const DecksScreen()),
+              GoRoute(
+                path: '/mazos',
+                builder: (_, _) => const DecksScreen(),
+                routes: [
+                  // Ficha de un mazo (fase 4B del rediseño de Mazos).
+                  GoRoute(path: ':id', builder: (_, state) => DeckDetailScreen(deckId: state.pathParameters['id']!)),
+                ],
+              ),
             ]),
             StatefulShellBranch(routes: [
               GoRoute(path: '/examenes', builder: (_, _) => const ExamsScreen()),

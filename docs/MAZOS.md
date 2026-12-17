@@ -19,7 +19,7 @@ FSRS, las tarjetas ni el esquema de la base de datos (no hay SQL).
 - Favoritos: se guardan en `deck_visuals` (ajuste que ya se sincronizaba), sin SQL.
 - Vista y orden se recuerdan mientras la app está abierta; por omisión, cuadrícula
   en pantallas anchas y lista en el teléfono.
-- Tocar una tarjeta sigue abriendo el estudio (la ficha del mazo llega en la 4B).
+- Tocar una tarjeta abre la ficha del mazo (4B); «Estudiar» empieza la sesión.
 
 ## Materias y medallones
 
@@ -34,11 +34,34 @@ FSRS, las tarjetas ni el esquema de la base de datos (no hay SQL).
 - Neurología, Biología, Infectología, Derecho y General usan su icono dibujado en un
   aro de bronce (`SubjectMedallion`) hasta tener medallón.
 
+## Fase 4B: ficha del mazo (`/mazos/<id>`)
+
+- `app/lib/src/decks/deck_detail_screen.dart`, dentro del menú lateral.
+- Cabecera: medallón, nombre, descripción, tarjetas, materia y submazos; volver a
+  «Mazos» (o «Mazos › padre» en un submazo).
+- Resumen: Nuevas / Aprendiendo / Repaso de hoy, «Avance del mazo» (% estudiado; la
+  maqueta decía «Dominio») y recuerdo estimado de FSRS; botones Estudiar,
+  Supervivencia y Repaso personalizado (las mismas acciones de siempre).
+- Pestaña Contenido:
+  - Temario (`DeckInsightsRepository.syllabus`, núcleo): submazos en su orden; en un
+    mazo sin submazos, temas por etiquetas jerárquicas. Si todas las etiquetas
+    comparten el primer segmento (`Obstetricia::…`), se baja al siguiente nivel; ese
+    nivel da los temas y el siguiente los subtemas (palomita = «Dominado»). Nombres
+    legibles («Tema_10_Hipertension» → «Tema 10 · Hipertension») y orden natural.
+    Un tema que abarca todo el mazo no se muestra.
+  - Puntos débiles: temas del fondo del temario con 5 o más estudiadas y recuerdo
+    estimado bajo el 90 %, el más bajo primero (máx. 4).
+  - Actividad reciente (`DeckInsightsRepository.sessions`): respuestas seguidas sin
+    pausas de más de 30 min; estudio FSRS, práctica o supervivencia; % recordadas
+    (todo menos «Muy difícil»). Las deshechas no cuentan.
+  - Próximo examen: el más cercano cuyo temario incluye el mazo, un submazo o un mazo
+    que lo contiene; avance del temario y minutos del plan de hoy.
+  - Barra: Agregar tarjetas, Editar mazo, Importar (CSV o paquete), Exportar CSV, «…».
+- Pestañas Estadísticas (resumen y enlace a las completas), Actividad (historial) y
+  Administrar (las acciones del menú del mazo). Se pulen en la 4C.
+
 ## Pendiente
 
-- 4B: ficha del mazo (cabecera, contadores, dominio y recuerdo, Estudiar /
-  Supervivencia / Repaso personalizado, temario por submazos o etiquetas, puntos
-  débiles, actividad reciente, próximo examen, barra de acciones).
 - 4C: pestañas Estadísticas, Actividad y Administrar; diálogo «Editar mazo».
 - 4D: teléfono, tableta, capturas y pulido.
 - Importar paquetes de Anki (.apkg) no existe; queda fuera.

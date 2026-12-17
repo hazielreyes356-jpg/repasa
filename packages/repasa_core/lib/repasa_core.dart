@@ -52,6 +52,7 @@ export 'src/io/backup.dart';
 export 'src/io/content_package.dart';
 export 'src/io/csv.dart';
 export 'src/io/csv_import.dart';
+export 'src/knowledge/deck_insights.dart';
 export 'src/knowledge/district_map.dart';
 export 'src/knowledge/skill_tree.dart';
 export 'src/learning/error_log.dart';

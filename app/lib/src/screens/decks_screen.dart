@@ -270,11 +270,12 @@ class _DecksScreenState extends ConsumerState<DecksScreen> {
     final d = e.deck;
     final hasKids = e.overview.node.children.isNotEmpty;
     return DeckCardActions(
+      // Tocar el mazo abre su ficha; «Estudiar» empieza la sesión.
       onOpen: () {
         if (_selecting) {
           _toggleSelected(d.id);
         } else {
-          _study(context, e);
+          context.push('/mazos/${Uri.encodeComponent(d.id)}');
         }
       },
       onStudy: () => _study(context, e),

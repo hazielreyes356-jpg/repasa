@@ -47,13 +47,20 @@ void main() {
         await db.decks.create(name: 'Obstetricia'),
         await db.decks.create(name: 'Anatomía', description: 'Estructura del cuerpo por regiones.'),
       ];
+      const temas = ['Tema_1_Bases', 'Tema_2_Cardiopatia_isquemica', 'Tema_3_Insuficiencia_cardiaca', 'Tema_4_Arritmias'];
+      final sched = RepasaScheduler(const StudyPreferences().scheduler);
       for (final d in decks) {
-        for (var i = 0; i < 4; i++) {
-          await db.notes.create(
+        for (var i = 0; i < 8; i++) {
+          final r = await db.notes.create(
             noteTypeId: BuiltinNoteTypes.basicId,
             fields: {'front': 'Pregunta de prueba $i', 'back': 'Respuesta de prueba $i'},
             deckId: d.id,
+            tags: d == decks.first ? ['Cardiologia::${temas[i % temas.length]}'] : const [],
           );
+          if (d == decks.first && i < 3) {
+            final card = (await db.cards.forNote(r.note.id)).single.id;
+            await db.reviews.answer(cardId: card, rating: i == 0 ? ReviewRating.again : ReviewRating.good, scheduler: sched);
+          }
         }
       }
       final key = GlobalKey();
@@ -90,6 +97,13 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
       await settle(tester);
       await guardar('lista');
+
+      // Ficha del mazo (fase 4B).
+      GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/mazos/${decks.first.id}');
+      await settle(tester);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
+      await settle(tester);
+      await guardar('ficha');
       expect(tester.takeException(), isNull);
     }, skip: _salida == null);
   }
