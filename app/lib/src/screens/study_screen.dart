@@ -27,6 +27,7 @@ import '../input/gamepad_input.dart';
 import '../input/pad_bar.dart';
 import '../music/music_controller.dart';
 import '../state/providers.dart';
+import '../study/study_kit.dart';
 import '../survival/survival_providers.dart';
 import '../theme/app_theme.dart';
 import '../widgets/card_view.dart';
@@ -99,6 +100,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   Map<ReviewRating, ReviewOutcome>? _preview;
   Object? _error;
   String _title = 'Estudiar';
+
+  /// Árbol de mazos, para mostrar el tema (mazo) de cada tarjeta.
+  DeckTree? _tree;
   final _cardWatch = Stopwatch();
   final _sessionWatch = Stopwatch();
   int? _xpAtStart;
@@ -238,6 +242,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         );
       }
       _session = session;
+      try {
+        _tree = await db.decks.tree();
+      } on Object {
+        _tree = null;
+      }
       // "Continuar donde lo dejaste": solo sesiones que se pueden reabrir
       // con su ruta (no las de una lista de tarjetas concreta). Se reabren
       // sin límite de tiempo.
@@ -596,6 +605,38 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     return '$m:${s.toString().padLeft(2, '0')}';
   }
 
+  /// Contadores de tarjetas restantes y cronómetro de la barra superior. En
+  /// pantallas estrechas se reducen para no desbordar.
+  Widget _barStats(BuildContext context, StudySession s, QueueColors q, bool cinematic) {
+    final narrow = MediaQuery.sizeOf(context).width < 520;
+    final stats = Row(mainAxisSize: MainAxisSize.min, children: [
+      Semantics(
+        label: 'Restantes: ${s.remaining.newCount} nuevas, '
+            '${s.remaining.learning} en aprendizaje, ${s.remaining.review} repasos',
+        child: ExcludeSemantics(
+          child: Row(children: [
+            _QueueCount(s.remaining.newCount, q.newCard, current: s.currentKind == QueueKind.newCard),
+            _QueueCount(s.remaining.learning, q.learning, current: s.currentKind == QueueKind.learning),
+            _QueueCount(s.remaining.review, q.review,
+                current: s.currentKind == QueueKind.review || s.currentKind == QueueKind.custom),
+          ]),
+        ),
+      ),
+      const SizedBox(width: 8),
+      if (cinematic)
+        StudyTimerPill(text: _clock(_sessionWatch.elapsed), compact: narrow)
+      else
+        Text(_clock(_sessionWatch.elapsed),
+            style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()])),
+      const SizedBox(width: 4),
+    ]);
+    if (!narrow) return stats;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 150),
+      child: FittedBox(fit: BoxFit.scaleDown, child: stats),
+    );
+  }
+
   String _subtitle() {
     final battle = _battle;
     if (battle != null) {
@@ -634,6 +675,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         appBar: PadExcludedBar(
           excluding: _paused,
           child: AppBar(
+          backgroundColor: colors.cinematic ? const Color(0xE60A0D14) : null,
+          scrolledUnderElevation: 0,
           leading: IconButton(
             tooltip: 'Salir (Esc)',
             icon: const Icon(Icons.close),
@@ -643,8 +686,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
             Text(_title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: colors.cinematic ? displayFont(size: 19, color: colors.text) : null),
-            Text(_subtitle(), style: TextStyle(fontSize: 11.5, color: colors.muted)),
+                style: colors.cinematic ? displayFont(size: 20, color: colors.text, spacing: 2.2) : null),
+            Text(_subtitle(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 11.5, color: colors.muted, letterSpacing: colors.cinematic ? 0.9 : null)),
           ]),
           actions: [
             if (musicLoaded)
@@ -653,23 +699,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 icon: Icon(musicPlaying ? Icons.music_note_rounded : Icons.music_off_rounded),
                 onPressed: ref.read(musicControllerProvider.notifier).toggle,
               ),
-            if (s != null && _status != SessionStatus.finished && !_endedByTime && !_battleOver) ...[
-              Semantics(
-                label: 'Restantes: ${s.remaining.newCount} nuevas, '
-                    '${s.remaining.learning} en aprendizaje, ${s.remaining.review} repasos',
-                child: ExcludeSemantics(
-                  child: Row(children: [
-                    _QueueCount(s.remaining.newCount, q.newCard, current: s.currentKind == QueueKind.newCard),
-                    _QueueCount(s.remaining.learning, q.learning, current: s.currentKind == QueueKind.learning),
-                    _QueueCount(s.remaining.review, q.review,
-                        current: s.currentKind == QueueKind.review || s.currentKind == QueueKind.custom),
-                  ]),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text(_clock(_sessionWatch.elapsed),
-                  style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()])),
-            ],
+            if (s != null && _status != SessionStatus.finished && !_endedByTime && !_battleOver)
+              _barStats(context, s, q, colors.cinematic),
             IconButton(
               tooltip: _battle != null ? 'En un combate no se puede deshacer' : 'Deshacer (Ctrl+Z)',
               icon: const Icon(Icons.undo),
@@ -702,6 +733,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                       ? (_sessionWatch.elapsed.inMilliseconds / _limit!.inMilliseconds).clamp(0.0, 1.0)
                       : s.progress,
               minHeight: 4,
+              color: colors.cinematic ? DistrictPalette.fire : null,
+              backgroundColor: colors.cinematic ? DistrictPalette.gold.withValues(alpha: 0.16) : null,
               semanticsLabel: 'Progreso de la sesión',
             ),
           ),
@@ -714,6 +747,18 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         ]),
       ),
     );
+  }
+
+  /// Superficie de la tarjeta: en el tema cinematográfico, el marco oscuro con
+  /// la insignia del tema; en el clásico, la superficie de siempre.
+  Widget _cardSurface(
+    BuildContext context, {
+    required CardStyle style,
+    required String topic,
+    required Widget child,
+  }) {
+    if (DistrictColors.of(context).cinematic) return StudyCardFrame(topic: topic, child: child);
+    return FlashcardSurface(style: style, child: child);
   }
 
   Widget _body(BuildContext context, AppearancePreferences appearance) {
@@ -819,9 +864,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 32, 20, 32),
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 760),
-                    child: FlashcardSurface(
+                    constraints: BoxConstraints(maxWidth: wide ? 900 : 760),
+                    child: _cardSurface(
+                      context,
                       style: look.cardStyle,
+                      topic: _tree?.deck(item.card.deckId)?.name ?? _title,
                       child: AnimatedSize(
                         duration: MotionScope.duration(context, const Duration(milliseconds: 220)),
                         curve: Curves.easeOutCubic,
@@ -866,6 +913,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
             preview: _preview,
             onReveal: _reveal,
             onAnswer: _answer,
+            onEdit: () => unawaited(_editCurrent()),
+            onSuspend: () => unawaited(_suspendCurrent()),
           ),
         ]);
     }
@@ -885,6 +934,7 @@ class _QueueCount extends StatelessWidget {
           '$value',
           style: TextStyle(
             color: color,
+            fontSize: 17,
             fontWeight: FontWeight.w700,
             decoration: current ? TextDecoration.underline : null,
             decorationThickness: 2,
@@ -900,6 +950,8 @@ class _AnswerBar extends StatelessWidget {
     required this.preview,
     required this.onReveal,
     required this.onAnswer,
+    required this.onEdit,
+    required this.onSuspend,
   });
 
   final bool showBack;
@@ -907,44 +959,85 @@ class _AnswerBar extends StatelessWidget {
   final Map<ReviewRating, ReviewOutcome>? preview;
   final VoidCallback onReveal;
   final void Function(ReviewRating) onAnswer;
+  final VoidCallback onEdit;
+  final VoidCallback onSuspend;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final cinematic = DistrictColors.of(context).cinematic;
+    final narrow = MediaQuery.sizeOf(context).width < 600;
     return Material(
-      color: DistrictColors.of(context).cinematic ? const Color(0xE6101319) : scheme.surfaceContainer,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: !showBack
-                ? SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: FilledButton(
-                      onPressed: onReveal,
-                      child: const Text('Mostrar respuesta  ·  Espacio',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                    ),
-                  )
-                : Row(children: [
-                    for (final r in ReviewRating.values) ...[
-                      if (r != ReviewRating.again) const SizedBox(width: 8),
-                      Expanded(
-                        child: _RatingButton(
-                          rating: r,
-                          interval: preview?[r]?.interval,
-                          enabled: !busy,
-                          onPressed: () => onAnswer(r),
-                        ),
-                      ),
-                    ],
-                  ]),
+      color: cinematic ? const Color(0xE60A0D14) : scheme.surfaceContainer,
+      child: DecoratedBox(
+        decoration: cinematic
+            ? BoxDecoration(
+                border: Border(top: BorderSide(color: DistrictPalette.gold.withValues(alpha: 0.35))),
+              )
+            : const BoxDecoration(),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 900),
+              child: !showBack ? _reveal(cinematic, narrow) : _ratings(cinematic),
+            ),
           ),
         ),
       ),
     );
+  }
+
+  Widget _reveal(bool cinematic, bool narrow) {
+    if (!cinematic) {
+      return SizedBox(
+        width: double.infinity,
+        height: 56,
+        child: FilledButton(
+          onPressed: onReveal,
+          child: const Text('Mostrar respuesta  ·  Espacio',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+        ),
+      );
+    }
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: StudyRevealButton(onPressed: onReveal, showKeyHint: !narrow),
+        ),
+      ),
+      const SizedBox(height: 10),
+      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        StudyToolButton(icon: Icons.edit_outlined, tooltip: 'Editar nota (E)', onPressed: onEdit),
+        const SizedBox(width: 10),
+        StudyToolButton(icon: Icons.visibility_off_outlined, tooltip: 'Suspender tarjeta', onPressed: onSuspend),
+      ]),
+    ]);
+  }
+
+  Widget _ratings(bool cinematic) {
+    return Row(children: [
+      for (final r in ReviewRating.values) ...[
+        if (r != ReviewRating.again) const SizedBox(width: 8),
+        Expanded(
+          child: cinematic
+              ? StudyRatingButton(
+                  grade: GameGrade.fromRating(r),
+                  intervalLabel: preview?[r]?.interval == null ? null : formatInterval(preview![r]!.interval),
+                  tooltip: '${GameGrade.fromRating(r).label} · FSRS ${r.label} (tecla ${r.value})',
+                  enabled: !busy,
+                  onPressed: () => onAnswer(r),
+                )
+              : _RatingButton(
+                  rating: r,
+                  interval: preview?[r]?.interval,
+                  enabled: !busy,
+                  onPressed: () => onAnswer(r),
+                ),
+        ),
+      ],
+    ]);
   }
 }
 
