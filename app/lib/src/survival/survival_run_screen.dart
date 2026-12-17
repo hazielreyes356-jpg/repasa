@@ -18,6 +18,8 @@ import '../input/gamepad_input.dart';
 import '../music/music_controller.dart';
 import '../screens/study_screen.dart';
 import '../state/providers.dart';
+import '../study/study_card_face.dart';
+import '../study/study_kit.dart';
 import '../widgets/card_view.dart';
 import 'heart_bar.dart';
 import 'survival_art.dart';
@@ -617,6 +619,35 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
                 size: wide ? 160 : 64,
                 bubbleMaxWidth: wide ? 210 : 280,
               );
+        final cinematic = DistrictColors.of(context).cinematic;
+        final face = AnimatedSize(
+                      duration: MotionScope.duration(context, const Duration(milliseconds: 220)),
+                      alignment: Alignment.topCenter,
+                      child: AnimatedSwitcher(
+                        duration: MotionScope.duration(context, const Duration(milliseconds: 240)),
+                        transitionBuilder: (child, a) => FadeTransition(
+                          opacity: a,
+                          child: ScaleTransition(scale: Tween(begin: 0.98, end: 1.0).animate(a), child: child),
+                        ),
+                        child: cinematic
+                            ? StudyCardFace(
+                                key: ValueKey('${item.card.id}-$_showBack'),
+                                card: item.card,
+                                note: item.note,
+                                type: item.type,
+                                showBack: _showBack,
+                                textScale: _textScale,
+                              )
+                            : CardFace(
+                                key: ValueKey('${item.card.id}-$_showBack'),
+                                card: item.card,
+                                note: item.note,
+                                type: item.type,
+                                showBack: _showBack,
+                                textScale: _textScale,
+                              ),
+                      ),
+                    );
         final card = GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _showBack ? null : _reveal,
@@ -631,29 +662,9 @@ class _SurvivalRunScreenState extends ConsumerState<SurvivalRunScreen> with Sing
                     _RulesBanner(rules: _rules, style: _style),
                     const SizedBox(height: 12),
                   ],
-                  FlashcardSurface(
-                    style: look.cardStyle,
-                    glow: _style.accent,
-                    child: AnimatedSize(
-                      duration: MotionScope.duration(context, const Duration(milliseconds: 220)),
-                      alignment: Alignment.topCenter,
-                      child: AnimatedSwitcher(
-                        duration: MotionScope.duration(context, const Duration(milliseconds: 240)),
-                        transitionBuilder: (child, a) => FadeTransition(
-                          opacity: a,
-                          child: ScaleTransition(scale: Tween(begin: 0.98, end: 1.0).animate(a), child: child),
-                        ),
-                        child: CardFace(
-                          key: ValueKey('${item.card.id}-$_showBack'),
-                          card: item.card,
-                          note: item.note,
-                          type: item.type,
-                          showBack: _showBack,
-                          textScale: _textScale,
-                        ),
-                      ),
-                    ),
-                  ),
+                  cinematic
+                      ? StudyCardFrame(glow: _style.accent, child: face)
+                      : FlashcardSurface(style: look.cardStyle, glow: _style.accent, child: face),
                 ]),
               ),
             ),
@@ -746,7 +757,9 @@ class _GradeBar extends StatelessWidget {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 760),
-            child: !showBack
+            child: DistrictColors.of(context).cinematic
+                ? _cinematicBar(context)
+                : !showBack
                 ? SizedBox(
                     width: double.infinity,
                     height: 56,
@@ -795,6 +808,35 @@ class _GradeBar extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Tema cinematográfico: mismos botones que la sesión de estudio.
+  Widget _cinematicBar(BuildContext context) {
+    if (!showBack) {
+      return Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: StudyRevealButton(
+            onPressed: onReveal,
+            showKeyHint: MediaQuery.sizeOf(context).width >= 600,
+          ),
+        ),
+      );
+    }
+    return Row(children: [
+      for (final g in GameGrade.values) ...[
+        if (g != GameGrade.veryHard) const SizedBox(width: 8),
+        Expanded(
+          child: StudyRatingButton(
+            grade: g,
+            intervalLabel: preview?[g.rating] == null ? null : formatInterval(preview![g.rating]!.interval),
+            tooltip: '${g.label} (tecla ${g.rating.value})',
+            enabled: !busy,
+            onPressed: () => onGrade(g),
+          ),
+        ),
+      ],
+    ]);
   }
 }
 

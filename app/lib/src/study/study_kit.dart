@@ -372,3 +372,117 @@ class StudyTimerPill extends StatelessWidget {
     );
   }
 }
+
+/// Etiqueta de sección («PREGUNTA», «RESPUESTA») centrada sobre el contenido.
+class StudySectionTag extends StatelessWidget {
+  const StudySectionTag({super.key, required this.label, this.alert = false});
+
+  final String label;
+
+  /// Tono rojo (para «PREGUNTA»); si no, oscuro.
+  final bool alert;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          color: alert ? DistrictPalette.crimson.withValues(alpha: 0.55) : const Color(0xFF11151F),
+          shape: BeveledRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: DistrictPalette.gold.withValues(alpha: 0.8)),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 5),
+          child: Text(label, style: displayFont(size: 13, weight: 600, color: DistrictPalette.ivory, spacing: 2.4)),
+        ),
+      ),
+    );
+  }
+}
+
+/// Línea dorada con un emblema al centro, entre la pregunta y la respuesta.
+class StudyLaurelDivider extends StatelessWidget {
+  const StudyLaurelDivider({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final line = Expanded(
+      child: Container(height: 1, color: DistrictPalette.gold.withValues(alpha: 0.45)),
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      child: Row(children: [
+        line,
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 12),
+          child: Icon(Icons.workspace_premium_outlined, size: 24, color: DistrictPalette.gold),
+        ),
+        line,
+      ]),
+    );
+  }
+}
+
+/// Panel del reverso (explicación, fuente, información). Empieza abierto; un
+/// toque en su título lo pliega, igual que antes del rediseño.
+class StudyPanel extends StatefulWidget {
+  const StudyPanel({super.key, required this.label, required this.icon, required this.child});
+
+  final String label;
+  final IconData icon;
+  final Widget child;
+
+  @override
+  State<StudyPanel> createState() => _StudyPanelState();
+}
+
+class _StudyPanelState extends State<StudyPanel> {
+  bool _open = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.28),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: DistrictPalette.gold.withValues(alpha: 0.4)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Semantics(
+              button: true,
+              expanded: _open,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(8),
+                onTap: () => setState(() => _open = !_open),
+                child: Row(children: [
+                  Icon(widget.icon, size: 20, color: DistrictPalette.gold),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(widget.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: displayFont(size: 14, weight: 600, color: DistrictPalette.gold, spacing: 1.6)),
+                  ),
+                  Icon(_open ? Icons.expand_less : Icons.expand_more,
+                      size: 20,
+                      color: DistrictPalette.gold,
+                      semanticLabel: _open ? 'Plegar' : 'Desplegar'),
+                ]),
+              ),
+            ),
+            if (_open) ...[
+              const SizedBox(height: 8),
+              widget.child,
+            ],
+          ]),
+        ),
+      ),
+    );
+  }
+}

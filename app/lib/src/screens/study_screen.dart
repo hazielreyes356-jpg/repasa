@@ -27,6 +27,7 @@ import '../input/gamepad_input.dart';
 import '../input/pad_bar.dart';
 import '../music/music_controller.dart';
 import '../state/providers.dart';
+import '../study/study_card_face.dart';
 import '../study/study_kit.dart';
 import '../survival/survival_providers.dart';
 import '../theme/app_theme.dart';
@@ -879,14 +880,23 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                             opacity: a,
                             child: ScaleTransition(scale: Tween(begin: 0.98, end: 1.0).animate(a), child: child),
                           ),
-                          child: CardFace(
-                            key: ValueKey('${item.card.id}-$_showBack'),
-                            card: item.card,
-                            note: item.note,
-                            type: item.type,
-                            showBack: _showBack,
-                            textScale: appearance.cardTextScale,
-                          ),
+                          child: DistrictColors.of(context).cinematic
+                              ? StudyCardFace(
+                                  key: ValueKey('${item.card.id}-$_showBack'),
+                                  card: item.card,
+                                  note: item.note,
+                                  type: item.type,
+                                  showBack: _showBack,
+                                  textScale: appearance.cardTextScale,
+                                )
+                              : CardFace(
+                                  key: ValueKey('${item.card.id}-$_showBack'),
+                                  card: item.card,
+                                  note: item.note,
+                                  type: item.type,
+                                  showBack: _showBack,
+                                  textScale: appearance.cardTextScale,
+                                ),
                         ),
                       ),
                     ),

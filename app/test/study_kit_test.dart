@@ -6,7 +6,10 @@ import 'package:repasa/src/district/district_theme.dart';
 import 'package:repasa/src/district/flashcard_surface.dart';
 import 'package:repasa/src/music/music_controller.dart';
 import 'package:repasa/src/state/providers.dart';
+import 'package:repasa/src/study/study_card_face.dart';
 import 'package:repasa/src/study/study_kit.dart';
+import 'package:repasa/src/widgets/image_viewer.dart';
+import 'package:repasa/src/widgets/media_image.dart';
 import 'package:repasa_core/repasa_core.dart';
 
 import 'widget_test.dart' show memoryDb, settle;
@@ -120,6 +123,105 @@ void main() {
     expect(edits, 1);
     await tester.tap(find.byTooltip('Sin acción'));
     expect(edits, 1);
+  });
+
+  group('StudyCardFace (vista de respuesta)', () {
+    const imgA = '0190c1a2-0000-7000-8000-0000000000a1';
+    const imgC = '0190c1a2-0000-7000-8000-0000000000c1';
+
+    NoteRecord note({String front = '¿Qué determina el volumen sistólico?', String explanation = 'Explicación de prueba'}) =>
+        NoteRecord(
+          id: 'n1',
+          noteTypeId: BuiltinNoteTypes.basicId,
+          fields: {'front': front, 'back': 'Precarga, poscarga y contractilidad', 'explanation': explanation},
+          tags: const [],
+          createdAt: 0,
+          updatedAt: 0,
+        );
+
+    final card = CardRecord(id: 'c1', noteId: 'n1', deckId: 'd', ord: 0, createdAt: 0, updatedAt: 0);
+
+    Future<void> pumpFace(WidgetTester tester, NoteRecord n, {required bool showBack, double width = 800}) async {
+      final db = await memoryDb();
+      await tester.pumpWidget(ProviderScope(
+        overrides: [databaseProvider.overrideWithValue(db)],
+        child: MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: Center(
+                child: SizedBox(
+                  width: width,
+                  child: StudyCardFace(card: card, note: n, type: BuiltinNoteTypes.basic, showBack: showBack),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ));
+    }
+
+    Finder rich(String t) => find.textContaining(t, findRichText: true);
+
+    testWidgets('antes de revelar solo está la pregunta', (tester) async {
+      await pumpFace(tester, note(), showBack: false);
+      expect(rich('volumen sistólico'), findsOneWidget);
+      expect(find.text('PREGUNTA'), findsNothing);
+      expect(find.text('RESPUESTA'), findsNothing);
+      expect(rich('Precarga'), findsNothing);
+      expect(rich('Explicación de prueba'), findsNothing);
+    });
+
+    testWidgets('al revelar: PREGUNTA, RESPUESTA, respuesta y panel de explicación', (tester) async {
+      await pumpFace(tester, note(), showBack: true);
+      expect(find.text('PREGUNTA'), findsOneWidget);
+      expect(find.text('RESPUESTA'), findsOneWidget);
+      expect(rich('volumen sistólico'), findsOneWidget);
+      expect(rich('Precarga, poscarga y contractilidad'), findsOneWidget);
+      expect(rich('Explicación de prueba'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('el panel de explicación se pliega y se despliega', (tester) async {
+      await pumpFace(tester, note(), showBack: true);
+      await tester.tap(find.text('Explicación'));
+      await tester.pump();
+      expect(rich('Explicación de prueba'), findsNothing);
+      await tester.tap(find.text('Explicación'));
+      await tester.pump();
+      expect(rich('Explicación de prueba'), findsOneWidget);
+    });
+
+    testWidgets('en pantallas anchas la imagen del reverso va al lado de los paneles', (tester) async {
+      final n = note(explanation: 'Explicación de prueba\n${Markup.imageRef(imgC)}');
+      await pumpFace(tester, n, showBack: true);
+      final images = tester.widgetList<MediaImage>(find.byType(MediaImage)).map((m) => m.mediaId).toList();
+      expect(images, [imgC]);
+      final imageLeft = tester.getTopLeft(find.byType(MediaImage)).dx;
+      final panelLeft = tester.getTopLeft(rich('Explicación de prueba')).dx;
+      expect(imageLeft, lessThan(panelLeft));
+      expect(rich('Explicación de prueba'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('en pantallas estrechas la imagen sigue en su sitio y no hay desbordes', (tester) async {
+      final n = note(explanation: 'Explicación de prueba\n${Markup.imageRef(imgC)}');
+      await pumpFace(tester, n, showBack: true, width: 360);
+      expect(find.byType(MediaImage), findsOneWidget);
+      expect(rich('Explicación de prueba'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('la imagen de la pregunta se queda en la pregunta y el visor las conoce todas', (tester) async {
+      final n = note(
+        front: '¿Qué ves?\n${Markup.imageRef(imgA)}',
+        explanation: 'Explicación de prueba\n${Markup.imageRef(imgC)}',
+      );
+      await pumpFace(tester, n, showBack: true);
+      final images = tester.widgetList<MediaImage>(find.byType(MediaImage)).map((m) => m.mediaId).toList();
+      expect(images, [imgA, imgC]);
+      final scope = tester.widget<ImageGalleryScope>(find.byType(ImageGalleryScope));
+      expect(scope.images.map((i) => i.mediaId), [imgA, imgC]);
+    });
   });
 
   testWidgets('la sesión de estudio usa el marco nuevo y el nombre del mazo como tema', (tester) async {
