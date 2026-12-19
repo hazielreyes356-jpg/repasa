@@ -179,7 +179,7 @@ class _DeckDetailScreenState extends ConsumerState<DeckDetailScreen> {
             summary,
           ],
           const SizedBox(height: 18),
-          _Tabs(selected: _tab, onSelected: (t) => setState(() => _tab = t)),
+          _Tabs(selected: _tab, compact: box.maxWidth < 720, onSelected: (t) => setState(() => _tab = t)),
           const SizedBox(height: 14),
           tabBody,
           const SizedBox(height: 18),
@@ -371,13 +371,30 @@ class _SummaryPanel extends StatelessWidget {
         ]),
       ),
       const SizedBox(height: 12),
-      Row(children: [
-        Expanded(child: DeckStudyButton(entry: entry, onPressed: onStudy)),
-        const SizedBox(width: 10),
-        Expanded(child: _OutlineAction(icon: Icons.favorite_border_rounded, label: 'Supervivencia', onPressed: onSurvival)),
-        const SizedBox(width: 10),
-        Expanded(child: _OutlineAction(icon: Icons.tune_rounded, label: 'Repaso personalizado', onPressed: onCustom)),
-      ]),
+      LayoutBuilder(builder: (context, box) {
+        final survival = _OutlineAction(icon: Icons.favorite_border_rounded, label: 'Supervivencia', onPressed: onSurvival);
+        final custom = _OutlineAction(icon: Icons.tune_rounded, label: 'Repaso personalizado', onPressed: onCustom);
+        final study = DeckStudyButton(entry: entry, onPressed: onStudy);
+        // En el teléfono, «Estudiar» ocupa todo el ancho y los otros dos se reparten debajo.
+        if (box.maxWidth < 520) {
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+            study,
+            const SizedBox(height: 10),
+            Row(children: [
+              Expanded(child: survival),
+              const SizedBox(width: 10),
+              Expanded(child: custom),
+            ]),
+          ]);
+        }
+        return Row(children: [
+          Expanded(child: study),
+          const SizedBox(width: 10),
+          Expanded(child: survival),
+          const SizedBox(width: 10),
+          Expanded(child: custom),
+        ]);
+      }),
     ]);
   }
 }
@@ -451,9 +468,10 @@ class _OutlineAction extends StatelessWidget {
 }
 
 class _Tabs extends StatelessWidget {
-  const _Tabs({required this.selected, required this.onSelected});
+  const _Tabs({required this.selected, required this.onSelected, this.compact = false});
 
   final DeckTab selected;
+  final bool compact;
   final ValueChanged<DeckTab> onSelected;
 
   @override
@@ -476,17 +494,23 @@ class _Tabs extends StatelessWidget {
                   borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
                   onTap: () => onSelected(t),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    padding: EdgeInsets.symmetric(horizontal: compact ? 14 : 16, vertical: 10),
                     decoration: BoxDecoration(
                       borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
                       color: t == selected ? DistrictPalette.crimson.withValues(alpha: 0.75) : Colors.transparent,
                       border: t == selected ? Border.all(color: DistrictPalette.gold.withValues(alpha: 0.8)) : null,
                     ),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(t.icon, size: 20, color: t == selected ? DistrictPalette.ivory : DistrictPalette.gold),
-                      const SizedBox(width: 8),
-                      Text(t.label, style: serifFont(size: 18, weight: 600, color: DistrictPalette.ivory)),
-                    ]),
+                    // En el teléfono solo la pestaña activa lleva texto, para que quepan las cuatro.
+                    child: Tooltip(
+                      message: t.label,
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(t.icon, size: 20, color: t == selected ? DistrictPalette.ivory : DistrictPalette.gold),
+                        if (!compact || t == selected) ...[
+                          const SizedBox(width: 8),
+                          Text(t.label, style: serifFont(size: 18, weight: 600, color: DistrictPalette.ivory)),
+                        ],
+                      ]),
+                    ),
                   ),
                 ),
               ),

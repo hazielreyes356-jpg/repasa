@@ -74,7 +74,14 @@ FSRS, las tarjetas ni el esquema de la base de datos (no hay SQL).
 - Sin cambios de base de datos ni de SQL. El diálogo «Editar mazo» se queda como está (lo comparte
   toda la app); se revisa aparte si hace falta.
 
+## Fase 4D: teléfono y tableta
+
+- Teléfono (menos de 720 px): «Estudiar» ocupa todo el ancho y «Supervivencia» y «Repaso
+  personalizado» se reparten debajo (antes el texto se encogía hasta ser ilegible). En las
+  pestañas de la ficha solo la activa lleva texto; las demás son icono con su nombre al mantener
+  pulsado, así caben las cuatro sin desplazar.
+- Tableta y escritorio sin cambios (las capturas de la 4C se veían bien).
+
 ## Pendiente
 
-- 4D: teléfono, tableta, capturas y pulido.
 - Importar paquetes de Anki (.apkg) no existe; queda fuera.

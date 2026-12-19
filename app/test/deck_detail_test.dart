@@ -165,6 +165,21 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('teléfono: Estudiar a todo lo ancho y solo la pestaña activa lleva texto', (tester) async {
+    final (db, id) = await seeded();
+    await open(tester, db, '/mazos/$id', const Size(390, 844));
+    expect(find.text('Contenido'), findsOneWidget);
+    expect(find.text('Estadísticas'), findsNothing);
+    expect(find.text('Supervivencia'), findsOneWidget);
+    expect(find.text('Repaso personalizado'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('pestana-stats')));
+    await settle(tester);
+    expect(find.text('Estadísticas'), findsOneWidget);
+    expect(find.text('Contenido'), findsNothing);
+    expect(tester.takeException(), isNull);
+    await close(tester);
+  });
+
   for (final (name, size) in const [
     ('teléfono', Size(390, 844)),
     ('tableta', Size(768, 1024)),
