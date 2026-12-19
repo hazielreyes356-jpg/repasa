@@ -119,4 +119,28 @@ void main() {
     expect(s.first.kind, DeckSessionKind.study);
     expect(s.first.endMs, greaterThan(s.last.endMs));
   });
+  test('respuestas por día: 14 días con ceros y sin contar lo deshecho', () async {
+    final deck = await d.deck('Pediatría');
+    final ids = await cards(deck.id, 4, const []);
+    final now = d.clock.nowUtc();
+    for (var i = 0; i < 3; i++) {
+      await d.db.reviews.answer(
+          cardId: ids[i],
+          rating: i == 0 ? ReviewRating.again : ReviewRating.good,
+          scheduler: sched,
+          nowUtc: now.subtract(Duration(days: i == 2 ? 0 : 2, minutes: i)));
+    }
+    // Un repaso de hace 40 días queda fuera de la ventana.
+    await d.db.reviews.answer(
+        cardId: ids[3], rating: ReviewRating.good, scheduler: sched, nowUtc: now.subtract(const Duration(days: 40)));
+    final days = await DeckInsightsRepository(d.db).daily(deck.id, now: now.toLocal());
+    expect(days, hasLength(14));
+    final local = now.toLocal();
+    expect(days.last.day, DateTime(local.year, local.month, local.day));
+    expect(days.fold<int>(0, (a, b) => a + b.answered), 3);
+    expect(days.fold<int>(0, (a, b) => a + b.recalled), 2);
+    // Un mazo que no existe no falla.
+    final none = await DeckInsightsRepository(d.db).daily('no-existe', days: 3, now: now.toLocal());
+    expect(none.map((x) => x.answered), [0, 0, 0]);
+  });
 }

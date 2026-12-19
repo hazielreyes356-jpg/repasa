@@ -31,6 +31,12 @@ final deckSessionsProvider = FutureProvider.autoDispose.family<List<DeckSession>
   return DeckInsightsRepository(ref.watch(databaseProvider)).sessions(deckId);
 });
 
+/// Respuestas por día de los últimos 14 días (con submazos).
+final deckDailyProvider = FutureProvider.autoDispose.family<List<DeckDay>, String>((ref, deckId) {
+  ref.watch(dbRevisionProvider);
+  return DeckInsightsRepository(ref.watch(databaseProvider)).daily(deckId);
+});
+
 /// Pestañas de la ficha.
 enum DeckTab {
   content('Contenido', Icons.format_list_bulleted_rounded),
@@ -54,6 +60,17 @@ String formatWhen(int ms, DateTime now) {
   if (diff == 1) return 'Ayer, $hm';
   const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   return '${t.day} ${months[t.month - 1]}, $hm';
+}
+
+/// «Hoy», «Ayer» o «12 dic» (encabezado de los grupos de la actividad).
+String formatDayLabel(DateTime day, DateTime now) {
+  final today = DateTime(now.year, now.month, now.day);
+  final d = DateTime(day.year, day.month, day.day);
+  final diff = today.difference(d).inDays;
+  if (diff == 0) return 'Hoy';
+  if (diff == 1) return 'Ayer';
+  const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  return '${d.day} ${months[d.month - 1]}';
 }
 
 /// Ficha de un mazo «Academia del Distrito» (fase 4B, maqueta 2).
@@ -1005,48 +1022,173 @@ class _DaysPill extends StatelessWidget {
 
 // ------------------------------------------------- Estadísticas, Actividad…
 
-class _StatsTab extends StatelessWidget {
+class _StatsTab extends ConsumerWidget {
   const _StatsTab({required this.entry, required this.onOpenStats});
 
   final DeckEntry entry;
   final VoidCallback onOpenStats;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final o = entry.overview;
     final c = o.counts;
     final recall = entry.recall;
+    final daily = ref.watch(deckDailyProvider(entry.deck.id)).value;
+    final learning = o.seen > o.mature ? o.seen - o.mature : 0;
+    final segments = <(String, int, Color)>[
+      ('Maduras', o.mature, DistrictPalette.good),
+      ('En aprendizaje', learning, DistrictPalette.medium),
+      ('Sin empezar', o.rawNew, DistrictPalette.gold),
+      ('Suspendidas', c.suspended, DistrictPalette.muted),
+    ];
     final rows = <(String, String)>[
       ('Tarjetas', '${c.total}'),
       ('Estudiadas al menos una vez', '${o.seen}'),
       ('Maduras (21 días o más)', '${o.mature}'),
-      ('Sin empezar', '${o.rawNew}'),
-      ('Suspendidas', '${c.suspended}'),
       ('Recuerdo estimado (FSRS)', recall == null ? '—' : '${(recall * 100).round()} %'),
     ];
-    return BeveledPanel(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-        const _PanelTitle(icon: Icons.bar_chart_rounded, title: 'Resumen del mazo'),
-        for (final (k, v) in rows)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 5),
-            child: Row(children: [
-              Expanded(child: Text(k, style: const TextStyle(color: DistrictPalette.ivory))),
-              Text(v, style: const TextStyle(color: DistrictPalette.gold, fontWeight: FontWeight.w700)),
-            ]),
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      BeveledPanel(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          const _PanelTitle(icon: Icons.donut_small_rounded, title: 'Resumen del mazo'),
+          _CardsBreakdown(segments: segments),
+          const SizedBox(height: 10),
+          for (final (k, v) in rows)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(children: [
+                Expanded(child: Text(k, style: const TextStyle(color: DistrictPalette.ivory))),
+                Text(v, style: const TextStyle(color: DistrictPalette.gold, fontWeight: FontWeight.w700)),
+              ]),
+            ),
+        ]),
+      ),
+      const SizedBox(height: 14),
+      BeveledPanel(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          const _PanelTitle(icon: Icons.bar_chart_rounded, title: 'Últimos 14 días'),
+          if (daily == null)
+            const LinearProgressIndicator(minHeight: 2)
+          else
+            _DailyChart(days: daily),
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilledButton.icon(
+              onPressed: onOpenStats,
+              icon: const Icon(Icons.insights_rounded),
+              label: const Text('Ver estadísticas completas'),
+            ),
           ),
-        const SizedBox(height: 10),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: FilledButton.icon(
-            onPressed: onOpenStats,
-            icon: const Icon(Icons.insights_rounded),
-            label: const Text('Ver estadísticas completas'),
-          ),
+        ]),
+      ),
+    ]);
+  }
+}
+
+/// Barra apilada con las tarjetas del mazo por estado y su leyenda.
+class _CardsBreakdown extends StatelessWidget {
+  const _CardsBreakdown({required this.segments});
+
+  final List<(String, int, Color)> segments;
+
+  @override
+  Widget build(BuildContext context) {
+    final total = segments.fold<int>(0, (a, s) => a + s.$2);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      ClipRRect(
+        borderRadius: BorderRadius.circular(6),
+        child: SizedBox(
+          height: 12,
+          child: total == 0
+              ? ColoredBox(color: Colors.white.withValues(alpha: 0.08))
+              : Row(children: [
+                  for (final (_, n, color) in segments)
+                    if (n > 0) Expanded(flex: n, child: ColoredBox(color: color)),
+                ]),
         ),
+      ),
+      const SizedBox(height: 8),
+      Wrap(spacing: 14, runSpacing: 4, children: [
+        for (final (label, n, color) in segments)
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Container(width: 10, height: 10, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+            const SizedBox(width: 6),
+            Text('$label · $n', style: const TextStyle(fontSize: 12.5, color: DistrictPalette.muted)),
+          ]),
       ]),
-    );
+    ]);
+  }
+}
+
+/// Columnas con las respuestas de cada día; el color indica el recuerdo.
+class _DailyChart extends StatelessWidget {
+  const _DailyChart({required this.days});
+
+  final List<DeckDay> days;
+
+  static const _weekday = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+
+  @override
+  Widget build(BuildContext context) {
+    final total = days.fold<int>(0, (a, d) => a + d.answered);
+    final recalled = days.fold<int>(0, (a, d) => a + d.recalled);
+    final studied = days.where((d) => d.answered > 0).length;
+    final maxN = days.fold<int>(1, (a, d) => d.answered > a ? d.answered : a);
+    const barArea = 84.0;
+    final now = DateTime.now();
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      if (total == 0)
+        const Padding(
+          padding: EdgeInsets.symmetric(vertical: 6),
+          child: Text('Todavía no hay repasos en estos 14 días.', style: TextStyle(color: DistrictPalette.muted)),
+        )
+      else
+        SizedBox(
+          height: barArea + 34,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            for (final d in days)
+              Expanded(
+                child: Tooltip(
+                  message: '${formatDayLabel(d.day, now)}: '
+                      '${d.answered == 1 ? '1 tarjeta' : '${d.answered} tarjetas'}',
+                  child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
+                    if (d.answered > 0)
+                      FittedBox(
+                        child: Text('${d.answered}', style: const TextStyle(fontSize: 10, color: DistrictPalette.muted)),
+                      ),
+                    const SizedBox(height: 2),
+                    Container(
+                      width: 12,
+                      height: d.answered == 0 ? 3 : 4 + (barArea - 4) * d.answered / maxN,
+                      decoration: BoxDecoration(
+                        color: d.answered == 0
+                            ? Colors.white.withValues(alpha: 0.12)
+                            : (d.recalled / d.answered >= 0.8 ? DistrictPalette.good : DistrictPalette.medium),
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(_weekday[d.day.weekday - 1], style: const TextStyle(fontSize: 10.5, color: DistrictPalette.muted)),
+                    FittedBox(
+                      child: Text('${d.day.day}', style: const TextStyle(fontSize: 10.5, color: DistrictPalette.muted)),
+                    ),
+                  ]),
+                ),
+              ),
+          ]),
+        ),
+      const SizedBox(height: 6),
+      Text(
+        total == 0
+            ? 'Estudia hoy para empezar tu racha de días.'
+            : '${total == 1 ? '1 tarjeta' : '$total tarjetas'} en $studied ${studied == 1 ? 'día' : 'días'} · '
+                '${(recalled * 100 / total).round()} % recordadas',
+        style: const TextStyle(fontSize: 12.5, color: DistrictPalette.ivory),
+      ),
+    ]);
   }
 }
 
@@ -1059,6 +1201,12 @@ class _ActivityTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final sessions = ref.watch(deckSessionsProvider(deckId)).value;
     final now = DateTime.now();
+    // Sesiones agrupadas por el día en que terminaron (ya vienen de más nueva a más vieja).
+    final groups = <DateTime, List<DeckSession>>{};
+    for (final s in sessions ?? const <DeckSession>[]) {
+      final t = DateTime.fromMillisecondsSinceEpoch(s.endMs).toLocal();
+      groups.putIfAbsent(DateTime(t.year, t.month, t.day), () => []).add(s);
+    }
     return BeveledPanel(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
@@ -1068,7 +1216,23 @@ class _ActivityTab extends ConsumerWidget {
         else if (sessions.isEmpty)
           const Text('Aún no has estudiado este mazo.', style: TextStyle(color: DistrictPalette.muted))
         else ...[
-          for (final s in sessions) _SessionLine(session: s, now: now),
+          for (final g in groups.entries) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 2),
+              child: Row(children: [
+                Text(formatDayLabel(g.key, now).toUpperCase(),
+                    style: const TextStyle(fontSize: 12, letterSpacing: 1.2, color: DistrictPalette.gold, fontWeight: FontWeight.w700)),
+                const SizedBox(width: 10),
+                Expanded(child: Divider(color: DistrictPalette.gold.withValues(alpha: 0.3), height: 1)),
+                const SizedBox(width: 10),
+                Text(
+                  _dayTotal(g.value),
+                  style: const TextStyle(fontSize: 12, color: DistrictPalette.muted),
+                ),
+              ]),
+            ),
+            for (final s in g.value) _SessionLine(session: s, now: now),
+          ],
           const SizedBox(height: 6),
           const Text(
             'Una sesión son respuestas seguidas sin pausas de más de 30 minutos. Las respuestas deshechas no cuentan.',
@@ -1077,6 +1241,11 @@ class _ActivityTab extends ConsumerWidget {
         ],
       ]),
     );
+  }
+
+  static String _dayTotal(List<DeckSession> list) {
+    final n = list.fold<int>(0, (a, s) => a + s.answered);
+    return n == 1 ? '1 tarjeta' : '$n tarjetas';
   }
 }
 
@@ -1089,28 +1258,52 @@ class _ManageTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final d = entry.deck;
-    final items = <(String, IconData, String)>[
-      ('edit', Icons.edit_outlined, 'Editar nombre, descripción, color y límites'),
-      ('look', Icons.palette_outlined, 'Icono e ilustración'),
-      ('sub', Icons.create_new_folder_outlined, 'Nuevo submazo'),
-      ('browse', Icons.search_rounded, 'Ver y editar tarjetas'),
-      ('dup', Icons.copy_all_rounded, 'Duplicar'),
-      ('share', Icons.folder_zip_outlined, 'Compartir como paquete (.zip)'),
-      ('export', Icons.download_rounded, 'Exportar CSV'),
-      ('archive', Icons.inventory_2_outlined, d.archived ? 'Desarchivar' : 'Archivar'),
-      ('delete', Icons.delete_outline_rounded, 'Eliminar'),
-    ];
-    return BeveledPanel(
-      padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        for (final (action, icon, label) in items)
-          ListTile(
-            leading: Icon(icon, color: action == 'delete' ? DistrictPalette.crimson : DistrictPalette.gold),
-            title: Text(label, style: const TextStyle(color: DistrictPalette.ivory)),
-            onTap: () => onAction(action),
-          ),
+    final sections = <(String, List<(String, IconData, String)>)>[
+      ('Contenido', [
+        ('browse', Icons.search_rounded, 'Ver y editar tarjetas'),
+        ('sub', Icons.create_new_folder_outlined, 'Nuevo submazo'),
       ]),
-    );
+      ('Apariencia y ajustes', [
+        ('edit', Icons.edit_outlined, 'Editar nombre, descripción, color y límites'),
+        ('look', Icons.palette_outlined, 'Icono e ilustración'),
+      ]),
+      ('Copias y exportación', [
+        ('dup', Icons.copy_all_rounded, 'Duplicar'),
+        ('share', Icons.folder_zip_outlined, 'Compartir como paquete (.zip)'),
+        ('export', Icons.download_rounded, 'Exportar CSV'),
+      ]),
+      ('Zona delicada', [
+        ('archive', Icons.inventory_2_outlined, d.archived ? 'Desarchivar' : 'Archivar'),
+        ('delete', Icons.delete_outline_rounded, 'Eliminar'),
+      ]),
+    ];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      for (final (title, items) in sections) ...[
+        BeveledPanel(
+          padding: const EdgeInsets.fromLTRB(8, 12, 8, 6),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 8, bottom: 2),
+              child: Text(title.toUpperCase(),
+                  style: TextStyle(
+                    fontSize: 12,
+                    letterSpacing: 1.2,
+                    fontWeight: FontWeight.w700,
+                    color: title == 'Zona delicada' ? DistrictPalette.crimson : DistrictPalette.gold,
+                  )),
+            ),
+            for (final (action, icon, label) in items)
+              ListTile(
+                leading: Icon(icon, color: action == 'delete' ? DistrictPalette.crimson : DistrictPalette.gold),
+                title: Text(label, style: const TextStyle(color: DistrictPalette.ivory)),
+                trailing: const Icon(Icons.chevron_right_rounded, color: DistrictPalette.muted),
+                onTap: () => onAction(action),
+              ),
+          ]),
+        ),
+        const SizedBox(height: 10),
+      ],
+    ]);
   }
 }
 

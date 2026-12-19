@@ -104,6 +104,14 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
       await settle(tester);
       await guardar('ficha');
+      // Pestañas pulidas (fase 4C).
+      for (final t in const ['stats', 'activity', 'manage']) {
+        final tab = find.byKey(ValueKey('pestana-$t'));
+        await tester.ensureVisible(tab);
+        await tester.tap(tab);
+        await settle(tester);
+        await guardar('ficha_$t');
+      }
       expect(tester.takeException(), isNull);
     }, skip: _salida == null);
   }

@@ -62,8 +62,19 @@ FSRS, las tarjetas ni el esquema de la base de datos (no hay SQL).
 - Pestañas Estadísticas (resumen y enlace a las completas), Actividad (historial) y
   Administrar (las acciones del menú del mazo). Se pulen en la 4C.
 
+## Fase 4C: pestañas de la ficha
+
+- **Estadísticas:** barra con las tarjetas por estado (maduras, en aprendizaje, sin empezar,
+  suspendidas), cifras clave y una gráfica de los últimos 14 días (columnas por día; verde si
+  se recordó el 80 % o más). Sale de `DeckInsightsRepository.daily`; solo lectura.
+- **Actividad:** el historial de sesiones agrupado por día («Hoy», «Ayer», «12 dic») con el total
+  de tarjetas de cada día.
+- **Administrar:** las acciones ordenadas en secciones (Contenido, Apariencia y ajustes, Copias y
+  exportación, Zona delicada).
+- Sin cambios de base de datos ni de SQL. El diálogo «Editar mazo» se queda como está (lo comparte
+  toda la app); se revisa aparte si hace falta.
+
 ## Pendiente
 
-- 4C: pestañas Estadísticas, Actividad y Administrar; diálogo «Editar mazo».
 - 4D: teléfono, tableta, capturas y pulido.
 - Importar paquetes de Anki (.apkg) no existe; queda fuera.

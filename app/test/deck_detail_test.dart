@@ -68,6 +68,13 @@ void main() {
     expect(formatWhen(DateTime(2026, 12, 3, 18, 30).millisecondsSinceEpoch, now), '3 dic, 18:30');
   });
 
+  test('encabezados de día: hoy, ayer y día con mes', () {
+    final now = DateTime(2026, 12, 19, 11);
+    expect(formatDayLabel(DateTime(2026, 12, 19), now), 'Hoy');
+    expect(formatDayLabel(DateTime(2026, 12, 18, 23), now), 'Ayer');
+    expect(formatDayLabel(DateTime(2026, 12, 1), now), '1 dic');
+  });
+
   testWidgets('ficha: cabecera, temario por etiquetas, actividad, examen y pestañas', (tester) async {
     final (db, id) = await seeded();
     await open(tester, db, '/mazos/$id', const Size(1600, 1000));
@@ -97,14 +104,20 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('pestana-activity')));
     await settle(tester);
     expect(find.text('Historial de sesiones'), findsOneWidget);
+    expect(find.text('HOY'), findsOneWidget);
+    expect(find.text('2 tarjetas'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('pestana-stats')));
     await settle(tester);
     expect(find.text('Resumen del mazo'), findsOneWidget);
+    expect(find.text('Últimos 14 días'), findsOneWidget);
+    expect(find.textContaining('2 tarjetas en 1 día'), findsOneWidget);
+    expect(find.textContaining('Sin empezar · 5'), findsOneWidget);
     expect(find.text('Ver estadísticas completas'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('pestana-manage')));
     await settle(tester);
+    expect(find.text('Zona delicada'.toUpperCase()), findsOneWidget);
     expect(find.text('Duplicar'), findsOneWidget);
     expect(find.text('Eliminar'), findsOneWidget);
     expect(tester.takeException(), isNull);

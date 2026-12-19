@@ -42,6 +42,19 @@ class DeckSession {
   double get recallRate => answered == 0 ? 0 : recalled / answered;
 }
 
+/// Respuestas de un día en un mazo (para la gráfica de Estadísticas).
+@immutable
+class DeckDay {
+  const DeckDay({required this.day, required this.answered, required this.recalled});
+
+  /// Medianoche local del día.
+  final DateTime day;
+  final int answered;
+
+  /// Respuestas que no fueron «Muy difícil».
+  final int recalled;
+}
+
 /// Ficha de un mazo (solo lectura): temario, puntos débiles y actividad. Todo
 /// sale de las tarjetas y del historial; nada se guarda.
 class DeckInsightsRepository {
@@ -222,6 +235,43 @@ class DeckInsightsRepository {
         if (n.children.isEmpty && n.stats.studied >= minStudied && (n.stats.recall ?? 1) < below) n,
     ]..sort((a, b) => a.stats.recall!.compareTo(b.stats.recall!));
     return out.take(max).toList();
+  }
+
+  /// Respuestas por día de los últimos [days] días (el último es hoy), con
+  /// los submazos. Los repasos deshechos no cuentan. Siempre devuelve [days]
+  /// elementos, con ceros en los días sin estudio.
+  Future<List<DeckDay>> daily(String deckId, {int days = 14, DateTime? now}) async {
+    final today0 = now ?? DateTime.now();
+    final today = DateTime(today0.year, today0.month, today0.day);
+    final first = DateTime(today.year, today.month, today.day - (days - 1));
+    final answered = List<int>.filled(days, 0);
+    final recalled = List<int>.filled(days, 0);
+    final tree = await _db.decks.tree(includeArchived: true);
+    if (tree.deck(deckId) != null) {
+      final ids = tree.subtreeIds(deckId).toList();
+      for (var i = 0; i < ids.length; i += 400) {
+        final chunk = ids.sublist(i, i + 400 > ids.length ? ids.length : i + 400);
+        final marks = List.filled(chunk.length, '?').join(', ');
+        final rows = await _db.executor.select(
+          'SELECT l.reviewed_at, l.rating FROM review_logs l JOIN cards c ON c.id = l.card_id '
+          "WHERE l.undone = 0 AND l.rating IS NOT NULL AND l.kind IN ('review', 'cram') "
+          'AND l.reviewed_at >= ? AND c.deck_id IN ($marks)',
+          [first.millisecondsSinceEpoch, ...chunk],
+        );
+        for (final r in rows) {
+          final t = DateTime.fromMillisecondsSinceEpoch(r.int_('reviewed_at'));
+          final d = DateTime(t.year, t.month, t.day);
+          final idx = (d.difference(first).inHours / 24).round();
+          if (idx < 0 || idx >= days) continue;
+          answered[idx]++;
+          if (r.int_('rating') >= 2) recalled[idx]++;
+        }
+      }
+    }
+    return [
+      for (var i = 0; i < days; i++)
+        DeckDay(day: DateTime(first.year, first.month, first.day + i), answered: answered[i], recalled: recalled[i]),
+    ];
   }
 
   /// Sesiones recientes del mazo [deckId] con sus submazos (la más reciente
