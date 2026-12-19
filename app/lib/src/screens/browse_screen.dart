@@ -5,13 +5,15 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../district/district_theme.dart';
 import '../district/player_status.dart';
 import '../state/providers.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'study_screen.dart';
 
-/// Explorador de tarjetas: búsqueda, filtros, orden y acciones en lote.
+/// Explorador de tarjetas «Academia del Distrito»: búsqueda, filtros, orden y
+/// acciones en lote.
 class BrowseScreen extends ConsumerStatefulWidget {
   const BrowseScreen({super.key, this.initialDeckId, this.initialTag});
 
@@ -130,6 +132,8 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
     final tree = ref.watch(deckTreeProvider).value;
     final tags = ref.watch(tagCountsProvider).value ?? const <String, int>{};
     final selecting = _selected.isNotEmpty;
+    final narrow = MediaQuery.sizeOf(context).width < 720;
+    final pad = narrow ? 12.0 : 24.0;
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: selecting
@@ -149,33 +153,34 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
                 _bulkMenu(context, tree),
               ],
             )
-          : AppBar(
-              title: const Text('Explorar'),
-              actions: const [SyncBadge(), SizedBox(width: 8), PlayerStatusBar(compact: true), SizedBox(width: 12)],
-            ),
+          : null,
       floatingActionButton: selecting
           ? null
           : FloatingActionButton(
               heroTag: 'browse-fab',
               tooltip: 'Nueva tarjeta',
+              backgroundColor: DistrictPalette.crimson,
+              foregroundColor: DistrictPalette.ivory,
+              shape: CircleBorder(side: BorderSide(color: DistrictPalette.gold.withValues(alpha: 0.85), width: 1.5)),
               onPressed: () => context.push(
                   '/nota/nueva${_deckId == null ? '' : '?deck=${Uri.encodeQueryComponent(_deckId!)}'}'),
-              child: const Icon(Icons.add),
+              child: const Icon(Icons.add, size: 30),
             ),
       body: Column(children: [
+        if (!selecting) SafeArea(bottom: false, child: _header(context, narrow)),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+          padding: EdgeInsets.fromLTRB(pad, 6, pad, 4),
           child: TextField(
             controller: _search,
             decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search),
-              hintText: 'Buscar en preguntas, respuestas y etiquetas',
+              prefixIcon: const Icon(Icons.search, color: DistrictPalette.gold),
+              hintText: 'Buscar en preguntas, respuestas y etiquetas…',
               isDense: true,
               suffixIcon: _search.text.isEmpty
                   ? null
                   : IconButton(
                       tooltip: 'Limpiar',
-                      icon: const Icon(Icons.clear),
+                      icon: const Icon(Icons.clear, color: DistrictPalette.gold),
                       onPressed: () {
                         _search.clear();
                         unawaited(_reload());
@@ -187,7 +192,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
         ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          padding: EdgeInsets.symmetric(horizontal: pad, vertical: 6),
           child: Row(children: [
             _FilterMenu<String?>(
               icon: Icons.style_outlined,
@@ -227,7 +232,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
               },
             ),
             _FilterMenu<CardSort>(
-              icon: Icons.sort,
+              icon: Icons.sort_rounded,
               label: _sort.label,
               active: false,
               options: [for (final s in CardSort.values) (s, s.label)],
@@ -239,13 +244,17 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
           ]),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          padding: EdgeInsets.fromLTRB(pad + 2, 2, pad, 6),
           child: Row(children: [
-            Text('$_total tarjetas',
-                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+            Text(_total == 1 ? '1 tarjeta' : '$_total tarjetas',
+                style: const TextStyle(fontSize: 14, color: DistrictPalette.muted)),
             if (_loading) ...[
               const SizedBox(width: 8),
-              const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+              const SizedBox(
+                width: 14,
+                height: 14,
+                child: CircularProgressIndicator(strokeWidth: 2, color: DistrictPalette.gold),
+              ),
             ],
           ]),
         ),
@@ -258,11 +267,47 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
                 )
               : ListView.builder(
                   controller: _scroll,
-                  padding: const EdgeInsets.fromLTRB(8, 0, 8, 96),
+                  padding: EdgeInsets.fromLTRB(pad, 0, pad, 96),
                   itemCount: _rows.length,
                   itemBuilder: (context, i) => _tile(context, _rows[i], tree),
                 ),
         ),
+      ]),
+    );
+  }
+
+  /// Cabecera como la de Mazos: brújula, título y estado del jugador.
+  Widget _header(BuildContext context, bool narrow) {
+    final wideBar = MediaQuery.sizeOf(context).width >= 1000;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(narrow ? 14 : 24, narrow ? 8 : 16, narrow ? 6 : 20, 4),
+      child: Row(children: [
+        Icon(Icons.explore_outlined, color: DistrictPalette.gold, size: narrow ? 30 : 44),
+        SizedBox(width: narrow ? 10 : 14),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            Text('EXPLORAR',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: displayFont(size: narrow ? 24 : 38, weight: 700, color: DistrictPalette.gold, spacing: 2.4)),
+            if (!narrow)
+              Text('Busca, filtra y gestiona tus tarjetas',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: serifFont(size: 18, weight: 500, color: DistrictPalette.ivory, italic: true)),
+          ]),
+        ),
+        IconButton(
+          tooltip: 'Mapa de la Academia',
+          icon: const Icon(Icons.map_outlined, color: DistrictPalette.gold),
+          onPressed: () => context.push('/mapa'),
+        ),
+        const SyncBadge(),
+        // La barra de estado solo cuando hay espacio de sobra.
+        if (wideBar) ...[
+          const SizedBox(width: 8),
+          const PlayerStatusBar(compact: true),
+        ],
       ]),
     );
   }
@@ -278,7 +323,6 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
 
   Widget _tile(BuildContext context, BrowseRow r, DeckTree? tree) {
     final q = QueueColors.of(context);
-    final scheme = Theme.of(context).colorScheme;
     final selected = _selected.contains(r.cardId);
     final color = switch (r.state) {
       CardState.newCard => q.newCard,
@@ -286,26 +330,34 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
       CardState.review => q.review,
     };
     final subtitle = [
-      tree?.fullName(r.deckId) ?? '',
+      (tree?.fullName(r.deckId) ?? '').replaceAll('::', ' · '),
       r.state.label,
       if (r.state != CardState.newCard) 'vence ${Fmt.due(r.dueMs)}',
       if (r.lapses > 0) '${r.lapses} fallos',
+      if (r.suspended) 'Suspendida',
       if (r.tags.isNotEmpty) r.tags.map((t) => '#$t').join(' '),
     ].where((s) => s.isNotEmpty).join(' · ');
-    return Card(
-      margin: const EdgeInsets.only(bottom: 6),
-      color: selected ? scheme.secondaryContainer : null,
-      child: ListTile(
-        leading: selected
-            ? const Icon(Icons.check_circle)
-            : Icon(r.suspended ? Icons.pause_circle_outline : Icons.circle, size: r.suspended ? 22 : 12, color: color),
-        title: Text(
-          r.sortField.isEmpty ? '(sin texto)' : r.sortField,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: r.suspended ? TextStyle(color: scheme.onSurfaceVariant) : null,
+    final Widget marker;
+    if (selected) {
+      marker = const Icon(Icons.check_circle_rounded, size: 20, color: DistrictPalette.gold);
+    } else if (r.suspended) {
+      marker = Icon(Icons.pause_circle_outline, size: 20, color: color);
+    } else {
+      marker = Container(
+        width: 11,
+        height: 11,
+        margin: const EdgeInsets.only(left: 4, top: 5),
+        decoration: BoxDecoration(
+          color: color,
+          shape: BoxShape.circle,
+          boxShadow: [BoxShadow(color: color.withValues(alpha: 0.6), blurRadius: 6)],
         ),
-        subtitle: Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: _CardRowFrame(
+        selected: selected,
         onTap: () {
           if (_selected.isNotEmpty) {
             setState(() => selected ? _selected.remove(r.cardId) : _selected.add(r.cardId));
@@ -314,6 +366,31 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
           }
         },
         onLongPress: () => setState(() => _selected.add(r.cardId)),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(width: 30, child: Align(alignment: Alignment.topLeft, child: marker)),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                r.sortField.isEmpty ? '(sin texto)' : r.sortField,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.w600,
+                  height: 1.3,
+                  color: r.suspended ? DistrictPalette.muted : DistrictPalette.ivory,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                subtitle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 12.5, color: DistrictPalette.muted),
+              ),
+            ]),
+          ),
+        ]),
       ),
     );
   }
@@ -417,7 +494,8 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
   }
 }
 
-/// Botón de filtro con menú desplegable.
+/// Botón de filtro con menú desplegable: carmesí cuando el filtro está
+/// activo, oscuro con borde dorado cuando no.
 class _FilterMenu<T> extends StatelessWidget {
   const _FilterMenu({
     required this.icon,
@@ -442,11 +520,81 @@ class _FilterMenu<T> extends StatelessWidget {
           for (final o in options)
             MenuItemButton(onPressed: () => onSelected(o.$1), child: Text(o.$2)),
         ],
-        builder: (context, controller, _) => FilterChip(
-          avatar: Icon(icon, size: 18),
-          label: Text(label, overflow: TextOverflow.ellipsis),
+        builder: (context, controller, _) => Semantics(
+          button: true,
           selected: active,
-          onSelected: (_) => controller.isOpen ? controller.close() : controller.open(),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(10),
+            onTap: () => controller.isOpen ? controller.close() : controller.open(),
+            child: Container(
+              height: 40,
+              constraints: const BoxConstraints(maxWidth: 260),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: active ? DistrictPalette.crimson.withValues(alpha: 0.85) : Colors.black.withValues(alpha: 0.35),
+                border: Border.all(color: DistrictPalette.gold.withValues(alpha: active ? 0.9 : 0.55)),
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(icon, size: 18, color: active ? DistrictPalette.ivory : DistrictPalette.gold),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 14, color: DistrictPalette.ivory)),
+                ),
+                const SizedBox(width: 2),
+                Icon(Icons.expand_more, size: 18, color: active ? DistrictPalette.ivory : DistrictPalette.gold),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Fila de tarjeta: panel oscuro con borde dorado tenue (marfil y tinte
+/// carmesí si está seleccionada).
+class _CardRowFrame extends StatelessWidget {
+  const _CardRowFrame({required this.child, required this.selected, required this.onTap, this.onLongPress});
+
+  final Widget child;
+  final bool selected;
+  final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(12);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            if (selected)
+              DistrictPalette.crimson.withValues(alpha: 0.38)
+            else
+              const Color(0xFF0E131E).withValues(alpha: 0.86),
+            const Color(0xFF07090F).withValues(alpha: 0.92),
+          ],
+        ),
+        border: Border.all(
+          color: selected ? DistrictPalette.ivory.withValues(alpha: 0.9) : DistrictPalette.gold.withValues(alpha: 0.32),
+          width: selected ? 1.4 : 1,
+        ),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        borderRadius: radius,
+        child: InkWell(
+          borderRadius: radius,
+          onTap: onTap,
+          onLongPress: onLongPress,
+          child: Padding(padding: const EdgeInsets.fromLTRB(14, 12, 16, 12), child: child),
         ),
       ),
     );

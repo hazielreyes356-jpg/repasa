@@ -6,10 +6,15 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repasa_core/repasa_core.dart';
 
+import '../district/district_providers.dart';
+import '../district/district_theme.dart';
+import '../district/flashcard_surface.dart';
+import '../district/scenes.dart';
 import '../media/image_intake.dart';
 import '../media/image_processor.dart';
 import '../media/paste_drop.dart';
 import '../state/providers.dart';
+import '../study/study_kit.dart';
 import '../util/file_io.dart';
 import '../widgets/card_view.dart';
 import '../widgets/common.dart';
@@ -40,6 +45,10 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
   String? _activeField;
   bool _loading = true;
   bool _preview = false;
+
+  /// La vista previa muestra solo la pregunta (anverso) en vez de la tarjeta
+  /// completa.
+  bool _previewFront = false;
   bool _dirty = false;
   bool _saving = false;
   String? _savedLabel;
@@ -472,7 +481,10 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
     if (_loading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final wide = MediaQuery.sizeOf(context).width >= 1000;
+    final width = MediaQuery.sizeOf(context).width;
+    final wide = width >= 1000;
+    final narrow = width < 720;
+    final cinematic = DistrictColors.of(context).cinematic;
     final editor = _editor(context);
     final preview = _previewPane(context);
     return PopScope(
@@ -518,23 +530,45 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
           const SingleActivator(LogicalKeyboardKey.keyU, control: true): () => _wrap('__', '__'),
           const SingleActivator(LogicalKeyboardKey.keyC, control: true, shift: true): _cloze,
         },
-        child: Scaffold(
+        child: _backdrop(cinematic, Scaffold(
+          backgroundColor: cinematic ? Colors.transparent : null,
           appBar: AppBar(
-            title: Text(_isNew ? 'Nueva tarjeta' : 'Editar nota'),
+            backgroundColor: cinematic ? Colors.transparent : null,
+            surfaceTintColor: Colors.transparent,
+            iconTheme: const IconThemeData(color: DistrictPalette.gold),
+            actionsIconTheme: const IconThemeData(color: DistrictPalette.gold),
+            titleSpacing: 4,
+            title: Row(children: [
+              Icon(_isNew ? Icons.note_add_outlined : Icons.edit_note_rounded,
+                  color: DistrictPalette.gold, size: narrow ? 26 : 32),
+              const SizedBox(width: 10),
+              Flexible(
+                child: Text(
+                  _isNew ? 'NUEVA TARJETA' : 'EDITAR NOTA',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: displayFont(size: narrow ? 20 : 26, weight: 700, color: DistrictPalette.gold, spacing: 1.8),
+                ),
+              ),
+            ]),
             actions: [
               if (_savedLabel != null)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Center(child: Text(_savedLabel!, style: const TextStyle(fontSize: 12))),
+                  child: Center(
+                    child: Text(_savedLabel!, style: const TextStyle(fontSize: 12, color: DistrictPalette.muted)),
+                  ),
                 ),
               if (!wide)
                 IconButton(
                   tooltip: _preview ? 'Editar' : 'Vista previa',
-                  icon: Icon(_preview ? Icons.edit_outlined : Icons.visibility_outlined),
+                  icon: Icon(_preview ? Icons.edit_outlined : Icons.visibility_outlined, color: DistrictPalette.gold),
                   onPressed: () => setState(() => _preview = !_preview),
                 ),
               if (!_isNew)
                 PopupMenuButton<String>(
+                  tooltip: 'Más opciones de la nota',
+                  icon: const Icon(Icons.more_vert, color: DistrictPalette.gold),
                   onSelected: (v) {
                     if (v == 'dup') unawaited(_duplicate());
                     if (v == 'reset') unawaited(_resetProgress());
@@ -551,28 +585,42 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
           body: SafeArea(
             child: wide
                 ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Expanded(child: editor),
-                    const VerticalDivider(width: 1),
-                    Expanded(child: preview),
+                    Expanded(flex: 11, child: editor),
+                    Expanded(flex: 10, child: preview),
                   ])
                 : (_preview ? preview : editor),
           ),
           bottomNavigationBar: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              padding: EdgeInsets.fromLTRB(narrow ? 12 : 16, 8, narrow ? 12 : 16, 12),
               child: Row(children: [
                 if (_isNew)
                   Expanded(
                     child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(50),
+                        foregroundColor: DistrictPalette.gold,
+                        side: BorderSide(color: DistrictPalette.gold.withValues(alpha: 0.7)),
+                        backgroundColor: Colors.black.withValues(alpha: 0.35),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      ),
                       onPressed: () => _save(addAnother: true),
-                      child: const Text('Guardar y añadir otra'),
+                      child: const Text('Guardar y añadir otra', maxLines: 1, overflow: TextOverflow.ellipsis),
                     ),
                   ),
                 if (_isNew) const SizedBox(width: 12),
                 Expanded(
                   child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(50),
+                      backgroundColor: DistrictPalette.crimson,
+                      foregroundColor: DistrictPalette.ivory,
+                      side: BorderSide(color: DistrictPalette.gold.withValues(alpha: 0.75)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: 0.6),
+                    ),
                     onPressed: () => _isNew ? _save() : _save().then((_) {
-                      if (mounted && !_dirty) context.pop();
+                      if (context.mounted && !_dirty) context.pop();
                     }),
                     child: Text(_isNew ? 'Guardar' : 'Listo'),
                   ),
@@ -580,16 +628,27 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
               ]),
             ),
           ),
-        ),
+        )),
       ),
     );
+  }
+
+  /// En el tema del Distrito, la escena de fondo (atenuada) detrás de la
+  /// pantalla, como en el estudio.
+  Widget _backdrop(bool cinematic, Widget child) {
+    if (!cinematic) return child;
+    return Stack(fit: StackFit.expand, children: [
+      CinematicScene(background: personalizationOf(ref).background, particles: false, dim: 0.78),
+      child,
+    ]);
   }
 
   Widget _editor(BuildContext context) {
     final decks = ref.watch(deckTreeProvider).value;
     final scheme = Theme.of(context).colorScheme;
+    final narrow = MediaQuery.sizeOf(context).width < 720;
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.fromLTRB(narrow ? 12 : 20, 8, 12, 16),
       children: [
         if (_isNew) ...[
           SegmentedButton<String>(
@@ -649,7 +708,7 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
             child: Text(
               'Pega (Ctrl+V) o arrastra imágenes: se agregan a «${_fieldLabel(_activeField ?? _type.fields.first.key)}»'
               '${_hd ? ' en alta definición' : ''}.',
-              style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+              style: const TextStyle(fontSize: 12, color: DistrictPalette.muted),
             ),
           ),
         if (_imageStatus != null)
@@ -674,6 +733,19 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
               labelText: f.label + (f.required ? ' *' : ''),
               helperText: f.hint.isEmpty ? null : f.hint,
               alignLabelWithHint: true,
+              // Rótulo siempre arriba, en dorado, como en la maqueta.
+              floatingLabelBehavior: FloatingLabelBehavior.always,
+              floatingLabelStyle: const TextStyle(color: DistrictPalette.gold, fontWeight: FontWeight.w600),
+              labelStyle: const TextStyle(color: DistrictPalette.gold),
+              helperStyle: const TextStyle(color: DistrictPalette.muted),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(color: DistrictPalette.gold.withValues(alpha: 0.35)),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: DistrictPalette.gold, width: 1.4),
+              ),
             ),
             onChanged: (_) => _changed(),
           ),
@@ -706,12 +778,12 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
             ),
         ],
         const SizedBox(height: 12),
-        Text(
+        const Text(
           'Formato: **negrita**, *cursiva*, __subrayado__, ==resaltado==, '
           'x^2^, H~2~O, \$fórmula\$, listas con "- ", tablas con "| a | b |", '
           '{rojo: color}, "# título", "> recuadro", "---" (línea) y "::: centro" … ":::" (alineación). '
           'Atajos: Ctrl+B/I/U, Ctrl+Shift+C (cloze), Ctrl+S (guardar), Ctrl+Enter (guardar y otra).',
-          style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+          style: TextStyle(fontSize: 12, color: DistrictPalette.muted),
         ),
       ],
     );
@@ -736,28 +808,56 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
       createdAt: 0,
       updatedAt: 0,
     );
+    final look = personalizationOf(ref);
+    final cinematic = DistrictColors.of(context).cinematic;
+    final narrow = MediaQuery.sizeOf(context).width < 720;
+    // Misma superficie que en el estudio: así se ve la tarjeta tal cual.
+    Widget surface(Widget child) =>
+        cinematic ? StudyCardFrame(child: child) : FlashcardSurface(style: look.cardStyle, child: child);
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.fromLTRB(12, 8, narrow ? 12 : 20, 16),
       children: [
-        for (final ord in ords) ...[
-          Text(_type.cardName(ord), style: Theme.of(context).textTheme.labelLarge),
-          const SizedBox(height: 8),
-          for (final back in [false, true]) ...[
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: CardFace(
-                  card: CardRecord(id: 'p$ord', noteId: note.id, deckId: '', ord: ord, createdAt: 0, updatedAt: 0),
-                  note: note,
-                  type: _type,
-                  showBack: back,
-                  textScale: appearance.cardTextScale * 0.85,
-                ),
-              ),
+        Row(children: [
+          const Icon(Icons.visibility_outlined, size: 18, color: DistrictPalette.gold),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text('Vista previa',
+                style: displayFont(size: 15, weight: 600, color: DistrictPalette.gold, spacing: 1.2)),
+          ),
+          SegmentedButton<bool>(
+            showSelectedIcon: false,
+            style: SegmentedButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              foregroundColor: DistrictPalette.ivory,
+              selectedForegroundColor: DistrictPalette.ivory,
+              selectedBackgroundColor: DistrictPalette.crimson.withValues(alpha: 0.85),
+              side: BorderSide(color: DistrictPalette.gold.withValues(alpha: 0.55)),
             ),
-            const SizedBox(height: 8),
-          ],
-          const SizedBox(height: 16),
+            segments: const [
+              ButtonSegment(value: true, label: Text('Pregunta')),
+              ButtonSegment(value: false, label: Text('Completa')),
+            ],
+            selected: {_previewFront},
+            onSelectionChanged: (s) => setState(() => _previewFront = s.first),
+          ),
+        ]),
+        const SizedBox(height: 12),
+        for (final ord in ords) ...[
+          Padding(
+            padding: const EdgeInsets.only(left: 4, bottom: 8),
+            child: Text(_type.cardName(ord),
+                style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: DistrictPalette.muted)),
+          ),
+          surface(
+            CardFace(
+              card: CardRecord(id: 'p$ord', noteId: note.id, deckId: '', ord: ord, createdAt: 0, updatedAt: 0),
+              note: note,
+              type: _type,
+              showBack: !_previewFront,
+              textScale: appearance.cardTextScale * 0.85,
+            ),
+          ),
+          const SizedBox(height: 20),
         ],
       ],
     );
@@ -817,7 +917,7 @@ class _Toolbar extends StatelessWidget {
           const SizedBox(width: 10),
           Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
         ]);
-    return Card(
+    return _ToolbarFrame(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
         child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -925,6 +1025,7 @@ class _Toolbar extends StatelessWidget {
           ),
           if (isCloze)
             TextButton.icon(
+              style: TextButton.styleFrom(foregroundColor: DistrictPalette.gold),
               onPressed: onCloze,
               icon: const Icon(Icons.data_array),
               label: const Text('Cloze'),
@@ -956,6 +1057,33 @@ class _Toolbar extends StatelessWidget {
               ]),
             ),
         ]),
+      ),
+    );
+  }
+}
+
+/// Marco de la barra de formato: fondo oscuro, borde dorado e iconos dorados.
+class _ToolbarFrame extends StatelessWidget {
+  const _ToolbarFrame({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: Colors.black.withValues(alpha: 0.4),
+        border: Border.all(color: DistrictPalette.gold.withValues(alpha: 0.4)),
+      ),
+      child: IconButtonTheme(
+        data: IconButtonThemeData(
+          style: IconButton.styleFrom(
+            foregroundColor: DistrictPalette.gold,
+            disabledForegroundColor: DistrictPalette.gold.withValues(alpha: 0.3),
+          ),
+        ),
+        child: IconTheme(data: const IconThemeData(color: DistrictPalette.gold), child: child),
       ),
     );
   }
@@ -1005,7 +1133,10 @@ class _TagsEditorState extends State<_TagsEditor> {
       Wrap(spacing: 6, runSpacing: 6, children: [
         for (final t in tags)
           InputChip(
-            label: Text(t),
+            label: Text(t, style: const TextStyle(color: DistrictPalette.ivory)),
+            backgroundColor: Colors.black.withValues(alpha: 0.35),
+            side: BorderSide(color: DistrictPalette.gold.withValues(alpha: 0.5)),
+            deleteIconColor: DistrictPalette.gold,
             onDeleted: () => onChanged([...tags]..remove(t)),
             deleteButtonTooltipMessage: 'Quitar $t',
           ),
@@ -1026,7 +1157,8 @@ class _TagsEditorState extends State<_TagsEditor> {
           decoration: const InputDecoration(
             labelText: 'Etiquetas',
             hintText: 'p. ej. cirugia::apendicitis (Enter para añadir)',
-            prefixIcon: Icon(Icons.sell_outlined),
+            prefixIcon: Icon(Icons.sell_outlined, color: DistrictPalette.gold),
+            floatingLabelStyle: TextStyle(color: DistrictPalette.gold, fontWeight: FontWeight.w600),
           ),
           onSubmitted: _add,
         ),
