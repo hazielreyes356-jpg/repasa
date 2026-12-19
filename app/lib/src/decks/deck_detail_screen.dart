@@ -1147,7 +1147,7 @@ class _DailyChart extends StatelessWidget {
         )
       else
         SizedBox(
-          height: barArea + 34,
+          height: barArea + 64,
           child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
             for (final d in days)
               Expanded(
