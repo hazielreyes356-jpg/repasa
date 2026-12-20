@@ -1,0 +1,4 @@
+Llamas de racha de la sesion de estudio (5, 15, 30, 50, 100 y 200 seguidas).
+Arte aportado por el dueno de Repasa. Reducidas a 160 px de alto:
+- racha_NNN.gif: animada (9 cuadros, 0,9 s).
+- racha_NNN.png: cuadro fijo para "reducir movimiento".

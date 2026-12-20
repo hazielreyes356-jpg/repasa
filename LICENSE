@@ -1,0 +1,34 @@
+Repasa — Academia del Distrito
+Copyright (c) 2026 Haziel Reyes. Todos los derechos reservados.
+All rights reserved.
+
+Este repositorio es visible públicamente, pero eso NO concede ningún permiso
+de uso. Salvo autorización previa y por escrito del titular, queda prohibido:
+
+  1. Copiar, reproducir o redistribuir el código fuente, en todo o en parte.
+  2. Modificarlo, adaptarlo, traducirlo o crear obras derivadas a partir de él.
+  3. Publicar, vender, alquilar, sublicenciar o distribuir la aplicación, sus
+     versiones compiladas o cualquier obra derivada.
+  4. Usar el nombre «Repasa», «Academia del Distrito», sus personajes
+     (Blair Danforth, Hunter Cross, Alessandro Salvatore), sus ilustraciones,
+     diálogos, textos, diseño visual o emblemas.
+
+Las condiciones de uso de GitHub permiten ver el repositorio en su web y
+crear bifurcaciones (forks) dentro de GitHub. Esta licencia no amplía ese
+permiso: una bifurcación no autoriza a usar, compilar, modificar ni
+distribuir el contenido fuera de GitHub.
+
+Componentes de terceros
+-----------------------
+Los componentes de terceros conservan sus propias licencias, que prevalecen
+sobre este aviso solo para esos componentes:
+
+  - Dependencias de Dart y Flutter: ver pubspec.yaml y, dentro de la app,
+    Ajustes → Licencias de software.
+  - Fuente Cinzel: SIL Open Font License 1.1 (app/assets/fonts/Cinzel-OFL.txt).
+  - Música y efectos de sonido: ver app/assets/audio/LICENCIA.txt.
+  - Ilustraciones de los acompañantes: ver app/assets/companions/LICENCIA.txt.
+
+EL SOFTWARE SE PROPORCIONA «TAL CUAL», SIN GARANTÍA DE NINGÚN TIPO.
+
+Para solicitar permisos, abre un aviso (issue) en el repositorio.
