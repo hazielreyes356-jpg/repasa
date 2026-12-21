@@ -1,29 +1,13 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var C,B,D,E,F={
-al5(d){var y
-switch(d.a){case 0:y=D.YL
-break
-case 1:y=E.Zd
-break
-case 2:y=D.YY
-break
-case 3:y=B.q_
-break
-case 4:y=A.bwF
-break
-case 5:y=A.bvG
-break
-case 6:y=B.zS
-break
-case 7:y=B.ur
-break
-default:y=null}return y}},A
-C=c[0]
-B=c[2]
-D=c[161]
-E=c[167]
-F=a.updateHolder(c[49],F)
-A=c[173]
-var z=a.updateTypes([]);(function constants(){A.bvG=new C.a6(62855,"MaterialIcons",null,!0)
-A.bwF=new C.a6(983612,"MaterialIcons",null,!1)})()};
-(a=>{a["S6l6w5J9OazfuHR0aqj1rhVrHlk="]=a.current})($__dart_deferred_initializers__);
+$__dart_deferred_initializers__.current=function(a,b,c,$){var A,C,B={j8:function j8(d,e,f){this.c=d
+this.d=e
+this.a=f}}
+A=c[0]
+C=c[2]
+B=a.updateHolder(c[57],B)
+B.j8.prototype={
+B(d){return new A.cd(C.b6,null,1,new A.cp(new A.aq(0,this.d,0,1/0),this.c,null),null)}}
+var z=a.updateTypes([]);(function inheritance(){var y=a.inherit
+y(B.j8,A.a1)})()
+A.fk(b.typeUniverse,JSON.parse('{"j8":{"a1":[],"f":[]}}'))};
+(a=>{a["LYJyy16lvFYflj5UM2x5efAM5WY="]=a.current})($__dart_deferred_initializers__);
