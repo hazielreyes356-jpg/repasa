@@ -1,0 +1,7 @@
+Pantallas de carga (aportadas por Haziel Reyes, sin cambios):
+paris.webp    horizontal, 1344 x 756
+museo.webp    vertical, 672 x 1456
+coliseo.webp  vertical, 672 x 1456
+
+Las usan lib/src/widgets/splash_screen.dart (Windows y Android) y
+tools/web_overrides/carga.html (web). Si se añade o quita una, cambiar ambos.
