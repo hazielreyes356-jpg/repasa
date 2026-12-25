@@ -123,7 +123,7 @@ case 6:u=5
 n=t.pop()
 q=A.af(n)
 o=r.c
-if(o!=null)A.bU(o,"No se pudo guardar tu evaluaci\xf3n: "+A.v(q),null)
+if(o!=null)A.bS(o,"No se pudo guardar tu evaluaci\xf3n: "+A.v(q),null)
 s=[1]
 x=7
 break
@@ -174,7 +174,7 @@ case 4:u=3
 e=t.pop()
 l=A.af(e)
 m=r.c
-if(m!=null)A.bU(m,"No se pudo guardar en la nota: "+A.v(l),null)
+if(m!=null)A.bS(m,"No se pudo guardar en la nota: "+A.v(l),null)
 s.push(6)
 x=5
 break
@@ -188,7 +188,7 @@ case 2:return A.m(t.at(-1),w)}})
 return A.o($async$IX,w)},
 B(d){var x,w,v,u,t,s,r,q,p,o,n,m,l=this,k=null,j=A.aT(d)
 l.gaL().U($.xO(),y.o)
-x=A.e0(k,k,k,!0,!0,k,k,1,k,k,k,!1,k,!1,k,k,k,k,!0,k,k,k,k,k,D.d43,k,k,k,1,k,!0)
+x=A.e0(k,k,k,!0,!0,k,k,1,k,k,k,!1,k,!1,k,k,k,k,!0,k,k,k,k,k,D.d42,k,k,k,1,k,!0)
 if(l.y)w=B.dg
 else{w=l.x
 if(w!=null)w=new A.fp(B.lI,"No se pudo abrir",A.v(w),k,k)
@@ -228,7 +228,7 @@ v.push(A.dN(g,B.B,!1,g,!0,B.J,g,A.dU(),h.ay,g,g,g,g,g,2,D.bCN,B.P,!0,g,g,!0,g,!1
 return A.a_(v,B.G,g,B.i,B.j)
 case 2:w=x.w
 v=y.p
-f=A.a([h.Pk("Compara tu explicaci\xf3n con la tarjeta y eval\xfaate con honestidad. Nadie m\xe1s la ve."),A.i_(new A.Y(B.es,A.a_(A.a([A.k("Tu explicaci\xf3n",g,g,g,g,g,A.ab(g,g,w,g,g,g,g,g,g,g,g,12,g,g,g,g,g,!0,g,g,g,g,g,g,g,g),g,g,g),B.a2,A.Di(B.c.T(h.ay.a.a),g,g)],v),B.z,g,B.i,B.j),g),g,g,g,B.T,g),B.am,new A.ub(A.lb(h.gaL()).z,new A.vI(f.a,f.b,f.c,!0,1,g),B.nN,g,g),B.aG],v)
+f=A.a([h.Pk("Compara tu explicaci\xf3n con la tarjeta y eval\xfaate con honestidad. Nadie m\xe1s la ve."),A.i_(new A.Y(B.es,A.a_(A.a([A.k("Tu explicaci\xf3n",g,g,g,g,g,A.ab(g,g,w,g,g,g,g,g,g,g,g,12,g,g,g,g,g,!0,g,g,g,g,g,g,g,g),g,g,g),B.a2,A.Dh(B.c.T(h.ay.a.a),g,g)],v),B.z,g,B.i,B.j),g),g,g,g,B.T,g),B.am,new A.ub(A.lb(h.gaL()).z,new A.vI(f.a,f.b,f.c,!0,1,g),B.nN,g,g),B.aG],v)
 for(u=h.CW,t=0;t<6;++t){r=B.Bl[t]
 q=A.k(r.c,g,g,g,g,g,B.c6,g,g,g)
 p=A.k(r.d,g,g,g,g,g,new A.Z(!0,w,g,g,g,g,12.5,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g),g,g,g)
@@ -257,7 +257,7 @@ q.push(A.dN(g,B.B,!1,g,!0,B.J,g,A.dU(),h.ch,g,g,g,g,g,2,D.bCB,B.P,!0,g,g,!0,!h.a
 if(h.gazG()){w=h.ax
 q.push(A.Fe(g,g,B.T,g,g,h.at?g:new C.cbZ(h),g,D.d1o,D.d1l,w))}else q.push(h.Pk("Este tipo de nota no tiene campo de explicaci\xf3n, as\xed que no se guarda en la nota."))
 q.push(B.R)
-q.push(new A.cc(B.aO,g,g,A.ft(B.uH,g,E.aIa,h.Q?g:new C.cc_(h,d,f),g),g))
+q.push(new A.cc(B.aO,g,g,A.ft(B.uI,g,E.aIa,h.Q?g:new C.cc_(h,d,f),g),g))
 return A.a_(q,B.G,g,B.i,B.j)}}}
 var z=a.updateTypes(["~()","T<~>()"])
 C.cc6.prototype={
@@ -339,5 +339,5 @@ D.a1F=x(["\xbfPor qu\xe9 ocurre? \xbfCu\xe1l es el mecanismo?","\xbfQu\xe9 pasar
 D.bL9=x(["Concepto","Tu explicaci\xf3n","Comparar","Reconstruir"],y.s)
 D.d1l=new A.L("A\xf1adirla a la explicaci\xf3n de la nota al terminar",null,null,null,null,null,null,null,null,null,null)
 D.d1o=new A.L("Se a\xf1ade al final; lo que ya hab\xeda no se borra.",null,null,null,null,null,null,null,null,null,null)
-D.d43=new A.L("Modo Feynman",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["rAtY+xhKl6+P1AHe6c54Lb2vfvM="]=a.current})($__dart_deferred_initializers__);
+D.d42=new A.L("Modo Feynman",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["6qhpQoBOBdzQrhBIjzC5X6IvQj8="]=a.current})($__dart_deferred_initializers__);

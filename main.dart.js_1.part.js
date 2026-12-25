@@ -86,7 +86,7 @@ for(p=["Modo","Partidas","Victorias","Derrotas","Abandonos","R\xe9cord","XP"],o=
 q.push(A.k(m,j,j,j,j,j,B.c6,m==="Modo"?B.Z:B.fh,j,j))}q=A.a([s.$1(q)],y.T)
 for(n=0;n<3;++n){l=B.o5[n]
 k=x.h(0,l)
-if(k!=null)q.push(s.$1(A.a([new A.ee(B.ad,B.i,B.j,B.m,j,B.aU,j,0,A.a([new A.Kc(j,A.pn(l).a,j,6,j),B.aI,A.k(l.d,j,j,j,j,j,j,j,j,j)],v),j),r.$1(k.b),r.$1(k.c),r.$1(k.d),r.$1(k.e),r.$1(k.f),r.$1(k.w)],v)))}u.push(A.el(new A.cn(D.aMG,A.bRC(j,q,D.c0e,B.uo,B.Ec),j),j,B.P,j,j,j,B.ad))}u.push(B.R)
+if(k!=null)q.push(s.$1(A.a([new A.ee(B.ad,B.i,B.j,B.m,j,B.aU,j,0,A.a([new A.Kc(j,A.pn(l).a,j,6,j),B.aI,A.k(l.d,j,j,j,j,j,j,j,j,j)],v),j),r.$1(k.b),r.$1(k.c),r.$1(k.d),r.$1(k.e),r.$1(k.f),r.$1(k.w)],v)))}u.push(A.el(new A.cn(D.aMG,A.bRC(j,q,D.c0e,B.up,B.Ec),j),j,B.P,j,j,j,B.ad))}u.push(B.R)
 u.push(A.k("R\xe9cord = respuestas en la partida m\xe1s larga. El juego no modifica la programaci\xf3n de FSRS.",j,j,j,j,j,t,j,j,j))
 return A.i_(new A.Y(B.b_,A.a_(u,B.z,j,B.i,B.j),j),j,j,j,j,j)}}
 C.QO.prototype={
@@ -195,7 +195,7 @@ C.cxm.prototype={
 $3(d,e,f){var x,w=null,v=this.a,u=A.k(e,w,w,w,w,w,A.M(v).ok.f,w,w,w),t=A.k(d,w,w,w,w,w,A.M(v).ok.as,w,w,w)
 v=A.M(v).ax
 x=v.rx
-return A.aW(A.i_(new A.Y(B.ic,A.a_(A.a([u,t,B.a2,A.k(f,w,w,w,w,w,A.ab(w,w,x==null?v.k3:x,w,w,w,w,w,w,w,w,12,w,w,w,w,w,!0,w,w,w,w,w,w,w,w),w,w,w)],y.p),B.z,w,B.i,B.j),w),w,w,w,w,w),w,220)},
+return A.aW(A.i_(new A.Y(B.ib,A.a_(A.a([u,t,B.a2,A.k(f,w,w,w,w,w,A.ab(w,w,x==null?v.k3:x,w,w,w,w,w,w,w,w,12,w,w,w,w,w,!0,w,w,w,w,w,w,w,w),w,w,w)],y.p),B.z,w,B.i,B.j),w),w,w,w,w,w),w,220)},
 $S:1725}
 C.cP8.prototype={
 $2(d,e){return this.aUG(d,e)},
@@ -281,4 +281,4 @@ D.cRL=new C.aIQ(null)
 D.cZ2=new A.L("Todav\xeda no has jugado ninguna partida.",null,null,null,null,null,null,null,null,null,null)
 D.d0f=new A.L("An\xe1lisis avanzado",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"e2c","dkK",()=>B.bz.wQ(new C.cP8(),y.H,A.N("h?")))})()};
-(a=>{a["SoEJjk3u8XdkuV2JY0thnOKDyy0="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["/z6j+xya289TmS+y5p8N56cW5SA="]=a.current})($__dart_deferred_initializers__);

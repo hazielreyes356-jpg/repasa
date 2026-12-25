@@ -17,7 +17,7 @@ break
 case 3:v=2
 p=u.pop()
 s=A.af(p)
-if(d.e!=null)A.bU(d,"No se pudo a\xf1adir: "+A.v(s),null)
+if(d.e!=null)A.bS(d,"No se pudo a\xf1adir: "+A.v(s),null)
 x=5
 break
 case 2:x=1
@@ -128,9 +128,9 @@ cA(d,e){var x=null,w=A.aT(d),v=e.U($.dkk(),y.D),u=e.U($.b6w(),y.t).gq(),t=e.U($.
 if(s==null)s=C.nG
 return A.dz(A.e0(A.a([A.ca(x,x,x,D.bBu,x,x,x,new B.buE(d,e),x,x,x,"Editar el mapa",x)],y.p),x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,D.d_X,x,x,x,1,x,!0),x,new A.eo(v,new B.buF(u,t,w,s,d,e),x,y.O),x,!1,x,x)}}
 B.aQZ.prototype={
-B(d){var x,w,v,u,t,s=this,r=null,q=A.aT(d),p=s.c,o=p.b,n=A.mg(o),m=E.cOV(n,q),l=(s.e&1)===0,k=p.a,j=o.a===0?0:o.guM(),i=q.w,h=y.p
+B(d){var x,w,v,u,t,s=this,r=null,q=A.aT(d),p=s.c,o=p.b,n=A.mg(o),m=E.cOV(n,q),l=(s.e&1)===0,k=p.a,j=o.a===0?0:o.guL(),i=q.w,h=y.p
 j=A.a([A.nF(A.bcb(i.N(0.2),m,"Vistas",5,j),88),new A.O4(s.d,70,r)],h)
-if(n===C.ru||n===C.wl)j.push(A.hp(r,A.aoX(m,A.aP(E.cOW(n),C.q,r,16),r,13),r,r,r,0,0,r))
+if(n===C.ru||n===C.wm)j.push(A.hp(r,A.aoX(m,A.aP(E.cOW(n),C.q,r,16),r,13),r,r,r,0,0,r))
 x=A.nF(new A.dc(C.V,r,C.c9,C.J,j,r),88)
 j=l?C.z:C.eI
 w=k.b
@@ -138,7 +138,7 @@ v=l?C.Z:C.fh
 v=A.k(w,r,2,C.U,r,r,A.ab(r,r,q.r,r,r,r,r,r,r,r,r,17,r,r,C.a6,r,r,!0,r,r,r,r,r,r,r,r),v,r,r)
 p=p.c.length===0?"Sin mazos: ed\xedtalo para elegir alguno":E.cOX(o)
 u=l?C.Z:C.fh
-t=A.a_(A.a([v,C.a2,new E.a9V(n,r),C.a2,A.k(p,r,r,r,r,r,A.ab(r,r,i,r,r,r,r,r,r,r,r,12.5,r,r,r,r,r,!0,r,r,r,r,r,r,r,r),u,r,r)],h),j,r,C.i,C.v)
+t=A.a_(A.a([v,C.a2,new E.a9U(n,r),C.a2,A.k(p,r,r,r,r,r,A.ab(r,r,i,r,r,r,r,r,r,r,r,12.5,r,r,r,r,r,!0,r,r,r,r,r,r,r,r),u,r,r)],h),j,r,C.i,C.v)
 j=E.cOX(o)
 u=A.bb(16)
 i=q.d.N(0.35)
@@ -157,7 +157,7 @@ if(!q.c){v.F(new A.b2(Math.max(52,(o+l)/2),0))
 v.F(new A.co(o,0,o,m-38-6))}if(!q.d){v.F(new A.b2(o,m+38+6))
 v.F(new A.co(o,n,Math.max(52,(o+l)/2),n))}for(p=A.auX(v),o=A.a([],y.L),n=new A.auY(p,!1,o),m=p.a;n.p();){u=n.c
 if(u===0||n.f)A.X(A.i7('PathMetricIterator is not pointing to a PathMetric. This can happen in two situations:\n- The iteration has not started yet. If so, call "moveNext" to start iteration.\n- The iterator ran out of elements. If so, check that "moveNext" returns true prior to calling "current".'));--u
-t=new A.a34(n,u)
+t=new A.a33(n,u)
 s=0
 for(;;){n.Rv()
 r=o[u].b
@@ -224,8 +224,8 @@ B.cOH.prototype={
 $1(d){return new A.qM(new B.cOF(this.a,this.b,this.c),null)},
 $S:93}
 B.cOF.prototype={
-$2(d,e){var x,w,v,u,t,s,r,q,p,o,n,m,l=null,k=this.a,j=this.b,i=new B.cOG(k,j,e),h=y.p,g=A.a([D.d4a,C.R],h)
-if(k.a.a.length===0)g.push(D.d3w)
+$2(d,e){var x,w,v,u,t,s,r,q,p,o,n,m,l=null,k=this.a,j=this.b,i=new B.cOG(k,j,e),h=y.p,g=A.a([D.d49,C.R],h)
+if(k.a.a.length===0)g.push(D.d3v)
 for(x=A.pi(k.a.a,0,y.W),w=J.a4(x.a),v=x.b,x=new A.fW(w,v,A.y(x).i("fW<1>")),u=this.c;x.p();){t={}
 s=x.c
 s=s>=0?new A.I(v+s,w.gD()):A.X(A.d8())
@@ -349,7 +349,7 @@ D.cYC=new A.L("Editar el mapa",null,null,null,null,null,null,null,null,null,null
 D.d_n=new A.L("Nuevo distrito",null,null,null,null,null,null,null,null,null,null)
 D.d_X=new A.L("Mapa de la Academia",null,null,null,null,null,null,null,null,null,null)
 D.d2U=new A.L("Volver al autom\xe1tico",null,null,null,null,null,null,null,null,null,null)
-D.d3w=new A.L("No hay distritos.",null,null,null,null,null,null,null,null,null,null)
-D.d4a=new A.L("Quitar un distrito solo lo saca del mapa: sus mazos y tarjetas no cambian.",null,C.Pg,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
+D.d3v=new A.L("No hay distritos.",null,null,null,null,null,null,null,null,null,null)
+D.d49=new A.L("Quitar un distrito solo lo saca del mapa: sus mazos y tarjetas no cambian.",null,C.Pg,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"e0X","dkk",()=>C.bz.$1$1(new B.cKR(),y.e))})()};
-(a=>{a["1ARQyQqItKve0w7yx/MGB/Sk5Yo="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["JAK1QA8NlNILbqhjFayf5UdukcE="]=a.current})($__dart_deferred_initializers__);

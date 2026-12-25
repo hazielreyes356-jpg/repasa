@@ -67,7 +67,7 @@ q=!w||B.c.T(j.e).length!==0||g.length!==0||B.c.T(j.r).length!==0||j.w.length!==0
 s=y.e
 v=A.a([A.k("Respuesta correcta: "+A.v(i.$1(v)),l,l,l,l,l,C.cXA,l,l,l)],s)
 if(!q)v.push(new A.Y(B.fw,A.k("Esta pregunta no tiene explicaci\xf3n todav\xeda.",l,l,l,l,l,A.ab(l,l,k.w,l,l,l,l,l,l,l,l,l,l,l,l,l,l,!0,l,l,l,l,l,l,l,l),l,l,l),l))
-if(!w)v.push(h.$3$icon("Explicaci\xf3n",new A.fX(x,l,l,B.Z,l),G.uC))
+if(!w)v.push(h.$3$icon("Explicaci\xf3n",new A.fX(x,l,l,B.Z,l),G.uD))
 x=j.e
 if(B.c.T(x).length!==0)v.push(h.$3$icon("Justificaci\xf3n",new A.fX(x,l,l,B.Z,l),C.byQ))
 if(g.length!==0){x=A.a([],s)
@@ -87,7 +87,7 @@ s=m.e
 if(s!=null){r=m.gon()
 r=!A.hP(r,A.v(s),0)}else r=!1
 s=r?" ("+A.v(s)+")":""
-x.push(new A.Y(B.nK,A.Di("\u2022 "+u+s,B.Pg,l),l))}v.push(h.$3$icon("Referencias",A.a_(x,B.z,l,B.i,B.j),B.JB))}return new A.dQ(A.a_(v,B.z,l,B.i,B.j),B.b_,18,l,!1,l,l)}}
+x.push(new A.Y(B.nK,A.Dh("\u2022 "+u+s,B.Pg,l),l))}v.push(h.$3$icon("Referencias",A.a_(x,B.z,l,B.i,B.j),B.JB))}return new A.dQ(A.a_(v,B.z,l,B.i,B.j),B.b_,18,l,!1,l,l)}}
 var z=a.updateTypes([])
 D.bm1.prototype={
 $1(d){var x=this.a.e
@@ -114,11 +114,11 @@ C.qX=new D.Mv(0,"none")
 C.cA7=new D.Mv(1,"selected")
 C.ahI=new D.Mv(2,"correct")
 C.MC=new D.Mv(3,"wrong")
-C.vE=new D.Mv(4,"missedCorrect")
+C.vF=new D.Mv(4,"missedCorrect")
 C.cI9=new A.cx(E.eH,B.A_,"era la correcta")
-C.cIb=new A.cx(E.eH,B.ig,"correcta, tu respuesta")
+C.cIb=new A.cx(E.eH,B.ie,"correcta, tu respuesta")
 C.cId=new A.cx(B.cy,H.zZ,"incorrecta, tu respuesta")
 C.cIn=new A.cx(null,null,"")
 C.cWL=new A.Z(!0,null,null,null,null,null,16.5,null,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
 C.cXA=new A.Z(!0,E.eH,null,null,null,null,null,B.bA,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["K3JrGIVEg3sUIvdmiLZVqF7jRVA="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["uPUGQWl1w1x/qz/tCC9ncTUueKU="]=a.current})($__dart_deferred_initializers__);

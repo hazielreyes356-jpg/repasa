@@ -38,7 +38,7 @@ switch(d.a){case 0:x=L.nW
 break
 case 1:x=H.A5
 break
-case 2:x=G.uC
+case 2:x=G.uD
 break
 case 3:x=I.Jw
 break
@@ -177,7 +177,7 @@ C.Gj.prototype={
 a0(){return new C.aTQ(B.Ag)}}
 C.aTQ.prototype={
 B(d){var x=null,w=this.gaL().U($.d_6(),y.a),v=A.b4(d,B.aV,y.w).w.a.a<600?12:24
-return A.dz(A.e0(A.a([A.ca(x,x,x,F.a_j,x,x,x,new C.chb(d),x,x,x,"Archivo de errores",x)],y.p),x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,F.aI4,x,x,x,1,x,!0),x,A.a_Q(w,new C.chc(this,v,d),new C.chd(),new C.che(),!1),x,!1,x,x)},
+return A.dz(A.e0(A.a([A.ca(x,x,x,F.a_j,x,x,x,new C.chb(d),x,x,x,"Archivo de errores",x)],y.p),x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,F.aI4,x,x,x,1,x,!0),x,A.a_P(w,new C.chc(this,v,d),new C.chd(),new C.che(),!1),x,!1,x,x)},
 bwZ(a1,a2){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null,e=A.aT(a1),d=e.w,a0=A.ab(f,f,d,f,f,f,f,f,f,f,f,13,f,f,f,f,f,!0,f,f,f,f,f,f,f,f)
 d=A.k("Se calcula con tus ex\xe1menes terminados (los abandonados no cuentan). Es orientativo: junto a cada porcentaje ves con cu\xe1ntas preguntas se calcul\xf3.",f,f,f,f,f,A.ab(f,f,d,f,f,f,f,f,f,f,f,f,f,f,f,f,f,!0,f,f,f,f,f,f,f,f),f,f,f)
 x=a2.a
@@ -271,11 +271,11 @@ x.push(D.cMk)
 x.push(B.R)
 x.push(g.ba3(a1,a2))
 B.b.t(w,x)}return w},
-bmh(d,e){var x,w,v,u,t=null,s=" \xb7 muestra insuficiente",r=e.c,q=r.f,p=r.a,o=""+p,n=K.ZF(r.e)
+bmh(d,e){var x,w,v,u,t=null,s=" \xb7 muestra insuficiente",r=e.c,q=r.f,p=r.a,o=""+p,n=K.ZE(r.e)
 p=p===1?"examen":"ex\xe1menes"
 x=y.p
 p=A.a([new C.Ay("Ex\xe1menes terminados",o,t,t),new C.Ay("Contestadas / preguntas \xfanicas",""+r.c+" / "+r.d,""+r.b+" presentadas (con blancos)",t),new C.Ay("Promedio",n,"de "+o+" "+p,t)],x)
-if(q!=null){o=K.ZF(q.goy())
+if(q!=null){o=K.ZE(q.goy())
 n=q.f
 w=q.e
 v=w<e.a?s:""
@@ -343,7 +343,7 @@ C.aho.prototype={
 B(d){var x,w=null,v=A.aT(d),u=this.c,t=u.a,s=t===B.alM
 t=C.dD0(t)
 x=y.p
-return new A.Y(B.er,new A.dQ(A.a_(A.a([A.aq(A.a([A.aP(t,s?v.e:v.d,w,w),B.aI,A.aO(A.k(u.b,w,w,w,w,w,B.wy,w,w,w),1)],x),B.m,w,B.i,B.j,0,w,w),B.ai,A.k(u.c,w,w,w,w,w,A.ab(w,w,v.w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,!0,w,w,w,w,w,w,w,w),w,w,w),B.am,new A.cc(B.cj,w,w,A.w7(A.aP(Q.ami(u.e.a),w,w,w),w,A.k(u.d,w,w,w,w,w,w,w,w,w),new C.csT(this,d)),w)],x),B.G,w,B.i,B.j),B.b_,18,w,s,w,w),w)}}
+return new A.Y(B.er,new A.dQ(A.a_(A.a([A.aq(A.a([A.aP(t,s?v.e:v.d,w,w),B.aI,A.aO(A.k(u.b,w,w,w,w,w,B.wz,w,w,w),1)],x),B.m,w,B.i,B.j,0,w,w),B.ai,A.k(u.c,w,w,w,w,w,A.ab(w,w,v.w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,!0,w,w,w,w,w,w,w,w),w,w,w),B.am,new A.cc(B.cj,w,w,A.w7(A.aP(Q.ami(u.e.a),w,w,w),w,A.k(u.d,w,w,w,w,w,w,w,w,w),new C.csT(this,d)),w)],x),B.G,w,B.i,B.j),B.b_,18,w,s,w,w),w)}}
 var z=a.updateTypes([])
 C.cDh.prototype={
 $1(d){return 8+this.a*(1-B.e.b8(d,0,100)/100)},
@@ -405,7 +405,7 @@ $S:93}
 C.ch3.prototype={
 $2(d,e){var x=null,w=this.a,v=w.a,u=""+B.e.a8(v),t=y.p
 v=A.a_(A.a([D.cZj,B.Y,A.k(u+" preguntas",x,x,x,x,x,B.c6,x,x,x),A.qL(49,u,50,1,x,new C.ch0(w,e),x,v)],t),B.z,x,B.i,B.v)
-return A.f6(A.a([A.ci(!1,B.cL,x,x,!0,x,x,new C.ch1(d),x,x),A.dm(!1,B.iH,x,new C.ch2(w,d),x)],t),v,x,D.d_1)},
+return A.f6(A.a([A.ci(!1,B.cL,x,x,!0,x,x,new C.ch1(d),x,x),A.dm(!1,B.iG,x,new C.ch2(w,d),x)],t),v,x,D.d_1)},
 $S:92}
 C.ch0.prototype={
 $1(d){return this.b.$1(new C.ch_(this.a,d))},
@@ -438,12 +438,12 @@ var y=(function rtii(){var x=A.N
 return{a:x("be<wG>"),v:x("w<fM>"),s:x("w<h>"),p:x("w<f>"),n:x("w<R>"),w:x("hc"),H:x("eL"),N:x("h"),S:x("e"),X:x("F?"),o:x("~")}})();(function constants(){var x=a.makeConstList
 D.aMT=new A.ar(150,300,0,1/0)
 D.bAw=new A.aH(F.Z4,18,null,null,null)
-D.bBz=new A.aH(B.uE,18,null,null,null)
+D.bBz=new A.aH(B.uF,18,null,null,null)
 D.bEL=x([0,50,100],y.n)
-D.cM1=new A.fN("Rendimiento por \xe1rea",null,B.uz,null)
+D.cM1=new A.fN("Rendimiento por \xe1rea",null,B.uA,null)
 D.byV=new A.a7(983412,"MaterialIcons",null,!0)
 D.cM6=new A.fN("Evoluci\xf3n",null,D.byV,null)
-D.cM7=new A.fN("Recomendaciones",null,G.uC,null)
+D.cM7=new A.fN("Recomendaciones",null,G.uD,null)
 D.cM9=new A.fN("Errores recurrentes",null,O.ZR,null)
 D.cMb=new A.fN("Confianza frente a precisi\xf3n",null,B.nX,null)
 D.cMh=new A.fN("Desgloses",null,P.Zm,null)
@@ -452,4 +452,4 @@ D.cMk=new A.fN("Comparaciones",null,D.bya,null)
 D.cZj=new A.L("Por debajo de este n\xfamero, una fila muestra \xabmuestra insuficiente\xbb en vez del porcentaje y no genera recomendaciones.",null,null,null,null,null,null,null,null,null,null)
 D.d_1=new A.L("M\xednimo de preguntas",null,null,null,null,null,null,null,null,null,null)
 D.d0c=new A.L("Cambiar m\xednimo",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["Qu2WBU/2l0A/oAJsXfiYUvEG0V0="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["3aHmhYafdePmeURo8TIsIu29G0o="]=a.current})($__dart_deferred_initializers__);

@@ -82,7 +82,7 @@ for(;;)switch(x){case 0:x=2
 return A.d(A.xH("repasa_examenes.csv",new Uint8Array(A.du(C.aZ.bQ(B.dqx(d)))),"text/csv"),$async$Y4)
 case 2:u=f
 t=v.c
-if(t!=null&&u)A.bU(t,"Historial exportado (CSV)",null)
+if(t!=null&&u)A.bS(t,"Historial exportado (CSV)",null)
 return A.n(null,w)}})
 return A.o($async$Y4,w)},
 OS(d){return this.be3(d)},
@@ -102,7 +102,7 @@ case 3:x=2
 return A.d(q.xH(p,new o(n.du(m.bQ(f))),"application/json"),$async$OS)
 case 2:t=f
 s=v.c
-if(s!=null&&t)A.bU(s,"Historial exportado (JSON)",null)
+if(s!=null&&t)A.bS(s,"Historial exportado (JSON)",null)
 return A.n(null,w)}})
 return A.o($async$OS,w)},
 I4(d){return this.bbR(d)},
@@ -116,7 +116,7 @@ case 3:if(!f){x=1
 break}x=4
 return A.d(u.gaL().ab($.aF(),y.H).gf4().a2m(A.a([d.a],y.s)),$async$I4)
 case 4:t=u.c
-if(t!=null)A.bU(t,"Examen borrado del historial",null)
+if(t!=null)A.bS(t,"Examen borrado del historial",null)
 case 1:return A.n(v,w)}})
 return A.o($async$I4,w)},
 B(d){var x,w,v,u,t,s=this,r=null,q=A.aT(d),p=s.gaL().U($.diF().$1(new A.cx(s.x,s.y,s.z)),y.Z),o=A.b4(d,C.aV,y.w).w.a.a<600?12:24,n=y.p,m=A.e0(A.a([A.hU(r,!0,E.a_9,r,new B.c9H(),new B.c9I(s,p,d),C.bh,"Exportar",y.N)],n),r,r,!0,!0,r,r,1,r,r,r,!1,r,!1,r,r,r,r,!0,r,r,r,r,r,D.d0s,r,r,r,1,r,!0),l=A.dN(r,C.B,!1,r,!0,C.J,r,A.dU(),s.w,r,r,r,r,r,2,A.lr(r,r,r,r,r,r,r,r,!0,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,"Buscar por nombre",r,r,r,r,r,r,r,r,r,r,!0,!0,!1,r,C.JF,r,r,r,r,r,r,s.x.length===0?r:A.ca(r,r,r,F.a_p,r,r,r,new B.c9J(s),r,r,r,"Limpiar",r),r,r,r,r,r,r),C.P,!0,r,r,!0,r,!1,r,C.aF,r,r,r,r,r,r,r,r,r,1,r,r,!1,"\u2022",r,new B.c9K(s),r,r,r,!1,r,r,!1,r,!0,r,C.aL,r,r,r,r,r,r,r,r,r,r,r,r,!0,C.Z,r,C.aP,r,r,r,r),k=s.y,j=A.a([D.bpg],y.Y)
@@ -134,7 +134,7 @@ w=G.b5J(s.e)
 v=r?"Abandonado":""+s.y+" correctas, "+s.z+" incorrectas, "+s.Q+" en blanco de "+s.x
 v=A.k(q.d+" \xb7 "+w+"\n"+v,u,u,u,u,u,u,u,u,u)
 w=A.a([],y.p)
-if(!r)w.push(A.k(K.ZF(s.as),u,u,u,u,u,A.ab(u,u,t.r,u,u,u,u,u,u,u,u,u,u,u,C.bA,u,u,!0,u,u,u,u,u,u,u,u),u,u,u))
+if(!r)w.push(A.k(K.ZE(s.as),u,u,u,u,u,A.ab(u,u,t.r,u,u,u,u,u,u,u,u,u,u,u,C.bA,u,u,!0,u,u,u,u,u,u,u,u),u,u,u))
 w.push(A.hU(u,!0,u,u,new B.cw9(),new B.cwa(this,d,s),C.bh,"M\xe1s",y.N))
 return new A.Y(C.cU,new A.dQ(A.hb(!1,u,u,u,!0,u,u,u,!0,!0,u,p,u,u,u,u,u,new B.cwb(d,s),!1,u,u,u,u,u,v,u,x,u,u,A.aq(w,C.m,u,C.i,C.v,0,u,u),u),C.T,18,u,!1,u,u),u)}}
 var z=a.updateTypes([])
@@ -145,7 +145,7 @@ $S:1677}
 B.c9I.prototype={
 $1(d){var x,w=this.b.gq()
 if(w==null)w=M.a4U
-if(J.eE(w))A.bU(this.c,"No hay ex\xe1menes que exportar.",null)
+if(J.eE(w))A.bS(this.c,"No hay ex\xe1menes que exportar.",null)
 else{x=this.a
 if(d==="csv")x.Y4(w)
 else x.OS(w)}},
@@ -247,4 +247,4 @@ D.cCP=new A.c4("delete",null,!0,48,null,null,null,D.d1V,null,y._)
 D.bXD=x([D.cCe,D.cBP,D.cCP],y.O)
 D.d0s=new A.L("Historial de ex\xe1menes",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"dYU","diF",()=>C.bz.wQ(new B.cGo(),A.N("B<kP>"),A.N("+(h,kr?,pg)")))})()};
-(a=>{a["aPB5spJxVcnX8FC22wMyeFa0iHA="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["CsRgKza+/EHIW6bpJhL7Gtjs6Co="]=a.current})($__dart_deferred_initializers__);

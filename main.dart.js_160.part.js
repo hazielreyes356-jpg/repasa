@@ -108,7 +108,7 @@ x=5
 break}r.E(new B.c3u(r,n))
 q=r.c
 q.toString
-A.bU(q,n.a.length===1?"1 tarjeta creada":""+n.a.length+" tarjetas creadas",null)
+A.bS(q,n.a.length===1?"1 tarjeta creada":""+n.a.length+" tarjetas creadas",null)
 x=8
 return A.d(r.baD(),$async$Oq)
 case 8:s.push(6)
@@ -118,7 +118,7 @@ case 4:u=3
 f=t.pop()
 m=A.af(f)
 q=r.c
-if(q!=null)A.bU(q,"No se pudieron crear: "+A.v(m),null)
+if(q!=null)A.bS(q,"No se pudieron crear: "+A.v(m),null)
 s.push(6)
 x=5
 break
@@ -178,8 +178,8 @@ r=s.h(0,m)
 if((r==null?"":r).length!==0){t=A.k(t.b,l,l,l,l,l,new A.Z(!0,u,l,l,l,l,l,C.a6,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l),l,l,l)
 r=s.h(0,m)
 r.toString
-C.b.t(p,A.a([C.am,t,C.a2,new A.fX(r,l,l,C.Z,l)],o))}}if(f.e!=null)p.push(new A.cc(C.aO,l,l,A.ia(D.bzh,l,D.d3W,new B.c3y(d,f),l),l))
-return new A.Y(C.cU,new A.dQ(A.a3l(p,E.X6,l,l,C.G,l,!1,j,v,l,l,w,l),H.zd,18,l,x,l,l),l)}}
+C.b.t(p,A.a([C.am,t,C.a2,new A.fX(r,l,l,C.Z,l)],o))}}if(f.e!=null)p.push(new A.cc(C.aO,l,l,A.ia(D.bzh,l,D.d3V,new B.c3y(d,f),l),l))
+return new A.Y(C.cU,new A.dQ(A.a3k(p,E.X6,l,l,C.G,l,!1,j,v,l,l,w,l),H.zd,18,l,x,l,l),l)}}
 var z=a.updateTypes([])
 B.c3C.prototype={
 $0(){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j=this,i=j.a,h=i.w=j.b,g=i.x
@@ -254,5 +254,5 @@ D.cG4=new A.I("explanation","Explicaci\xf3n")
 D.cH1=new A.I("extra","Perla")
 D.cHJ=new A.I("source","Referencias")
 D.bGY=x([D.cG4,D.cH1,D.cHJ],A.N("w<+(h,h)>"))
-D.d3W=new A.L("Abrir la tarjeta que ya existe",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["TNuvBHNMl7N+pkE4ZykXmVaBrbo="]=a.current})($__dart_deferred_initializers__);
+D.d3V=new A.L("Abrir la tarjeta que ya existe",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["/ZzzgfrS2m7iVZ4x3d1GbFEyXQw="]=a.current})($__dart_deferred_initializers__);

@@ -146,7 +146,7 @@ _.f=i
 _.r=j
 _.w=k
 _.x=l},
-Ww:function Ww(d,e,f,g,h,i,j,k,l,m){var _=this
+Wv:function Wv(d,e,f,g,h,i,j,k,l,m){var _=this
 _.a=d
 _.b=e
 _.c=f
@@ -202,7 +202,7 @@ I=c[100]
 K=c[173]
 L=c[60]
 C.auH.prototype={
-vG(d){return Math.pow(2,-10*d)*Math.sin((d-0.1)*6.283185307179586/0.4)+1},
+vF(d){return Math.pow(2,-10*d)*Math.sin((d-0.1)*6.283185307179586/0.4)+1},
 k(d){return"ElasticOutCurve(0.4)"}}
 C.aa7.prototype={
 a0(){return new C.b0e(null,null)}}
@@ -260,7 +260,7 @@ this.dt()
 this.hs()}}
 C.I1.prototype={
 a0(){var x=null,w=A.a([],y.s),v=y.N
-$.B3()
+$.B2()
 return new C.ajn(new A.Tq(w,A.A(v,y.S)),B.fz,A.ai(v),D.bSm,new A.x3(),A.jo(!0,"survival",!0,!0,x,x,!1),A.wV(0,x,x),x,x)}}
 C.ajn.prototype={
 gYN(){var x,w=this,v=w.k4
@@ -307,7 +307,7 @@ x=6
 return A.d(s.gdN().pm(),$async$rP)
 case 6:r=a5
 x=7
-return A.d(s.glM().vp(),$async$rP)
+return A.d(s.glM().vo(),$async$rP)
 case 7:t.dy=a5
 x=8
 return A.d(s.gdN().Rh(),$async$rP)
@@ -430,7 +430,7 @@ if(v.length===0)return
 u.E(new C.czV(u,v[x.ab($.cQg(),y.B).mu(v.length)]))
 x=u.db
 if(x!=null)x.aC()
-u.db=A.cX(B.yS,new C.czW(u))},
+u.db=A.cX(B.yT,new C.czW(u))},
 bDu(d,e,f){var x,w,v,u,t,s=this,r=A.mw(s.gaL().ab($.ld(),y.n).a)
 if(r==null)return null
 x=d.b.a
@@ -454,7 +454,7 @@ l=i.b.db
 k=l==null?null:l.b.d
 q=k==null?B.B:k
 x=7
-return A.d(i.uA(d,r.id.guS()),$async$xR)
+return A.d(i.uz(d,r.id.guR()),$async$xR)
 case 7:p=f
 if(r.c==null){s=[1]
 x=5
@@ -462,7 +462,7 @@ break}o=r.bDu(p,d,q)
 r.E(new C.czD(r,p,o))
 l=r.db
 if(l!=null)l.aC()
-r.db=A.cX(B.yS,new C.czE(r))
+r.db=A.cX(B.yT,new C.czE(r))
 n=r.gaL().ab($.amY(),y.l)
 if(p.d)n.tF(D.bvd)
 else if(p.c<0){n.tF(B.Yw)
@@ -470,7 +470,7 @@ if(r.dy.c){l=r.c
 l.toString
 l=A.uy(l)}else l=!1
 if(l){r.gYN().nz(0)
-A.a40()}}else if(p.c>0)n.tF(D.bvc)
+A.a4_()}}else if(p.c>0)n.tF(D.bvc)
 x=p.b.a<=0?8:10
 break
 case 8:x=11
@@ -487,7 +487,7 @@ case 4:u=3
 h=t.pop()
 m=A.af(h)
 l=r.c
-if(l!=null)l.az(y.q).f.u0(A.Vz(null,null,null,null,null,B.J,null,A.k("No se pudo guardar: "+A.v(m),null,null,null,null,null,null,null,null,null),null,B.ib,null,null,null,null,null,null,null,null,null,null))
+if(l!=null)l.az(y.q).f.vT(A.aa3(null,null,null,null,null,B.J,null,A.k("No se pudo guardar: "+A.v(m),null,null,null,null,null,null,null,null,null),null,B.j7,null,null,null,null,null,null,null,null,null,null))
 s.push(6)
 x=5
 break
@@ -534,13 +534,13 @@ break
 case 1:return A.n(v,w)}})
 return A.o($async$HQ,w)},
 bzF(d){var x
-if(d===B.vF){this.aeM()
+if(d===B.vG){this.aeM()
 return}if(!this.y)return
 switch(d.a){case 1:x=B.jb
 break
 case 2:x=B.q2
 break
-case 3:x=B.uu
+case 3:x=B.uv
 break
 case 4:x=B.nT
 break
@@ -550,13 +550,13 @@ bzD(d,e){var x,w,v=this,u=e.e
 if(u===B.JW||u===B.JX)return B.cc
 if(!(e instanceof A.mG))return B.cO
 x=e.b
-if(x.j(0,B.v1)||x.j(0,B.o7)){if(!v.y){v.aeM()
-return B.cc}v.xR(B.uu)
-return B.cc}w=A.a8([B.oa,B.jb,B.ob,B.q2,B.oc,B.uu,B.od,B.nT,B.lZ,B.jb,B.jl,B.q2,B.m_,B.uu,B.jm,B.nT],y.v,y.I).h(0,x)
+if(x.j(0,B.v2)||x.j(0,B.o7)){if(!v.y){v.aeM()
+return B.cc}v.xR(B.uv)
+return B.cc}w=A.a8([B.oa,B.jb,B.ob,B.q2,B.oc,B.uv,B.od,B.nT,B.lZ,B.jb,B.jl,B.q2,B.m_,B.uv,B.jm,B.nT],y.v,y.I).h(0,x)
 if(w!=null){v.xR(w)
 return B.cc}return B.cO},
 B(d){var x,w=this,v=null,u=w.w,t=u!=null,s=!t||u.x,r=A.lb(w.gaL()),q=A.dcv(r.r,D.bSn),p=y.p
-p=A.a([A.Hb(0,new G.W0(w.a.d.b.a,0.7,v)),A.a_(A.a([w.blu(d,r),A.aO(A.h7(!0,w.bzA(d,r),!1,B.T,!0,!1),1)],p),B.m,v,B.i,B.j)],p)
+p=A.a([A.Hb(0,new G.W_(w.a.d.b.a,0.7,v)),A.a_(A.a([w.blu(d,r),A.aO(A.h7(!0,w.bzA(d,r),!1,B.T,!0,!1),1)],p),B.m,v,B.i,B.j)],p)
 x=!1
 if(t)if(!u.x){t=u.r.a
 t=t>0&&t<=2}else t=x
@@ -652,8 +652,8 @@ s=y.p
 q=A.a([],s)
 if(x.r.c===0){p=d.a.d.b
 B.b.t(q,A.a([new C.aZW(p,A.pn(p.a),a0),B.Y],s))}p=d.a
-q.push(k?new A.VR(f,a0,A.pn(p.d.b.a).a,a0):new A.ub(a3.z,f,B.nN,A.pn(p.d.b.a).a,a0))
-e=A.jW(B.cl,A.el(A.cm(new A.cn(B.x6,A.a_(q,B.m,a0,B.i,B.j),a0),a0,a0),d.k3,B.P,a0,D.bqS,a0,B.ag),B.P,!1,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a1,a0,a0,a0,a0,a0,a0,a0,a0,a0,!1,B.d4)
+q.push(k?new A.VQ(f,a0,A.pn(p.d.b.a).a,a0):new A.ub(a3.z,f,B.nN,A.pn(p.d.b.a).a,a0))
+e=A.jW(B.cl,A.el(A.cm(new A.cn(B.x7,A.a_(q,B.m,a0,B.i,B.j),a0),a0,a0),d.k3,B.P,a0,D.bqS,a0,B.ag),B.P,!1,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a1,a0,a0,a0,a0,a0,a0,a0,a0,a0,!1,B.d4)
 a1=A.a([],s)
 if(!w){q=A.iA(a2,B.X)
 a1.push(A.JE(B.V,r==null?B.aov:new A.Y(B.X5,new A.cc(B.aO,a0,a0,r,a0),a0),B.av,q))}s=A.a([],s)
@@ -665,7 +665,7 @@ s=d.k2
 s===$&&A.b()
 q=y.u
 p=A.a([],q)
-if(!d.y)p.push(B.vF)
+if(!d.y)p.push(B.vG)
 else B.b.t(p,A.a([B.MG,B.MH,B.MF,B.MJ],q))
 a1.push(new A.SF(s,p,a0,a0))
 a1.push(new C.aT_(d.y,d.z,d.Q,d.gaDX(),d.gb6i(),a0))
@@ -692,7 +692,7 @@ o=new A.by(14,14)
 o=A.ua(A.bgW(s),l,l,4,B.q,l,B.e6,A.bgW(s),new A.eG(new A.eh(o,o,o,o),new A.aJ(B.q.N(0.25),1,B.t,-1)),l,l)
 n=u?l:new C.ceQ(m,s)
 r.push(new A.eb(1,B.ba,A.eM(new A.cC(l,62,A.dm(!1,A.k((v==null?l:v.h(0,p))==null?q:q+"\n"+A.cLi(v.h(0,p).b),l,2,l,l,l,B.c6,B.af,l,l),l,n,o),l),l,q+" (tecla "+p.c+")",l,l,l),l))
-B.b.t(w,r)}x=A.aq(w,B.m,l,B.i,B.j,0,l,l)}return A.c2(l,A.h7(!0,A.cm(new A.cn(B.x6,x,l),l,l),!1,B.T,!0,!1),B.u,D.baX,l,l,l,l,l,B.X4,l,l,l)},
+B.b.t(w,r)}x=A.aq(w,B.m,l,B.i,B.j,0,l,l)}return A.c2(l,A.h7(!0,A.cm(new A.cn(B.x7,x,l),l,l),!1,B.T,!0,!1),B.u,D.baX,l,l,l,l,l,B.X4,l,l,l)},
 b9E(d){var x,w,v,u,t,s,r,q,p=this,o=null
 if(!p.c)return A.cm(new A.cn(B.tm,new A.aau(p.f,A.b4(d,B.aV,y.w).w.a.a>=600,o),o),o,o)
 x=y.p
@@ -728,7 +728,7 @@ o=A.a([new A.cE(0,B.aE,B.x.N(0.5),B.r,18)],v)
 a1.push(new A.Ii(new A.bu(0,1,x),new C.cvv(),A.c2(m,A.a_(A.a([D.bBh,A.k(s.b,m,m,m,m,m,B.Pi,B.af,m,m),A.k(s.c,m,m,m,m,m,B.Ew,B.af,m,m)],a2),B.m,m,B.i,B.j),B.u,m,m,new A.bm(D.GM,m,new A.fg(p,p,p,p),new A.eh(q,q,q,q),o,m,m,B.a0),m,m,m,B.es,m,m,180),B.u6,r,m,m,u))}B.b.t(j,A.a([B.aG,g,B.R,A.bX(B.k0,a1,B.a7,10,10)],a2))}j.push(B.aG)
 j.push(new C.agg(l.d,i,m))
 j.push(B.cX)
-j.push(A.bX(B.k0,A.a([A.fP(m,D.bAo,m,D.d3P,n.w,m),A.mJ(D.d2R,m,new C.cvw(a4),m),A.mJ(D.d1v,m,new C.cvx(a4),m)],a2),B.a7,8,12))
+j.push(A.bX(B.k0,A.a([A.fP(m,D.bAo,m,D.d3O,n.w,m),A.mJ(D.d2R,m,new C.cvw(a4),m),A.mJ(D.d1v,m,new C.cvx(a4),m)],a2),B.a7,8,12))
 a3.push(A.cm(A.el(new A.cn(B.FQ,A.a_(j,B.m,m,B.i,B.v),m),m,B.P,m,B.eK,m,B.ag),m,m))
 return new A.dc(B.b9,m,B.c9,B.J,a3,m)},
 Io(d,e){var x=null
@@ -756,7 +756,7 @@ s=w>0&&w<=2
 u=A.a([],y.p)
 if(s)u.push(A.k(w===1?"\xa1Te queda \xbd coraz\xf3n!":"\xa1\xdaltimo coraz\xf3n!",r,r,r,r,r,D.cWZ,r,r,r))
 if(x.length!==0)u.push(A.k(B.b.ao(x," \xb7 "),r,r,r,r,r,D.aGS,r,r,r))
-return A.bX(B.wJ,u,B.a7,0,8)}}
+return A.bX(B.wK,u,B.a7,0,8)}}
 C.adU.prototype={
 a0(){return new C.aQ7(null,null)}}
 C.aQ7.prototype={
@@ -794,7 +794,7 @@ cw(){this.dw()
 this.dt()
 this.hs()}}
 C.aaA.prototype={}
-C.Ww.prototype={}
+C.Wv.prototype={}
 C.bQF.prototype={
 bFv(d,e,f,a0){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h=this,g=d.a
 if(g<=0)throw A.q(A.aj("La partida ya termin\xf3: no quedan corazones."))
@@ -833,7 +833,7 @@ g=o?-p:0
 s=d.r
 if(n>s)s=n
 i=j<0?0:j
-return new C.Ww(e,new C.aaA(q,w,d.c+1,d.d+k,d.e+g,n,s,x,v),p,t,i,e.e,k,B.d.aG(l+50,100),m,a0)}}
+return new C.Wv(e,new C.aaA(q,w,d.c+1,d.d+k,d.e+g,n,s,x,v),p,t,i,e.e,k,B.d.aG(l+50,100),m,a0)}}
 C.aIO.prototype={
 hd(){var x=0,w=A.p(y.M),v,u=this
 var $async$hd=A.l(function(d,e){if(d===1)return A.m(e,w)
@@ -844,14 +844,14 @@ x=1
 break
 case 1:return A.n(v,w)}})
 return A.o($async$hd,w)},
-uA(d,e){return this.bFj(d,e)},
+uz(d,e){return this.bFj(d,e)},
 bFj(d,e){var x=0,w=A.p(y.D),v,u=this,t,s,r
-var $async$uA=A.l(function(f,g){if(f===1)return A.m(g,w)
+var $async$uz=A.l(function(f,g){if(f===1)return A.m(g,w)
 for(;;)switch(x){case 0:if(u.x||u.r.a<=0)throw A.q(A.aj("La partida ya termin\xf3."))
 t=u.b.db
 if(t==null)throw A.q(A.aj("No hay ninguna tarjeta en pantalla."))
 x=3
-return A.d(u.a.a.a.h7(new C.bQU(u,d,e,t.a.a),y.D),$async$uA)
+return A.d(u.a.a.a.h7(new C.bQU(u,d,e,t.a.a),y.D),$async$uz)
 case 3:s=g
 r=s.b
 u.r=r
@@ -860,7 +860,7 @@ v=s
 x=1
 break
 case 1:return A.n(v,w)}})
-return A.o($async$uA,w)},
+return A.o($async$uz,w)},
 BJ(d){return this.bOd(d)},
 bOd(d){var x=0,w=A.p(y.H),v,u=this,t,s
 var $async$BJ=A.l(function(e,f){if(e===1)return A.m(f,w)
@@ -873,7 +873,7 @@ return A.d(u.a.glM().SC(u.d),$async$BJ)
 case 5:x=1
 break
 case 4:t=u.a.glM()
-s=d&&u.r.a>0?B.w_:B.Dh
+s=d&&u.r.a>0?B.w0:B.Dh
 x=6
 return A.d(t.KQ(u.d,s),$async$BJ)
 case 6:case 1:return A.n(v,w)}})
@@ -1025,11 +1025,11 @@ C.ceP.prototype={
 $0(){return this.a.r.$1(this.b)},
 $S:0}
 C.cvu.prototype={
-$3(d,e,f){return A.Wt(B.V,f,e)},
+$3(d,e,f){return A.Ws(B.V,f,e)},
 $S:1589}
 C.cvv.prototype={
 $3(d,e,f){var x=B.e.b8(e,0,1)
-return A.mb(A.Wt(B.V,f,0.6+0.4*e),x)},
+return A.mb(A.Ws(B.V,f,0.6+0.4*e),x)},
 $S:284}
 C.cvw.prototype={
 $0(){return A.aG(this.a).hW("/recompensas",null)},
@@ -1076,7 +1076,7 @@ var $async$$0=A.l(function(d,e){if(d===1)return A.m(e,w)
 for(;;)switch(x){case 0:t=u.a
 s=u.b
 x=3
-return A.d(t.b.uA(s.c,u.c),$async$$0)
+return A.d(t.b.uz(s.c,u.c),$async$$0)
 case 3:r=e
 q=t.a.glM()
 p=u.d
@@ -1126,13 +1126,13 @@ v(A.id,[C.czZ,C.czY,C.czK,C.ck7,C.c5d])
 v(A.a1,[C.aZW,C.aT_,C.b0g])
 w(C.aZY,A.jS)
 w(C.aQ7,C.al_)
-v(A.F,[C.aaA,C.Ww,C.bQF,C.aIO])
+v(A.F,[C.aaA,C.Wv,C.bQF,C.aIO])
 x(C.alG,A.fF)
 x(C.al_,A.fF)
 x(C.alJ,A.fF)})()
 A.fn(b.typeUniverse,JSON.parse('{"auH":{"lU":[]},"aa7":{"J":[],"f":[]},"b0e":{"a9":["aa7"]},"aOl":{"aL":[]},"agg":{"J":[],"f":[]},"adU":{"J":[],"f":[]},"I1":{"J":[],"f":[]},"ajn":{"a9":["I1"]},"aZW":{"a1":[],"f":[]},"aT_":{"a1":[],"f":[]},"aZY":{"J":[],"f":[]},"aVa":{"a9":["agg"]},"b0g":{"a1":[],"f":[]},"aQ7":{"a9":["adU"]}}'))
 var y=(function rtii(){var x=A.N
-return{n:x("i0"),x:x("T<~>"),I:x("ue"),V:x("w<cE>"),O:x("w<u>"),z:x("w<pe>"),u:x("w<hI>"),s:x("w<h>"),p:x("w<f>"),j:x("B<Hu>"),v:x("S"),w:x("hc"),K:x("F"),B:x("wP"),o:x("eL"),M:x("NJ"),l:x("HE"),N:x("h"),r:x("aIO"),D:x("Ww"),i:x("Ii<R>"),t:x("bu<R>"),W:x("bg<h>"),q:x("AI"),y:x("C"),Y:x("R"),S:x("e"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
+return{n:x("i0"),x:x("T<~>"),I:x("ue"),V:x("w<cE>"),O:x("w<u>"),z:x("w<pe>"),u:x("w<hI>"),s:x("w<h>"),p:x("w<f>"),j:x("B<Hu>"),v:x("S"),w:x("hc"),K:x("F"),B:x("wP"),o:x("eL"),M:x("NJ"),l:x("HE"),N:x("h"),r:x("aIO"),D:x("Wv"),i:x("Ii<R>"),t:x("bu<R>"),W:x("bg<h>"),q:x("Ef"),y:x("C"),Y:x("R"),S:x("e"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
 D.aOt=new C.auH()
 D.baX=new A.u(0.9019607843137255,0.06274509803921569,0.07450980392156863,0.09803921568627451,B.f)
 D.be_=new A.u(1,0.6901960784313725,0,0.09411764705882353,B.f)
@@ -1144,11 +1144,11 @@ D.bqj=new A.ac(10,5,10,5)
 D.bqm=new A.ac(12,0,0,0)
 D.bqS=new A.ac(16,20,16,24)
 D.brv=new A.ac(4,4,12,8)
-D.bvc=new A.Cc(0,"heal")
-D.bvd=new A.Cc(2,"shield")
-D.bve=new A.Cc(3,"victory")
-D.bvf=new A.Cc(4,"defeat")
-D.bvg=new A.Cc(5,"reveal")
+D.bvc=new A.Cb(0,"heal")
+D.bvd=new A.Cb(2,"shield")
+D.bve=new A.Cb(3,"victory")
+D.bvf=new A.Cb(4,"defeat")
+D.bvg=new A.Cb(5,"reveal")
 D.bwk=new A.a7(57900,"MaterialIcons",null,!1)
 D.bzA=new A.aH(D.bwk,null,null,null,null)
 D.bwP=new A.a7(58659,"MaterialIcons",null,!1)
@@ -1158,8 +1158,8 @@ D.bBh=new A.aH(B.qa,40,B.x,null,null)
 D.bx0=new A.a7(59099,"MaterialIcons",null,!1)
 D.bBi=new A.aH(D.bx0,56,null,null,null)
 D.bBJ=new A.aH(K.ZT,null,null,null,null)
-D.d9X=new C.adU(null)
-D.bBL=new A.fk(!0,D.d9X,null)
+D.d9W=new C.adU(null)
+D.bBL=new A.fk(!0,D.d9W,null)
 D.bSm=x([],y.z)
 D.bSn=x([],A.N("w<kD<@>>"))
 D.cQh=new C.aa7(null)
@@ -1175,7 +1175,7 @@ D.cWZ=new A.Z(!0,D.bdP,null,null,null,null,12,B.bA,null,null,null,null,null,null
 D.bih=new A.u(1,0.9098039215686274,0.9176470588235294,0.9333333333333333,B.f)
 D.cXI=new A.Z(!0,D.bih,null,null,null,null,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 D.aGS=new A.Z(!0,E.VF,null,null,null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.cZQ=new A.L("Sin errores en esta ronda.",null,B.iG,B.af,null,null,null,null,null,null,null)
+D.cZQ=new A.L("Sin errores en esta ronda.",null,B.iF,B.af,null,null,null,null,null,null,null)
 D.d_2=new A.L("Modo supervivencia",null,B.Ew,null,null,null,null,null,null,null,null)
 D.aGN=new A.Z(!0,null,null,null,null,null,20,B.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 D.d_g=new A.L("No hay tarjetas pendientes ahora",null,D.aGN,null,null,null,null,null,null,null,null)
@@ -1189,5 +1189,5 @@ D.d1v=new A.L("Salir",null,null,null,null,null,null,null,null,null,null)
 D.d2_=new A.L("Pr\xe1ctica sin corazones ni temporizador: no cambia tus intervalos de FSRS.",null,B.ey,B.af,null,null,null,null,null,null,null)
 D.d2R=new A.L("Ver progreso",null,null,null,null,null,null,null,null,null,null)
 D.aI6=new A.L("Se registrar\xe1 como abandonada. Tus respuestas ya est\xe1n guardadas en tu programaci\xf3n de estudio.",null,null,null,null,null,null,null,null,null,null)
-D.d3P=new A.L("Otra partida",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["+HEE5GIEOaI2oWbx5T+EQYT+hYs="]=a.current})($__dart_deferred_initializers__);
+D.d3O=new A.L("Otra partida",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["q6BC+3KmlGYcUHKg+Lsju7x3FY0="]=a.current})($__dart_deferred_initializers__);

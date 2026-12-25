@@ -82,7 +82,7 @@ A.aG(w).br("/simulador",null,y.X)
 break A}break A}},
 B(d){var x=null,w=A.aT(d),v=this.gaL(),u=v.U($.ld(),y.n)
 v.U($.xO(),y.o)
-return A.dz(A.e0(x,x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,D.d37,x,x,x,1,x,!0),x,new A.eo(v.U($.dkB(),y._),new B.cjw(this,u,w,d),x,y.q),x,!1,x,x)}}
+return A.dz(A.e0(x,x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,D.d36,x,x,x,1,x,!0),x,new A.eo(v.U($.dkB(),y._),new B.cjw(this,u,w,d),x,y.q),x,!1,x,x)}}
 B.aCy.prototype={
 cA(d,e){var x,w,v,u,t,s,r,q,p=null,o=A.aT(d),n=A.cXb(e),m=e.U($.tA(),y.r).gq()
 m=m==null?p:m.b
@@ -93,13 +93,13 @@ u=A.a([],v)
 for(t=n.a,s=0;s<4;++s){r=C.a6Z[s]
 u.push(A.lR(p,p,A.k(r.c,p,p,p,p,p,p,p,p,p),new B.byi(x,n,r),t===r,p,p))}q=o.w
 u=A.a([w,C.ai,A.bX(C.a3,u,C.a7,6,8),C.ai,A.k(t.d,p,p,p,p,p,A.ab(p,p,q,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],v)
-if(m===!1)m=t===C.qP||t===C.vu
+if(m===!1)m=t===C.qP||t===C.vv
 else m=!1
 if(m)C.b.t(u,A.a([C.ai,A.k("Las apariciones del personaje est\xe1n desactivadas en Personalizaci\xf3n: mientras estudias no saldr\xe1, pero s\xed en los res\xfamenes, el simulador y esta pantalla.",p,p,p,p,p,A.ab(p,p,q,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],v))
 u.push(C.R)
 m=A.k(A.b6b()?"Usa una voz en espa\xf1ol de tu navegador o de tu sistema, sin costo. Algunas voces del navegador (por ejemplo, las de Google en Chrome) funcionan por internet.":"Por ahora solo en la versi\xf3n web.",p,p,p,p,p,p,p,p,p)
 w=n.b&&A.b6b()
-u.push(A.jK(C.T,A.b6b()?new B.byj(x,n):p,p,m,D.d3s,w))
+u.push(A.jK(C.T,A.b6b()?new B.byj(x,n):p,p,m,D.d3r,w))
 return A.a_(u,C.G,p,C.i,C.j)}}
 var z=a.updateTypes([])
 B.cMi.prototype={
@@ -190,7 +190,7 @@ case 3:v=2
 p=u.pop()
 s=A.af(p)
 q=t.b
-if(q.e!=null)A.bU(q,"No se pudo guardar: "+A.v(s),null)
+if(q.e!=null)A.bS(q,"No se pudo guardar: "+A.v(s),null)
 x=5
 break
 case 2:x=1
@@ -219,10 +219,10 @@ return{r:x("be<oe>"),_:x("be<wr>"),o:x("be<oq>"),q:x("eo<wr>"),n:x("i0"),b:x("T<
 D.byx=new A.a7(63647,"MaterialIcons",null,!1)
 D.cM5=new A.fN("Tus lagunas",null,D.byx,null)
 D.cMa=new A.fN("Expl\xedcalo con tus palabras",null,F.Jv,null)
-D.cMg=new A.fN("Ajustes del mentor",null,C.uE,null)
+D.cMg=new A.fN("Ajustes del mentor",null,C.uF,null)
 D.cMj=new A.fN("Para hoy",null,G.Zv,null)
 D.cZF=new A.L("Explicar",null,null,null,null,null,null,null,null,null,null)
-D.d37=new A.L("Mentor",null,null,null,null,null,null,null,null,null,null)
-D.d3s=new A.L("Leer sus mensajes en voz alta",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
+D.d36=new A.L("Mentor",null,null,null,null,null,null,null,null,null,null)
+D.d3r=new A.L("Leer sus mensajes en voz alta",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"e1I","dkB",()=>C.bz.$1$1(new B.cMi(),y.N))})()};
-(a=>{a["1hXVigS9zzOP2Om4l/OqdozF3zA="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["Dq0BzMMxS+OKOJbrSCngA71KNic="]=a.current})($__dart_deferred_initializers__);

@@ -46,7 +46,7 @@ H=c[142]
 I=c[70]
 D.aIP.prototype={}
 D.I2.prototype={
-a0(){return new D.b0N(A.a6S(1,0.86))}}
+a0(){return new D.b0N(A.a6R(1,0.86))}}
 D.b0N.prototype={
 m(){this.w.m()
 this.av()},
@@ -73,7 +73,9 @@ if(p.b===0){q=q.b
 q=q.a+q.b+q.c>0}else q=!1
 if(q)s.push(p.a.a)}o.a=s}else if(!J.vs(t,new D.cA2(o)))o.a=B.B
 if(u.c==null){x=1
-break}if(J.eE(o.a)){u.c.az(y.q).f.u0(A.Vz(A.aHU("Seguir estudiando",new D.cA3(u)),null,null,null,null,B.J,null,C.d32,null,B.ib,null,null,null,null,null,null,null,null,null,null))
+break}if(J.eE(o.a)){s=u.c
+s.toString
+A.bS(s,"No hay tarjetas pendientes para entrar en la Arena hoy.",A.aHU("Seguir estudiando",new D.cA3(u)))
 x=1
 break}s=u.c
 s.toString
@@ -96,7 +98,7 @@ p=A.e0(l,l,l,!0,!0,B.M,l,1,l,l,l,!1,l,!1,l,l,l,l,!0,l,l,l,l,l,B.aHG,l,l,l,1,l,!0
 o=A.M(d).ok.e
 n=y.p
 o=A.a([A.k("Elige tu dificultad",l,l,l,l,l,o==null?l:o.K2(B.bA),l,l,l),B.a2,C.d2K],n)
-if(!t)B.b.t(o,A.a([B.Y,new D.aX9(x,k.U($.a_c(),y.g).gq(),l)],n))
+if(!t)B.b.t(o,A.a([B.Y,new D.aX9(x,k.U($.a_b(),y.g).gq(),l)],n))
 k=A.a_(o,B.m,l,B.i,B.j)
 if(v.a.a>=980){v=A.a([],n)
 for(t=u.length,s=0;s<u.length;u.length===t||(0,A.x)(u),++s)v.push(new A.eb(1,B.ba,new A.Y(B.bh,u[s],l),l))
@@ -111,7 +113,7 @@ g=A.dK(g,B.t,n?3:1)
 x=n?A.a([new A.cE(1,B.aE,q.a.N(0.45),B.r,28)],y.V):B.h5
 w=t.f
 v=y.p
-r=A.a([new G.W0(r,0,s),C.bog,A.hp(12,A.a_(A.a([A.k(m.toUpperCase(),s,s,s,s,s,C.cWQ,s,s,s),A.k(q.c,s,s,s,s,s,C.cWS,s,s,s)],v),B.z,s,B.i,B.j),s,s,16,16,s,s)],v)
+r=A.a([new G.W_(r,0,s),C.bog,A.hp(12,A.a_(A.a([A.k(m.toUpperCase(),s,s,s,s,s,C.cWQ,s,s,s),A.k(q.c,s,s,s,s,s,C.cWS,s,s,s)],v),B.z,s,B.i,B.j),s,s,16,16,s,s)],v)
 if(n)r.push(A.hp(s,A.vK(C.bzK,q.a,C.d0p,A.ab(s,s,q.b,s,s,s,s,s,s,s,s,s,s,s,s,s,s,!0,s,s,s,s,s,s,s,s),s),s,s,s,12,12,s))
 r=A.aO(new A.dc(B.b9,s,B.dB,B.J,r,s),5)
 u=q.a
@@ -161,7 +163,7 @@ $1(d){return J.tC(this.a.a,d.a.a.a)&&d.b.gnq()>0},
 $S:387}
 D.cA3.prototype={
 $0(){var x=this.a,w=x.c
-if(w!=null)A.AZ(w,x.gaL(),x.a.d)},
+if(w!=null)A.AY(w,x.gaL(),x.a.d)},
 $S:0}
 D.cA4.prototype={
 $1(d){var x=this.a.w
@@ -184,7 +186,7 @@ w(A.f7,[D.cA3,D.cA5,D.cA6])
 w(A.a1,[D.agk,D.aZI,D.aZX,D.aX9])})()
 A.fn(b.typeUniverse,JSON.parse('{"agk":{"a1":[],"f":[]},"I2":{"J":[],"f":[]},"b0N":{"a9":["I2"]},"aZI":{"a1":[],"f":[]},"aZX":{"a1":[],"f":[]},"aX9":{"a1":[],"f":[]}}'))
 var y=(function rtii(){var x=A.N
-return{n:x("be<oe>"),D:x("be<qh>"),g:x("be<rZ>"),J:x("T<B<q8>>"),V:x("w<cE>"),s:x("w<h>"),p:x("w<f>"),Z:x("w<agk>"),w:x("hc"),o:x("eL"),q:x("AI"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
+return{n:x("be<oe>"),D:x("be<qh>"),g:x("be<rZ>"),J:x("T<B<q8>>"),V:x("w<cE>"),s:x("w<h>"),p:x("w<f>"),Z:x("w<agk>"),w:x("hc"),o:x("eL"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
 C.bhR=new A.u(1,0.06666666666666667,0.07450980392156863,0.09803921568627451,B.f)
 C.VG=new A.u(1,0.16470588235294117,0.17647058823529413,0.20784313725490197,B.f)
 C.bjN=new A.u(1,0.08235294117647059,0.09411764705882353,0.12156862745098039,B.f)
@@ -212,6 +214,5 @@ C.aGO=new A.Z(!0,C.V8,null,null,null,null,null,null,null,null,null,null,null,nul
 C.cZJ=new A.L("Elegir este modo",null,null,null,null,null,null,null,null,null,null)
 C.d0p=new A.L("Seleccionado",null,null,null,null,null,null,null,null,null,null)
 C.d0y=new A.L("Modo activo",null,null,null,null,null,null,null,null,null,null)
-C.d2K=new A.L("Las reglas solo cambian el juego (corazones y XP). Tu programaci\xf3n de repasos FSRS es id\xe9ntica en los tres modos.",null,C.aGO,B.af,null,null,null,null,null,null,null)
-C.d32=new A.L("No hay tarjetas pendientes para entrar en la Arena hoy.",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["nGUy11yRS/s1/TgWQ62/704hDgU="]=a.current})($__dart_deferred_initializers__);
+C.d2K=new A.L("Las reglas solo cambian el juego (corazones y XP). Tu programaci\xf3n de repasos FSRS es id\xe9ntica en los tres modos.",null,C.aGO,B.af,null,null,null,null,null,null,null)})()};
+(a=>{a["G3Wn5uvb187hXFUc1nK8RzuxQdE="]=a.current})($__dart_deferred_initializers__);

@@ -163,7 +163,7 @@ cA(d,e){var x=A.aT(d)
 return new A.eo(e.U($.d_p(),y.z),new C.bke(x,d),null,y.u)}}
 C.aF4.prototype={
 cA(d,e){var x,w,v,u,t,s,r,q,p=null,o=this.e,n=A.aT(d),m=o.ga4g()
-m=A.aW(A.Ij(new C.bGn(n,o),p,B.h2,A.iA(d,B.yP),p,new A.bu(0,m,y.t),y.i),120,120)
+m=A.aW(A.Ij(new C.bGn(n,o),p,B.h2,A.iA(d,B.yQ),p,new A.bu(0,m,y.t),y.i),120,120)
 x=o.c
 w=o.d
 v=A.k(x.C9(x.tN(w)),p,p,p,p,p,A.cV(n.r,24,1.2,700),p,p,p)
@@ -174,7 +174,7 @@ s=n.d
 r=A.ab(p,p,s,p,p,p,p,p,p,p,p,18,p,p,B.bA,p,p,!0,p,p,p,p,p,p,p,p)
 w=w>=100?"Hoy +"+o.ga6B()+" XP \xb7 nivel m\xe1ximo alcanzado":"Hoy +"+o.ga6B()+" XP \xb7 "+C.cW_(o.e)+"/"+C.cW_(o.f)+" para el nivel "+(w+1)
 q=y.p
-return new A.dQ(A.bX(B.a3,A.a([m,new A.cn(B.FP,A.a_(A.a([v,x,B.ai,new A.a1q(t,r," XP en total","",p),A.k(w,p,p,p,p,p,A.ab(p,p,u,p,p,p,p,p,p,p,p,p,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p),B.am,A.xR(s,8,"Progreso al siguiente nivel",o.ga4g()),B.am,A.k("El nivel es del juego: no mide ni acredita dominio m\xe9dico. Tu dominio real est\xe1 en los atributos.",p,p,p,p,p,A.ab(p,p,u,p,p,p,p,p,p,p,p,12,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p),B.ai,A.bX(B.a3,A.a([A.ia(D.bA_,p,D.cYO,new C.bGo(d,o),p),A.ia(D.bBf,p,D.cYI,new C.bGp(d,e,o),p)],q),B.a7,4,8)],q),B.z,p,B.i,B.v),p)],q),B.dD,16,24),B.aL,18,p,!1,p,p)}}
+return new A.dQ(A.bX(B.a3,A.a([m,new A.cn(B.FP,A.a_(A.a([v,x,B.ai,new A.a1p(t,r," XP en total","",p),A.k(w,p,p,p,p,p,A.ab(p,p,u,p,p,p,p,p,p,p,p,p,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p),B.am,A.xR(s,8,"Progreso al siguiente nivel",o.ga4g()),B.am,A.k("El nivel es del juego: no mide ni acredita dominio m\xe9dico. Tu dominio real est\xe1 en los atributos.",p,p,p,p,p,A.ab(p,p,u,p,p,p,p,p,p,p,p,12,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p),B.ai,A.bX(B.a3,A.a([A.ia(D.bA_,p,D.cYO,new C.bGo(d,o),p),A.ia(D.bBf,p,D.cYI,new C.bGp(d,e,o),p)],q),B.a7,4,8)],q),B.z,p,B.i,B.v),p)],q),B.dD,16,24),B.aL,18,p,!1,p,p)}}
 C.aF5.prototype={
 aV(d,e){var x,w,v,u=new A.O(6,6,6+(e.a-12),6+(e.b-12))
 $.a5()
@@ -186,7 +186,7 @@ d.wG(u,0,6.283185307179586,!1,x)
 x=B.e.b8(this.b,0,1)
 w=A.ah()
 v=this.d
-w.seL(new A.DC(B.V,0,6.283185307179586,B.an,A.a([v,this.c,v],y.O),null,null).fj(u))
+w.seL(new A.DB(B.V,0,6.283185307179586,B.an,A.a([v,this.c,v],y.O),null,null).fj(u))
 w.b=B.ar
 w.d=B.dl
 w.c=9
@@ -263,7 +263,7 @@ m=s.gUJ()
 m.toString
 m=l+r+" "+B.e.a8(m*100)+" por ciento"
 r=m}else r=l+r
-return new A.dQ(A.ed(!1,u,!0,A.a_(A.a([i,B.a2,p,B.R,A.xR(q,6,r,k)],j),B.z,u,B.i,B.j),u,!0,u,u,u,u,u,u,u,u,u,u,u,new C.bYM(d,s,n),u,u,u,u,u,u,u),B.ic,18,u,!1,u,u)}}
+return new A.dQ(A.ed(!1,u,!0,A.a_(A.a([i,B.a2,p,B.R,A.xR(q,6,r,k)],j),B.z,u,B.i,B.j),u,!0,u,u,u,u,u,u,u,u,u,u,u,new C.bYM(d,s,n),u,u,u,u,u,u,u),B.ib,18,u,!1,u,u)}}
 C.Nq.prototype={
 cA(d,e){var x=null,w=e.U($.b6x(),y.D),v=A.lb(e)
 return A.dz(A.e0(B.AG,x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,D.d_L,x,x,x,1,x,!0),B.M,new A.eo(w,new C.bJI(e,d,v),x,y.B),x,!1,x,x)}}
@@ -308,7 +308,7 @@ w=!q||r?t:new C.ceY(u,e)
 if(r)v="En uso"
 else v=q?"Usar":"Bloqueado"
 w=A.a([p,B.R,o,x,B.R,A.cRZ(!1,A.k(v,t,t,t,t,t,t,t,t,t),w,t)],y.p)
-if(!q)w.push(A.ci(!1,D.d36,t,t,!0,t,t,new C.ceZ(d),t,t))
+if(!q)w.push(A.ci(!1,D.d35,t,t,!0,t,t,new C.ceZ(d),t,t))
 return A.aW(new A.dQ(A.a_(w,B.m,t,B.i,B.j),B.b_,18,t,r,t,t),t,200)}}
 var z=a.updateTypes([])
 C.cI8.prototype={
@@ -363,7 +363,7 @@ v=A.a([A.k(v,p,p,p,p,p,A.ab(p,p,this.a.w,p,p,p,p,p,p,p,p,p,p,p,p,p,p,!0,p,p,p,p,
 if(n.length!==0){s=A.a([],t)
 for(r=n.length,x=0;x<n.length;n.length===r||(0,A.x)(n),++x){q=n[x]
 s.push(A.vK(p,p,A.k(q.a.d+": "+q.b,p,p,p,p,p,p,p,p,p),p,p))}B.b.t(v,A.a([B.R,A.bX(B.a3,s,B.a7,6,6)],t))}v.push(B.R)
-v.push(new A.cc(B.aO,p,p,A.ft(B.a_x,p,D.d3E,new C.bkd(this.b),p),p))
+v.push(new A.cc(B.aO,p,p,A.ft(B.a_x,p,D.d3D,new C.bkd(this.b),p),p))
 return A.a_(v,B.G,p,B.i,B.j)},
 $S:1701}
 C.bkb.prototype={
@@ -402,7 +402,7 @@ C.bGp.prototype={
 $0(){return C.b67(this.a,this.b,this.c.c)},
 $S:0}
 C.cOU.prototype={
-$1(d){var x,w,v,u,t,s,r,q=null,p=y.p,o=A.a([D.d3C,B.Y],p)
+$1(d){var x,w,v,u,t,s,r,q=null,p=y.p,o=A.a([D.d3B,B.Y],p)
 for(x=this.a,w=x.a,x=x.b,v=0;v<10;++v){u=D.bWU[v]
 t=A.a_(A.a([A.k(u.c,q,q,q,q,q,B.c6,q,q,q),A.k(u.d,q,q,q,q,q,E.mX,q,q,q)],p),B.z,q,B.i,B.j)
 s=x.h(0,u)
@@ -419,7 +419,7 @@ C.cOP.prototype={
 $1(d){var x,w,v=null,u=y.p,t=A.a([D.d15,B.R],u)
 for(x=this.a,w=0;w<x.length;++w)t.push(new A.Y(B.fw,A.dN(v,B.B,!1,v,!0,B.J,v,A.dU(),x[w],v,v,v,v,v,2,new A.f3(v,v,v,B.alL.aPm(w),v,v,v,v,v,v,v,B.qn[w],v,v,v,v,v,!0,!0,!1,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,v,"",v,v,v,v,v,v,v,v,v,v,v,v,!0,v,v,v,v,v),B.P,!0,v,v,!0,v,!1,v,B.aF,v,v,v,v,v,v,v,40,v,1,v,v,!1,"\u2022",v,v,v,v,v,!1,v,v,!1,v,!0,v,B.aL,v,v,v,v,v,v,v,v,v,v,v,v,!0,B.Z,v,B.aP,v,v,v,v),v))
 t=A.aW(A.el(A.a_(t,B.m,v,B.i,B.v),v,B.P,v,v,v,B.ag),v,460)
-return A.f6(A.a([A.ci(!1,G.aHw,v,v,!0,v,v,new C.cOM(x),v,v),A.ci(!1,B.cL,v,v,!0,v,v,new C.cON(d),v,v),A.dm(!1,B.iH,v,new C.cOO(d),v)],u),t,v,D.d3h)},
+return A.f6(A.a([A.ci(!1,G.aHw,v,v,!0,v,v,new C.cOM(x),v,v),A.ci(!1,B.cL,v,v,!0,v,v,new C.cON(d),v,v),A.dm(!1,B.iG,v,new C.cOO(d),v)],u),t,v,D.d3g)},
 $S:39}
 C.cOM.prototype={
 $0(){var x,w,v,u
@@ -456,7 +456,7 @@ $0(){A.bk(this.a,!1).bt(null)
 return null},
 $S:0}
 C.bJI.prototype={
-$1(a5){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2=null,a3=this.a,a4=a3.U($.a_c(),y.g)
+$1(a5){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2=null,a3=this.a,a4=a3.U($.a_b(),y.g)
 A:{x=a4.gq()
 if(x!=null){w=new C.aF4(x,a2)
 break A}v=a4.gwN()
@@ -550,10 +550,10 @@ D.d_A=new A.L("C\xf3mo se gana la XP",null,null,null,null,null,null,null,null,nu
 D.d_L=new A.L("Progreso",null,null,null,null,null,null,null,null,null,null)
 D.d05=new A.L("Ir",null,null,null,null,null,null,null,null,null,null)
 D.d15=new A.L("Son t\xedtulos del juego, no acreditaciones profesionales.",null,null,null,null,null,null,null,null,null,null)
-D.d36=new A.L("Ir a la Arena",null,null,null,null,null,null,null,null,null,null)
-D.d3h=new A.L("Nombres de los rangos",null,null,null,null,null,null,null,null,null,null)
-D.d3C=new A.L("La XP se calcula a partir de tu historial real: repetir una tarjeta el mismo d\xeda, deshacer, abandonar o sincronizar nunca la duplica. Ninguna recompensa cambia tus intervalos de FSRS.",null,null,null,null,null,null,null,null,null,null)
-D.d3E=new A.L("Abrir el registro de errores",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
+D.d35=new A.L("Ir a la Arena",null,null,null,null,null,null,null,null,null,null)
+D.d3g=new A.L("Nombres de los rangos",null,null,null,null,null,null,null,null,null,null)
+D.d3B=new A.L("La XP se calcula a partir de tu historial real: repetir una tarjeta el mismo d\xeda, deshacer, abandonar o sincronizar nunca la duplica. Ninguna recompensa cambia tus intervalos de FSRS.",null,null,null,null,null,null,null,null,null,null)
+D.d3D=new A.L("Abrir el registro de errores",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"e09","dk5",()=>B.bz.$1$1(new C.cI8(),A.N("B<lj>")))
 x($,"e_Z","dk_",()=>B.bz.$1$1(new C.cHN(),y.o))})()};
-(a=>{a["UAApYdcISLxovP/t9Bzk2cc+INc="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["8IBDnGABjwP0z9ns5tj7SuhCBcU="]=a.current})($__dart_deferred_initializers__);

@@ -1,17 +1,17 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,D,B={a4h:function a4h(d){this.a=d},
+$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,D,B={a4g:function a4g(d){this.a=d},
 dsu(d){var x,w
 for(x=0;x<5;++x){w=C.bLx[x]
 if(w.b===d)return w}return null},
 yR:function yR(d,e,f){this.c=d
 this.a=e
 this.b=f},
-a7l:function a7l(d,e){this.c=d
+a7k:function a7k(d,e){this.c=d
 this.d=e},
 dPQ(d,e,f,g,h){var x,w,v=B.dGu(),u=$.dbC
 $.dbC=u+1
 x=new A.aA($.aM,y.N)
-$.Q2.n(0,u,new B.XX(g,new A.bf(x,y.J)))
+$.Q2.n(0,u,new B.XW(g,new A.bf(x,y.J)))
 w={}
 w.id=u
 w.bytes=d
@@ -36,7 +36,7 @@ if(x!=null){w=n.a
 if(w!=null)w.$1(x)}break
 case"done":v=A.a([],y.E)
 u=y.c.a(d.versions)
-t=y.j.b(u)?u:new A.e4(u,A.a3(u).i("e4<1,bS>"))
+t=y.j.b(u)?u:new A.e4(u,A.a3(u).i("e4<1,bT>"))
 A.cA(A.df(d.width))
 s=A.cA(A.df(d.height))
 for(w=J.a4(t),r=y.a;w.p();){q=w.gD()
@@ -46,7 +46,7 @@ q=new Uint8Array(q,0)
 v.push(new B.Sc(p,q,s))}w=n.b
 A.cA(A.df(d.sourceWidth))
 A.cA(A.df(d.sourceHeight))
-w.eS(new B.a7l(A.fR(d.hasAlpha),v))
+w.eS(new B.a7k(A.fR(d.hasAlpha),v))
 break
 default:w=A.bt(d.message)
 o=w==null?null:w
@@ -54,7 +54,7 @@ if(o==null)o=""
 w=n.b
 w.kP(new A.jG(o==="unsupported"?"Este navegador no puede procesar im\xe1genes sin bloquear la app. Actual\xedzalo (Safari 16.4 o posterior, Chrome, Edge o Firefox recientes).":"No se pudo leer la imagen: el archivo est\xe1 da\xf1ado o el navegador no admite ese formato."))}},
 cN4:function cN4(d){this.a=d},
-XX:function XX(d,e){this.a=d
+XW:function XW(d,e){this.a=d
 this.b=e},
 cG8:function cG8(){},
 cG9:function cG9(){},
@@ -137,13 +137,13 @@ d4T(d){var x=d/1048576
 return x>=10?D.e.b9(x,0):D.e.b9(x,1)},
 cSU(d,e){if(D.c.T(d).length===0)return e
 return D.c.f3(d,"\n")?d+e:d+"\n"+e},
-a5o(d,e,f,g,h){var x,w,v,u=A.qo(d)
+a5n(d,e,f,g,h){var x,w,v,u=A.qo(d)
 if(e<0||e>=u.length)return d
 x=u[e]
 w=h==null?x.c:h
 v=f==null?x.d:f
 return D.c.ir(d,x.a,x.b,A.GB(w,v,g==null?x.e:g))},
-a5p(d,e,f){var x,w,v,u,t,s,r,q,p=A.qo(d),o=!0
+a5o(d,e,f){var x,w,v,u,t,s,r,q,p=A.qo(d),o=!0
 if(e!==f)if(e>=0)if(f>=0){o=p.length
 o=e>=o||f>=o}if(o)return d
 o=e<f
@@ -161,7 +161,7 @@ A=c[0]
 D=c[2]
 B=a.updateHolder(c[49],B)
 C=c[74]
-B.a4h.prototype={
+B.a4g.prototype={
 Jo(d,e,f,g,h){return this.bEt(0,e,f,g,h)},
 aIM(d,e,f,g){return this.Jo(0,e,f,g,null)},
 bEt(d,e,f,g,h){var x=0,w=A.p(y.G),v,u=this,t,s,r,q,p,o,n,m,l,k,j,i
@@ -209,8 +209,8 @@ case 1:return A.n(v,w)}})
 return A.o($async$Jo,w)}}
 B.yR.prototype={
 K(){return"ImageStage."+this.b}}
-B.a7l.prototype={}
-B.XX.prototype={}
+B.a7k.prototype={}
+B.XW.prototype={}
 B.jV.prototype={
 K(){return"FieldImageAction."+this.b}}
 B.w6.prototype={
@@ -252,15 +252,15 @@ x.ah$=0
 this.av()},
 awS(){var x=this.c
 x.toString
-return A.bk(x,!1).bt(new A.YE(D.c.T(this.ga9o().a.a),D.c.T(this.ga9V().a.a)))},
+return A.bk(x,!1).bt(new A.YD(D.c.T(this.ga9o().a.a),D.c.T(this.ga9V().a.a)))},
 B(d){var x=this,w=null,v=y.p,u=A.aW(A.a_(A.a([A.dN(w,D.B,!0,w,!0,D.J,w,A.dU(),x.ga9V(),w,w,w,w,w,2,C.bCt,D.P,!0,w,w,!0,w,!1,w,D.aF,w,w,w,w,w,w,w,200,w,1,w,w,!1,"\u2022",w,w,w,w,w,!1,w,w,!1,w,!0,w,D.aL,w,w,w,w,w,w,w,w,w,w,w,w,!0,D.Z,w,D.aP,w,w,w,w),D.R,A.dN(w,D.B,!1,w,!0,D.J,w,A.dU(),x.ga9o(),w,w,w,w,w,2,C.bCq,D.P,!0,w,w,!0,w,!1,w,D.aF,w,w,w,w,w,w,w,200,w,1,w,w,!1,"\u2022",w,w,w,new B.cfy(x),w,!1,w,w,!1,w,!0,w,D.aL,w,w,w,w,w,w,w,w,w,w,w,w,!0,D.Z,w,D.aP,w,w,w,w)],v),D.m,w,D.i,D.v),w,420)
-return A.f6(A.a([A.ci(!1,D.cL,w,w,!0,w,w,new B.cfz(d),w,w),A.dm(!1,D.iH,w,x.gbcH(),w)],v),u,w,C.d_k)}}
+return A.f6(A.a([A.ci(!1,D.cL,w,w,!0,w,w,new B.cfz(d),w,w),A.dm(!1,D.iG,w,x.gbcH(),w)],v),u,w,C.d_k)}}
 B.aCv.prototype={
 cA(d,e){var x,w,v,u,t,s,r,q,p=null,o=e.U($.dkz().$1(this.e),y.V).gq()
 if(o==null)return D.al
 x=y.B
-w=e.U(A.fZ($.B5(),new B.by2(),y.C,x),x)
-v=w!==D.E9&&w!==D.wt
+w=e.U(A.fZ($.B4(),new B.by2(),y.C,x),x)
+v=w!==D.E9&&w!==D.wu
 x=o.b
 u=B.dOI(x,v,w===D.l2)
 t=u.b
@@ -270,7 +270,7 @@ x=r&&o.d!=null?t+"\n"+A.v(o.d):t
 q=r?s.fy:s.b
 return A.eM(A.c2(p,A.aP(u.a,q,t,14),D.u,p,p,new A.bm(s.k2,p,p,p,p,p,p,D.ck),p,p,p,D.Xh,p,p,p),p,x,p,p,p)}}
 B.Sc.prototype={}
-var z=a.updateTypes(["XX?()","~(jV)","B<ho<jV>>(K)","Pk(K)","~()","Sc?(h)"])
+var z=a.updateTypes(["XW?()","~(jV)","B<ho<jV>>(K)","Pk(K)","~()","Sc?(h)"])
 B.cN4.prototype={
 $0(){return $.Q2.L(0,this.a)},
 $S:z+0}
@@ -317,7 +317,7 @@ for(x=this.a,w=x.length,v=0;v<w;++v){u=x[v]
 if(u.a===d)return u}return null},
 $S:z+5};(function installTearOffs(){var x=a._instance_0u
 x(B.afe.prototype,"gbcH","awS",4)})();(function inheritance(){var x=a.inheritMany,w=a.inherit
-x(A.F,[B.a4h,B.a7l,B.XX,B.Sc])
+x(A.F,[B.a4g,B.a7k,B.XW,B.Sc])
 x(A.tf,[B.yR,B.jV])
 x(A.f7,[B.cN4,B.cfz])
 x(A.e5,[B.cG8,B.cG9,B.bmw,B.bmv,B.cKU,B.cfy,B.by2,B.bry])
@@ -328,7 +328,7 @@ w(B.cMg,A.id)
 w(B.aCv,A.jS)})()
 A.fn(b.typeUniverse,JSON.parse('{"w6":{"a1":[],"f":[]},"Pk":{"J":[],"f":[]},"afe":{"a9":["Pk"]},"aCv":{"J":[],"f":[]}}'))
 var y=(function rtii(){var x=A.N
-return{V:x("be<zd?>"),l:x("jV"),E:x("w<Sc>"),f:x("w<F>"),q:x("w<ho<jV>>"),K:x("w<Ai>"),p:x("w<f>"),c:x("w<F?>"),j:x("B<bS>"),G:x("GG"),a:x("zh"),e:x("c4<jV>"),n:x("+alt,caption(h,h)"),H:x("eL"),B:x("uS"),C:x("pB"),J:x("bf<a7l>"),N:x("aA<a7l>"),S:x("e")}})();(function constants(){var x=a.makeConstList
+return{V:x("be<zd?>"),l:x("jV"),E:x("w<Sc>"),f:x("w<F>"),q:x("w<ho<jV>>"),K:x("w<Ai>"),p:x("w<f>"),c:x("w<F?>"),j:x("B<bT>"),G:x("GG"),a:x("zh"),e:x("c4<jV>"),n:x("+alt,caption(h,h)"),H:x("eL"),B:x("uS"),C:x("pB"),J:x("bf<a7k>"),N:x("aA<a7k>"),S:x("e")}})();(function constants(){var x=a.makeConstList
 C.Xj=new A.ac(5,1,5,1)
 C.IT=new B.jV(0,"view")
 C.Z1=new A.a7(58781,"MaterialIcons",null,!0)
@@ -348,18 +348,18 @@ C.cuF=new A.jG("Los GIF se guardan sin cambios y no pueden pesar m\xe1s de 8 MB.
 C.cuI=new A.jG("El navegador no pudo procesar la imagen. Actual\xedzalo o prueba con otro.")
 C.cuL=new A.jG("Formato no admitido. Usa PNG, JPEG, WebP, GIF, BMP o HEIC.")
 C.btw=new B.jV(1,"left")
-C.d3S=new A.L("Mover antes",null,null,null,null,null,null,null,null,null,null)
-C.cBV=new A.c4(C.btw,null,!0,48,null,null,null,C.d3S,null,y.e)
-C.d3j=new A.L("Sustituir\u2026",null,null,null,null,null,null,null,null,null,null)
-C.cC3=new A.c4(C.Y5,null,!0,48,null,null,null,C.d3j,null,y.e)
+C.d3R=new A.L("Mover antes",null,null,null,null,null,null,null,null,null,null)
+C.cBV=new A.c4(C.btw,null,!0,48,null,null,null,C.d3R,null,y.e)
+C.d3i=new A.L("Sustituir\u2026",null,null,null,null,null,null,null,null,null,null)
+C.cC3=new A.c4(C.Y5,null,!0,48,null,null,null,C.d3i,null,y.e)
 C.btx=new B.jV(2,"right")
 C.d2L=new A.L("Mover despu\xe9s",null,null,null,null,null,null,null,null,null,null)
 C.cC4=new A.c4(C.btx,null,!0,48,null,null,null,C.d2L,null,y.e)
 C.cC9=new A.c4(C.Y6,null,!0,48,null,null,null,D.EC,null,y.e)
-C.d3d=new A.L("Pie y texto alternativo\u2026",null,null,null,null,null,null,null,null,null,null)
-C.cCY=new A.c4(C.Y4,null,!0,48,null,null,null,C.d3d,null,y.e)
-C.d44=new A.L("Ver",null,null,null,null,null,null,null,null,null,null)
-C.cCZ=new A.c4(C.IT,null,!0,48,null,null,null,C.d44,null,y.e)
+C.d3c=new A.L("Pie y texto alternativo\u2026",null,null,null,null,null,null,null,null,null,null)
+C.cCY=new A.c4(C.Y4,null,!0,48,null,null,null,C.d3c,null,y.e)
+C.d43=new A.L("Ver",null,null,null,null,null,null,null,null,null,null)
+C.cCZ=new A.c4(C.IT,null,!0,48,null,null,null,C.d43,null,y.e)
 C.cFj=new A.I(D.Za,"Pendiente de subir")
 C.cFJ=new A.I(D.Jh,"Sincronizando\u2026")
 C.cFW=new A.I(D.Z8,"Sincronizada")
@@ -371,6 +371,6 @@ C.cwy={"image/png":0,"image/jpeg":1,"image/gif":2,"image/webp":3,"image/bmp":4,"
 C.cNE=new A.cq(C.cwy,6,A.N("cq<h>"))
 C.d_k=new A.L("Pie y texto alternativo",null,null,null,null,null,null,null,null,null,null)})();(function staticFields(){$.cWv=null
 $.dbC=0
-$.Q2=A.A(y.S,A.N("XX"))})();(function lazyInitializers(){var x=a.lazyFinal
+$.Q2=A.A(y.S,A.N("XW"))})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"e1G","dkz",()=>D.bz.wQ(new B.cMg(),A.N("zd?"),A.N("h")))})()};
-(a=>{a["8je0XhZSoH/uonLDeQn72nCrE6k="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["qx3WvGrAQiZhbRWrAos4DIw9MT0="]=a.current})($__dart_deferred_initializers__);

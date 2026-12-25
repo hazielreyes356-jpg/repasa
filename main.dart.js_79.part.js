@@ -68,7 +68,7 @@ i=h.a
 if(!j.C(0,i))a2.push(l+i+"\xbb.")
 k.push(h)}if(!C.b.cj(k,new B.bco()))a2.push(r+": necesita al menos una pregunta.")
 if(a2.length!==x||s)return null
-return new B.BC(w,t,u,v,B.y7(a0,"specialty"),B.y7(a0,"summary"),k,q,B.y7(a0,"updated"))},
+return new B.BB(w,t,u,v,B.y7(a0,"specialty"),B.y7(a0,"summary"),k,q,B.y7(a0,"updated"))},
 d14(d){var x,w,v=A.a([],y.s)
 if(y.j.b(d))for(x=J.a4(d);x.p();){w=x.gD()
 if(typeof w=="string"&&C.c.T(w).length!==0)v.push(C.c.T(w))}return v},
@@ -97,7 +97,7 @@ k=typeof m.h(0,a1)=="string"?C.c.T(A.aa(m.h(0,a1))):""
 n.push(new B.y8(q,l,k,J.i(m.h(0,"useful"),!0)))}else b1.push(s)}if(n.length<2)b1.push(a8+": hacen falta al menos 2 estudios para elegir.")
 if(!C.b.cj(n,new B.bcp()))b1.push(a8+": ning\xfan estudio est\xe1 marcado como \xfatil.")
 if(u.length===0)b1.push(a8+a2)
-return new B.Fj(x,w,v,B.d14(a7.h(0,a3)),"",C.y0,null,D.a4W,n,B.y7(a7,a4),u)}j=B.y7(a7,"question")
+return new B.Fj(x,w,v,B.d14(a7.h(0,a3)),"",C.y1,null,D.a4W,n,B.y7(a7,a4),u)}j=B.y7(a7,"question")
 if(j.length===0)b1.push(a8+": falta \xabquestion\xbb.")
 i=A.d16(a7.h(0,"skill"))
 s=i==null
@@ -119,7 +119,7 @@ if(o!=null)a6=o<15||o>600
 else a6=!1
 if(a6)b1.push(a8+": \xabseconds\xbb debe estar entre 15 y 600.")
 a6=B.d14(a7.h(0,a3))
-t=s?C.y0:i
+t=s?C.y1:i
 return new B.Fj(x,w,v,a6,j,t,o,h,D.bSl,B.y7(a7,a4),u)},
 ape:function ape(d,e){this.a=d
 this.b=e},
@@ -147,7 +147,7 @@ _.w=k
 _.x=l
 _.y=m
 _.z=n},
-BC:function BC(d,e,f,g,h,i,j,k,l){var _=this
+BB:function BB(d,e,f,g,h,i,j,k,l){var _=this
 _.a=d
 _.b=e
 _.c=f
@@ -181,16 +181,16 @@ v=A.a([],x)
 for(u=k.length,t=m.d,s=0;s<k.length;k.length===u||(0,A.x)(k),++s){r=k[s]
 if(r>=1&&r<=l.length){q=A.k(""+r+". ",n,n,n,n,n,D.cX9,n,n,n)
 p=r-1
-o=A.Di(l[p].a,E.mX,n)
+o=A.Dh(l[p].a,E.mX,n)
 p=l[p]
-v.push(new A.Y(C.f7,new A.ee(C.ad,C.i,C.j,C.z,n,C.aU,n,0,A.a([q,new A.eb(1,C.ba,A.a_(A.a([o,new A.ee(C.ad,C.i,C.j,C.m,n,C.aU,n,0,A.a([new A.eb(1,C.ba,A.Di(p.b,new A.Z(!0,t,n,n,n,n,12,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n),n),n),A.ca(n,n,n,D.bAR,n,n,n,new B.bbC(l,r,d),n,n,n,"Copiar enlace",C.ee)],x),n)],x),C.z,n,C.i,C.j),n)],x),n),n))}}return A.a_(v,C.z,n,C.i,C.j)}}
+v.push(new A.Y(C.f7,new A.ee(C.ad,C.i,C.j,C.z,n,C.aU,n,0,A.a([q,new A.eb(1,C.ba,A.a_(A.a([o,new A.ee(C.ad,C.i,C.j,C.m,n,C.aU,n,0,A.a([new A.eb(1,C.ba,A.Dh(p.b,new A.Z(!0,t,n,n,n,n,12,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n),n),n),A.ca(n,n,n,D.bAR,n,n,n,new B.bbC(l,r,d),n,n,n,"Copiar enlace",C.ee)],x),n)],x),C.z,n,C.i,C.j),n)],x),n),n))}}return A.a_(v,C.z,n,C.i,C.j)}}
 B.ape.prototype={}
 B.y6.prototype={}
 B.y8.prototype={}
 B.apf.prototype={
 K(){return"ClinicalStepKind."+this.b}}
 B.Fj.prototype={}
-B.BC.prototype={
+B.BB.prototype={
 gbWw(){var x=this.r
 return new A.ay(x,new B.bcm(),A.a3(x).i("ay<1>"))}}
 B.p7.prototype={
@@ -204,7 +204,7 @@ aUm(d){var x=0,w=A.p(y.v),v,u
 var $async$$1=A.l(function(e,f){if(e===1)return A.m(f,w)
 for(;;)switch(x){case 0:u=B
 x=3
-return A.d($.a_d().bSr("assets/clinical/casos_base.json"),$async$$1)
+return A.d($.a_c().bSr("assets/clinical/casos_base.json"),$async$$1)
 case 3:v=u.dnq(f)
 x=1
 break
@@ -217,7 +217,7 @@ var $async$$0=A.l(function(d,e){if(d===1)return A.m(e,w)
 for(;;)switch(x){case 0:x=2
 return A.d(A.y9(new A.tQ(v.a[v.b-1].b)),$async$$0)
 case 2:u=v.c
-if(u.e!=null)A.bU(u,"Enlace copiado",null)
+if(u.e!=null)A.bS(u,"Enlace copiado",null)
 return A.n(null,w)}})
 return A.o($async$$0,w)},
 $S:5}
@@ -236,11 +236,11 @@ $S:z+2};(function inheritance(){var x=a.inheritMany,w=a.inherit
 x(A.e5,[B.cKf,B.bcm,B.bco,B.bcp,B.bcq])
 x(A.a1,[B.aHv,B.R4])
 w(B.bbC,A.f7)
-x(A.F,[B.ape,B.y6,B.y8,B.Fj,B.BC,B.p7])
+x(A.F,[B.ape,B.y6,B.y8,B.Fj,B.BB,B.p7])
 w(B.apf,A.tf)})()
 A.fn(b.typeUniverse,JSON.parse('{"aHv":{"a1":[],"f":[]},"R4":{"a1":[],"f":[]}}'))
 var y=(function rtii(){var x=A.N
-return{v:x("p7"),Y:x("dd"),h:x("w<BC>"),Q:x("w<y6>"),R:x("w<ape>"),q:x("w<Fj>"),F:x("w<y8>"),s:x("w<h>"),p:x("w<f>"),t:x("w<e>"),j:x("B<@>"),f:x("D<@,@>"),N:x("h"),d:x("ay<y6>"),z:x("@"),H:x("~")}})();(function constants(){var x=a.makeConstList
+return{v:x("p7"),Y:x("dd"),h:x("w<BB>"),Q:x("w<y6>"),R:x("w<ape>"),q:x("w<Fj>"),F:x("w<y8>"),s:x("w<h>"),p:x("w<f>"),t:x("w<e>"),j:x("B<@>"),f:x("D<@,@>"),N:x("h"),d:x("ay<y6>"),z:x("@"),H:x("~")}})();(function constants(){var x=a.makeConstList
 D.a4X=x([],y.h)
 D.bYd=x(["El paquete debe ser un objeto JSON."],y.s)
 D.bab=new B.p7(D.a4X,D.bYd)
@@ -258,4 +258,4 @@ D.cLx=new A.ee(C.ad,C.i,C.j,C.z,null,C.aU,null,0,D.bVA,null)
 D.Du=new B.aHv(null)
 D.cX9=new A.Z(!0,null,null,null,null,null,12.5,C.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"e0m","cQf",()=>A.m2(new B.cKf(),null,!1,null,null,y.v))})()};
-(a=>{a["rqSuVFUvxYDo15OmUzZ13OlmXS0="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["oe2xrCEqdgNq328Z//5GYUuXR1E="]=a.current})($__dart_deferred_initializers__);

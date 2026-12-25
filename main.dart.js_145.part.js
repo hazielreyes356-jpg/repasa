@@ -88,7 +88,7 @@ B.FF.prototype={
 a0(){return new B.aRM()}}
 B.aRM.prototype={
 B(d){var x=null,w=A.aT(d),v=this.gaL().U($.d_6(),y.a),u=A.b4(d,C.aV,y.w).w.a.a<600?12:24
-return A.dz(A.e0(A.a([A.ca(x,x,x,G.JN,x,x,x,new B.c8O(d),x,x,x,"Informe de rendimiento",x)],y.p),x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,G.aHM,x,x,x,1,x,!0),x,A.a_Q(v,new B.c8P(this,u,w,d),new B.c8Q(),new B.c8R(),!1),x,!1,x,x)}}
+return A.dz(A.e0(A.a([A.ca(x,x,x,G.JN,x,x,x,new B.c8O(d),x,x,x,"Informe de rendimiento",x)],y.p),x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,G.aHM,x,x,x,1,x,!0),x,A.a_P(v,new B.c8P(this,u,w,d),new B.c8Q(),new B.c8R(),!1),x,!1,x,x)}}
 B.aRN.prototype={
 B(d){var x,w,v,u,t,s,r,q,p=null,o=A.aT(d),n=this.c,m=B.dc6(n.gaj(),o),l=n.ax,k=A.bb(18),j=y.p,i=A.a([A.aP(B.cWp(n.gaj()),m,n.gaj().c,20),C.bU,A.k(n.gaj().c,p,p,p,p,p,A.ab(p,p,m,p,p,p,p,p,p,p,p,p,p,p,C.a6,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],j)
 if(n.gaih()){x=o.e
@@ -117,7 +117,7 @@ v=l.d
 if(v!=null)u.push(v.d)
 v=l.e
 if(v.length!==0)u.push(A.aE(v,"\n"," "))
-C.b.t(x,A.a([C.a2,A.aq(A.a([w,C.fO,A.aO(A.k(C.b.ao(u," \xb7 "),p,1,C.U,p,p,A.ab(p,p,i,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p),1)],j),C.m,p,C.i,C.j,0,p,p)],j))}return new A.Y(C.er,new A.dQ(A.ed(!1,k,!0,new A.Y(C.ic,A.a_(x,C.G,p,C.i,C.j),p),p,!0,p,p,p,p,p,p,p,p,p,p,p,new B.c8T(d,n),p,p,p,p,p,p,p),C.T,18,p,!1,p,p),p)}}
+C.b.t(x,A.a([C.a2,A.aq(A.a([w,C.fO,A.aO(A.k(C.b.ao(u," \xb7 "),p,1,C.U,p,p,A.ab(p,p,i,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p),1)],j),C.m,p,C.i,C.j,0,p,p)],j))}return new A.Y(C.er,new A.dQ(A.ed(!1,k,!0,new A.Y(C.ib,A.a_(x,C.G,p,C.i,C.j),p),p,!0,p,p,p,p,p,p,p,p,p,p,p,new B.c8T(d,n),p,p,p,p,p,p,p),C.T,18,p,!1,p,p),p)}}
 B.Sh.prototype={
 a0(){return new B.aeu()}}
 B.aeu.prototype={
@@ -149,7 +149,7 @@ break}q=o.az(y.q).f
 o=r.c
 o.toString
 A.bk(o,!1).fp()
-q.u0(D.cQd)
+q.vT(D.cQd)
 s.push(6)
 x=5
 break
@@ -157,7 +157,7 @@ case 4:u=3
 k=t.pop()
 p=A.af(k)
 o=r.c
-if(o!=null)A.bU(o,"No se pudo guardar la nota: "+A.v(p),null)
+if(o!=null)A.bS(o,"No se pudo guardar la nota: "+A.v(p),null)
 s.push(6)
 x=5
 break
@@ -169,7 +169,7 @@ break
 case 6:case 1:return A.n(v,w)
 case 2:return A.m(t.at(-1),w)}})
 return A.o($async$Y_,w)},
-B(a2){var x,w,v,u,t,s=this,r=null,q=A.aT(a2),p=s.a.d,o=p.d,n=B.dc6(p.gaj(),q),m=p.Q,l=p.b!=null||p.c!=null,k=y.p,j=A.e0(A.a([A.ca(r,r,r,C.Ae,r,r,r,new B.c8X(a2),r,r,r,"Cerrar",r)],k),r,r,!0,!1,r,r,1,r,r,r,!1,r,!1,r,r,r,r,!0,r,r,r,r,r,D.d4e,r,r,r,1,r,!0),i=A.aq(A.a([A.aP(B.cWp(p.gaj()),n,r,r),C.bU,A.k(p.gaj().c,r,r,r,r,r,A.ab(r,r,n,r,r,r,r,r,r,r,r,16,r,r,C.a6,r,r,!0,r,r,r,r,r,r,r,r),r,r,r)],k),C.m,r,C.i,C.j,0,r,r),h=p.w,g=h===1?"vez":"veces",f=p.x,e=f===1?"intento":"intentos",d=B.cFx(p.f),a0=B.cFx(p.r),a1=B.cFx(p.y)
+B(a2){var x,w,v,u,t,s=this,r=null,q=A.aT(a2),p=s.a.d,o=p.d,n=B.dc6(p.gaj(),q),m=p.Q,l=p.b!=null||p.c!=null,k=y.p,j=A.e0(A.a([A.ca(r,r,r,C.Ae,r,r,r,new B.c8X(a2),r,r,r,"Cerrar",r)],k),r,r,!0,!1,r,r,1,r,r,r,!1,r,!1,r,r,r,r,!0,r,r,r,r,r,D.d4d,r,r,r,1,r,!0),i=A.aq(A.a([A.aP(B.cWp(p.gaj()),n,r,r),C.bU,A.k(p.gaj().c,r,r,r,r,r,A.ab(r,r,n,r,r,r,r,r,r,r,r,16,r,r,C.a6,r,r,!0,r,r,r,r,r,r,r,r),r,r,r)],k),C.m,r,C.i,C.j,0,r,r),h=p.w,g=h===1?"vez":"veces",f=p.x,e=f===1?"intento":"intentos",d=B.cFx(p.f),a0=B.cFx(p.r),a1=B.cFx(p.y)
 switch(p.z.a){case 0:x="correcta"
 break
 case 1:x="incorrecta"
@@ -190,7 +190,7 @@ w.push(new A.fX(o.a,r,K.Et,C.Z,r))
 w.push(C.Y)
 for(k=o.b,i=k.length,g=p.e,f=o.c,v=0;v<k.length;k.length===i||(0,A.x)(k),++v){u=k[v]
 e=u.a
-if(e===f)d=E.vE
+if(e===f)d=E.vF
 else d=e===g?E.MC:E.qX
 w.push(new F.GX(e,u.b,d,r,r))}w.push(new F.FS(o,g,r,r))
 w.push(C.fe)
@@ -205,7 +205,7 @@ i.push(new A.bc(t,A.k(t.d,r,r,r,r,r,r,r,r,r),C.aj,r,h))}w.push(new A.cW("Tipo de
 w.push(C.Y)
 w.push(A.dN(r,C.B,!1,r,!0,C.J,r,A.dU(),s.gadz(),r,r,r,r,r,2,D.bCG,C.P,!0,r,r,!0,r,!1,r,C.aF,r,r,r,r,r,r,r,5000,r,8,3,r,!1,"\u2022",r,r,r,r,r,!1,r,r,!1,r,!0,r,C.aL,r,r,r,r,r,r,r,r,r,r,r,r,!0,C.Z,r,C.aP,r,r,r,r))
 w.push(C.R)
-w.push(new A.cc(C.cj,r,r,A.fP(r,D.bzZ,r,D.d42,s.y||!l?r:s.gbdE(),r),r))
+w.push(new A.cc(C.cj,r,r,A.fP(r,D.bzZ,r,D.d41,s.y||!l?r:s.gbdE(),r),r))
 return A.dz(j,r,A.ey(w,N.Xc,r,!1),r,!1,r,r)}}
 var z=a.updateTypes(["T<~>()"])
 B.c8O.prototype={
@@ -286,7 +286,7 @@ $0(){return B.dQU(this.a,this.b)},
 $S:0}
 B.cOn.prototype={
 $1(d){var x=null,w=this.b
-return this.a?A.d20(x,new B.Sh(w,x)):A.a2o(x,x,new A.cn(D.aMJ,new B.Sh(w,x),x),x,x,x,x,C.oE,x,x,x)},
+return this.a?A.d20(x,new B.Sh(w,x)):A.a2n(x,x,new A.cn(D.aMJ,new B.Sh(w,x),x),x,x,x,x,C.oE,x,x,x)},
 $S:337}
 B.c8U.prototype={
 $0(){return this.a.y=!0},
@@ -313,7 +313,7 @@ x(A.e5,[B.c8P,B.c8S,B.c8N,B.c8I,B.c8J,B.c8K,B.c8L,B.cOn,B.c8Y])
 w(B.aRN,A.a1)})()
 A.fn(b.typeUniverse,JSON.parse('{"Sh":{"J":[],"f":[]},"FF":{"J":[],"f":[]},"aRM":{"a9":["FF"]},"aRN":{"a1":[],"f":[]},"aeu":{"a9":["Sh"]}}'))
 var y=(function rtii(){var x=A.N
-return{a:x("be<wG>"),D:x("bc<ng?>"),C:x("w<bc<ng?>>"),Y:x("w<vZ>"),s:x("w<h>"),p:x("w<f>"),v:x("cW<ng?>"),w:x("hc"),n:x("eL"),q:x("AI"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
+return{a:x("be<wG>"),D:x("bc<ng?>"),C:x("w<bc<ng?>>"),Y:x("w<vZ>"),s:x("w<h>"),p:x("w<f>"),v:x("cW<ng?>"),w:x("hc"),n:x("eL"),q:x("Ef"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
 D.aMJ=new A.ar(0,760,0,820)
 D.d1p=new A.L("Sin elegir",null,null,null,null,null,null,null,null,null,null)
 D.boV=new A.bc(null,D.d1p,C.aj,null,y.D)
@@ -325,9 +325,9 @@ D.bCG=new A.f3(null,null,null,"Nota",null,null,null,null,null,null,null,"Por qu\
 D.bHm=x([C.zn,C.zm,C.lF],A.N("w<FG>"))
 D.cLW=new A.fN("Tus notas",null,O.JE,null)
 D.d0X=new A.L("Nota guardada.",null,null,null,null,null,null,null,null,null,null)
-D.cQd=new A.wY(D.d0X,null,null,null,null,null,null,null,null,null,null,null,null,C.ib,!1,null,null,null,C.J,null)
+D.cQd=new A.wY(D.d0X,null,null,null,null,null,null,null,null,null,null,null,null,C.j7,!1,null,null,null,C.J,null)
 D.d0B=new A.L("Solo falladas estando seguro",null,null,null,null,null,null,null,null,null,null)
 D.d2C=new A.L("Practicar las falladas en la Reconquista",null,null,null,null,null,null,null,null,null,null)
-D.d42=new A.L("Guardar nota",null,null,null,null,null,null,null,null,null,null)
-D.d4e=new A.L("Error",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["Gl4GhG8IL2UA0Y0Ojt1K8ijqWXU="]=a.current})($__dart_deferred_initializers__);
+D.d41=new A.L("Guardar nota",null,null,null,null,null,null,null,null,null,null)
+D.d4d=new A.L("Error",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["8GU2LQjop35fEJVMFj0nWqyv5Do="]=a.current})($__dart_deferred_initializers__);

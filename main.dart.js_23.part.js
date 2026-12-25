@@ -79,10 +79,10 @@ v=o.dy
 if(v==null)v=o.Q
 p=!p
 if(p)u=new A.ze(m,1)
-else u=new A.Bb(v,q,q)
+else u=new A.Ba(v,q,q)
 t=A.cm(A.aP(D.bwL,o.x.N(0.7),q,56),q,q)
 x=A.a([o.w.N(0.6),C.VQ],y.c)
-if(w!=null)p=new A.Y(C.ks,new A.a1g(w,q),q)
+if(w!=null)p=new A.Y(C.ks,new A.a1f(w,q),q)
 else{if(p)s=C.fq
 else{s=r.a.e
 if(s==null)s=o.CW}if(p)p=C.Fp
@@ -136,7 +136,7 @@ break
 case 7:u=6
 m=t.pop()
 if(y.h.b(A.af(m))){n=r.c
-if(n!=null)A.bU(n,"No se pudo abrir el selector de im\xe1genes.",null)
+if(n!=null)A.bS(n,"No se pudo abrir el selector de im\xe1genes.",null)
 s=[1]
 x=4
 break}else throw m
@@ -149,11 +149,11 @@ x=4
 break}p=q
 if(p.b.length===0){n=r.c
 n.toString
-A.bU(n,"El archivo est\xe1 vac\xedo.",null)}else if(p.b.length>8388608){n=r.c
+A.bS(n,"El archivo est\xe1 vac\xedo.",null)}else if(p.b.length>8388608){n=r.c
 n.toString
-A.bU(n,"La imagen supera 8 MB. Red\xfacela antes de a\xf1adirla.",null)}else if(!C.Dr.l(0,A.Lr(p.b))){n=r.c
+A.bS(n,"La imagen supera 8 MB. Red\xfacela antes de a\xf1adirla.",null)}else if(!C.Dr.l(0,A.Lr(p.b))){n=r.c
 n.toString
-A.bU(n,"Formato no admitido. Usa PNG, JPEG, GIF, WebP o BMP.",null)}else r.E(new B.c2U(r,p))
+A.bS(n,"Formato no admitido. Usa PNG, JPEG, GIF, WebP o BMP.",null)}else r.E(new B.c2U(r,p))
 s.push(5)
 x=4
 break
@@ -190,7 +190,7 @@ if(m instanceof A.jG){p=m
 if(s.c!=null){s.E(new B.c31(s))
 m=s.c
 m.toString
-A.bU(m,p.a,null)}x=1
+A.bS(m,p.a,null)}x=1
 break}else throw l
 x=8
 break
@@ -223,7 +223,7 @@ else{x=A.k("Vista previa",r,r,r,r,r,A.ab(r,r,q.w,r,r,r,r,r,r,r,r,12,r,r,r,r,r,!0
 w=s.as
 v=s.ch?r:s.gba1()
 u=y.u
-v=A.a([A.w7(F.uF,D.d6A,A.k(n?"Cambiar imagen\u2026":"Elegir imagen\u2026",r,r,r,r,r,r,r,r,r),v)],u)
+v=A.a([A.w7(F.uG,D.d6z,A.k(n?"Cambiar imagen\u2026":"Elegir imagen\u2026",r,r,r,r,r,r,r,r,r),v)],u)
 if(n)v.push(A.ia(D.bB4,r,D.d0P,s.ch?r:s.gbD9(),r))
 v=A.bX(C.a3,v,C.a7,8,8)
 t=s.as!=null?"La imagen se guarda en tu cuenta al pulsar \xabGuardar\xbb.":"PNG, JPEG, GIF animado, WebP o BMP, hasta 8 MB. Se guarda en tu cuenta y se ve en todos tus dispositivos."
@@ -233,10 +233,10 @@ m=s.ch
 x=!m
 w=A.ci(!1,D.cYA,r,r,!0,r,r,!x||!s.ay||!s.ax?r:s.gbvy(),r,r)
 v=A.ci(!1,C.cL,r,r,!0,r,r,m?r:new B.c3a(d),r,r)
-return A.f6(A.a([w,v,A.dm(!1,C.iH,r,!x||!s.ay?r:s.gba2(),r)],y.u),p,r,l)}}
+return A.f6(A.a([w,v,A.dm(!1,C.iG,r,!x||!s.ay?r:s.gba2(),r)],y.u),p,r,l)}}
 B.aRs.prototype={
 B(d){var x=null,w=A.aT(d),v=w.d,u=this.c,t=y.u
-return new A.cF(B.Ev(d,12,v.N(0.5),1,C.h5),C.ay,new A.Y(C.HZ,A.aq(A.a([A.aW(new A.JL(0.8,A.Kg(new B.Fc(u,C.fq,C.b6,this.d,!0,D.d6t),C.bk,new A.t6(new A.hg(A.bb(10),C.W),x,x)),x),x,112),C.bP,A.aO(A.a_(A.a([A.k(u.b,x,2,C.U,x,x,A.cV(w.r,18,1.2,700),x,x,x),C.a2,A.k(u.c,x,2,C.U,x,x,A.ab(x,x,v,x,x,x,x,x,x,x,x,12.5,x,x,C.bA,x,x,!0,x,x,x,x,x,x,x,x),x,x,x),C.ai,A.k(u.d,x,4,C.U,x,x,A.ab(x,x,w.w,x,x,x,x,x,x,x,x,12.5,x,x,x,x,x,!0,x,x,x,x,x,x,x,x),x,x,x)],t),C.z,x,C.i,C.j),1)],t),C.z,x,C.i,C.j,0,x,x),x),x)}}
+return new A.cF(B.Ev(d,12,v.N(0.5),1,C.h5),C.ay,new A.Y(C.HZ,A.aq(A.a([A.aW(new A.JL(0.8,A.Kg(new B.Fc(u,C.fq,C.b6,this.d,!0,D.d6s),C.bk,new A.t6(new A.hg(A.bb(10),C.W),x,x)),x),x,112),C.bP,A.aO(A.a_(A.a([A.k(u.b,x,2,C.U,x,x,A.cV(w.r,18,1.2,700),x,x,x),C.a2,A.k(u.c,x,2,C.U,x,x,A.ab(x,x,v,x,x,x,x,x,x,x,x,12.5,x,x,C.bA,x,x,!0,x,x,x,x,x,x,x,x),x,x,x),C.ai,A.k(u.d,x,4,C.U,x,x,A.ab(x,x,w.w,x,x,x,x,x,x,x,x,12.5,x,x,x,x,x,!0,x,x,x,x,x,x,x,x),x,x,x)],t),C.z,x,C.i,C.j),1)],t),C.z,x,C.i,C.j,0,x,x),x),x)}}
 var z=a.updateTypes(["T<~>()","OV(K)","~()"])
 B.c1r.prototype={
 $1(d){return d+1},
@@ -351,6 +351,6 @@ D.cYA=new A.L("Restablecer original",null,null,null,null,null,null,null,null,nul
 D.aHB=new A.L("Personalizar",null,null,null,null,null,null,null,null,null,null)
 D.d0P=new A.L("Usar el dibujo original",null,null,null,null,null,null,null,null,null,null)
 D.d2w=new A.L("Vuelven su dibujo, nombre, cargo y descripci\xf3n originales. Lo que personalizaste dejar\xe1 de usarse.",null,null,null,null,null,null,null,null,null,null)
-D.d6t=new A.bg("editor-vista",y.q)
-D.d6A=new A.bg("editor-imagen",y.q)})();(function staticFields(){$.dBP=A.A(A.N("h"),A.N("e"))})()};
-(a=>{a["P7wT5zMjSC2+suYqCqrwhnf7trQ="]=a.current})($__dart_deferred_initializers__);
+D.d6s=new A.bg("editor-vista",y.q)
+D.d6z=new A.bg("editor-imagen",y.q)})();(function staticFields(){$.dBP=A.A(A.N("h"),A.N("e"))})()};
+(a=>{a["GmVELTxWTDkpP36LT4pCjplruyo="]=a.current})($__dart_deferred_initializers__);

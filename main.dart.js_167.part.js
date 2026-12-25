@@ -30,14 +30,14 @@ break
 default:x=null}return x},
 cOX(d){var x,w=d.a
 w=A.a([w===1?"1 tarjeta":""+w+" tarjetas"],y.s)
-if(d.a>0)w.push("vistas "+B.e.a8(d.guM()*100)+" %")
-if(d.gvv()!=null){x=d.gvv()
+if(d.a>0)w.push("vistas "+B.e.a8(d.guL()*100)+" %")
+if(d.gvu()!=null){x=d.gvu()
 x.toString
 w.push("recuerdo "+B.e.a8(x*100)+" %")}x=d.d
 if(x>0)w.push(""+x+" para hoy")
 return B.b.ao(w," \xb7 ")},
 cKQ:function cKQ(){},
-a9V:function a9V(d,e){this.c=d
+a9U:function a9U(d,e){this.c=d
 this.a=e},
 aHH:function aHH(d){this.a=d},
 dcV(d,e,f){var x,w,v,u,t,s,r=d.d
@@ -47,7 +47,7 @@ s=v?null:e.a.h(0,t)
 if(s!=null){x=s.a
 w=s.c
 x=f.a.h(0,x)
-return x==null?A.a2d(w):x}}return A.a2d(d.b)},
+return x==null?A.a2c(w):x}}return A.a2c(d.b)},
 EB(d,e,f){return C.dQT(d,e,f)},
 dQT(a7,a8,a9){var x=0,w=A.p(y.n),v,u=2,t=[],s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6
 var $async$EB=A.l(function(b0,b1){if(b0===1){t.push(b1)
@@ -94,7 +94,7 @@ break
 case 7:u=6
 a5=t.pop()
 r=A.af(a5)
-if(a7.e!=null)A.bU(a7,"No se pudo guardar: "+A.v(r),null)
+if(a7.e!=null)A.bS(a7,"No se pudo guardar: "+A.v(r),null)
 x=9
 break
 case 6:x=2
@@ -147,7 +147,7 @@ D=c[134]
 F=c[67]
 G=c[137]
 H=c[63]
-C.a9V.prototype={
+C.a9U.prototype={
 B(d){var x=null,w=this.c,v=C.cOV(w,A.aT(d)),u=v.N(0.16),t=A.bb(20),s=A.dK(v.N(0.7),B.t,1)
 return A.eM(A.c2(x,A.aq(A.a([A.aP(C.cOW(w),v,x,14),B.fO,A.k(w.c,x,x,x,x,x,A.ab(x,x,v,x,x,x,x,x,x,x,x,12,x,x,B.dH,x,x,!0,x,x,x,x,x,x,x,x),x,x,x)],y.p),B.m,x,B.i,B.v,0,x,x),B.u,x,x,new A.bm(u,x,s,t,x,x,x,B.a0),x,x,x,F.zg,x,x,x),x,w.d,x,x,x)}}
 C.aHH.prototype={
@@ -173,9 +173,9 @@ h=A.dN(j,B.B,h,j,!0,B.J,j,A.dU(),x,j,j,j,j,j,2,D.bCs,B.P,!0,j,j,!0,j,!1,j,B.aF,j
 w=k.a
 v=w.a
 u=A.a([D.bpb],y.a)
-for(t=y.R,s=0;s<17;++s){r=B.uQ[s]
+for(t=y.R,s=0;s<17;++s){r=B.uR[s]
 u.push(new A.bc(r,A.k(r.c,j,j,j,j,j,j,j,j,j),B.aj,j,t))}t=y.p
-u=A.a([h,B.a2,new A.cW("Ilustraci\xf3n",v,u,new C.cOh(w,e),j,y.Y),B.Y,D.d3l],t)
+u=A.a([h,B.a2,new A.cW("Ilustraci\xf3n",v,u,new C.cOh(w,e),j,y.Y),B.Y,D.d3k],t)
 for(h=k.d.lX(),v=h.length,q=k.f,p=k.e,s=0;s<h.length;h.length===v||(0,A.x)(h),++s){o=h[s]
 n=o.a
 if(!n.r){m=n.a
@@ -185,7 +185,7 @@ m=q.h(0,m)==null?j:A.k("Ahora en \xab"+A.v(q.h(0,m))+"\xbb: se mover\xe1 aqu\xed
 u.push(A.Fe(j,j,new A.ac(12*o.b,0,0,0),j,!0,new C.cOi(e,p,o),j,m,n,l))}}h=w.b
 if(h!=null)u.push(new A.Y(B.fw,A.k(h,j,j,j,j,j,A.ab(j,j,A.M(d).ax.fy,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j),j))
 h=A.aW(A.el(A.a_(u,B.G,j,B.i,B.v),j,B.P,j,j,j,B.ag),j,480)
-return A.f6(A.a([A.ci(!1,B.cL,j,j,!0,j,j,new C.cOj(d),j,j),A.dm(!1,B.iH,j,new C.cOk(w,x,p,e,d),j)],t),h,j,i)},
+return A.f6(A.a([A.ci(!1,B.cL,j,j,!0,j,j,new C.cOj(d),j,j),A.dm(!1,B.iG,j,new C.cOk(w,x,p,e,d),j)],t),h,j,i)},
 $S:92}
 C.cOh.prototype={
 $1(d){return this.b.$1(new C.cOg(this.a,d))},
@@ -215,10 +215,10 @@ C.cOe.prototype={
 $0(){return this.a.b=this.b},
 $S:0};(function inheritance(){var x=a.inheritMany,w=a.inherit
 x(A.e5,[C.cKQ,C.cOm,C.cOh,C.cOi])
-x(A.a1,[C.a9V,C.aHH])
+x(A.a1,[C.a9U,C.aHH])
 w(C.cOl,A.id)
 x(A.f7,[C.cOg,C.cOf,C.cOj,C.cOk,C.cOe])})()
-A.fn(b.typeUniverse,JSON.parse('{"a9V":{"a1":[],"f":[]},"aHH":{"a1":[],"f":[]}}'))
+A.fn(b.typeUniverse,JSON.parse('{"a9U":{"a1":[],"f":[]},"aHH":{"a1":[],"f":[]}}'))
 var y=(function rtii(){var x=A.N
 return{R:x("bc<h4?>"),a:x("w<bc<h4?>>"),k:x("w<ie>"),s:x("w<h>"),p:x("w<f>"),Y:x("cW<h4?>"),H:x("eL"),N:x("h"),y:x("C"),S:x("e"),n:x("~")}})();(function constants(){D.bj3=new A.u(1,0.3568627450980392,0.5529411764705883,0.9372549019607843,B.f)
 D.d1j=new A.L("La de su primer mazo",null,null,null,null,null,null,null,null,null,null)
@@ -226,6 +226,6 @@ D.bpb=new A.bc(null,D.d1j,B.aj,null,y.R)
 D.a_y=new A.aH(B.nU,null,null,null,null)
 D.bCs=new A.f3(null,null,null,"Nombre del distrito",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
 D.aox=new C.aHH(null)
-D.d3l=new A.L("Mazos del distrito",null,B.fQ,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
+D.d3k=new A.L("Mazos del distrito",null,B.fQ,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"e0W","b6w",()=>B.bz.$1$1(new C.cKQ(),A.N("lX")))})()};
-(a=>{a["AWeE37NWIZRNphCjPKT/oujJI0w="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["kOV63aldpP4o+cYxXHZGgT7P+Rk="]=a.current})($__dart_deferred_initializers__);

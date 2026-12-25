@@ -96,7 +96,7 @@ case 5:u=4
 o=t.pop()
 r=A.af(o)
 if(r instanceof A.jG){s=r
-if(d.e!=null)A.bU(d,s.a,null)
+if(d.e!=null)A.bS(d,s.a,null)
 v=null
 x=1
 break}else throw o
@@ -129,7 +129,7 @@ case 5:u=4
 n=t.pop()
 p=A.af(n)
 if(p instanceof A.jG){r=p
-if(d.e!=null)A.bU(d,r.a,null)
+if(d.e!=null)A.bS(d,r.a,null)
 v=null
 x=1
 break}else throw n
@@ -182,17 +182,17 @@ if(l)u.C(0,m)}o=A.bb(18)
 l=y.p
 k=A.a([],l)
 j=b6.a
-if(j===C.wE){i=b6.c
+if(j===C.wF){i=b6.c
 i=i==null?b3:b5.U($.dkw().$1(i),y.r).gq()
 k.push(new A.y5(b6.b,i,!0,0,b3,b3))}else{i=A.M(b7).ax
 h=i.d
 k.push(A.tT(b3,h==null?i.b:h,!0))}k.push(D.boi)
 i=w.a
 h=b6.w
-k.push(A.hp(b3,A.aq(A.a([D.d4V,C.bf,A.a_(A.a([A.k("Hola, "+b6.as,b3,b3,b3,b3,b3,A.cV(C.ap,20,1.2,700),b3,b3,b3),C.a2,A.awz(!0,!1,A.A1(i).b,0,A.A1(i).b,0,18,h)],l),C.z,b3,C.i,C.j)],l),C.m,b3,C.i,C.j,0,b3,b3),b3,b3,18,b3,18,b3))
+k.push(A.hp(b3,A.aq(A.a([D.d4U,C.bf,A.a_(A.a([A.k("Hola, "+b6.as,b3,b3,b3,b3,b3,A.cV(C.ap,20,1.2,700),b3,b3,b3),C.a2,A.awz(!0,!1,A.A1(i).b,0,A.A1(i).b,0,18,h)],l),C.z,b3,C.i,C.j)],l),C.m,b3,C.i,C.j,0,b3,b3),b3,b3,18,b3,18,b3))
 i=b6.z
 g=x.c
-k.push(A.hp(16,new A.ub(i,A.k("\xbfAnt\xeddoto de la intoxicaci\xf3n por paracetamol?",b3,b3,b3,b3,b3,A.ab(b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,15*g,b3,b3,C.dH,b3,b3,!0,b3,b3,b3,b3,b3,b3,b3,b3),C.af,b3,b3),C.ic,b3,b3),b3,b3,18,150,b3,b3))
+k.push(A.hp(16,new A.ub(i,A.k("\xbfAnt\xeddoto de la intoxicaci\xf3n por paracetamol?",b3,b3,b3,b3,b3,A.ab(b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,15*g,b3,b3,C.dH,b3,b3,!0,b3,b3,b3,b3,b3,b3,b3,b3),C.af,b3,b3),C.ib,b3,b3),b3,b3,18,150,b3,b3))
 k.push(A.hp(0,A.bdb(!0,C.pG,0,130,b5.U($.ld(),y.u)),b3,b3,b3,0,b3,b3))
 k=A.jB(o,A.aW(new A.dc(C.b9,b3,C.dB,C.J,k,b3),230,b3),C.bk)
 o=A.e0(C.AG,b3,b3,!0,!0,b3,b3,1,b3,b3,b3,!1,b3,!1,b3,b3,A.ca(b3,b3,b3,E.a_m,b3,b3,b3,new B.coh(b7),b3,b3,b3,"Volver a Ajustes",b3),b3,!0,b3,b3,b3,b3,b3,D.d2t,b3,b3,b3,1,b3,!0)
@@ -209,7 +209,7 @@ for(a2=C.b.ga9(C.a3M),a3=new A.h1(a2,new B.coB(),y.d),a4=b6.b;a3.p();){a5=a2.gD(
 a6=a5.c
 a7=new A.by(12,12)
 d.push(p.$4$child$label$onTap$selected(A.a_(A.a([new A.Rj(new A.eh(a7,a7,a7,a7),C.bk,new A.cC(150,84,new A.y5(a5,b3,!1,0,b3,b3),b3),b3),C.a2,A.k(a6,b3,b3,b3,b3,b3,C.l5,b3,b3,b3)],l),C.m,b3,C.i,C.j),a6,new B.coC(b2,a5),a4===a5))}a2=A.bb(12)
-d.push(p.$4$child$label$onTap$selected(A.a_(A.a([A.c2(b3,D.aQS,C.u,b3,b3,new A.bm(b3,b3,A.dK(f.N(0.4),C.t,1),a2,b3,b3,b3,C.a0),b3,84,b3,b3,b3,b3,150),C.a2,D.d1G],l),C.m,b3,C.i,C.j),b4,new B.coD(b2,b7),a4===C.w1))
+d.push(p.$4$child$label$onTap$selected(A.a_(A.a([A.c2(b3,D.aQS,C.u,b3,b3,new A.bm(b3,b3,A.dK(f.N(0.4),C.t,1),a2,b3,b3,b3,C.a0),b3,84,b3,b3,b3,b3,150),C.a2,D.d1G],l),C.m,b3,C.i,C.j),b4,new B.coD(b2,b7),a4===C.w2))
 d=q.$3("Fondo de pantalla","Escenas originales dibujadas por c\xf3digo, o una imagen tuya (se guarda solo en este dispositivo).",A.bX(C.a3,d,C.a7,10,10))
 a4=b6.d
 a2=A.a([p.$4$child$label$onTap$selected(D.cQ0,"Emblema de la Academia",new B.coE(b2),a4==="emblem")],l)
@@ -237,15 +237,15 @@ a8=u.l(0,m)?1:0.4
 b0=A.a([],l)
 if(!u.l(0,m))b0.push(D.bBq)
 b0.push(A.k(a5,b3,b3,b3,b3,b3,C.l5,b3,b3,b3))
-a4.push(p.$4$child$label$onTap$selected(new A.CG(a8,A.a_(A.a([new A.SH(5,6,0,0,!1,!0,22,m,b3),C.a2,new A.ee(C.ad,C.i,C.v,C.m,b3,C.aU,b3,0,b0,b3)],l),C.m,b3,C.i,C.j),b3),a6,a7,h===m))}u=q.$3("Dise\xf1o de corazones","Algunos se desbloquean ganando partidas.",A.bX(C.a3,a4,C.a7,12,12))
+a4.push(p.$4$child$label$onTap$selected(new A.CF(a8,A.a_(A.a([new A.SH(5,6,0,0,!1,!0,22,m,b3),C.a2,new A.ee(C.ad,C.i,C.v,C.m,b3,C.aU,b3,0,b0,b3)],l),C.m,b3,C.i,C.j),b3),a6,a7,h===m))}u=q.$3("Dise\xf1o de corazones","Algunos se desbloquean ganando partidas.",A.bX(C.a3,a4,C.a7,12,12))
 h=A.a([],l)
 for(n=0;n<3;++n){m=C.a4q[n]
 a4=m.c
-h.push(p.$4$child$label$onTap$selected(new A.cC(150,b3,new A.ub(m,A.k(a4,b3,b3,b3,b3,b3,C.c6,C.af,b3,b3),C.es,b3,b3),b3),a4,new B.cor(b2,m),i===m))}i=q.$3("Apariencia de las flashcards","Todas mantienen un contraste alto para leer c\xf3modamente.",A.a_(A.a([A.bX(C.a3,h,C.a7,12,12),C.am,A.aq(A.a([D.d3Q,A.aO(A.qL(8,""+C.e.a8(g*100)+" %",1.6,0.8,b3,new B.cot(r,x),b3,g),1)],l),C.m,b3,C.i,C.j,0,b3,b3)],l),C.z,b3,C.i,C.j))
+h.push(p.$4$child$label$onTap$selected(new A.cC(150,b3,new A.ub(m,A.k(a4,b3,b3,b3,b3,b3,C.c6,C.af,b3,b3),C.es,b3,b3),b3),a4,new B.cor(b2,m),i===m))}i=q.$3("Apariencia de las flashcards","Todas mantienen un contraste alto para leer c\xf3modamente.",A.a_(A.a([A.bX(C.a3,h,C.a7,12,12),C.am,A.aq(A.a([D.d3P,A.aO(A.qL(8,""+C.e.a8(g*100)+" %",1.6,0.8,b3,new B.cot(r,x),b3,g),1)],l),C.m,b3,C.i,C.j,0,b3,b3)],l),C.z,b3,C.i,C.j))
 h=A.a([],y.E)
 for(g=y.k,n=0;n<3;++n){b1=C.a5V[n]
 h.push(new A.eH(b1,b3,A.k(b1.c,b3,b3,b3,b3,b3,b3,b3,b3,b3),g))}g=y.h
-g=q.$3("Animaciones y efectos",'Adem\xe1s se respeta "reducir movimiento" del sistema.',A.a_(A.a([A.wW(new B.cou(b2),h,A.bA([b6.x],g),!0,b3,g),A.jK(C.T,new B.cov(b2),b3,b3,D.d3q,b6.y),A.jK(C.T,new B.cow(r,w),b3,D.d2P,C.aHA,w.c),A.jK(C.T,new B.cox(b2),b3,D.d31,D.d0h,b6.at)],l),C.z,b3,C.i,C.j))
+g=q.$3("Animaciones y efectos",'Adem\xe1s se respeta "reducir movimiento" del sistema.',A.a_(A.a([A.wW(new B.cou(b2),h,A.bA([b6.x],g),!0,b3,g),A.jK(C.T,new B.cov(b2),b3,b3,D.d3p,b6.y),A.jK(C.T,new B.cow(r,w),b3,D.d2P,C.aHA,w.c),A.jK(C.T,new B.cox(b2),b3,D.d31,D.d0h,b6.at)],l),C.z,b3,C.i,C.j))
 h=q.$3("Gr\xe1ficos de este dispositivo","Se guardan solo aqu\xed: en un tel\xe9fono modesto puedes usar \xabBajo\xbb y en la computadora \xabCinematogr\xe1fico\xbb.",D.bvs)
 a4=t.a
 a5=$.lM()
@@ -270,7 +270,7 @@ for(o=y.v,s=0;s<6;++s){n=C.a2U[s]
 p.push(new A.bc(n,A.k(n.c,k,k,k,k,k,k,k,k,k),C.aj,k,o))}o=i.c
 m=A.a([],y.P)
 for(l=y.i,s=0;s<7;++s){n=C.a1p[s]
-m.push(new A.bc(n,A.k(n.c,k,k,k,k,k,k,k,k,k),C.aj,k,l))}if(o===C.wF)l="\xabSeg\xfan tu estudio\xbb usa tus repasos pendientes, no el clima real (no se pide tu ubicaci\xf3n)."+(w==null?"":" Ahora: "+w)
+m.push(new A.bc(n,A.k(n.c,k,k,k,k,k,k,k,k,k),C.aj,k,l))}if(o===C.wG)l="\xabSeg\xfan tu estudio\xbb usa tus repasos pendientes, no el clima real (no se pide tu ubicaci\xf3n)."+(w==null?"":" Ahora: "+w)
 else l="El clima no cambia nada del estudio: solo c\xf3mo se ven las escenas."
 return A.a_(A.a([u,C.ai,t,C.Y,new A.cW("Momento del d\xeda en las escenas",i.b,p,new B.bpM(v,i),k,y._),C.am,new A.cW("Clima en las escenas",o,m,new B.bpN(v,i),k,y.W),C.ai,A.k(l,k,k,k,k,k,A.ab(k,k,q,k,k,k,k,k,k,k,k,12.5,k,k,k,k,k,!0,k,k,k,k,k,k,k,k),k,k,k)],x),C.G,k,C.i,C.j)}}
 var z=a.updateTypes([])
@@ -285,7 +285,7 @@ $3(d,e,f){var x=null,w=this.a,v=A.a([A.k(d,x,x,x,x,x,A.ab(x,x,w.r,x,x,x,x,x,x,x,
 if(e!=null)v.push(A.k(e,x,x,x,x,x,A.ab(x,x,w.w,x,x,x,x,x,x,x,x,12.5,x,x,x,x,x,!0,x,x,x,x,x,x,x,x),x,x,x))
 v.push(C.am)
 v.push(f)
-return new A.Y(C.ug,new A.dQ(A.a_(v,C.z,x,C.i,C.j),C.b_,18,x,!1,x,x),x)},
+return new A.Y(C.uh,new A.dQ(A.a_(v,C.z,x,C.i,C.j),C.b_,18,x,!1,x,x),x)},
 $S:1656}
 B.coG.prototype={
 $4$child$label$onTap$selected(d,e,f,g){var x=null,w=A.bb(16),v=A.bb(16),u=A.dK(g?this.a.b:C.M,C.t,2.4),t=A.a([],y.V)
@@ -323,7 +323,7 @@ $1(d){var x=this.a
 return d.aL6(x.length===0?"Tributo":x)},
 $S:42}
 B.coB.prototype={
-$1(d){return d!==C.w1},
+$1(d){return d!==C.w2},
 $S:1660}
 B.coC.prototype={
 $0(){return A.kd(this.a.gaL(),new B.co3(this.b))},
@@ -346,7 +346,7 @@ case 5:case 4:return A.n(null,w)}})
 return A.o($async$$0,w)},
 $S:5}
 B.coe.prototype={
-$1(d){return d.bKd(C.w1,this.a.a)},
+$1(d){return d.bKd(C.w2,this.a.a)},
 $S:42}
 B.coE.prototype={
 $0(){return A.kd(this.a.gaL(),new B.cod())},
@@ -497,8 +497,8 @@ D.d2H=new A.L("Mostrar apariciones",null,null,null,null,null,null,null,null,null
 D.d2N=new A.L("Abrir la biblioteca musical",null,null,null,null,null,null,null,null,null,null)
 D.d2P=new A.L("Temblor, destello y vibraci\xf3n proporcionales al da\xf1o",null,null,null,null,null,null,null,null,null,null)
 D.d31=new A.L("XP, nivel, rango y misiones en Inicio y en la barra superior. Desact\xedvalo para estudiar en modo cl\xe1sico: tu historial y FSRS no cambian.",null,null,null,null,null,null,null,null,null,null)
-D.d3q=new A.L("Part\xedculas (cenizas y brasas)",null,null,null,null,null,null,null,null,null,null)
-D.d3Q=new A.L("Tama\xf1o del texto",null,null,null,null,null,null,null,null,null,null)
-D.d4V=new A.abE(48,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
+D.d3p=new A.L("Part\xedculas (cenizas y brasas)",null,null,null,null,null,null,null,null,null,null)
+D.d3P=new A.L("Tama\xf1o del texto",null,null,null,null,null,null,null,null,null,null)
+D.d4U=new A.abE(48,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"e1x","dkw",()=>C.FS.$2$1(new B.cM5(),A.N("fO?"),A.N("h")))})()};
-(a=>{a["xlKwqhsv4FqRCGhBp0zPwYonyYg="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["4L5rDZnoE3sZvyg1h+8z+cAouAg="]=a.current})($__dart_deferred_initializers__);

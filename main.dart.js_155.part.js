@@ -1,5 +1,5 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,D,B={cPi:function cPi(){},cMv:function cMv(){},cMu:function cMu(){},cLL:function cLL(){},VZ:function VZ(d){this.a=d},
+$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,D,B={cPi:function cPi(){},cMv:function cMv(){},cMu:function cMu(){},cLL:function cLL(){},VY:function VY(d){this.a=d},
 dze(d){var w,v
 for(w=0;w<3;++w){v=C.bS5[w]
 if(v.c===d)return v}return C.On},
@@ -36,12 +36,12 @@ if(typeof d.h(0,q)=="string"){r=d.h(0,q)
 r.toString
 A.aa(r)}else r=null
 return new B.GU(p,v,u,t,s,r,w.$1(d.h(0,"top_wrong_count")))},
-VX:function VX(d,e,f,g){var _=this
+VW:function VW(d,e,f,g){var _=this
 _.c=d
 _.d=e
 _.a=f
 _.b=g},
-Dz:function Dz(d,e,f,g){var _=this
+Dy:function Dy(d,e,f,g){var _=this
 _.c=d
 _.d=e
 _.a=f
@@ -81,7 +81,7 @@ A=c[0]
 D=c[2]
 B=a.updateHolder(c[43],B)
 C=c[147]
-B.VZ.prototype={
+B.VY.prototype={
 aCo(d){var w,v,u,t,s=A.a([],x.q)
 for(w=J.a4(d),v=x.N,u=x.X;w.p();){t=B.dn_(w.gD().iQ(0,v,u))
 if(t instanceof B.tM)s.push(t)}return s},
@@ -155,9 +155,9 @@ break
 case 1:return A.n(u,v)}})
 return A.o($async$WC,v)},
 $ibbG:1}
-B.VX.prototype={
+B.VW.prototype={
 K(){return"SuggestionKind."+this.b}}
-B.Dz.prototype={
+B.Dy.prototype={
 K(){return"SuggestionStatus."+this.b}}
 B.tM.prototype={
 arg(d){var w,v,u,t,s,r,q=this.f
@@ -167,16 +167,16 @@ if(w==null)return null
 v=w.a
 u=A.a([],x.O)
 for(t=w.b,s=t.length,r=0;r<t.length;t.length===s||(0,A.x)(t),++r)u.push(t[r].bJ5(d.$0()))
-return new A.ns(v,u,w.c,D.vA,1,null,0,0)}}
+return new A.ns(v,u,w.c,D.vB,1,null,0,0)}}
 B.GU.prototype={
 gbVt(){var w=this.d,v=this.e
 if(!this.b||w==null||v==null||w===0)return null
 return v*100/w}}
-var z=a.updateTypes(["VZ?(b9)"])
+var z=a.updateTypes(["VY?(b9)"])
 B.cPi.prototype={
 $1(d){var w=$.kg().b
 w===$&&A.b()
-return new B.VZ(w)},
+return new B.VY(w)},
 $S:z+0}
 B.cMv.prototype={
 $1(d){return new B.cMu()},
@@ -193,8 +193,8 @@ B.cLL.prototype={
 $1(d){return this.aUx(d)},
 aUx(d){var w=0,v=A.p(x.y),u,t=2,s=[],r,q,p,o,n
 var $async$$1=A.l(function(e,f){if(e===1){s.push(f)
-w=t}for(;;)switch(w){case 0:p=d.U($.B4(),x.v)
-o=d.U($.a_b(),x.D).$0()
+w=t}for(;;)switch(w){case 0:p=d.U($.B3(),x.v)
+o=d.U($.a_a(),x.D).$0()
 if(p==null||o==null){u=!1
 w=1
 break}t=4
@@ -232,9 +232,9 @@ return d==null?null:D.e.a5(d)},
 $S:1719};(function inheritance(){var w=a.inheritMany,v=a.inherit
 w(A.e5,[B.cPi,B.cMv,B.cLL,B.bbH,B.bbI,B.bBn])
 v(B.cMu,A.f7)
-w(A.F,[B.VZ,B.tM,B.GU])
-w(A.tf,[B.VX,B.Dz])})()
-A.fn(b.typeUniverse,JSON.parse('{"VZ":{"bbG":[]}}'))
+w(A.F,[B.VY,B.tM,B.GU])
+w(A.tf,[B.VW,B.Dy])})()
+A.fn(b.typeUniverse,JSON.parse('{"VY":{"bbG":[]}}'))
 var y={c:"id, user_id, kind, official_case_id, title, body, case_content, status, admin_reply, created_at, updated_at"}
 var x=(function rtii(){var w=A.N
 return{Y:w("dd"),O:w("w<j0>"),q:w("w<tM>"),h:w("w<GU>"),s:w("w<h>"),R:w("B<tM>"),l:w("B<GU>"),j:w("B<@>"),f:w("D<@,@>"),N:w("h"),y:w("C"),z:w("@"),X:w("F?"),v:w("aDk?"),D:w("h?()"),H:w("~")}})();(function constants(){var w=a.makeConstList
@@ -242,18 +242,18 @@ C.Zf=new A.a7(61734,"MaterialIcons",null,!1)
 C.A0=new A.a7(63054,"MaterialIcons",null,!1)
 C.byN=new A.a7(983273,"MaterialIcons",null,!1)
 C.Ac=new A.aH(C.byN,null,null,null,null)
-C.mt=new B.Dz("sent","Enviada",0,"sent")
-C.aoV=new B.Dz("reviewing","En revisi\xf3n",1,"reviewing")
-C.Op=new B.Dz("accepted","Aceptada",2,"accepted")
-C.cRG=new B.Dz("rejected","Rechazada",3,"rejected")
-C.Kj=w([C.mt,C.aoV,C.Op,C.cRG],A.N("w<Dz>"))
-C.Oo=new B.VX("improve","Mejora de un caso",0,"improve")
-C.On=new B.VX("request","Pedido de un caso nuevo",1,"request")
-C.DX=new B.VX("full_case","Caso completo enviado",2,"fullCase")
-C.bS5=w([C.Oo,C.On,C.DX],A.N("w<VX>"))
+C.mt=new B.Dy("sent","Enviada",0,"sent")
+C.aoV=new B.Dy("reviewing","En revisi\xf3n",1,"reviewing")
+C.Op=new B.Dy("accepted","Aceptada",2,"accepted")
+C.cRG=new B.Dy("rejected","Rechazada",3,"rejected")
+C.Kj=w([C.mt,C.aoV,C.Op,C.cRG],A.N("w<Dy>"))
+C.Oo=new B.VW("improve","Mejora de un caso",0,"improve")
+C.On=new B.VW("request","Pedido de un caso nuevo",1,"request")
+C.DX=new B.VW("full_case","Caso completo enviado",2,"fullCase")
+C.bS5=w([C.Oo,C.On,C.DX],A.N("w<VW>"))
 C.Kt=w([],x.q)
 C.aHJ=new A.L("Mis sugerencias",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var w=a.lazyFinal
-w($,"e2k","a_e",()=>A.pt(new B.cPi(),A.N("bbG?")))
-w($,"e1R","a_b",()=>A.pt(new B.cMv(),x.D))
+w($,"e2k","a_d",()=>A.pt(new B.cPi(),A.N("bbG?")))
+w($,"e1R","a_a",()=>A.pt(new B.cMv(),x.D))
 w($,"e1h","b6A",()=>A.m2(new B.cLL(),null,!1,null,null,x.y))})()};
-(a=>{a["isvqOjB1FYbLaiT/P3TRJuDZRXs="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["/ob5rifT5FtV6qfx1esYd6eOZds="]=a.current})($__dart_deferred_initializers__);
