@@ -1,0 +1,27 @@
+Estatuas y escenas del modo Enfoque
+===================================
+
+estatua_*.webp  Ocho estatuas de mármol (860 px de alto, fondo transparente).
+escena_*.webp   Seis escenas de figuras negras para las vasijas (560 × 560,
+                solo tinta; la app les da color).
+
+Imágenes originales generadas con inteligencia artificial en la cuenta de Canva
+del dueño de Repasa (24 de diciembre de 2026) a partir de descripciones
+escritas. No contienen ni recortan las fotos que se usaron como inspiración.
+
+Se incluyen para usarse dentro de Repasa.
+
+Cuadros del museo (pintura_*.webp, 360 × 540)
+---------------------------------------------
+Imágenes elegidas y aportadas por el dueño de Repasa:
+
+pintura_leones.webp    «Daniel's Answer to the King», de Briton Riviere
+                       (1840-1920). Reconocida por su aspecto; la obra
+                       original está en dominio público por antigüedad.
+pintura_filosofo.webp  Filósofo ante sus oyentes. Autor sin identificar.
+pintura_fedro.webp     Sócrates y Fedro. Autor sin identificar. Se recortó el
+                       borde inferior, donde estaba el rótulo «ΦΑΙΔΡΟΣ».
+pintura_diogenes.webp  Alejandro y Diógenes. Lleva la firma «Maged Mishael»,
+                       que se conserva.
+
+Los permisos de las tres últimas no constan aquí.
