@@ -3,7 +3,7 @@ $__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,I,K,G,L,B={c
 du7(){return new B.FV(null)},
 dzW(){return new B.Hg(null)},
 FV:function FV(d){this.a=d},
-aSp:function aSp(){var _=this
+aSq:function aSq(){var _=this
 _.w=!1
 _.d=$
 _.c=_.a=null},
@@ -29,7 +29,7 @@ this.b=e},
 cas:function cas(d,e){this.a=d
 this.b=e},
 Hg:function Hg(d){this.a=d},
-aXn:function aXn(d,e){var _=this
+aXo:function aXo(d,e){var _=this
 _.w=null
 _.x=d
 _.y=e
@@ -71,10 +71,10 @@ this.b=e
 this.c=f},
 cp4:function cp4(d,e){this.a=d
 this.b=e},
-anm(d,e,f){return B.dOB(d,e,f)},
+ann(d,e,f){return B.dOB(d,e,f)},
 dOB(d,e,f){var w=0,v=A.n(x.v),u,t=2,s=[],r,q,p,o,n,m
-var $async$anm=A.j(function(g,h){if(g===1){s.push(h)
-w=t}for(;;)switch(w){case 0:n=e.a4($.a_W(),x.U)
+var $async$ann=A.j(function(g,h){if(g===1){s.push(h)
+w=t}for(;;)switch(w){case 0:n=e.a4($.a_X(),x.U)
 if(n==null||e.a4($.JY(),x.D).$0()==null){A.bP(d,"Las sugerencias necesitan conexi\xf3n y sesi\xf3n iniciada. Int\xe9ntalo cuando tengas internet.",null)
 u=!1
 w=1
@@ -96,7 +96,7 @@ u=!1
 w=1
 break}t=4
 w=7
-return A.d(n.rV(f),$async$anm)
+return A.d(n.rV(f),$async$ann)
 case 7:t=2
 w=6
 break
@@ -110,35 +110,35 @@ w=6
 break
 case 3:w=2
 break
-case 6:if(d.e!=null)A.bP(d,"Enviada. Ver\xe1s la respuesta en \xabMis sugerencias\xbb.",A.aJh("Ver",new B.cLa(d)))
+case 6:if(d.e!=null)A.bP(d,"Enviada. Ver\xe1s la respuesta en \xabMis sugerencias\xbb.",A.aJi("Ver",new B.cLa(d)))
 u=!0
 w=1
 break
 case 1:return A.l(u,v)
 case 2:return A.k(s.at(-1),v)}})
-return A.m($async$anm,v)},
-b7H(d,e,f){var w=0,v=A.n(x.H),u,t,s
-var $async$b7H=A.j(function(g,h){if(g===1)return A.k(h,v)
+return A.m($async$ann,v)},
+b7I(d,e,f){var w=0,v=A.n(x.H),u,t,s
+var $async$b7I=A.j(function(g,h){if(g===1)return A.k(h,v)
 for(;;)switch(w){case 0:s=f.a.ay
 if(s==null){w=1
 break}w=3
-return A.d(A.dY(null,null,!0,null,new B.cTg(f),d,null,!0,!0,x.V),$async$b7H)
+return A.d(A.dY(null,null,!0,null,new B.cTg(f),d,null,!0,!0,x.V),$async$b7I)
 case 3:t=h
 if(t==null||d.e==null){w=1
 break}w=4
-return A.d(B.anm(d,e,new F.tZ(e.a4($.aH(),x.n).c.iV(),E.P6,t.b,t.a,s,null,E.mP,"",null)),$async$b7H)
+return A.d(B.ann(d,e,new F.tZ(e.a4($.aH(),x.n).c.iV(),E.P6,t.b,t.a,s,null,E.mP,"",null)),$async$b7I)
 case 4:case 1:return A.l(u,v)}})
-return A.m($async$b7H,v)},
-b7A(d,e){var w=0,v=A.n(x.H),u,t
-var $async$b7A=A.j(function(f,g){if(f===1)return A.k(g,v)
+return A.m($async$b7I,v)},
+b7B(d,e){var w=0,v=A.n(x.H),u,t
+var $async$b7B=A.j(function(f,g){if(f===1)return A.k(g,v)
 for(;;)switch(w){case 0:w=3
-return A.d(A.dY(null,null,!0,null,new B.cRd(),d,null,!0,!0,x.V),$async$b7A)
+return A.d(A.dY(null,null,!0,null,new B.cRd(),d,null,!0,!0,x.V),$async$b7B)
 case 3:t=g
 if(t==null||d.e==null){w=1
 break}w=4
-return A.d(B.anm(d,e,new F.tZ(e.a4($.aH(),x.n).c.iV(),E.P5,t.b,t.a,null,null,E.mP,"",null)),$async$b7A)
+return A.d(B.ann(d,e,new F.tZ(e.a4($.aH(),x.n).c.iV(),E.P5,t.b,t.a,null,null,E.mP,"",null)),$async$b7B)
 case 4:case 1:return A.l(u,v)}})
-return A.m($async$b7A,v)},
+return A.m($async$b7B,v)},
 QN(d,e){var w=0,v=A.n(x.H),u,t,s,r,q,p,o,n,m,l,k,j
 var $async$QN=A.j(function(f,g){if(f===1)return A.k(g,v)
 for(;;)switch(w){case 0:m=e.a4($.aH(),x.n)
@@ -181,7 +181,7 @@ r=o.a
 s.n(0,"specialty",C.c.T(r.x))
 s.n(0,"topic",C.c.T(r.y))
 w=9
-return A.d(B.anm(d,e,new F.tZ(l,E.Ew,n.b,t,null,s,E.mP,"",null)),$async$QN)
+return A.d(B.ann(d,e,new F.tZ(l,E.Ew,n.b,t,null,s,E.mP,"",null)),$async$QN)
 case 9:case 1:return A.l(u,v)}})
 return A.m($async$QN,v)},
 DU:function DU(d,e,f,g,h,i){var _=this
@@ -191,7 +191,7 @@ _.e=f
 _.f=g
 _.r=h
 _.a=i},
-ako:function ako(d){var _=this
+akp:function akp(d){var _=this
 _.d=$
 _.e=d
 _.c=_.a=_.f=null},
@@ -216,7 +216,7 @@ if(p==null)p=A.cXf(t,q.a)
 o=s+1
 v.push(q.bPa(new B.bCH(),new B.bCI(),s,new B.bCJ(),p,new B.bCK(),C.jJ,C.i4,new B.bCL()))}k=g==null
 u=k?l:g.c
-if(u==null)u=C.Bz
+if(u==null)u=C.BA
 t=k?l:g.d
 if(t==null)t=C.w5
 p=k?l:g.e
@@ -253,8 +253,8 @@ M=c[129]
 N=c[90]
 H=c[57]
 B.FV.prototype={
-a0(){return new B.aSp()}}
-B.aSp.prototype={
+a0(){return new B.aSq()}}
+B.aSq.prototype={
 a0x(){var w=0,v=A.n(x.H),u,t=2,s=[],r=[],q=this,p,o,n,m,l,k,j
 var $async$a0x=A.j(function(d,e){if(d===1){s.push(e)
 w=t}for(;;)switch(w){case 0:m=q.gaE()
@@ -262,12 +262,12 @@ l=m.a4($.Bm(),x.y)
 k=m.a4($.JY(),x.D).$0()
 if(l==null||k==null){m=q.c
 m.toString
-A.bP(m,y.c,null)
+A.bP(m,y.d,null)
 w=1
 break}q.E(new B.can(q))
 t=4
 w=7
-return A.d(A.b7z(m.a4($.aH(),x.n),l,k,!0),$async$a0x)
+return A.d(A.b7A(m.a4($.aH(),x.n),l,k,!0),$async$a0x)
 case 7:p=e
 m=q.c
 if(m==null||p==null){r=[1]
@@ -292,11 +292,11 @@ break
 case 6:case 1:return A.l(u,v)
 case 2:return A.k(s.at(-1),v)}})
 return A.m($async$a0x,v)},
-B(d){var w=this,v=null,u=A.aS(d),t=w.gaE(),s=t.U($.b89(),x.e).gq(),r=t.U($.Bm(),x.y)!=null&&t.U($.JY(),x.D).$0()!=null,q=A.aC(d,C.aW,x.w).w.a.a<600?12:24,p=A.hX(v,!0,D.bDy,v,new B.cat(),new B.cau(w,d),C.bl,"Sugerencias",x.N),o=w.w,n=o?v:new B.cav(w)
-return A.dx(A.e_(A.a([p,A.ca(v,v,v,o?C.apJ:E.AF,v,v,v,n,v,v,v,"Actualizar",v)],x.p),v,v,!0,!0,v,v,1,v,v,v,!1,v,!1,v,v,v,v,!0,v,v,v,v,v,I.aJj,v,v,v,1,v,!0),v,new A.es(t.U($.dpn(),x.d),new B.caw(w,q,u,s===!0,d,r),v,x.f),v,!1,v,v)}}
+B(d){var w=this,v=null,u=A.aS(d),t=w.gaE(),s=t.U($.b8a(),x.e).gq(),r=t.U($.Bm(),x.y)!=null&&t.U($.JY(),x.D).$0()!=null,q=A.aC(d,C.aW,x.w).w.a.a<600?12:24,p=A.hX(v,!0,D.bDy,v,new B.cat(),new B.cau(w,d),C.bl,"Sugerencias",x.N),o=w.w,n=o?v:new B.cav(w)
+return A.dx(A.e_(A.a([p,A.ca(v,v,v,o?C.apJ:E.AF,v,v,v,n,v,v,v,"Actualizar",v)],x.p),v,v,!0,!0,v,v,1,v,v,v,!1,v,!1,v,v,v,v,!0,v,v,v,v,v,I.aJs,v,v,v,1,v,!0),v,new A.es(t.U($.dpn(),x.d),new B.caw(w,q,u,s===!0,d,r),v,x.f),v,!1,v,v)}}
 B.Hg.prototype={
-a0(){return new B.aXn(C.cy,C.cy)}}
-B.aXn.prototype={
+a0(){return new B.aXo(C.cy,C.cy)}}
+B.aXo.prototype={
 aB(){this.aS()
 this.Ei()},
 Ei(){var w=0,v=A.n(x.H),u,t=2,s=[],r=this,q,p,o,n,m,l,k,j,i,h,g,f,e
@@ -324,7 +324,7 @@ case 9:if(!j.p()){w=10
 break}m=j.gD()
 if(h.e==null)A.a_(A.ak('Using "ref" when a widget is about to or has been unmounted is unsafe.\nRef relies on BuildContext, and BuildContext is unsafe to use when the widget is deactivated.\nTo safely refer to the state of providers inside State.dispose(), save the provider state in a field of your State class.'))
 w=11
-return A.d(A.UV(h,!1).a4(q,k).gfg().tr(m),$async$Ei)
+return A.d(A.UW(h,!1).a4(q,k).gfg().tr(m),$async$Ei)
 case 11:l=a0
 if(l!=null)J.fM(n,m,l.b)
 w=9
@@ -450,12 +450,12 @@ break}w=4
 return A.d(t.yx(new B.cp7(t,d)),$async$Pm)
 case 4:case 1:return A.l(u,v)}})
 return A.m($async$Pm,v)},
-B(d){var w,v,u,t,s,r,q=this,p=null,o=A.aS(d),n=q.gaE().U($.b89(),x.e),m=A.aC(d,C.aW,x.w).w.a.a<600?12:24,l=n.gq(),k=l===!0
+B(d){var w,v,u,t,s,r,q=this,p=null,o=A.aS(d),n=q.gaE().U($.b8a(),x.e),m=A.aC(d,C.aW,x.w).w.a.a<600?12:24,l=n.gq(),k=l===!0
 l=x.p
 w=A.a([],l)
 if(k)C.b.t(w,A.a([A.ca(p,p,p,D.bD6,p,p,p,new B.cpk(d),p,p,p,"Sugerencias de usuarios",p),A.ca(p,p,p,D.bCo,p,p,p,new B.cpl(d),p,p,p,"Estad\xedsticas an\xf3nimas",p)],l))
 w=A.e_(w,p,p,!0,!0,p,p,1,p,p,p,!1,p,!1,p,p,p,p,!0,p,p,p,p,p,D.aIL,p,p,p,1,p,!0)
-if(k&&q.w!=null)v=A.awP("official-admin-fab",D.bDs,D.d42,q.Q?p:new B.cpm(q))
+if(k&&q.w!=null)v=A.awQ("official-admin-fab",D.bDs,D.d44,q.Q?p:new B.cpm(q))
 else v=p
 if(n.gnA()!=null)l=C.d4
 else if(!k)l=D.btE
@@ -471,12 +471,12 @@ l=A.eG(A.a([new H.jl(A.W(u,C.F,p,C.i,C.j,0,C.k),760,p)],l),new A.aa(m,12,m,96),p
 b8E(d,e){var w,v=this,u=null,t=A.aS(d),s=e.a,r=v.x.h(0,s.a),q=r==null?u:v.y.h(0,r),p=e.d,o=p===C.ro,n=o?G.og:N.Kk
 n=A.aQ(n,o?t.d:t.w,u,u)
 w=A.o(s.b,u,u,u,u,u,u,u,u,u)
-s=F.b7v(s,e.b.length)
+s=F.b7w(s,e.b.length)
 o=q==null?"Sin caso de tu banco en este dispositivo":"Se publica desde \xab"+q+"\xbb"
 return new A.V(C.cS,new A.dU(A.h0(!1,u,u,u,!0,u,u,u,!0,!0,u,n,u,u,u,u,u,u,!1,u,u,u,u,u,A.o(p.d+" \xb7 versi\xf3n "+e.e+" \xb7 "+s+"\n"+o,u,u,u,u,u,u,u,u,u),u,w,u,u,A.hX(u,!v.Q,u,u,new B.cp4(q,e),new B.cp5(v,r,e),C.bl,"Acciones",x.N),u),C.U,18,u,!1,u,u),u)}}
 B.DU.prototype={
-a0(){return new B.ako(new A.cG(C.cp,$.al()))}}
-B.ako.prototype={
+a0(){return new B.akp(new A.cG(C.cp,$.al()))}}
+B.akp.prototype={
 gahk(){var w,v=this.d
 if(v===$){w=this.a.e
 v=this.d=new A.cG(new A.bY(w,C.b7,C.a7),$.al())}return v},
@@ -493,13 +493,13 @@ else w=u.a.f&&s.length===0?"Cu\xe9ntale al administrador qu\xe9 propones.":null
 if(w!=null){u.E(new B.cCi(u,w))
 return}v=u.c
 v.toString
-A.bh(v,!1).bo(new A.aZi(s,t))},
+A.bh(v,!1).bo(new A.aZj(s,t))},
 B(d){var w,v=this,u=null,t=A.aS(d),s=v.a,r=A.o(s.c,u,u,u,u,u,u,u,u,u),q=x.p
-s=A.a([A.o(s.d,u,u,u,u,u,A.ac(u,u,t.w,u,u,u,u,u,u,u,u,u,u,u,u,u,u,!0,u,u,u,u,u,u,u,u),u,u,u),C.a_,A.dS(u,C.C,!1,u,!0,C.K,u,A.dZ(),v.gahk(),u,u,u,u,u,2,D.bEl,C.Q,!0,u,u,!0,u,!1,u,C.aH,u,u,u,D.d9e,u,u,u,200,u,1,u,u,!1,"\u2022",u,u,u,u,u,!1,u,u,!1,u,!0,u,C.aO,u,u,u,u,u,u,u,u,u,u,u,u,!0,C.Z,u,C.aS,u,u,u,u),A.dS(u,C.C,!1,u,!0,C.K,u,A.dZ(),v.e,u,u,u,u,u,2,A.kZ(!0,u,u,u,u,u,u,u,!0,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,v.a.r,u,!0,!0,!1,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u),C.Q,!0,u,u,!0,u,!1,u,C.aH,u,u,u,D.d9I,u,u,u,5000,u,10,4,u,!1,"\u2022",u,u,u,u,u,!1,u,u,!1,u,!0,u,C.aO,u,u,u,u,u,u,u,u,u,u,u,u,!0,C.Z,u,C.aS,u,u,u,u)],q)
+s=A.a([A.o(s.d,u,u,u,u,u,A.ac(u,u,t.w,u,u,u,u,u,u,u,u,u,u,u,u,u,u,!0,u,u,u,u,u,u,u,u),u,u,u),C.a_,A.dS(u,C.C,!1,u,!0,C.K,u,A.dZ(),v.gahk(),u,u,u,u,u,2,D.bEm,C.Q,!0,u,u,!0,u,!1,u,C.aH,u,u,u,D.d9f,u,u,u,200,u,1,u,u,!1,"\u2022",u,u,u,u,u,!1,u,u,!1,u,!0,u,C.aO,u,u,u,u,u,u,u,u,u,u,u,u,!0,C.Z,u,C.aS,u,u,u,u),A.dS(u,C.C,!1,u,!0,C.K,u,A.dZ(),v.e,u,u,u,u,u,2,A.kZ(!0,u,u,u,u,u,u,u,!0,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,v.a.r,u,!0,!0,!1,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u),C.Q,!0,u,u,!0,u,!1,u,C.aH,u,u,u,D.d9J,u,u,u,5000,u,10,4,u,!1,"\u2022",u,u,u,u,u,!1,u,u,!1,u,!0,u,C.aO,u,u,u,u,u,u,u,u,u,u,u,u,!0,C.Z,u,C.aS,u,u,u,u)],q)
 w=v.f
 if(w!=null)s.push(A.o(w,u,u,u,u,u,A.ac(u,u,t.e,u,u,u,u,u,u,u,u,u,u,u,u,u,u,!0,u,u,u,u,u,u,u,u),u,u,u))
 s=A.aY(A.e3(A.W(s,C.F,u,C.i,C.w,0,C.k),u,C.Q,u,u,u,u,C.af),u,480)
-return A.f7(A.a([A.ch(!1,C.cM,u,u,!0,u,u,new B.cCj(d),u,u),A.dg(!1,D.d0D,u,v.gbAQ(),u)],q),s,u,r)}}
+return A.f7(A.a([A.ch(!1,C.cM,u,u,!0,u,u,new B.cCj(d),u,u),A.dg(!1,D.d0G,u,v.gbAQ(),u)],q),s,u,r)}}
 var z=a.updateTypes(["DU(K)","~()"])
 B.cQg.prototype={
 $1(d){d.U(A.dQ(C.ht),x.S)
@@ -513,7 +513,7 @@ $0(){return this.a.w=!1},
 $S:0}
 B.cau.prototype={
 $1(d){var w=this
-switch(d){case"request":B.b7A(w.b,w.a.gaE())
+switch(d){case"request":B.b7B(w.b,w.a.gaE())
 break
 case"full":B.QN(w.b,w.a.gaE())
 break
@@ -521,7 +521,7 @@ case"mine":A.aI(w.b).bs("/evaluacion/distrito/sugerencias",null,x.X)
 break}},
 $S:8}
 B.cat.prototype={
-$1(d){return D.bZn},
+$1(d){return D.bZo},
 $S:34}
 B.cav.prototype={
 $0(){this.a.a0x()
@@ -532,13 +532,13 @@ $1(d){var w,v,u,t,s,r,q,p,o,n,m=this,l=null,k=m.b,j=m.c,i=j.w,h=x.p,g=A.a([A.o("
 if(m.d)C.b.t(g,A.a([C.an,new A.cd(C.aK,l,l,A.fg(D.bBX,l,D.aIL,new B.cap(m.e),l),l)],h))
 g.push(C.bq)
 w=J.aG(d)
-if(w.ga6(d))g.push(new A.f8(D.a_h,"A\xfan no tienes casos del Distrito",m.f?"Pulsa \xabActualizar\xbb para traer los casos publicados.":y.c,l,l))
+if(w.ga6(d))g.push(new A.f8(D.a_h,"A\xfan no tienes casos de Maison Noir",m.f?"Pulsa \xabActualizar\xbb para traer los casos publicados.":y.d,l,l))
 for(w=w.gaa(d),v=m.e,u=m.a,j=j.d;w.p();){t=w.gD()
 s=t.d
 r=A.aQ(G.og,s?i:j,l,l)
 q=t.a
 p=A.o(q.b,l,l,l,l,l,l,l,l,l)
-q=A.o(s?"Retirado por el administrador \xb7 ya no aparece en tus ex\xe1menes":F.b7v(q,t.b),l,l,l,l,l,l,l,l,l)
+q=A.o(s?"Retirado por el administrador \xb7 ya no aparece en tus ex\xe1menes":F.b7w(q,t.b),l,l,l,l,l,l,l,l,l)
 if(s)s=l
 else{s=A.ca(l,l,l,D.bDw,l,l,l,new B.caq(u,v,t),l,l,l,"Sugerir una mejora",l)
 o=t.c
@@ -550,7 +550,7 @@ B.cap.prototype={
 $0(){return A.aI(this.a).bs("/evaluacion/distrito/admin",null,x.X)},
 $S:0}
 B.caq.prototype={
-$0(){B.b7H(this.b,this.a.gaE(),this.c)
+$0(){B.b7I(this.b,this.a.gaE(),this.c)
 return null},
 $S:0}
 B.car.prototype={
@@ -586,7 +586,7 @@ B.cpj.prototype={
 $1(d){var w,v,u,t=null,s=x.p,r=A.a([],s)
 for(w=this.a,v=w.length,u=0;u<w.length;w.length===v||(0,A.y)(w),++u)r.push(new A.V(C.fg,A.o("\u2022 "+w[u],t,t,t,t,t,t,t,t,t),t))
 r=A.aY(A.e3(A.W(r,C.y,t,C.i,C.j,0,C.k),t,C.Q,t,t,t,t,C.af),t,460)
-return A.f7(A.a([A.ch(!1,D.d53,t,t,!0,t,t,new B.cpi(d),t,t)],s),r,t,D.d1f)},
+return A.f7(A.a([A.ch(!1,D.d56,t,t,!0,t,t,new B.cpi(d),t,t)],s),r,t,D.d1i)},
 $S:40}
 B.cpi.prototype={
 $0(){A.bh(this.a,!1).bo(null)
@@ -596,7 +596,7 @@ B.cpd.prototype={
 $1(d){var w,v,u,t,s,r,q=null,p=A.a([],x.p)
 for(w=this.b,v=w.length,u=this.a,t=0;t<w.length;w.length===v||(0,A.y)(w),++t){s=w[t]
 r=s.b
-p.push(new A.Oe(new B.cpc(d,s),A.o(u.aEF(s.a)==null?r:r+" (ya publicado: versi\xf3n nueva)",q,q,q,q,q,q,q,q,q),q))}return A.aaE(p,D.d2C)},
+p.push(new A.Oe(new B.cpc(d,s),A.o(u.aEF(s.a)==null?r:r+" (ya publicado: versi\xf3n nueva)",q,q,q,q,q,q,q,q,q),q))}return A.aaF(p,D.d2E)},
 $S:131}
 B.cpc.prototype={
 $0(){A.bh(this.a,!1).bo(this.b)
@@ -640,19 +640,19 @@ case 6:l=d.c
 if(l==null){w=1
 break}j=k?"Publicar caso oficial":"Publicar la versi\xf3n nueva"
 h=i.a
-g=F.b7v(h,i.b.length)
+g=F.b7w(h,i.b.length)
 k=k?"":" Sus copias se actualizar\xe1n al sincronizar."
 w=10
 return A.d(A.fW(l,"Publicar",!1,"\xab"+h.b+"\xbb ("+g+") quedar\xe1 visible para todos los usuarios con sesi\xf3n."+k,j,null),$async$$0)
 case 10:if(!a5||d.c==null){w=1
 break}w=11
-return A.d(new A.a7n(a0.a4(q,p),a1).DA(i,C.ro),$async$$0)
+return A.d(new A.a7o(a0.a4(q,p),a1).DA(i,C.ro),$async$$0)
 case 11:f=a5
 w=12
 return A.d(a0.a4(q,p).gGC().M1(f.a.a,o),$async$$0)
 case 12:t=14
 w=17
-return A.d(A.b7z(a0.a4(q,p),a1,a2,!1),$async$$0)
+return A.d(A.b7A(a0.a4(q,p),a1,a2,!1),$async$$0)
 case 17:t=2
 w=16
 break
@@ -677,7 +677,7 @@ p=q.a4($.Bm(),x.y)
 if(p==null){w=1
 break}s=t.b
 w=3
-return A.d(new A.a7n(q.a4($.aH(),x.n),p).DA(s,t.c),$async$$0)
+return A.d(new A.a7o(q.a4($.aH(),x.n),p).DA(s,t.c),$async$$0)
 case 3:r=r.c
 if(r!=null)A.bP(r,"Listo: \xab"+s.a.b+"\xbb ya no se muestra a los usuarios.",null)
 case 1:return A.l(u,v)}})
@@ -739,12 +739,12 @@ break}},
 $S:8}
 B.cp4.prototype={
 $1(d){var w,v=x.P,u=A.a([],v),t=this.a==null
-if(!t)u.push(D.cE1)
-if(t)u.push(D.cEK)
+if(!t)u.push(D.cE2)
+if(t)u.push(D.cEL)
 t=this.b
 w=t.d===C.ro
-if(w)C.b.t(u,A.a([D.cEk,D.cE4],v))
-if(!w&&t.f==null)u.push(D.cEl)
+if(w)C.b.t(u,A.a([D.cEl,D.cE5],v))
+if(!w&&t.f==null)u.push(D.cEm)
 return u},
 $S:34}
 B.cCi.prototype={
@@ -763,12 +763,12 @@ $1(d){var w=this.a.a.b
 return new B.DU("Sugerir una mejora","Para \xab"+w+"\xbb. Di qu\xe9 cambiar\xedas y por qu\xe9 (por ejemplo una pregunta confusa o una referencia m\xe1s reciente). El administrador lo revisa y te responde.","Mejora: "+w,!0,"Tu propuesta",null)},
 $S:z+0}
 B.cRd.prototype={
-$1(d){return D.cUa},
+$1(d){return D.cUb},
 $S:z+0}
 B.cRv.prototype={
 $1(d){var w,v,u,t,s=null,r=A.a([],x.p)
 for(w=this.a,v=w.length,u=0;u<w.length;w.length===v||(0,A.y)(w),++u){t=w[u]
-r.push(new A.Oe(new B.cRu(d,t),A.o(t.b,s,s,s,s,s,s,s,s,s),s))}return A.aaE(r,D.d6_)},
+r.push(new A.Oe(new B.cRu(d,t),A.o(t.b,s,s,s,s,s,s,s,s,s),s))}return A.aaF(r,D.d63)},
 $S:131}
 B.cRu.prototype={
 $0(){A.bh(this.a,!1).bo(this.b)
@@ -776,7 +776,7 @@ return null},
 $S:0}
 B.cRw.prototype={
 $1(d){var w=this.a,v=w.a,u=v.b
-return new B.DU("Enviar caso completo","\xab"+u+"\xbb ("+F.b7v(v,w.b.length)+"). El administrador lo revisa; si lo acepta, lo edita y lo publica \xe9l. Tu banco no cambia.",u,!1,"Nota para el administrador (opcional)",null)},
+return new B.DU("Enviar caso completo","\xab"+u+"\xbb ("+F.b7w(v,w.b.length)+"). El administrador lo revisa; si lo acepta, lo edita y lo publica \xe9l. Tu banco no cambia.",u,!1,"Nota para el administrador (opcional)",null)},
 $S:z+0}
 B.bCG.prototype={
 $2(d,e){var w,v=C.d.b8(d.c,e.c)
@@ -799,18 +799,18 @@ $S:14}
 B.bCK.prototype={
 $0(){return null},
 $S:14};(function installTearOffs(){var w=a._instance_0u
-w(B.ako.prototype,"gbAQ","bAR",1)})();(function inheritance(){var w=a.inheritMany,v=a.inherit
+w(B.akp.prototype,"gbAQ","bAR",1)})();(function inheritance(){var w=a.inheritMany,v=a.inherit
 w(A.ec,[B.cQg,B.cau,B.cat,B.caw,B.car,B.cpj,B.cpd,B.cp5,B.cp4,B.cTg,B.cRd,B.cRv,B.cRw])
 w(A.hH,[B.FV,B.Hg])
-w(A.hx,[B.aSp,B.aXn])
+w(A.hx,[B.aSq,B.aXo])
 w(A.fo,[B.can,B.cao,B.cav,B.cap,B.caq,B.cas,B.cp8,B.cpa,B.cpb,B.cpf,B.cpg,B.cpi,B.cpc,B.cpe,B.cph,B.cp6,B.cp7,B.cpk,B.cpl,B.cpm,B.cCi,B.cCj,B.cLa,B.cRu,B.bCI,B.bCJ,B.bCL,B.bCH,B.bCK])
 w(A.ij,[B.cp9,B.bCG])
 v(B.DU,A.J)
-v(B.ako,A.a7)})()
-A.fv(b.typeUniverse,JSON.parse('{"FV":{"J":[],"f":[]},"aSp":{"a7":["FV"]},"Hg":{"J":[],"f":[]},"aXn":{"a7":["Hg"]},"DU":{"J":[],"f":[]},"ako":{"a7":["DU"]}}'))
-var y={c:"Inicia sesi\xf3n para recibir los casos del Distrito.",f:"Primero escribe el caso en \xabCasos cl\xednicos\xbb con sus preguntas."}
+v(B.akp,A.a7)})()
+A.fv(b.typeUniverse,JSON.parse('{"FV":{"J":[],"f":[]},"aSq":{"a7":["FV"]},"Hg":{"J":[],"f":[]},"aXo":{"a7":["Hg"]},"DU":{"J":[],"f":[]},"akp":{"a7":["DU"]}}'))
+var y={d:"Inicia sesi\xf3n para recibir los casos de Maison Noir.",f:"Primero escribe el caso en \xabCasos cl\xednicos\xbb con sus preguntas."}
 var x=(function rtii(){var w=A.N
-return{d:w("be<B<oE>>"),e:w("be<C>"),f:w("es<B<oE>>"),A:w("j9"),x:w("T<~>"),Q:w("w<j9>"),P:w("w<hr<h>>"),c:w("w<ia>"),s:w("w<h>"),p:w("w<f>"),w:w("hf"),B:w("nA"),_:w("c4<h>"),a:w("ia"),V:w("+body,title(h,h)"),n:w("eR"),N:w("h"),O:w("bi<h>"),v:w("C"),S:w("e"),U:w("bdg?"),X:w("F?"),y:w("aEI?"),D:w("h?()"),H:w("~")}})();(function constants(){var w=a.makeConstList
+return{d:w("be<B<oE>>"),e:w("be<C>"),f:w("es<B<oE>>"),A:w("j9"),x:w("T<~>"),Q:w("w<j9>"),P:w("w<hr<h>>"),c:w("w<ia>"),s:w("w<h>"),p:w("w<f>"),w:w("hf"),B:w("nA"),_:w("c4<h>"),a:w("ia"),V:w("+body,title(h,h)"),n:w("eR"),N:w("h"),O:w("bi<h>"),v:w("C"),S:w("e"),U:w("bdg?"),X:w("F?"),y:w("aEJ?"),D:w("h?()"),H:w("~")}})();(function constants(){var w=a.makeConstList
 D.a_h=new A.a5(61825,"MaterialIcons",null,!1)
 D.btD=new A.f8(D.a_h,"El cat\xe1logo est\xe1 vac\xedo","Publica tu primer caso con el bot\xf3n de abajo.",null,null)
 D.btE=new A.f8(M.Az,"Solo para el administrador","Los casos oficiales los publica la cuenta administradora de Repasa.",null,null)
@@ -823,32 +823,32 @@ D.bDs=new A.aF(D.bAu,null,null,null,null)
 D.bzt=new A.a5(62186,"MaterialIcons",null,!1)
 D.bDw=new A.aF(D.bzt,null,null,null,null)
 D.bDy=new A.aF(L.v9,null,null,null,null)
-D.bEl=new A.fa(null,null,null,"T\xedtulo",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
-D.d1z=new A.L("Pedir un caso nuevo",null,null,null,null,null,null,null,null,null,null)
-D.cEv=new A.c4("request",null,!0,48,null,null,null,D.d1z,null,x._)
-D.d5F=new A.L("Enviar un caso completo",null,null,null,null,null,null,null,null,null,null)
-D.cF3=new A.c4("full",null,!0,48,null,null,null,D.d5F,null,x._)
-D.cEV=new A.c4("mine",null,!0,48,null,null,null,E.aJ1,null,x._)
-D.bZn=w([D.cEv,D.cF3,D.cEV],x.P)
-D.d4E=new A.L("Publicar desde mi banco",null,null,null,null,null,null,null,null,null,null)
-D.cE1=new A.c4("publish",null,!0,48,null,null,null,D.d4E,null,x._)
-D.d2_=new A.L("Retirar",null,null,null,null,null,null,null,null,null,null)
-D.cE4=new A.c4("retire",null,!0,48,null,null,null,D.d2_,null,x._)
-D.d3M=new A.L("Pasar a borrador",null,null,null,null,null,null,null,null,null,null)
-D.cEk=new A.c4("draft",null,!0,48,null,null,null,D.d3M,null,x._)
-D.d1_=new A.L("Borrar borrador",null,null,null,null,null,null,null,null,null,null)
-D.cEl=new A.c4("delete",null,!0,48,null,null,null,D.d1_,null,x._)
-D.d6T=new A.L("Copiar a mi banco para editar",null,null,null,null,null,null,null,null,null,null)
-D.cEK=new A.c4("copy",null,!0,48,null,null,null,D.d6T,null,x._)
-D.cUa=new B.DU("Pedir un caso nuevo","Di qu\xe9 tema o situaci\xf3n te gustar\xeda practicar. El administrador decide si lo escribe.","",!0,"Tu propuesta",null)
+D.bEm=new A.fa(null,null,null,"T\xedtulo",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
+D.d1C=new A.L("Pedir un caso nuevo",null,null,null,null,null,null,null,null,null,null)
+D.cEw=new A.c4("request",null,!0,48,null,null,null,D.d1C,null,x._)
+D.d5K=new A.L("Enviar un caso completo",null,null,null,null,null,null,null,null,null,null)
+D.cF4=new A.c4("full",null,!0,48,null,null,null,D.d5K,null,x._)
+D.cEW=new A.c4("mine",null,!0,48,null,null,null,E.aJ1,null,x._)
+D.bZo=w([D.cEw,D.cF4,D.cEW],x.P)
+D.d4G=new A.L("Publicar desde mi banco",null,null,null,null,null,null,null,null,null,null)
+D.cE2=new A.c4("publish",null,!0,48,null,null,null,D.d4G,null,x._)
+D.d21=new A.L("Retirar",null,null,null,null,null,null,null,null,null,null)
+D.cE5=new A.c4("retire",null,!0,48,null,null,null,D.d21,null,x._)
+D.d3O=new A.L("Pasar a borrador",null,null,null,null,null,null,null,null,null,null)
+D.cEl=new A.c4("draft",null,!0,48,null,null,null,D.d3O,null,x._)
+D.d12=new A.L("Borrar borrador",null,null,null,null,null,null,null,null,null,null)
+D.cEm=new A.c4("delete",null,!0,48,null,null,null,D.d12,null,x._)
+D.d6U=new A.L("Copiar a mi banco para editar",null,null,null,null,null,null,null,null,null,null)
+D.cEL=new A.c4("copy",null,!0,48,null,null,null,D.d6U,null,x._)
+D.cUb=new B.DU("Pedir un caso nuevo","Di qu\xe9 tema o situaci\xf3n te gustar\xeda practicar. El administrador decide si lo escribe.","",!0,"Tu propuesta",null)
 D.aIL=new A.L("Administrar casos oficiales",null,null,null,null,null,null,null,null,null,null)
-D.d0D=new A.L("Enviar",null,null,null,null,null,null,null,null,null,null)
-D.d1f=new A.L("Falta algo para publicar",null,null,null,null,null,null,null,null,null,null)
-D.d2C=new A.L("\xbfQu\xe9 caso de tu banco publicas?",null,null,null,null,null,null,null,null,null,null)
-D.d42=new A.L("Publicar un caso de mi banco",null,null,null,null,null,null,null,null,null,null)
-D.d53=new A.L("Entendido",null,null,null,null,null,null,null,null,null,null)
-D.d6_=new A.L("\xbfQu\xe9 caso de tu banco env\xedas?",null,null,null,null,null,null,null,null,null,null)
-D.d9e=new A.bi("suggestion-title",x.O)
-D.d9I=new A.bi("suggestion-body",x.O)})();(function lazyInitializers(){var w=a.lazyFinal
+D.d0G=new A.L("Enviar",null,null,null,null,null,null,null,null,null,null)
+D.d1i=new A.L("Falta algo para publicar",null,null,null,null,null,null,null,null,null,null)
+D.d2E=new A.L("\xbfQu\xe9 caso de tu banco publicas?",null,null,null,null,null,null,null,null,null,null)
+D.d44=new A.L("Publicar un caso de mi banco",null,null,null,null,null,null,null,null,null,null)
+D.d56=new A.L("Entendido",null,null,null,null,null,null,null,null,null,null)
+D.d63=new A.L("\xbfQu\xe9 caso de tu banco env\xedas?",null,null,null,null,null,null,null,null,null,null)
+D.d9f=new A.bi("suggestion-title",x.O)
+D.d9J=new A.bi("suggestion-body",x.O)})();(function lazyInitializers(){var w=a.lazyFinal
 w($,"e7e","dpn",()=>A.ly(new B.cQg(),null,!1,null,null,A.N("B<oE>")))})()};
-(a=>{a["UAuR+37j5jN8w7Dv6R2MMOmJs70="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["e0du0U/0c0gPoCaYcHNDxbUcFRc="]=a.current})($__dart_deferred_initializers__);

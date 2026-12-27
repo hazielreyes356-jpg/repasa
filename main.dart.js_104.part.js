@@ -2,5 +2,5 @@
 $__dart_deferred_initializers__.current=function(a,b,c,$){var A,B
 A=c[0]
 B=c[97]
-var z=a.updateTypes([]);(function constants(){B.aJj=new A.L("Casos del Distrito",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["GtBOfhbzI0ub2BDH9LC3ABBsPX0="]=a.current})($__dart_deferred_initializers__);
+var z=a.updateTypes([]);(function constants(){B.aJs=new A.L("Casos de Maison Noir",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["pD3XDU+zFrAMEJbRyAkQJfHijSQ="]=a.current})($__dart_deferred_initializers__);

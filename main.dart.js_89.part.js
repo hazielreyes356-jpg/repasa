@@ -22,11 +22,11 @@ bmb:function bmb(d){this.a=d},
 Ju:function Ju(d,e,f){this.c=d
 this.d=e
 this.a=f},
-aWH:function aWH(d,e){this.c=d
+aWI:function aWI(d,e){this.c=d
 this.a=e},
 cn2:function cn2(d,e){this.a=d
 this.b=e},
-aXr:function aXr(d,e){this.e=d
+aXs:function aXs(d,e){this.e=d
 this.a=e},
 cpx:function cpx(d,e,f){this.a=d
 this.b=e
@@ -61,60 +61,60 @@ v=e.U($.dp8(),y.y).gq()
 if(v==null)v=D.bUm
 u=A.aC(d,C.aW,y.x).w.a.a<600?12:24
 t=y.u
-s=A.e_(A.a([A.ca(j,j,j,E.Kt,j,j,j,new B.bm6(d),j,j,j,"Informe de rendimiento",j),A.ca(j,j,j,D.bBF,j,j,j,new B.bm7(d),j,j,j,i,j),A.ca(j,j,j,C.Kq,j,j,j,new B.bm8(d),j,j,j,"Archivo del Distrito (banco de preguntas)",j)],t),j,j,!0,!0,j,j,1,j,j,j,!1,j,!1,j,j,j,j,!0,j,j,j,j,j,D.d62,j,j,j,1,j,!0)
+s=A.e_(A.a([A.ca(j,j,j,E.Kt,j,j,j,new B.bm6(d),j,j,j,"Informe de rendimiento",j),A.ca(j,j,j,D.bBF,j,j,j,new B.bm7(d),j,j,j,i,j),A.ca(j,j,j,C.Kq,j,j,j,new B.bm8(d),j,j,j,"Archivo de Maison Noir (banco de preguntas)",j)],t),j,j,!0,!0,j,j,1,j,j,j,!1,j,!1,j,j,j,j,!0,j,j,j,j,j,D.d66,j,j,j,1,j,!0)
 r=h.w
 q=A.a([A.o("Ex\xe1menes de opci\xf3n m\xfaltiple con tus preguntas o con preguntas generadas desde tus tarjetas. Los ex\xe1menes no cambian la programaci\xf3n de tus tarjetas ni quitan vidas.",j,j,j,j,j,A.ac(j,j,r,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j),C.aG],t)
 if(g.gnx()!=null)q.push(A.o("No se pudieron leer los ex\xe1menes abiertos: "+A.v(g.gxa()),j,j,j,j,j,j,j,j,j))
 p=J.aG(f)
 if(p.gu(f)>1)q.push(new A.V(C.cS,A.o("Tienes "+p.gu(f)+" ex\xe1menes abiertos (se empezaron en dispositivos distintos sin conexi\xf3n). Elige cu\xe1l continuar y abandona los dem\xe1s.",j,j,j,j,j,A.ac(j,j,h.d,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j),j))
-for(o=p.gaa(f);o.p();)q.push(new B.aXr(o.gD(),j))
+for(o=p.gaa(f);o.p();)q.push(new B.aXs(o.gD(),j))
 if(p.gcO(f))q.push(C.S)
 q.push(D.cOh)
 q.push(C.an)
 q.push(new A.dK(new B.bmc(),j))
 q.push(F.i5)
-q.push(D.cOc)
+q.push(D.cOv)
 q.push(C.S)
 if(x==null)p="Tu banco de preguntas."
 else if(x===0)p="Tu banco de preguntas est\xe1 vac\xedo: escribe preguntas o importa un archivo JSON."
 else{p=x===1?"pregunta":"preguntas"
 p="Tienes "+A.v(x)+" "+p+" en el banco."}q.push(A.o(p,j,j,j,j,j,A.ac(j,j,r,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j))
 q.push(C.an)
-q.push(A.bZ(C.a4,A.a([A.wl(C.Kq,j,D.d43,new B.bmd(d)),A.fg(C.is,j,I.aIO,new B.bme(d),j),A.fg(K.Kp,j,D.d2b,new B.bmf(d),j),A.fg(I.a0k,j,L.aJl,new B.bmg(d),j),A.fg(O.a0l,j,M.aJj,new B.bmh(d),j)],t),C.a8,10,10))
+q.push(A.bZ(C.a4,A.a([A.wl(C.Kq,j,D.d45,new B.bmd(d)),A.fg(C.is,j,I.aIO,new B.bme(d),j),A.fg(K.Kp,j,D.d2d,new B.bmf(d),j),A.fg(I.a0k,j,L.aJk,new B.bmg(d),j),A.fg(O.a0l,j,M.aJs,new B.bmh(d),j)],t),C.a8,10,10))
 p=J.aG(v)
-if(p.gcO(v)){o=A.a([F.i5,D.cOA,C.ak],t)
+if(p.gcO(v)){o=A.a([F.i5,D.cOB,C.ak],t)
 for(p=p.gaa(v),n=h.d;p.p();){m=p.gD()
 l=m.c
 k=l.a
-o.push(new A.eQ(A.aQ(G.any(k),n,j,j),A.o(m.b,j,j,j,j,j,j,j,j,j),A.o(k.d+" \xb7 "+l.c+" preguntas",j,j,j,j,j,j,j,j,j),A.ca(j,j,j,C.qE,j,j,j,new B.bmi(d,m,e),j,j,j,"Borrar plantilla",j),j,j,j,j,j,j,C.U,!0,new B.bmj(d,m),j,j,!1,j,j,j,!1,j,j,j,j,j,j,j,j,!0,j,j))}C.b.t(q,o)}q.push(F.i5)
-q.push(new A.fQ(i,A.ch(!1,D.d0m,j,j,!0,j,j,new B.bm9(d),j,j),C.qz,j))
+o.push(new A.eQ(A.aQ(G.anz(k),n,j,j),A.o(m.b,j,j,j,j,j,j,j,j,j),A.o(k.d+" \xb7 "+l.c+" preguntas",j,j,j,j,j,j,j,j,j),A.ca(j,j,j,C.qF,j,j,j,new B.bmi(d,m,e),j,j,j,"Borrar plantilla",j),j,j,j,j,j,j,C.U,!0,new B.bmj(d,m),j,j,!1,j,j,j,!1,j,j,j,j,j,j,j,j,!0,j,j))}C.b.t(q,o)}q.push(F.i5)
+q.push(new A.fQ(i,A.ch(!1,D.d0o,j,j,!0,j,j,new B.bm9(d),j,j),C.qA,j))
 q.push(C.ak)
 if(w==null)q.push(C.al)
 else{p=w.a
 if(p===0)q.push(A.o("A\xfan no has terminado ning\xfan examen.",j,j,j,j,j,A.ac(j,j,r,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j))
-else{p=A.a([new B.Ju("Ex\xe1menes",""+p,j),new B.Ju("Preguntas",""+w.c,j),new B.Ju("Aciertos",""+w.d,j),new B.Ju("Promedio",P.a_j(w.e),j)],t)
+else{p=A.a([new B.Ju("Ex\xe1menes",""+p,j),new B.Ju("Preguntas",""+w.c,j),new B.Ju("Aciertos",""+w.d,j),new B.Ju("Promedio",P.a_k(w.e),j)],t)
 o=w.b
 if(o>0)p.push(new B.Ju("Abandonados (no cuentan)",""+o,j))
 q.push(A.bZ(C.a4,p,C.a8,12,12))}}q.push(F.i5)
-q.push(D.cOw)
+q.push(D.cOx)
 q.push(C.S)
 q.push(A.o("Tu rendimiento por \xe1rea, confianza frente a precisi\xf3n, comparaciones y recomendaciones con reglas visibles. El archivo de errores guarda cada pregunta fallada con tus notas.",j,j,j,j,j,A.ac(j,j,r,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j))
 q.push(C.an)
-q.push(A.bZ(C.a4,A.a([A.wl(E.Kt,j,H.aJn,new B.bma(d)),A.fg(H.a0m,j,E.aJ4,new B.bmb(d),j)],t),C.a8,10,10))
+q.push(A.bZ(C.a4,A.a([A.wl(E.Kt,j,H.aJm,new B.bma(d)),A.fg(H.a0m,j,E.aJ4,new B.bmb(d),j)],t),C.a8,10,10))
 return A.dx(s,j,A.eG(A.a([new Q.jl(A.W(q,C.F,j,C.i,C.j,0,C.k),980,j)],t),new A.aa(u,16,u,48),j,!1),j,!1,j,j)}}
 B.Ju.prototype={
 B(d){var x=null,w=A.aS(d)
-return new A.dU(A.W(A.a([A.o(this.d,x,x,x,x,x,A.ac(x,x,w.r,x,x,x,x,x,x,x,x,20,x,x,C.bx,x,x,!0,x,x,x,x,x,x,x,x),x,x,x),A.o(this.c,x,x,x,x,x,A.ac(x,x,w.w,x,x,x,x,x,x,x,x,12,x,x,x,x,x,!0,x,x,x,x,x,x,x,x),x,x,x)],y.u),C.y,x,C.i,C.w,0,C.k),C.qe,18,x,!1,x,x)}}
-B.aWH.prototype={
+return new A.dU(A.W(A.a([A.o(this.d,x,x,x,x,x,A.ac(x,x,w.r,x,x,x,x,x,x,x,x,20,x,x,C.bx,x,x,!0,x,x,x,x,x,x,x,x),x,x,x),A.o(this.c,x,x,x,x,x,A.ac(x,x,w.w,x,x,x,x,x,x,x,x,12,x,x,x,x,x,!0,x,x,x,x,x,x,x,x),x,x,x)],y.u),C.y,x,C.i,C.w,0,C.k),C.qf,18,x,!1,x,x)}}
+B.aWI.prototype={
 B(d){var x=null,w=A.aS(d),v=this.c,u=w.w,t=y.u
-return A.cWk(new A.dU(A.e9(!1,A.b9(18),!0,new A.V(C.ip,A.W(A.a([A.an(A.a([A.aQ(G.any(v),w.d,x,x),C.aJ,A.aL(A.o(v.d,x,x,x,x,x,D.cZK,x,x,x),1),A.aQ(C.qx,u,x,x)],t),C.m,x,C.i,C.j,0,x,x),C.ak,A.o(v.e,x,x,x,x,x,A.ac(x,x,u,x,x,x,x,x,x,x,x,13,x,x,x,x,x,!0,x,x,x,x,x,x,x,x),x,x,x)],t),C.y,x,C.i,C.j,0,C.k),x),x,!0,x,x,x,x,x,x,x,x,x,x,x,new B.cn2(this,d),x,x,x,x,x,x,x),C.U,18,x,!1,x,x))}}
-B.aXr.prototype={
+return A.cWk(new A.dU(A.e9(!1,A.b9(18),!0,new A.V(C.ip,A.W(A.a([A.an(A.a([A.aQ(G.anz(v),w.d,x,x),C.aJ,A.aL(A.o(v.d,x,x,x,x,x,D.cZL,x,x,x),1),A.aQ(C.qy,u,x,x)],t),C.m,x,C.i,C.j,0,x,x),C.ak,A.o(v.e,x,x,x,x,x,A.ac(x,x,u,x,x,x,x,x,x,x,x,13,x,x,x,x,x,!0,x,x,x,x,x,x,x,x),x,x,x)],t),C.y,x,C.i,C.j,0,C.k),x),x,!0,x,x,x,x,x,x,x,x,x,x,x,new B.cn2(this,d),x,x,x,x,x,x,x),C.U,18,x,!1,x,x))}}
+B.aXs.prototype={
 cG(d,e){var x,w,v,u,t,s,r,q=null,p=A.aS(d),o=this.e
 e.a4($.aH(),y.g)
 x=o.apP(new A.aq(Date.now(),0,!1).bg().a)
 w=o.c.a
 v=y.u
-u=A.an(A.a([A.aQ(G.any(w),p.d,q,q),C.aJ,A.aL(A.o("Examen en curso: "+o.b,q,q,q,q,q,C.x2,q,q,q),1)],v),C.m,q,C.i,C.j,0,q,q)
+u=A.an(A.a([A.aQ(G.anz(w),p.d,q,q),C.aJ,A.aL(A.o("Examen en curso: "+o.b,q,q,q,q,q,C.x2,q,q,q),1)],v),C.m,q,C.i,C.j,0,q,q)
 t=x==null
 s=t?"":" \xb7 quedan "+R.QG(x)
 r=p.w
@@ -151,7 +151,7 @@ if(u>=900)x=3
 else x=u>=560?2:1
 w=(u-(x-1)*12)/x
 u=A.a([],y.u)
-for(v=0;v<8;++v)u.push(new A.cI(w,null,new B.aWH(C.BN[v],null),null))
+for(v=0;v<8;++v)u.push(new A.cI(w,null,new B.aWI(C.AY[v],null),null))
 return A.bZ(C.a4,u,C.a8,12,12)},
 $S:122}
 B.bmd.prototype={
@@ -216,26 +216,26 @@ B.cpy.prototype={
 $0(){return A.aI(this.a).bs("/evaluacion/examen/"+this.b.a,null,y.q)},
 $S:0};(function inheritance(){var x=a.inheritMany,w=a.inherit
 x(A.ec,[B.cOK,B.cOM,B.cLH])
-x(A.jZ,[B.Lg,B.aXr])
+x(A.jZ,[B.Lg,B.aXs])
 x(A.fo,[B.bm6,B.bm7,B.bm8,B.bmd,B.bme,B.bmf,B.bmg,B.bmh,B.bmj,B.bmi,B.bm9,B.bma,B.bmb,B.cn2,B.cpx,B.cpy])
 w(B.bmc,A.ij)
-x(A.a0,[B.Ju,B.aWH])})()
-A.fv(b.typeUniverse,JSON.parse('{"Lg":{"J":[],"f":[]},"Ju":{"a0":[],"f":[]},"aWH":{"a0":[],"f":[]},"aXr":{"J":[],"f":[]}}'))
+x(A.a0,[B.Ju,B.aWI])})()
+A.fv(b.typeUniverse,JSON.parse('{"Lg":{"J":[],"f":[]},"Ju":{"a0":[],"f":[]},"aWI":{"a0":[],"f":[]},"aXs":{"J":[],"f":[]}}'))
 var y=(function rtii(){var x=A.N
 return{j:x("be<G5>"),p:x("be<B<kW>>"),y:x("be<B<ul>>"),w:x("be<e>"),u:x("w<f>"),x:x("hf"),g:x("eR"),e:x("e"),q:x("F?"),v:x("~")}})();(function constants(){var x=a.makeConstList
-D.bBF=new A.aF(C.qz,null,null,null,null)
+D.bBF=new A.aF(C.qA,null,null,null,null)
 D.bUm=x([],A.N("w<ul>"))
-D.cOc=new A.fQ("Archivo del Distrito",null,C.of,null)
 D.cOh=new A.fQ("Elige un modo",null,C.a_l,null)
-D.cOw=new A.fQ("Inteligencia acad\xe9mica",null,E.a_R,null)
+D.cOv=new A.fQ("Archivo de Maison Noir",null,C.of,null)
+D.cOx=new A.fQ("Inteligencia acad\xe9mica",null,E.a_R,null)
 D.byY=new A.a5(61157,"MaterialIcons",null,!1)
-D.cOA=new A.fQ("Plantillas",null,D.byY,null)
-D.cZK=new A.Z(!0,null,null,null,null,null,16.5,C.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.d0m=new A.L("Ver todo",null,null,null,null,null,null,null,null,null,null)
-D.d2b=new A.L("Importar JSON",null,null,null,null,null,null,null,null,null,null)
-D.d43=new A.L("Abrir el banco",null,null,null,null,null,null,null,null,null,null)
-D.d62=new A.L("Centro de Evaluaci\xf3n",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
+D.cOB=new A.fQ("Plantillas",null,D.byY,null)
+D.cZL=new A.Z(!0,null,null,null,null,null,16.5,C.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.d0o=new A.L("Ver todo",null,null,null,null,null,null,null,null,null,null)
+D.d2d=new A.L("Importar JSON",null,null,null,null,null,null,null,null,null,null)
+D.d45=new A.L("Abrir el banco",null,null,null,null,null,null,null,null,null,null)
+D.d66=new A.L("Centro de Evaluaci\xf3n",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"e6o","dp6",()=>C.bv.$1$1(new B.cOK(),A.N("G5")))
 x($,"e6q","dp8",()=>C.bv.$1$1(new B.cOM(),A.N("B<ul>")))
 x($,"e5s","doL",()=>C.bv.$1$1(new B.cLH(),y.e))})()};
-(a=>{a["ajvs/4JPtcCfEcxdV/lXM2HgrSQ="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["KNBV4I30uBaiq/cOv5G9u+kX9CQ="]=a.current})($__dart_deferred_initializers__);

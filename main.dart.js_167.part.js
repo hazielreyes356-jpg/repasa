@@ -14,11 +14,11 @@ return x<w.length?w[x]:B.b.gR(w)},
 dHV(d){var x=C.de0(d)
 if(x==null||J.ev(x.c))return!1
 return J.vI(x.c,new C.cvI(d))},
-ads:function ads(d,e){this.a=d
+adt:function adt(d,e){this.a=d
 this.b=e},
 HG:function HG(d,e){this.d=d
 this.a=e},
-aiE:function aiE(d,e){var _=this
+aiF:function aiF(d,e){var _=this
 _.x=_.w=null
 _.y=!0
 _.z=0
@@ -75,11 +75,11 @@ C=a.updateHolder(c[31],C)
 D=c[136]
 E=c[137]
 F=c[138]
-C.ads.prototype={
+C.adt.prototype={
 K(){return"_AltKind."+this.b}}
 C.HG.prototype={
-a0(){return new C.aiE(new A.cG(B.cp,$.al()),D.aKT)}}
-C.aiE.prototype={
+a0(){return new C.aiF(new A.cG(B.cp,$.al()),D.aKT)}}
+C.aiF.prototype={
 aB(){this.aS()
 this.Jt()},
 m(){var x=this.Q
@@ -232,7 +232,7 @@ p=r<=k.z?t:u.O(0.3)
 o=new A.bB(2,2)
 o=A.c5(j,j,B.v,j,j,new A.bo(p,j,j,new A.e0(o,o,o,o),j,j,j,B.a1),j,4,j,j,j,j,1/0)
 n=r+1
-p=D.bQ2[r]
+p=D.bQ3[r]
 m=r===k.z
 l=m?B.a6:B.aj
 m=m?s:u
@@ -260,7 +260,7 @@ case 1:s=A.a([u.a0v("Sin mirar la tarjeta, explica la respuesta como se la expli
 if(u.gaF9()){x=u.as
 w=u.ax
 v=w?t:new C.cvU(u)
-s.push(A.FA(t,t,B.U,t,t,v,t,A.o(w?"Guardado: lo ver\xe1s al girar la tarjeta.":"Se a\xf1ade al final; lo que ya hab\xeda no se borra.",t,t,t,t,t,t,t,t,t),D.d4m,x))}else s.push(u.a0v("Este tipo de nota no tiene campo de explicaci\xf3n, as\xed que no se guarda en la nota."))
+s.push(A.FA(t,t,B.U,t,t,v,t,A.o(w?"Guardado: lo ver\xe1s al girar la tarjeta.":"Se a\xf1ade al final; lo que ya hab\xeda no se borra.",t,t,t,t,t,t,t,t,t),D.d4o,x))}else s.push(u.a0v("Este tipo de nota no tiene campo de explicaci\xf3n, as\xed que no se guarda en la nota."))
 return A.W(s,B.F,t,B.i,B.j,0,B.k)
 case 2:return u.b8J(d,s)
 default:return u.bh3(d,s)}},
@@ -284,19 +284,19 @@ for(x=J.a4(x.b);x.p();){s=q.h(0,x.gD())
 u.push(new A.h1(s==null?"":s,m,r,B.ah,m))}B.b.t(t,u)}o=A.W(t,B.F,m,B.i,B.j,0,B.k)}else o=new A.tX(l.a,l.b,l.c,n.CW,1,m,m)
 x=y.u
 w=A.a([n.a0v(w),new A.rQ(A.kk(n.gaE()).z,o,B.m1,m,m),B.aG],x)
-if(!n.CW)w.push(A.dg(!1,D.d47,m,new C.cvE(n),m))
+if(!n.CW)w.push(A.dg(!1,D.d49,m,new C.cvE(n),m))
 else{u=n.cx
-if(u==null)B.b.t(w,A.a([D.d04,B.S,A.bZ(B.f6,A.a([A.mg(D.d20,m,new C.cvF(n),m),A.mg(D.d16,m,new C.cvG(n),m),A.dg(!1,D.d3k,m,new C.cvH(n),m)],x),B.a8,8,8)],x))
+if(u==null)B.b.t(w,A.a([D.d05,B.S,A.bZ(B.f6,A.a([A.mg(D.d22,m,new C.cvF(n),m),A.mg(D.d19,m,new C.cvG(n),m),A.dg(!1,D.d3m,m,new C.cvH(n),m)],x),B.a8,8,8)],x))
 else w.push(A.o(u===B.ej?"Anotado como pr\xe1ctica. Vuelve a leer la explicaci\xf3n antes de seguir; no cambia la programaci\xf3n.":"Anotado como pr\xe1ctica; no cambia la programaci\xf3n.",m,m,m,m,m,m,B.ah,m,m))}return A.W(w,B.F,m,B.i,B.j,0,B.k)},
 bh3(d,e){var x,w,v,u=null,t=A.blQ(e.b.d),s=e.a.w.e,r=y.u,q=A.a([],r),p=this.cy
 if(p!=null)B.b.t(q,A.a([new A.H5(p,!0,u),B.a_],r))
 x=A.o("Tu pr\xf3xima recuperaci\xf3n",u,u,u,u,u,A.M(d).ok.w,u,u,u)
-q.push(A.hG(new A.V(B.b1,A.W(A.a([x,B.ak,A.o(s<=Date.now()?"Ya le toca repaso: aparecer\xe1 en tu pr\xf3xima sesi\xf3n de estudio.":"FSRS te la volver\xe1 a preguntar "+C.dQV(s)+".",u,u,u,u,u,u,u,u,u),B.ak,D.d2l],r),B.y,u,B.i,B.j,0,B.k),u),u,u,u,u,u))
+q.push(A.hG(new A.V(B.b1,A.W(A.a([x,B.ak,A.o(s<=Date.now()?"Ya le toca repaso: aparecer\xe1 en tu pr\xf3xima sesi\xf3n de estudio.":"FSRS te la volver\xe1 a preguntar "+C.dQV(s)+".",u,u,u,u,u,u,u,u,u),B.ak,D.d2n],r),B.y,u,B.i,B.j,0,B.k),u),u,u,u,u,u))
 q.push(B.a_)
 q.push(A.o("\xbfPor qu\xe9 la fallabas?",u,u,u,u,u,A.M(d).ok.x,u,u,u))
 q.push(B.ak)
 r=A.a([],r)
-for(w=0;w<6;++w){v=B.oo[w]
+for(w=0;w<6;++w){v=B.op[w]
 r.push(A.eL(A.lW(u,u,A.o(v.d,u,u,u,u,u,u,u,u,u),new C.cvK(this,d,e,v),t===v,u,u),u,v.e,u,u,u))}q.push(A.bZ(B.a4,r,B.a8,6,6))
 q.push(B.aG)
 q.push(new A.cd(B.aK,u,u,A.fg(B.ve,u,E.aJt,new C.cvL(d,e),u),u))
@@ -322,7 +322,7 @@ $0(){return this.a.at=!0},
 $S:0}
 C.cvR.prototype={
 $0(){var x=this.a,w=this.b
-w=new A.Wo(w.a,this.c.a,w.c)
+w=new A.Wp(w.a,this.c.a,w.c)
 x.w=w
 if(x.ay!==D.aKR)x.ch=w
 x.ax=!0},
@@ -378,7 +378,7 @@ r=v.c
 q=r.b.a
 p=d?v.d:null
 x=2
-return A.d(A.a_e(v.b,s,q,p),$async$$1)
+return A.d(A.a_f(v.b,s,q,p),$async$$1)
 case 2:x=3
 return A.d(s.a4($.aH(),y.g).giW().eU(q),$async$$1)
 case 3:u=f
@@ -388,32 +388,32 @@ return A.m($async$$1,w)},
 $S:251}
 C.cvJ.prototype={
 $0(){var x=this.b
-return this.a.w=new A.Wo(x.a,this.c,x.c)},
+return this.a.w=new A.Wp(x.a,this.c,x.c)},
 $S:0}
 C.cvL.prototype={
 $0(){var x=A.a([this.b.a.a],y.x)
 return A.aI(this.a).qr("/estudiar",new A.oe(x,!1,"Pr\xe1ctica de una tarjeta",null,B.C),y.q)},
 $S:0};(function installTearOffs(){var x=a._instance_0u
-x(C.aiE.prototype,"gbyi","a0w",0)})();(function inheritance(){var x=a.inherit,w=a.inheritMany
-x(C.ads,A.tt)
+x(C.aiF.prototype,"gbyi","a0w",0)})();(function inheritance(){var x=a.inherit,w=a.inheritMany
+x(C.adt,A.tt)
 x(C.HG,A.hH)
-x(C.aiE,A.hx)
+x(C.aiF,A.hx)
 w(A.fo,[C.cvN,C.cvO,C.cvQ,C.cvR,C.cvS,C.cvM,C.cvP,C.cvW,C.cvV,C.cvT,C.cvE,C.cvD,C.cvF,C.cvG,C.cvH,C.cvJ,C.cvL])
 w(A.ec,[C.cvI,C.cvU,C.cvK])})()
-A.fv(b.typeUniverse,JSON.parse('{"HG":{"J":[],"f":[]},"aiE":{"a7":["HG"]}}'))
+A.fv(b.typeUniverse,JSON.parse('{"HG":{"J":[],"f":[]},"aiF":{"a7":["HG"]}}'))
 var y={h:A.N("be<oB>"),x:A.N("w<h>"),u:A.N("w<f>"),g:A.N("eR"),w:A.N("h"),q:A.N("F?"),v:A.N("~")};(function constants(){var x=a.makeConstList
 D.bqg=new A.rH(40,null,null,null,null,null,null)
 D.bsr=new A.aa(16,10,16,12)
 D.bEw=new A.fa(null,null,null,"Con mis palabras\u2026",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,B.rr,!0,null,!0,null,null,null)
-D.bQ2=x(["Explicaci\xf3n","Con tus palabras","Otra pregunta","Nueva recuperaci\xf3n"],y.x)
-D.d04=new A.L("\xbfC\xf3mo te fue?",null,null,B.ah,null,null,null,null,null,null,null)
-D.d16=new A.L("Con dudas",null,null,null,null,null,null,null,null,null,null)
-D.d20=new A.L("No me sali\xf3",null,null,null,null,null,null,null,null,null,null)
-D.d2l=new A.L("La recuperaci\xf3n guiada no cambia sus intervalos: esa ser\xe1 la prueba de verdad. Si para entonces la recuerdas, el olvido queda corregido.",null,null,null,null,null,null,null,null,null,null)
-D.d3k=new A.L("Me sali\xf3 bien",null,null,null,null,null,null,null,null,null,null)
-D.d47=new A.L("Mostrar respuesta",null,null,null,null,null,null,null,null,null,null)
-D.d4m=new A.L("A\xf1adirlo a la explicaci\xf3n de la nota",null,null,null,null,null,null,null,null,null,null)
-D.aKR=new C.ads(0,"sibling")
-D.aKS=new C.ads(1,"inverse")
-D.aKT=new C.ads(2,"same")})()};
-(a=>{a["zBvFGVe2DjcuY9KxGD5pUwvy2j0="]=a.current})($__dart_deferred_initializers__);
+D.bQ3=x(["Explicaci\xf3n","Con tus palabras","Otra pregunta","Nueva recuperaci\xf3n"],y.x)
+D.d05=new A.L("\xbfC\xf3mo te fue?",null,null,B.ah,null,null,null,null,null,null,null)
+D.d19=new A.L("Con dudas",null,null,null,null,null,null,null,null,null,null)
+D.d22=new A.L("No me sali\xf3",null,null,null,null,null,null,null,null,null,null)
+D.d2n=new A.L("La recuperaci\xf3n guiada no cambia sus intervalos: esa ser\xe1 la prueba de verdad. Si para entonces la recuerdas, el olvido queda corregido.",null,null,null,null,null,null,null,null,null,null)
+D.d3m=new A.L("Me sali\xf3 bien",null,null,null,null,null,null,null,null,null,null)
+D.d49=new A.L("Mostrar respuesta",null,null,null,null,null,null,null,null,null,null)
+D.d4o=new A.L("A\xf1adirlo a la explicaci\xf3n de la nota",null,null,null,null,null,null,null,null,null,null)
+D.aKR=new C.adt(0,"sibling")
+D.aKS=new C.adt(1,"inverse")
+D.aKT=new C.adt(2,"same")})()};
+(a=>{a["5i2cc2Lvl7BlMUK93MvDEIAHNwo="]=a.current})($__dart_deferred_initializers__);

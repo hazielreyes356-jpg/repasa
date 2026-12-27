@@ -23,15 +23,15 @@ D.MV.prototype={
 K(){return"OptionMark."+this.b}}
 D.Hk.prototype={
 B(d){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null,e=A.aS(d)
-switch(g.e.a){case 0:x=C.cKy
+switch(g.e.a){case 0:x=C.cKz
 break
 case 1:x=new A.cA(e.b,C.bAx,"elegida")
 break
-case 2:x=C.cKm
+case 2:x=C.cKn
 break
-case 3:x=C.cKo
+case 3:x=C.cKp
 break
-case 4:x=C.cKk
+case 4:x=C.cKl
 break
 default:x=f}w=x.a
 v=f
@@ -53,7 +53,7 @@ k=A.b9(14)
 j=A.dN(r,B.u,x?1:2)
 i=x?e.y.O(0.5):w
 h=y.e
-i=A.a([A.c5(B.W,A.o(p,f,f,f,f,f,A.ac(f,f,x?e.r:B.r,f,f,f,f,f,f,f,f,f,f,f,B.bx,f,f,!0,f,f,f,f,f,f,f,f),f,f,f),B.v,f,f,new A.bo(i,f,f,f,f,f,f,B.cq),f,32,f,f,f,f,32),B.bQ,A.aL(new A.V(C.brU,new A.h1(g.d,f,C.cZe,B.Z,f),f),1)],h)
+i=A.a([A.c5(B.W,A.o(p,f,f,f,f,f,A.ac(f,f,x?e.r:B.r,f,f,f,f,f,f,f,f,f,f,f,B.bx,f,f,!0,f,f,f,f,f,f,f,f),f,f,f),B.v,f,f,new A.bo(i,f,f,f,f,f,f,B.cq),f,32,f,f,f,f,32),B.bQ,A.aL(new A.V(C.brU,new A.h1(g.d,f,C.cZf,B.Z,f),f),1)],h)
 if(v!=null)B.b.t(i,A.a([B.aJ,A.aQ(v,w,u,f)],h))
 return A.aZ(f,q!=null,f,new A.V(B.dX,A.eo(!1,B.Y,!0,m,A.e9(!1,l,!0,A.c5(f,A.an(i,B.y,f,B.i,B.j,0,f,f),B.v,f,C.aOn,new A.bo(f,f,j,k,f,f,f,B.a1),f,f,f,I.Y1,f,f,f),f,!0,f,f,f,f,f,f,f,f,f,f,f,q,f,f,f,f,f,f,f),B.v,n,0,f,f,f,f,f,B.cB),f),!1,f,f,f,!1,f,!1,f,f,f,f,f,f,f,f,f,f,f,"Opci\xf3n "+p+o,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f,B.E,f)}}
 D.Ge.prototype={
@@ -65,7 +65,7 @@ if(r)g.push(s)}x=j.d
 w=B.c.T(x).length===0
 q=!w||B.c.T(j.e).length!==0||g.length!==0||B.c.T(j.r).length!==0||j.w.length!==0
 s=y.e
-v=A.a([A.o("Respuesta correcta: "+A.v(i.$1(v)),l,l,l,l,l,C.d_7,l,l,l)],s)
+v=A.a([A.o("Respuesta correcta: "+A.v(i.$1(v)),l,l,l,l,l,C.d_8,l,l,l)],s)
 if(!q)v.push(new A.V(B.fG,A.o("Esta pregunta no tiene explicaci\xf3n todav\xeda.",l,l,l,l,l,A.ac(l,l,k.w,l,l,l,l,l,l,l,l,l,l,l,l,l,l,!0,l,l,l,l,l,l,l,l),l,l,l),l))
 if(!w)v.push(h.$3$icon("Explicaci\xf3n",new A.h1(x,l,l,B.Z,l),G.v9))
 x=j.e
@@ -111,14 +111,14 @@ C.bzM=new A.a5(62814,"MaterialIcons",null,!1)
 C.bAx=new A.a5(983255,"MaterialIcons",null,!1)
 C.bAB=new A.a5(983325,"MaterialIcons",null,!1)
 C.rq=new D.MV(0,"none")
-C.cCf=new D.MV(1,"selected")
+C.cCg=new D.MV(1,"selected")
 C.aiT=new D.MV(2,"correct")
 C.Nf=new D.MV(3,"wrong")
 C.w8=new D.MV(4,"missedCorrect")
-C.cKk=new A.cA(E.eR,B.Ar,"era la correcta")
-C.cKm=new A.cA(E.eR,B.ir,"correcta, tu respuesta")
-C.cKo=new A.cA(B.ca,H.Aq,"incorrecta, tu respuesta")
-C.cKy=new A.cA(null,null,"")
-C.cZe=new A.Z(!0,null,null,null,null,null,16.5,null,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
-C.d_7=new A.Z(!0,E.eR,null,null,null,null,null,B.bx,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["UQVqAGbwFkq1KjsYS6+FWbC2L8w="]=a.current})($__dart_deferred_initializers__);
+C.cKl=new A.cA(E.eR,B.Ar,"era la correcta")
+C.cKn=new A.cA(E.eR,B.ir,"correcta, tu respuesta")
+C.cKp=new A.cA(B.ca,H.Aq,"incorrecta, tu respuesta")
+C.cKz=new A.cA(null,null,"")
+C.cZf=new A.Z(!0,null,null,null,null,null,16.5,null,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
+C.d_8=new A.Z(!0,E.eR,null,null,null,null,null,B.bx,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["4hgusNZxg+Muho2Dz3iD1ZypHsU="]=a.current})($__dart_deferred_initializers__);

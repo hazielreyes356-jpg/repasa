@@ -7,7 +7,7 @@ case 1:x=C.bAR
 break
 case 2:x=A.jq
 break
-case 3:x=A.qy
+case 3:x=A.qz
 break
 case 4:x=A.Aw
 break
@@ -28,7 +28,7 @@ break A}if(A.xL===x||A.xM===x){B.aI(d).bs("/errores",v,y.a)
 break A}if(A.u_===x)B.aI(d).bs("/mapa",v,y.a)}},
 d50(d){var x
 A:{if(A.tZ===d||A.xI===d){x="Estudiar"
-break A}if(A.xJ===d){x="Ver distrito"
+break A}if(A.xJ===d){x="Ver clase"
 break A}if(A.xK===d){x="Ver plan"
 break A}if(A.xL===d||A.xM===d){x="Abrir registro"
 break A}if(A.u_===d){x="Ver el mapa"
@@ -42,4 +42,4 @@ var z=a.updateTypes([])
 var y={a:B.N("F?")};(function constants(){C.bzn=new B.a5(61974,"MaterialIcons",null,!1)
 C.bAR=new B.a5(983615,"MaterialIcons",null,!1)
 C.a_x=new B.a5(63031,"MaterialIcons",null,!1)})()};
-(a=>{a["kiW/uivHJGgoW8Yz9BfzGyQreOY="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["ASENUBaVNDu6wnzXjH1LTAavT7Y="]=a.current})($__dart_deferred_initializers__);

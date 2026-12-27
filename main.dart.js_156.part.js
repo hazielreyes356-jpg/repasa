@@ -4,7 +4,7 @@ dBi(){return new C.HC(null)},
 AL:function AL(d,e){this.a=d
 this.b=e},
 HC:function HC(d){this.a=d},
-aYO:function aYO(d,e,f,g){var _=this
+aYP:function aYP(d,e,f,g){var _=this
 _.w=d
 _.z=_.y=_.x=null
 _.as=_.Q=!1
@@ -63,8 +63,8 @@ C.AL.prototype={
 K(){return"_DeckChoice."+this.b}}
 C.HC.prototype={
 a0(){var x=y.N
-return new C.aYO(new A.cG(B.cp,$.al()),B.cy,A.A(x,y.q),A.A(x,y.T))}}
-C.aYO.prototype={
+return new C.aYP(new A.cG(B.cp,$.al()),B.cy,A.A(x,y.q),A.A(x,y.T))}}
+C.aYP.prototype={
 m(){var x=this.w
 x.ai$=$.al()
 x.ah$=0
@@ -72,7 +72,7 @@ this.ap()},
 QN(){var x=0,w=A.n(y.H),v,u=this,t,s,r
 var $async$QN=A.j(function(d,e){if(d===1)return A.k(e,w)
 for(;;)switch(x){case 0:x=3
-return A.d(A.rn(!1,D.bWA,!1),$async$QN)
+return A.d(A.rn(!1,D.bWz,!1),$async$QN)
 case 3:r=e
 if(r==null||u.c==null){x=1
 break}t=null
@@ -172,13 +172,13 @@ return A.m($async$a0q,w)},
 B(b7){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6,a7,a8=this,a9=null,b0="Duplicadas",b1=A.aS(b7),b2=A.aC(b7,B.aW,y.w).w.a.a<600?12:24,b3=a8.x,b4=a8.ch,b5=a8.gaE().U($.q5(),y.r).gq(),b6=b3==null
 if(b6)x=0
 else{w=b3.a.length
-x=w+(a8.as?b3.c.length:0)}w=A.e_(a9,a9,a9,!0,!0,a9,a9,1,a9,a9,a9,!1,a9,!1,a9,a9,a9,a9,!0,a9,a9,a9,a9,a9,D.d4F,a9,a9,a9,1,a9,!0)
+x=w+(a8.as?b3.c.length:0)}w=A.e_(a9,a9,a9,!0,!0,a9,a9,1,a9,a9,a9,!1,a9,!1,a9,a9,a9,a9,!0,a9,a9,a9,a9,a9,D.d4H,a9,a9,a9,1,a9,!0)
 v=b1.w
 u=A.o('Archivo JSON con "schema_version": 1 (o la lista simple antigua). El formato est\xe1 en docs/formato-importacion.md del repositorio. Primero ver\xe1s una vista previa: no se guarda nada hasta que confirmes.',a9,a9,a9,a9,a9,A.ac(a9,a9,v,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,!0,a9,a9,a9,a9,a9,a9,a9,a9),a9,a9,a9)
 t=y.p
-s=A.bZ(B.a4,A.a([A.fG(a9,F.Kp,a9,D.d60,a8.Q?a9:new C.cuo(a8),a9)],t),B.a8,10,10)
-r=A.dS(a9,B.C,!1,a9,!0,B.K,a9,A.dZ(),a8.w,a9,a9,a9,a9,a9,2,D.bEh,B.Q,!0,a9,a9,!0,a9,!1,a9,B.aH,a9,a9,a9,a9,a9,a9,a9,a9,a9,12,4,a9,!1,"\u2022",a9,a9,a9,a9,a9,!1,a9,a9,!1,a9,!0,a9,B.aO,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,D.d_c,!0,B.Z,a9,B.aS,a9,a9,a9,a9)
-u=A.a([u,B.a_,s,B.a_,A.a43(A.a([r,B.S,new A.cd(B.cj,a9,a9,A.mg(D.d4Q,a9,a8.Q?a9:new C.cup(a8),a9),a9)],t),a9,a9,a9,a9,a9,!1,a9,a9,a9,B.U,D.d25,a9)],t)
+s=A.bZ(B.a4,A.a([A.fG(a9,F.Kp,a9,D.d64,a8.Q?a9:new C.cuo(a8),a9)],t),B.a8,10,10)
+r=A.dS(a9,B.C,!1,a9,!0,B.K,a9,A.dZ(),a8.w,a9,a9,a9,a9,a9,2,D.bEh,B.Q,!0,a9,a9,!0,a9,!1,a9,B.aH,a9,a9,a9,a9,a9,a9,a9,a9,a9,12,4,a9,!1,"\u2022",a9,a9,a9,a9,a9,!1,a9,a9,!1,a9,!0,a9,B.aO,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,D.d_d,!0,B.Z,a9,B.aS,a9,a9,a9,a9)
+u=A.a([u,B.a_,s,B.a_,A.a44(A.a([r,B.S,new A.cd(B.cj,a9,a9,A.mg(D.d4S,a9,a8.Q?a9:new C.cup(a8),a9),a9)],t),a9,a9,a9,a9,a9,!1,a9,a9,a9,B.U,D.d27,a9)],t)
 if(a8.Q)u.push(I.Nr)
 s=a8.y
 if(s!=null)u.push(new A.V(G.XS,new A.dU(A.o(s,a9,a9,a9,a9,a9,a9,a9,a9,a9),B.b1,18,B.ca,!0,a9,a9),a9))
@@ -188,7 +188,7 @@ q=b4.b
 q=q>0?", "+q+" casos":""
 p=b4.c
 p=p>0?" y "+p+" mazos nuevos":""
-B.b.t(u,A.a([B.aG,new A.dU(A.W(A.a([A.o("Importadas "+r+" preguntas"+q+p+".",a9,a9,a9,a9,a9,B.ch,a9,a9,a9),B.a3,A.o("Quedan como \xabpendiente de revisar\xbb salvo que el archivo diga otra cosa.",a9,a9,a9,a9,a9,A.ac(a9,a9,v,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,!0,a9,a9,a9,a9,a9,a9,a9,a9),a9,a9,a9),B.S,A.dg(!1,D.d4r,a9,new C.cuq(b7),a9)],t),B.y,a9,B.i,B.j,0,B.k),B.b1,18,a9,!0,a9,a9)],t))}if(!b6&&s){b6=a8.z
+B.b.t(u,A.a([B.aG,new A.dU(A.W(A.a([A.o("Importadas "+r+" preguntas"+q+p+".",a9,a9,a9,a9,a9,B.ch,a9,a9,a9),B.a3,A.o("Quedan como \xabpendiente de revisar\xbb salvo que el archivo diga otra cosa.",a9,a9,a9,a9,a9,A.ac(a9,a9,v,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,a9,!0,a9,a9,a9,a9,a9,a9,a9,a9),a9,a9,a9),B.S,A.dg(!1,D.d4t,a9,new C.cuq(b7),a9)],t),B.y,a9,B.i,B.j,0,B.k),B.b1,18,a9,!0,a9,a9)],t))}if(!b6&&s){b6=a8.z
 if(b6==null)b6="Texto pegado"
 s=b3.f?" (lista simple antigua)":""
 r=b3.a
@@ -209,13 +209,13 @@ d=A.a([A.o("\xab"+e+"\xbb",a9,a9,a9,a9,a9,B.ch,a9,a9,a9),new A.HD(b6.h(0,e),new 
 if(b6.h(0,e)===D.R1){a0=i.h(0,e)
 a1=A.a([H.Xy],h)
 if(f)for(a2=b5.lT(),a3=a2.length,k=0;k<a2.length;a2.length===a3||(0,A.y)(a2),++k){a4=a2[k].a.a
-a1.push(new A.ba(a4,A.o(b5.rn(a4),a9,a9,a9,a9,a9,a9,a9,a9,a9),B.ai,a9,g))}d.push(new A.cV("Mazo",a0,a1,new C.cus(a8,e),a9,j))}s.push(new A.V(B.dX,new A.dU(A.W(d,B.F,a9,B.i,B.j,0,B.k),B.b1,18,a9,!1,a9,a9),a9))}B.b.t(m,s)}if(n.length!==0)m.push(A.j1(B.U,new C.cut(a8),a9,D.d6X,D.d2B,a8.as))
+a1.push(new A.ba(a4,A.o(b5.rn(a4),a9,a9,a9,a9,a9,a9,a9,a9,a9),B.ai,a9,g))}d.push(new A.cV("Mazo",a0,a1,new C.cus(a8,e),a9,j))}s.push(new A.V(B.dX,new A.dU(A.W(d,B.F,a9,B.i,B.j,0,B.k),B.b1,18,a9,!1,a9,a9),a9))}B.b.t(m,s)}if(n.length!==0)m.push(A.j1(B.U,new C.cut(a8),a9,D.d6Y,D.d2D,a8.as))
 m.push(B.S)
 b6=a8.Q||x===0?a9:new C.cuu(a8)
 s=x===1?"pregunta":"preguntas"
 m.push(A.fG(a9,D.bCa,a9,A.o("Importar "+x+" "+s,a9,a9,a9,a9,a9,a9,a9,a9,a9),b6,a9))
 m.push(B.fo)
-if(p.length!==0){b6=A.a([D.d5E,B.ak],t)
+if(p.length!==0){b6=A.a([D.d5J,B.ak],t)
 for(s=p.length,k=0;k<p.length;p.length===s||(0,A.y)(p),++k){a5=p[k]
 q=a5.b
 o=""+a5.a
@@ -226,7 +226,7 @@ for(s=n.length,k=0;k<n.length;n.length===s||(0,A.y)(n),++k){a6=n[k]
 q=a6.b
 p=""+a6.a
 b6.push(new A.V(B.fg,A.o((q==null?"Pregunta "+p:"Pregunta "+p+" ("+q+")")+": "+A.v(a6.r),a9,a9,a9,a9,a9,a9,a9,a9,a9),a9))}b6.push(B.a_)
-B.b.t(m,b6)}if(r.length!==0){b6=A.a([D.d1O,B.ak],t)
+B.b.t(m,b6)}if(r.length!==0){b6=A.a([D.d1R,B.ak],t)
 for(s=A.dJ(r,0,A.fj(200,"count",y.S),A.a3(r).c),q=s.$ti,s=new A.aX(s,s.gu(0),q.i("aX<am.E>")),p=y.s,q=q.i("am.E");s.p();){o=s.d
 if(o==null)o=q.a(o)
 n=o.b
@@ -246,7 +246,7 @@ if(s>200)b6.push(A.o("\u2026 y "+(s-200)+" m\xe1s.",a9,a9,a9,a9,a9,A.ac(a9,a9,v,
 B.b.t(m,b6)}B.b.t(u,m)}return A.dx(w,a9,A.eG(A.a([new K.jl(A.W(u,B.F,a9,B.i,B.j,0,B.k),760,a9)],t),new A.aa(b2,12,b2,32),a9,!1),a9,!1,a9,a9)}}
 C.Pr.prototype={
 B(d){var x=null
-return new A.dU(A.W(A.a([A.o(""+this.d,x,x,x,x,x,A.ac(x,x,this.e,x,x,x,x,x,x,x,x,20,x,x,B.bx,x,x,!0,x,x,x,x,x,x,x,x),x,x,x),A.o(this.c,x,x,x,x,x,B.ln,x,x,x)],y.p),B.m,x,B.i,B.w,0,B.k),B.qe,18,x,!1,x,x)}}
+return new A.dU(A.W(A.a([A.o(""+this.d,x,x,x,x,x,A.ac(x,x,this.e,x,x,x,x,x,x,x,x,20,x,x,B.bx,x,x,!0,x,x,x,x,x,x,x,x),x,x,x),A.o(this.c,x,x,x,x,x,B.ln,x,x,x)],y.p),B.m,x,B.i,B.w,0,B.k),B.qf,18,x,!1,x,x)}}
 var z=a.updateTypes(["~(AL?)"])
 C.cuk.prototype={
 $0(){return this.a.y="El archivo no est\xe1 en UTF-8."},
@@ -327,38 +327,38 @@ return null},
 $S:0};(function inheritance(){var x=a.inherit,w=a.inheritMany
 x(C.AL,A.tt)
 x(C.HC,A.hH)
-x(C.aYO,A.hx)
+x(C.aYP,A.hx)
 w(A.fo,[C.cuk,C.cud,C.cue,C.cuf,C.cug,C.cuh,C.cui,C.cuj,C.cuo,C.cup,C.cuq,C.cun,C.cum,C.cul,C.cuu])
 w(A.ec,[C.cur,C.cus,C.cut])
 x(C.Pr,A.a0)})()
-A.fv(b.typeUniverse,JSON.parse('{"HC":{"J":[],"f":[]},"aYO":{"a7":["HC"]},"Pr":{"a0":[],"f":[]}}'))
+A.fv(b.typeUniverse,JSON.parse('{"HC":{"J":[],"f":[]},"aYP":{"a7":["HC"]},"Pr":{"a0":[],"f":[]}}'))
 var y=(function rtii(){var x=A.N
 return{r:x("be<nj>"),d:x("ba<h?>"),Y:x("dh"),u:x("w<ba<h?>>"),s:x("w<h>"),p:x("w<f>"),U:x("cV<h?>"),w:x("hf"),z:x("HD<AL>"),f:x("zZ<AL>"),n:x("eR"),N:x("h"),q:x("AL"),I:x("EA"),S:x("e"),X:x("F?"),T:x("h?"),H:x("~")}})();(function constants(){var x=a.makeConstList
 D.aL2=new C.AL(0,"create")
-D.d1M=new A.L("Crearlo",null,null,null,null,null,null,null,null,null,null)
-D.cG_=new A.zZ(D.aL2,D.d1M,null,null,B.U,null,y.f)
+D.d1P=new A.L("Crearlo",null,null,null,null,null,null,null,null,null,null)
+D.cG0=new A.zZ(D.aL2,D.d1P,null,null,B.U,null,y.f)
 D.R1=new C.AL(1,"existing")
-D.d2c=new A.L("Usar otro mazo",null,null,null,null,null,null,null,null,null,null)
-D.cG1=new A.zZ(D.R1,D.d2c,null,null,B.U,null,y.f)
-D.dd1=new C.AL(2,"none")
-D.d4j=new A.L("Importar sin mazo",null,null,null,null,null,null,null,null,null,null)
-D.cG0=new A.zZ(D.dd1,D.d4j,null,null,B.U,null,y.f)
-D.bYK=x([D.cG_,D.cG1,D.cG0],y.p)
-D.bop=new A.ni(B.af,B.i,B.j,B.m,null,B.k,null,0,D.bYK,null)
+D.d2e=new A.L("Usar otro mazo",null,null,null,null,null,null,null,null,null,null)
+D.cG2=new A.zZ(D.R1,D.d2e,null,null,B.U,null,y.f)
+D.dd2=new C.AL(2,"none")
+D.d4l=new A.L("Importar sin mazo",null,null,null,null,null,null,null,null,null,null)
+D.cG1=new A.zZ(D.dd2,D.d4l,null,null,B.U,null,y.f)
+D.bYL=x([D.cG0,D.cG2,D.cG1],y.p)
+D.bop=new A.ni(B.af,B.i,B.j,B.m,null,B.k,null,0,D.bYL,null)
 D.bA0=new A.a5(63197,"MaterialIcons",null,!1)
 D.bCa=new A.aF(D.bA0,null,null,null,null)
 D.bEh=new A.fa(null,null,null,null,null,null,null,null,null,null,null,'{"schema_version": 1, "questions": [ \u2026 ]}',null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
-D.bWA=x(["json"],y.s)
-D.d_c=new A.Z(!0,null,null,"monospace",null,null,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.cZO=new A.Z(!0,E.eR,null,null,null,null,null,B.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.d1O=new A.L("V\xe1lidas",null,D.cZO,null,null,null,null,null,null,null,null)
-D.d25=new A.L("O pega el JSON aqu\xed",null,null,null,null,null,null,null,null,null,null)
-D.d2B=new A.L("Importar tambi\xe9n las duplicadas",null,null,null,null,null,null,null,null,null,null)
-D.d4r=new A.L("Ver el Archivo",null,null,null,null,null,null,null,null,null,null)
-D.d4F=new A.L("Importar preguntas",null,null,null,null,null,null,null,null,null,null)
-D.d4Q=new A.L("Analizar",null,null,null,null,null,null,null,null,null,null)
-D.cZP=new A.Z(!0,B.ca,null,null,null,null,null,B.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.d5E=new A.L("Inv\xe1lidas (no se importan)",null,D.cZP,null,null,null,null,null,null,null,null)
-D.d60=new A.L("Elegir archivo JSON",null,null,null,null,null,null,null,null,null,null)
-D.d6X=new A.L("Se crear\xe1n como preguntas nuevas aunque ya existan",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["TAAP2RppOIrv4vbzwknbjd+KfuU="]=a.current})($__dart_deferred_initializers__);
+D.bWz=x(["json"],y.s)
+D.d_d=new A.Z(!0,null,null,"monospace",null,null,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.cZP=new A.Z(!0,E.eR,null,null,null,null,null,B.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.d1R=new A.L("V\xe1lidas",null,D.cZP,null,null,null,null,null,null,null,null)
+D.d27=new A.L("O pega el JSON aqu\xed",null,null,null,null,null,null,null,null,null,null)
+D.d2D=new A.L("Importar tambi\xe9n las duplicadas",null,null,null,null,null,null,null,null,null,null)
+D.d4t=new A.L("Ver el Archivo",null,null,null,null,null,null,null,null,null,null)
+D.d4H=new A.L("Importar preguntas",null,null,null,null,null,null,null,null,null,null)
+D.d4S=new A.L("Analizar",null,null,null,null,null,null,null,null,null,null)
+D.cZQ=new A.Z(!0,B.ca,null,null,null,null,null,B.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.d5J=new A.L("Inv\xe1lidas (no se importan)",null,D.cZQ,null,null,null,null,null,null,null,null)
+D.d64=new A.L("Elegir archivo JSON",null,null,null,null,null,null,null,null,null,null)
+D.d6Y=new A.L("Se crear\xe1n como preguntas nuevas aunque ya existan",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["Q3m1jVAINbiF514eMlytbsl3wKw="]=a.current})($__dart_deferred_initializers__);

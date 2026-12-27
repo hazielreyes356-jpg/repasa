@@ -1,5 +1,5 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,D,B={cTh:function cTh(){},cPy:function cPy(){},Wx:function Wx(d){this.a=d},
+$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,D,B={cTh:function cTh(){},cPy:function cPy(){},Wy:function Wy(d){this.a=d},
 dE4(d){var w,v
 for(w=0;w<3;++w){v=C.bU7[w]
 if(v.c===d)return v}return C.P5},
@@ -36,7 +36,7 @@ if(typeof d.h(0,q)=="string"){r=d.h(0,q)
 r.toString
 A.ab(r)}else r=null
 return new B.Hh(p,v,u,t,s,r,w.$1(d.h(0,"top_wrong_count")))},
-Wv:function Wv(d,e,f,g){var _=this
+Ww:function Ww(d,e,f,g){var _=this
 _.c=d
 _.d=e
 _.a=f
@@ -67,7 +67,7 @@ _.e=h
 _.f=i
 _.r=j},
 bD9:function bD9(){},
-b7v(d,e){var w=A.a([],x.s),v=D.c.T(d.x)
+b7w(d,e){var w=A.a([],x.s),v=D.c.T(d.x)
 if(v.length!==0)w.push(v)
 v=D.c.T(d.y)
 if(v.length!==0)w.push(v)
@@ -81,7 +81,7 @@ A=c[0]
 D=c[2]
 B=a.updateHolder(c[43],B)
 C=c[145]
-B.Wx.prototype={
+B.Wy.prototype={
 aE8(d){var w,v,u,t,s=A.a([],x.q)
 for(w=J.a4(d),v=x.N,u=x.X;w.p();){t=B.drJ(w.gD().iQ(0,v,u))
 if(t instanceof B.tZ)s.push(t)}return s},
@@ -155,7 +155,7 @@ break
 case 1:return A.l(u,v)}})
 return A.m($async$XK,v)},
 $ibdg:1}
-B.Wv.prototype={
+B.Ww.prototype={
 K(){return"SuggestionKind."+this.b}}
 B.DT.prototype={
 K(){return"SuggestionStatus."+this.b}}
@@ -172,11 +172,11 @@ B.Hh.prototype={
 gbZE(){var w=this.d,v=this.e
 if(!this.b||w==null||v==null||w===0)return null
 return v*100/w}}
-var z=a.updateTypes(["Wx?(b5)"])
+var z=a.updateTypes(["Wy?(b5)"])
 B.cTh.prototype={
 $1(d){var w=$.jV().b
 w===$&&A.b()
-return new B.Wx(w)},
+return new B.Wy(w)},
 $S:z+0}
 B.cPy.prototype={
 $1(d){return this.aWK(d)},
@@ -220,12 +220,12 @@ $1(d){A.dM(d)
 return d==null?null:D.e.a7(d)},
 $S:1753};(function inheritance(){var w=a.inheritMany
 w(A.ec,[B.cTh,B.cPy,B.bdh,B.bdi,B.bD9])
-w(A.F,[B.Wx,B.tZ,B.Hh])
-w(A.tt,[B.Wv,B.DT])})()
-A.fv(b.typeUniverse,JSON.parse('{"Wx":{"bdg":[]}}'))
+w(A.F,[B.Wy,B.tZ,B.Hh])
+w(A.tt,[B.Ww,B.DT])})()
+A.fv(b.typeUniverse,JSON.parse('{"Wy":{"bdg":[]}}'))
 var y={c:"id, user_id, kind, official_case_id, title, body, case_content, status, admin_reply, created_at, updated_at"}
 var x=(function rtii(){var w=A.N
-return{Y:w("dh"),O:w("w<j9>"),q:w("w<tZ>"),h:w("w<Hh>"),s:w("w<h>"),R:w("B<tZ>"),l:w("B<Hh>"),j:w("B<@>"),f:w("D<@,@>"),N:w("h"),y:w("C"),z:w("@"),X:w("F?"),v:w("aEI?"),D:w("h?()"),H:w("~")}})();(function constants(){var w=a.makeConstList
+return{Y:w("dh"),O:w("w<j9>"),q:w("w<tZ>"),h:w("w<Hh>"),s:w("w<h>"),R:w("B<tZ>"),l:w("B<Hh>"),j:w("B<@>"),f:w("D<@,@>"),N:w("h"),y:w("C"),z:w("@"),X:w("F?"),v:w("aEJ?"),D:w("h?()"),H:w("~")}})();(function constants(){var w=a.makeConstList
 C.a_e=new A.a5(61734,"MaterialIcons",null,!1)
 C.As=new A.a5(63054,"MaterialIcons",null,!1)
 C.bAy=new A.a5(983273,"MaterialIcons",null,!1)
@@ -233,14 +233,14 @@ C.AF=new A.aF(C.bAy,null,null,null,null)
 C.mP=new B.DT("sent","Enviada",0,"sent")
 C.aqd=new B.DT("reviewing","En revisi\xf3n",1,"reviewing")
 C.P7=new B.DT("accepted","Aceptada",2,"accepted")
-C.cU9=new B.DT("rejected","Rechazada",3,"rejected")
-C.KW=w([C.mP,C.aqd,C.P7,C.cU9],A.N("w<DT>"))
-C.P6=new B.Wv("improve","Mejora de un caso",0,"improve")
-C.P5=new B.Wv("request","Pedido de un caso nuevo",1,"request")
-C.Ew=new B.Wv("full_case","Caso completo enviado",2,"fullCase")
-C.bU7=w([C.P6,C.P5,C.Ew],A.N("w<Wv>"))
+C.cUa=new B.DT("rejected","Rechazada",3,"rejected")
+C.KW=w([C.mP,C.aqd,C.P7,C.cUa],A.N("w<DT>"))
+C.P6=new B.Ww("improve","Mejora de un caso",0,"improve")
+C.P5=new B.Ww("request","Pedido de un caso nuevo",1,"request")
+C.Ew=new B.Ww("full_case","Caso completo enviado",2,"fullCase")
+C.bU7=w([C.P6,C.P5,C.Ew],A.N("w<Ww>"))
 C.L5=w([],x.q)
 C.aJ1=new A.L("Mis sugerencias",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var w=a.lazyFinal
-w($,"e7Q","a_W",()=>A.mi(new B.cTh(),A.N("bdg?")))
-w($,"e6G","b89",()=>A.ly(new B.cPy(),null,!1,null,null,x.y))})()};
-(a=>{a["NProbAy4za93ZJBI1zz1bkWUsdc="]=a.current})($__dart_deferred_initializers__);
+w($,"e7Q","a_X",()=>A.mi(new B.cTh(),A.N("bdg?")))
+w($,"e6G","b8a",()=>A.ly(new B.cPy(),null,!1,null,null,x.y))})()};
+(a=>{a["Z2HgFa/Po6iRIQJjDzqip8LMsOg="]=a.current})($__dart_deferred_initializers__);

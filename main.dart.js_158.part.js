@@ -4,7 +4,7 @@ dsG(d,e){return new B.FL(e,d,null)},
 FL:function FL(d,e,f){this.d=d
 this.e=e
 this.a=f},
-aQF:function aQF(d){var _=this
+aQG:function aQG(d){var _=this
 _.w=null
 _.x=d
 _.z=_.y=null
@@ -49,8 +49,8 @@ D=c[82]
 H=c[83]
 F=c[57]
 B.FL.prototype={
-a0(){return new B.aQF(A.ai(y.q))}}
-B.aQF.prototype={
+a0(){return new B.aQG(A.ai(y.q))}}
+B.aQG.prototype={
 aB(){this.aS()
 this.IB(!0)},
 IB(d){return this.bro(d)},
@@ -172,14 +172,14 @@ p=s.h(0,"back")
 if(p==null)p=""
 o=y.p
 p=A.a([t,C.a3,new A.h1(r,l,l,C.Z,l),C.an,q,C.a3,new A.h1(p,l,l,C.Z,l)],o)
-for(n=0;n<3;++n){t=D.bIX[n]
+for(n=0;n<3;++n){t=D.bIY[n]
 m=t.a
 r=s.h(0,m)
 if((r==null?"":r).length!==0){t=A.o(t.b,l,l,l,l,l,new A.Z(!0,u,l,l,l,l,l,C.a6,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l),l,l,l)
 r=s.h(0,m)
 r.toString
-C.b.t(p,A.a([C.an,t,C.a3,new A.h1(r,l,l,C.Z,l)],o))}}if(f.e!=null)p.push(new A.cd(C.aK,l,l,A.hZ(D.bB4,l,D.d6B,new B.c5D(d,f),l),l))
-return new A.V(C.cS,new A.dU(A.a43(p,E.Y_,l,l,C.F,l,!1,j,v,l,l,w,l),H.zH,18,l,x,l,l),l)}}
+C.b.t(p,A.a([C.an,t,C.a3,new A.h1(r,l,l,C.Z,l)],o))}}if(f.e!=null)p.push(new A.cd(C.aK,l,l,A.hZ(D.bB4,l,D.d6E,new B.c5D(d,f),l),l))
+return new A.V(C.cS,new A.dU(A.a44(p,E.Y_,l,l,C.F,l,!1,j,v,l,l,w,l),H.zH,18,l,x,l,l),l)}}
 var z=a.updateTypes([])
 B.c5H.prototype={
 $0(){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j=this,i=j.a,h=i.w=j.b,g=i.x
@@ -191,7 +191,7 @@ l=m==null?n.w:m}else l=n.w
 k=!(l!=null&&l===n.f.c)}else k=!0
 v=k
 n=r.h(h,x)
-if(n.a!=null&&n.e==null&&n.b.ch!==C.oU&&v)g.C(0,x)}if(i.y==null){u=A.a([],y.s)
+if(n.a!=null&&n.e==null&&n.b.ch!==C.oV&&v)g.C(0,x)}if(i.y==null){u=A.a([],y.s)
 for(h=r.gaa(h);h.p();){t=h.gD()
 s=t.b.at
 if(s!=null)J.cO(u,s)}i.y=A.lB(u)}}else g.yq(new B.c5G(h),!0)},
@@ -242,17 +242,17 @@ B.c5D.prototype={
 $0(){return A.aI(this.a).bs("/nota/"+A.v(this.b.e),null,y.X)},
 $S:0};(function inheritance(){var x=a.inherit,w=a.inheritMany
 x(B.FL,A.hH)
-x(B.aQF,A.hx)
+x(B.aQG,A.hx)
 w(A.fo,[B.c5H,B.c5F,B.c5I,B.c5y,B.c5z,B.c5A,B.c5J,B.c5L,B.c5B,B.c5D])
 w(A.ec,[B.c5E,B.c5G,B.c5K,B.c5C])})()
-A.fv(b.typeUniverse,JSON.parse('{"FL":{"J":[],"f":[]},"aQF":{"a7":["FL"]}}'))
+A.fv(b.typeUniverse,JSON.parse('{"FL":{"J":[],"f":[]},"aQG":{"a7":["FL"]}}'))
 var y=(function rtii(){var x=A.N
-return{r:x("be<nj>"),d:x("ba<h?>"),u:x("w<ba<h?>>"),S:x("w<m3>"),P:x("w<UX>"),s:x("w<h>"),p:x("w<f>"),U:x("cV<h?>"),w:x("hf"),H:x("eR"),q:x("e"),X:x("F?"),n:x("~")}})();(function constants(){var x=a.makeConstList
+return{r:x("be<nj>"),d:x("ba<h?>"),u:x("w<ba<h?>>"),S:x("w<m3>"),P:x("w<UY>"),s:x("w<h>"),p:x("w<f>"),U:x("cV<h?>"),w:x("hf"),H:x("eR"),q:x("e"),X:x("F?"),n:x("~")}})();(function constants(){var x=a.makeConstList
 D.bAo=new A.a5(983092,"MaterialIcons",null,!0)
 D.bB4=new A.aF(D.bAo,18,null,null,null)
-D.cIe=new A.I("explanation","Explicaci\xf3n")
-D.cJc=new A.I("extra","Perla")
-D.cJU=new A.I("source","Referencias")
-D.bIX=x([D.cIe,D.cJc,D.cJU],A.N("w<+(h,h)>"))
-D.d6B=new A.L("Abrir la tarjeta que ya existe",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["mLzpD4SaZmyXzXDmkELMBFSSN6Q="]=a.current})($__dart_deferred_initializers__);
+D.cIf=new A.I("explanation","Explicaci\xf3n")
+D.cJd=new A.I("extra","Perla")
+D.cJV=new A.I("source","Referencias")
+D.bIY=x([D.cIf,D.cJd,D.cJV],A.N("w<+(h,h)>"))
+D.d6E=new A.L("Abrir la tarjeta que ya existe",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["nZQqs087+78rzHXBygJYNWXQkMg="]=a.current})($__dart_deferred_initializers__);

@@ -1,17 +1,17 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,D,B={a51:function a51(d){this.a=d},
+$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,D,B={a52:function a52(d){this.a=d},
 dxd(d){var x,w
-for(x=0;x<5;++x){w=C.bNy[x]
+for(x=0;x<5;++x){w=C.bNA[x]
 if(w.b===d)return w}return null},
 z8:function z8(d,e,f){this.c=d
 this.a=e
 this.b=f},
-a88:function a88(d,e){this.c=d
+a89:function a89(d,e){this.c=d
 this.d=e},
 dUM(d,e,f,g,h){var x,w,v=B.dLm(),u=$.dg2
 $.dg2=u+1
 x=new A.aB($.aO,y.N)
-$.Qy.n(0,u,new B.Yz(g,new A.bd(x,y.J)))
+$.Qy.n(0,u,new B.YA(g,new A.bd(x,y.J)))
 w={}
 w.id=u
 w.bytes=d
@@ -43,10 +43,10 @@ for(w=J.a4(t),r=y.a;w.p();){q=w.gD()
 p=A.ab(q.mime)
 q=r.a(q.bytes)
 q=new Uint8Array(q,0)
-v.push(new B.SL(p,q,s))}w=n.b
+v.push(new B.SM(p,q,s))}w=n.b
 A.cv(A.da(d.sourceWidth))
 A.cv(A.da(d.sourceHeight))
-w.eV(new B.a88(A.fS(d.hasAlpha),v))
+w.eV(new B.a89(A.fS(d.hasAlpha),v))
 break
 default:w=A.bw(d.message)
 o=w==null?null:w
@@ -54,7 +54,7 @@ if(o==null)o=""
 w=n.b
 w.l5(new A.jK(o==="unsupported"?"Este navegador no puede procesar im\xe1genes sin bloquear la app. Actual\xedzalo (Safari 16.4 o posterior, Chrome, Edge o Firefox recientes).":"No se pudo leer la imagen: el archivo est\xe1 da\xf1ado o el navegador no admite ese formato."))}},
 cQS:function cQS(d){this.a=d},
-Yz:function Yz(d,e){this.a=d
+YA:function YA(d,e){this.a=d
 this.b=e},
 cJT:function cJT(){},
 cJU:function cJU(){},
@@ -79,24 +79,24 @@ this.b=e},
 PP:function PP(d,e,f){this.c=d
 this.d=e
 this.a=f},
-age:function age(){var _=this
+agf:function agf(){var _=this
 _.e=_.d=$
 _.c=_.a=null},
 cig:function cig(d){this.a=d},
 cih:function cih(d){this.a=d},
 dTE(d,e,f){var x
-if(!e)return C.cIp
-switch(d.a){case 0:x=f?C.cHT:C.cHt
+if(!e)return C.cIq
+switch(d.a){case 0:x=f?C.cHU:C.cHu
 break
-case 1:x=C.cK3
+case 1:x=C.cK4
 break
-case 2:x=C.cI5
+case 2:x=C.cI6
 break
-case 3:x=C.cJZ
+case 3:x=C.cK_
 break
 default:x=null}return x},
 cQ3:function cQ3(){},
-aDT:function aDT(d,e){this.e=d
+aDU:function aDU(d,e){this.e=d
 this.a=e},
 bzP:function bzP(){},
 dx9(d,e){var x,w,v,u,t
@@ -129,7 +129,7 @@ break}w=D.c.T(d)
 v=A.aj("\\.[A-Za-z0-9]{1,5}$",!0,!1,!1,!1)
 u=A.az(w,v,"")
 return(u.length===0?"imagen":u)+"."+x},
-SL:function SL(d,e,f){this.a=d
+SM:function SM(d,e,f){this.a=d
 this.b=e
 this.d=f},
 btj:function btj(d){this.a=d},
@@ -137,13 +137,13 @@ d9a(d){var x=d/1048576
 return x>=10?D.e.bb(x,0):D.e.bb(x,1)},
 cWU(d,e){if(D.c.T(d).length===0)return e
 return D.c.f9(d,"\n")?d+e:d+"\n"+e},
-a69(d,e,f,g,h){var x,w,v,u=A.qy(d)
+a6a(d,e,f,g,h){var x,w,v,u=A.qy(d)
 if(e<0||e>=u.length)return d
 x=u[e]
 w=h==null?x.c:h
 v=f==null?x.d:f
 return D.c.iI(d,x.a,x.b,A.GY(w,v,g==null?x.e:g))},
-a6a(d,e,f){var x,w,v,u,t,s,r,q,p=A.qy(d),o=!0
+a6b(d,e,f){var x,w,v,u,t,s,r,q,p=A.qy(d),o=!0
 if(e!==f)if(e>=0)if(f>=0){o=p.length
 o=e>=o||f>=o}if(o)return d
 o=e<f
@@ -161,7 +161,7 @@ A=c[0]
 D=c[2]
 B=a.updateHolder(c[49],B)
 C=c[73]
-B.a51.prototype={
+B.a52.prototype={
 Ka(d,e,f,g,h){return this.bIq(0,e,f,g,h)},
 aKR(d,e,f,g){return this.Ka(0,e,f,g,null)},
 bIq(d,e,f,g,h){var x=0,w=A.n(y.G),v,u=this,t,s,r,q,p,o,n,m,l,k,j,i
@@ -175,16 +175,16 @@ case 3:s=a1.a*1024*1024
 r=e.length
 if(r===0)A.a_(D.MP)
 q=A.cWo(e)
-if(q==null||!C.cPW.l(0,q.a))A.a_(C.cwN)
-if(r>s)A.a_(A.aDV("La imagen pesa "+B.d9a(r)+" MB y el m\xe1ximo para agregar es "+B.d9a(s)+" MB. Puedes cambiarlo en Ajustes."))
+if(q==null||!C.cPX.l(0,q.a))A.a_(C.cwO)
+if(r>s)A.a_(A.aDW("La imagen pesa "+B.d9a(r)+" MB y el m\xe1ximo para agregar es "+B.d9a(s)+" MB. Puedes cambiarlo en Ajustes."))
 s=q.b
 if(s==null||q.c==null)p=null
 else{o=q.c
 o.toString
-p=s*o/1e6}if(p!=null&&p>50)A.a_(A.aDV("La imagen es demasiado grande ("+D.e.bb(p,0)+" megap\xedxeles; el m\xe1ximo es "+D.d.bb(50,0)+")."))
+p=s*o/1e6}if(p!=null&&p>50)A.a_(A.aDW("La imagen es demasiado grande ("+D.e.bb(p,0)+" megap\xedxeles; el m\xe1ximo es "+D.d.bb(50,0)+")."))
 s=q.a
 o=s==="image/gif"
-if(o&&r>8388608)A.a_(C.cwH)
+if(o&&r>8388608)A.a_(C.cwI)
 if(o){if(!i)h.$1(C.Kx)
 v=t.goI().BM(e,f)
 x=1
@@ -204,13 +204,13 @@ m=m>0.7?m-0.1:0.6
 case 5:++l
 x=4
 break
-case 6:throw A.q(C.cwE)
+case 6:throw A.q(C.cwF)
 case 1:return A.l(v,w)}})
 return A.m($async$Ka,w)}}
 B.z8.prototype={
 K(){return"ImageStage."+this.b}}
-B.a88.prototype={}
-B.Yz.prototype={}
+B.a89.prototype={}
+B.YA.prototype={}
 B.k1.prototype={
 K(){return"FieldImageAction."+this.b}}
 B.wk.prototype={
@@ -230,13 +230,13 @@ g=new A.aJ(h,1,D.u,-1)
 h=new A.bB(10,10)
 f=k.c
 e=new A.bB(6,6)
-k=A.a([new A.hl(D.W,d,d,new A.TW(f,k.d,"",86,!0,d),d),new A.nE(0,0,d,d,d,d,A.c5(d,A.o(""+i,d,d,d,d,d,new A.Z(!0,s,d,d,d,d,11,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),d,d,d),D.v,d,d,new A.bo(t,d,d,new A.e0(e,e,e,e),d,d,d,D.a1),d,d,d,C.Yf,d,d,d),d),new A.nE(d,0,0,d,d,d,new B.aDT(f,d),d)],w)
+k=A.a([new A.hl(D.W,d,d,new A.TX(f,k.d,"",86,!0,d),d),new A.nE(0,0,d,d,d,d,A.c5(d,A.o(""+i,d,d,d,d,d,new A.Z(!0,s,d,d,d,d,11,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),d,d,d),D.v,d,d,new A.bo(t,d,d,new A.e0(e,e,e,e),d,d,d,D.a1),d,d,d,C.Yf,d,d,d),d),new A.nE(d,0,0,d,d,d,new B.aDU(f,d),d)],w)
 f=a0[l]
 if(f.e.length!==0||f.d.length!==0)k.push(new A.nE(d,d,0,0,d,d,A.aQ(C.a_0,t,"Tiene pie o texto",16),d))
 v.push(A.hX(A.c5(d,new A.d4(D.b6,d,D.c3,D.K,k,d),D.v,d,d,new A.bo(d,d,new A.fm(g,g,g,g),new A.e0(h,h,h,h),d,d,d,D.a1),d,96,d,D.o8,d,d,96),q,d,d,new B.bo5(l,a0),new B.bo6(this,l),D.bl,j,u))}return new A.V(D.kK,A.bZ(D.a4,v,D.a8,8,8),d)}}
 B.PP.prototype={
-a0(){return new B.age()}}
-B.age.prototype={
+a0(){return new B.agf()}}
+B.agf.prototype={
 gabg(){var x,w=this.d
 if(w===$){x=this.a.d
 w=this.d=new A.cG(new A.bY(x,D.b7,D.a7),$.al())}return w},
@@ -252,10 +252,10 @@ x.ah$=0
 this.ap()},
 ayy(){var x=this.c
 x.toString
-return A.bh(x,!1).bo(new A.Zg(D.c.T(this.gaaI().a.a),D.c.T(this.gabg().a.a)))},
-B(d){var x=this,w=null,v=y.p,u=A.aY(A.W(A.a([A.dS(w,D.C,!0,w,!0,D.K,w,A.dZ(),x.gabg(),w,w,w,w,w,2,C.bEq,D.Q,!0,w,w,!0,w,!1,w,D.aH,w,w,w,w,w,w,w,200,w,1,w,w,!1,"\u2022",w,w,w,w,w,!1,w,w,!1,w,!0,w,D.aO,w,w,w,w,w,w,w,w,w,w,w,w,!0,D.Z,w,D.aS,w,w,w,w),D.S,A.dS(w,D.C,!1,w,!0,D.K,w,A.dZ(),x.gaaI(),w,w,w,w,w,2,C.bEn,D.Q,!0,w,w,!0,w,!1,w,D.aH,w,w,w,w,w,w,w,200,w,1,w,w,!1,"\u2022",w,w,w,new B.cig(x),w,!1,w,w,!1,w,!0,w,D.aO,w,w,w,w,w,w,w,w,w,w,w,w,!0,D.Z,w,D.aS,w,w,w,w)],v),D.m,w,D.i,D.w,0,D.k),w,420)
-return A.f7(A.a([A.ch(!1,D.cM,w,w,!0,w,w,new B.cih(d),w,w),A.dg(!1,D.i8,w,x.gbfk(),w)],v),u,w,C.d1U)}}
-B.aDT.prototype={
+return A.bh(x,!1).bo(new A.Zh(D.c.T(this.gaaI().a.a),D.c.T(this.gabg().a.a)))},
+B(d){var x=this,w=null,v=y.p,u=A.aY(A.W(A.a([A.dS(w,D.C,!0,w,!0,D.K,w,A.dZ(),x.gabg(),w,w,w,w,w,2,C.bEr,D.Q,!0,w,w,!0,w,!1,w,D.aH,w,w,w,w,w,w,w,200,w,1,w,w,!1,"\u2022",w,w,w,w,w,!1,w,w,!1,w,!0,w,D.aO,w,w,w,w,w,w,w,w,w,w,w,w,!0,D.Z,w,D.aS,w,w,w,w),D.S,A.dS(w,D.C,!1,w,!0,D.K,w,A.dZ(),x.gaaI(),w,w,w,w,w,2,C.bEp,D.Q,!0,w,w,!0,w,!1,w,D.aH,w,w,w,w,w,w,w,200,w,1,w,w,!1,"\u2022",w,w,w,new B.cig(x),w,!1,w,w,!1,w,!0,w,D.aO,w,w,w,w,w,w,w,w,w,w,w,w,!0,D.Z,w,D.aS,w,w,w,w)],v),D.m,w,D.i,D.w,0,D.k),w,420)
+return A.f7(A.a([A.ch(!1,D.cM,w,w,!0,w,w,new B.cih(d),w,w),A.dg(!1,D.i8,w,x.gbfk(),w)],v),u,w,C.d1X)}}
+B.aDU.prototype={
 cG(d,e){var x,w,v,u,t,s,r,q,p=null,o=e.U($.dpi().$1(this.e),y.V).gq()
 if(o==null)return D.al
 x=y.B
@@ -269,8 +269,8 @@ r=v&&x===D.ahP
 x=r&&o.d!=null?t+"\n"+A.v(o.d):t
 q=r?s.fy:s.b
 return A.eL(A.c5(p,A.aQ(u.a,q,t,14),D.v,p,p,new A.bo(s.k2,p,p,p,p,p,p,D.cq),p,p,p,D.Yc,p,p,p),p,x,p,p,p)}}
-B.SL.prototype={}
-var z=a.updateTypes(["Yz?()","~(k1)","B<hr<k1>>(K)","PP(K)","~()","SL?(h)"])
+B.SM.prototype={}
+var z=a.updateTypes(["YA?()","~(k1)","B<hr<k1>>(K)","PP(K)","~()","SM?(h)"])
 B.cQS.prototype={
 $0(){return $.Qy.L(0,this.a)},
 $S:z+0}
@@ -280,19 +280,19 @@ $S:6}
 B.cJU.prototype={
 $1(d){var x,w
 for(x=new A.br($.Qy,$.Qy.r,$.Qy.e,A.x($.Qy).i("br<2>"));x.p();){w=x.d.b
-if((w.a.a&30)===0)w.kq(A.EO(C.cwK,null))}$.Qy.aq(0)
+if((w.a.a&30)===0)w.kq(A.EO(C.cwL,null))}$.Qy.aq(0)
 $.d_w=null},
 $S:35}
 B.bo6.prototype={
 $1(d){return this.a.d.$2(this.b,d)},
 $S:z+1}
 B.bo5.prototype={
-$1(d){var x=A.a([C.cF8],y.q),w=this.a
-if(w>0)x.push(C.cE3)
-if(w<this.b.length-1)x.push(C.cEd)
-x.push(C.cF7)
-x.push(C.cEc)
-x.push(C.cEi)
+$1(d){var x=A.a([C.cF9],y.q),w=this.a
+if(w>0)x.push(C.cE4)
+if(w<this.b.length-1)x.push(C.cEe)
+x.push(C.cF8)
+x.push(C.cEd)
+x.push(C.cEj)
 return x},
 $S:z+2}
 B.cOH.prototype={
@@ -316,61 +316,61 @@ $1(d){var x,w,v,u
 for(x=this.a,w=x.length,v=0;v<w;++v){u=x[v]
 if(u.a===d)return u}return null},
 $S:z+5};(function installTearOffs(){var x=a._instance_0u
-x(B.age.prototype,"gbfk","ayy",4)})();(function inheritance(){var x=a.inheritMany,w=a.inherit
-x(A.F,[B.a51,B.a88,B.Yz,B.SL])
+x(B.agf.prototype,"gbfk","ayy",4)})();(function inheritance(){var x=a.inheritMany,w=a.inherit
+x(A.F,[B.a52,B.a89,B.YA,B.SM])
 x(A.tt,[B.z8,B.k1])
 x(A.fo,[B.cQS,B.cih])
 x(A.ec,[B.cJT,B.cJU,B.bo6,B.bo5,B.cOH,B.cig,B.bzP,B.btj])
 w(B.wk,A.a0)
 w(B.PP,A.J)
-w(B.age,A.a7)
+w(B.agf,A.a7)
 w(B.cQ3,A.ij)
-w(B.aDT,A.jZ)})()
-A.fv(b.typeUniverse,JSON.parse('{"wk":{"a0":[],"f":[]},"PP":{"J":[],"f":[]},"age":{"a7":["PP"]},"aDT":{"J":[],"f":[]}}'))
+w(B.aDU,A.jZ)})()
+A.fv(b.typeUniverse,JSON.parse('{"wk":{"a0":[],"f":[]},"PP":{"J":[],"f":[]},"agf":{"a7":["PP"]},"aDU":{"J":[],"f":[]}}'))
 var y=(function rtii(){var x=A.N
-return{V:x("be<zv?>"),l:x("k1"),E:x("w<SL>"),f:x("w<F>"),q:x("w<hr<k1>>"),K:x("w<Az>"),p:x("w<f>"),c:x("w<F?>"),j:x("B<bO>"),G:x("H3"),a:x("zz"),e:x("c4<k1>"),n:x("+alt,caption(h,h)"),H:x("eR"),B:x("v8"),C:x("nR"),J:x("bd<a88>"),N:x("aB<a88>"),S:x("e")}})();(function constants(){var x=a.makeConstList
+return{V:x("be<zv?>"),l:x("k1"),E:x("w<SM>"),f:x("w<F>"),q:x("w<hr<k1>>"),K:x("w<Az>"),p:x("w<f>"),c:x("w<F?>"),j:x("B<bO>"),G:x("H3"),a:x("zz"),e:x("c4<k1>"),n:x("+alt,caption(h,h)"),H:x("eR"),B:x("v8"),C:x("nR"),J:x("bd<a89>"),N:x("aB<a89>"),S:x("e")}})();(function constants(){var x=a.makeConstList
 C.Yf=new A.aa(5,1,5,1)
 C.Jw=new B.k1(0,"view")
 C.a_0=new A.a5(58781,"MaterialIcons",null,!0)
 C.Kx=new B.z8("Guardando",4,"saving")
 C.a0J=new B.z8("Revisando",0,"reading")
-C.bEn=new A.fa(null,null,null,"Texto alternativo",null,null,null,null,"Lo leen los lectores de pantalla. Describe la imagen.",null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
-C.bEq=new A.fa(null,null,null,"Pie de imagen",null,null,null,null,"Se ve debajo de la imagen.",null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
+C.bEp=new A.fa(null,null,null,"Texto alternativo",null,null,null,null,"Lo leen los lectores de pantalla. Describe la imagen.",null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
+C.bEr=new A.fa(null,null,null,"Pie de imagen",null,null,null,null,"Se ve debajo de la imagen.",null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
 C.Z2=new B.k1(3,"text")
 C.Z3=new B.k1(4,"replace")
 C.Z4=new B.k1(5,"delete")
 C.bE0=new B.z8("Leyendo la imagen",1,"decoding")
 C.bE2=new B.z8("Redimensionando",2,"resizing")
 C.bE1=new B.z8("Comprimiendo",3,"encoding")
-C.bNy=x([C.a0J,C.bE0,C.bE2,C.bE1,C.Kx],A.N("w<z8>"))
-C.cwE=new A.jK("No se pudo reducir la imagen a menos de 8 MB.")
-C.cwH=new A.jK("Los GIF se guardan sin cambios y no pueden pesar m\xe1s de 8 MB.")
-C.cwK=new A.jK("El navegador no pudo procesar la imagen. Actual\xedzalo o prueba con otro.")
-C.cwN=new A.jK("Formato no admitido. Usa PNG, JPEG, WebP, GIF, BMP o HEIC.")
+C.bNA=x([C.a0J,C.bE0,C.bE2,C.bE1,C.Kx],A.N("w<z8>"))
+C.cwF=new A.jK("No se pudo reducir la imagen a menos de 8 MB.")
+C.cwI=new A.jK("Los GIF se guardan sin cambios y no pueden pesar m\xe1s de 8 MB.")
+C.cwL=new A.jK("El navegador no pudo procesar la imagen. Actual\xedzalo o prueba con otro.")
+C.cwO=new A.jK("Formato no admitido. Usa PNG, JPEG, WebP, GIF, BMP o HEIC.")
 C.bve=new B.k1(1,"left")
-C.d6x=new A.L("Mover antes",null,null,null,null,null,null,null,null,null,null)
-C.cE3=new A.c4(C.bve,null,!0,48,null,null,null,C.d6x,null,y.e)
-C.d5X=new A.L("Sustituir\u2026",null,null,null,null,null,null,null,null,null,null)
-C.cEc=new A.c4(C.Z3,null,!0,48,null,null,null,C.d5X,null,y.e)
+C.d6B=new A.L("Mover antes",null,null,null,null,null,null,null,null,null,null)
+C.cE4=new A.c4(C.bve,null,!0,48,null,null,null,C.d6B,null,y.e)
+C.d61=new A.L("Sustituir\u2026",null,null,null,null,null,null,null,null,null,null)
+C.cEd=new A.c4(C.Z3,null,!0,48,null,null,null,C.d61,null,y.e)
 C.bvf=new B.k1(2,"right")
-C.d5o=new A.L("Mover despu\xe9s",null,null,null,null,null,null,null,null,null,null)
-C.cEd=new A.c4(C.bvf,null,!0,48,null,null,null,C.d5o,null,y.e)
-C.cEi=new A.c4(C.Z4,null,!0,48,null,null,null,D.Fb,null,y.e)
-C.d5R=new A.L("Pie y texto alternativo\u2026",null,null,null,null,null,null,null,null,null,null)
-C.cF7=new A.c4(C.Z2,null,!0,48,null,null,null,C.d5R,null,y.e)
-C.d6K=new A.L("Ver",null,null,null,null,null,null,null,null,null,null)
-C.cF8=new A.c4(C.Jw,null,!0,48,null,null,null,C.d6K,null,y.e)
-C.cHt=new A.I(D.a_9,"Pendiente de subir")
-C.cHT=new A.I(D.JX,"Sincronizando\u2026")
-C.cI5=new A.I(D.a_7,"Sincronizada")
+C.d5r=new A.L("Mover despu\xe9s",null,null,null,null,null,null,null,null,null,null)
+C.cEe=new A.c4(C.bvf,null,!0,48,null,null,null,C.d5r,null,y.e)
+C.cEj=new A.c4(C.Z4,null,!0,48,null,null,null,D.Fb,null,y.e)
+C.d5W=new A.L("Pie y texto alternativo\u2026",null,null,null,null,null,null,null,null,null,null)
+C.cF8=new A.c4(C.Z2,null,!0,48,null,null,null,C.d5W,null,y.e)
+C.d6M=new A.L("Ver",null,null,null,null,null,null,null,null,null,null)
+C.cF9=new A.c4(C.Jw,null,!0,48,null,null,null,C.d6M,null,y.e)
+C.cHu=new A.I(D.a_9,"Pendiente de subir")
+C.cHU=new A.I(D.JX,"Sincronizando\u2026")
+C.cI6=new A.I(D.a_7,"Sincronizada")
 C.bzA=new A.a5(62377,"MaterialIcons",null,!1)
-C.cIp=new A.I(C.bzA,"Guardada en este dispositivo")
-C.cJZ=new A.I(D.JZ,"En la nube; se descarga al verla")
-C.cK3=new A.I(D.K_,"No se pudo subir; se reintentar\xe1")
-C.cyC={"image/png":0,"image/jpeg":1,"image/gif":2,"image/webp":3,"image/bmp":4,"image/heic":5}
-C.cPW=new A.cj(C.cyC,6,A.N("cj<h>"))
-C.d1U=new A.L("Pie y texto alternativo",null,null,null,null,null,null,null,null,null,null)})();(function staticFields(){$.d_w=null
+C.cIq=new A.I(C.bzA,"Guardada en este dispositivo")
+C.cK_=new A.I(D.JZ,"En la nube; se descarga al verla")
+C.cK4=new A.I(D.K_,"No se pudo subir; se reintentar\xe1")
+C.cyD={"image/png":0,"image/jpeg":1,"image/gif":2,"image/webp":3,"image/bmp":4,"image/heic":5}
+C.cPX=new A.cj(C.cyD,6,A.N("cj<h>"))
+C.d1X=new A.L("Pie y texto alternativo",null,null,null,null,null,null,null,null,null,null)})();(function staticFields(){$.d_w=null
 $.dg2=0
-$.Qy=A.A(y.S,A.N("Yz"))})();(function lazyInitializers(){var x=a.lazyFinal
+$.Qy=A.A(y.S,A.N("YA"))})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"e74","dpi",()=>D.bv.xd(new B.cQ3(),A.N("zv?"),A.N("h")))})()};
-(a=>{a["rnifmdO3Fzb9xzcNufKYeei1OYc="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["ZcTnkCabW1tZEoMNXuNz5kj+MM8="]=a.current})($__dart_deferred_initializers__);

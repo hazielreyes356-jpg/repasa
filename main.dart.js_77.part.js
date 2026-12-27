@@ -1,5 +1,5 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,E,B={cO1:function cO1(){},aIT:function aIT(d){this.a=d},RD:function RD(d,e,f){this.c=d
+$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,E,B={cO1:function cO1(){},aIU:function aIU(d){this.a=d},RE:function RE(d,e,f){this.c=d
 this.d=e
 this.a=f},bdc:function bdc(d,e,f){this.a=d
 this.b=e
@@ -50,7 +50,7 @@ while(o.p()){m=o.gD()
 l=!1
 if(d.b(m))if((typeof m.h(0,f)=="string"?C.c.T(A.ab(m.h(0,f))):"").length!==0)l=C.c.bc(typeof m.h(0,e)=="string"?C.c.T(A.ab(m.h(0,e))):"","https://")
 if(l){l=typeof m.h(0,f)=="string"?C.c.T(A.ab(m.h(0,f))):""
-q.push(new B.aqu(l,typeof m.h(0,e)=="string"?C.c.T(A.ab(m.h(0,e))):""))}else a2.push(n)}if(q.length===0)a2.push(r+": necesita al menos una referencia verificable.")
+q.push(new B.aqv(l,typeof m.h(0,e)=="string"?C.c.T(A.ab(m.h(0,e))):""))}else a2.push(n)}if(q.length===0)a2.push(r+": necesita al menos una referencia verificable.")
 k=A.a([],y.q)
 j=A.ai(y.N)
 d=p.b(a0.h(0,"steps"))?p.a(a0.h(0,"steps")):C.fk
@@ -75,7 +75,7 @@ if(typeof w=="string"&&C.c.T(w).length!==0)v.push(C.c.T(w))}return v},
 ds8(a7,a8,a9,b0,b1){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e="id",d="text",a0="name",a1="result",a2=": la explicaci\xf3n necesita referencias.",a3="findings",a4="explanation",a5="feedback",a6=y.f
 if(!a6.b(a7)){b1.push(a8+": no es un objeto.")
 return null}x=B.yp(a7,e)
-w=J.i(a7.h(0,"type"),"orders")?D.ud:D.pV
+w=J.i(a7.h(0,"type"),"orders")?D.ud:D.pW
 if(x.length===0)b1.push(a8+": falta \xabid\xbb.")
 v=B.yp(a7,d)
 if(v.length===0)b1.push(a8+": falta \xabtext\xbb.")
@@ -121,7 +121,7 @@ if(a6)b1.push(a8+": \xabseconds\xbb debe estar entre 15 y 600.")
 a6=B.d5k(a7.h(0,a3))
 t=s?C.yu:i
 return new B.FF(x,w,v,a6,j,t,o,h,D.bUn,B.yp(a7,a4),u)},
-aqu:function aqu(d,e){this.a=d
+aqv:function aqv(d,e){this.a=d
 this.b=e},
 yo:function yo(d,e,f,g){var _=this
 _.a=d
@@ -133,7 +133,7 @@ _.a=d
 _.b=e
 _.c=f
 _.d=g},
-aqv:function aqv(d,e){this.a=d
+aqw:function aqw(d,e){this.a=d
 this.b=e},
 FF:function FF(d,e,f,g,h,i,j,k,l,m,n){var _=this
 _.a=d
@@ -169,25 +169,25 @@ C=c[2]
 E=c[68]
 B=a.updateHolder(c[35],B)
 D=c[58]
-B.aIT.prototype={
+B.aIU.prototype={
 B(d){var x=null
-return A.c5(x,D.cNL,C.v,x,x,new A.bo(C.ca.O(0.14),x,A.dN(C.ca.O(0.6),C.u,1),A.b9(10),x,x,x,C.a1),x,x,x,C.IB,x,x,1/0)}}
-B.RD.prototype={
+return A.c5(x,D.cNM,C.v,x,x,new A.bo(C.ca.O(0.14),x,A.dN(C.ca.O(0.6),C.u,1),A.b9(10),x,x,x,C.a1),x,x,x,C.IB,x,x,1/0)}}
+B.RE.prototype={
 B(d){var x,w,v,u,t,s,r,q,p,o,n=null,m=A.aS(d),l=this.c.w,k=this.d
 if(k==null){x=A.a([],y.t)
 for(w=1;w<=l.length;++w)x.push(w)
 k=x}x=y.p
 v=A.a([],x)
 for(u=k.length,t=m.d,s=0;s<k.length;k.length===u||(0,A.y)(k),++s){r=k[s]
-if(r>=1&&r<=l.length){q=A.o(""+r+". ",n,n,n,n,n,D.cZF,n,n,n)
+if(r>=1&&r<=l.length){q=A.o(""+r+". ",n,n,n,n,n,D.cZG,n,n,n)
 p=r-1
 o=A.DC(l[p].a,E.ni,n)
 p=l[p]
 v.push(new A.V(C.fg,new A.ei(C.ad,C.i,C.j,C.y,n,C.k,n,0,A.a([q,new A.e6(1,C.bb,A.W(A.a([o,new A.ei(C.ad,C.i,C.j,C.m,n,C.k,n,0,A.a([new A.e6(1,C.bb,A.DC(p.b,new A.Z(!0,t,n,n,n,n,12,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n),n),n),A.ca(n,n,n,D.bCM,n,n,n,new B.bdc(l,r,d),n,n,n,"Copiar enlace",C.el)],x),n)],x),C.y,n,C.i,C.j,0,C.k),n)],x),n),n))}}return A.W(v,C.y,n,C.i,C.j,0,C.k)}}
-B.aqu.prototype={}
+B.aqv.prototype={}
 B.yo.prototype={}
 B.yq.prototype={}
-B.aqv.prototype={
+B.aqw.prototype={
 K(){return"ClinicalStepKind."+this.b}}
 B.FF.prototype={}
 B.BT.prototype={
@@ -204,7 +204,7 @@ aWz(d){var x=0,w=A.n(y.v),v,u
 var $async$$1=A.j(function(e,f){if(e===1)return A.k(f,w)
 for(;;)switch(x){case 0:u=B
 x=3
-return A.d($.a_V().bWB("assets/clinical/casos_base.json"),$async$$1)
+return A.d($.a_W().bWB("assets/clinical/casos_base.json"),$async$$1)
 case 3:v=u.ds9(f)
 x=1
 break
@@ -222,10 +222,10 @@ return A.l(null,w)}})
 return A.m($async$$0,w)},
 $S:5}
 B.bdY.prototype={
-$1(d){return d.b===D.pV},
+$1(d){return d.b===D.pW},
 $S:z+0}
 B.be_.prototype={
-$1(d){return d.b===D.pV},
+$1(d){return d.b===D.pW},
 $S:z+0}
 B.be0.prototype={
 $1(d){return d.d},
@@ -234,28 +234,28 @@ B.be1.prototype={
 $1(d){return d.c},
 $S:z+2};(function inheritance(){var x=a.inheritMany,w=a.inherit
 x(A.ec,[B.cO1,B.bdY,B.be_,B.be0,B.be1])
-x(A.a0,[B.aIT,B.RD])
+x(A.a0,[B.aIU,B.RE])
 w(B.bdc,A.fo)
-x(A.F,[B.aqu,B.yo,B.yq,B.FF,B.BT,B.pl])
-w(B.aqv,A.tt)})()
-A.fv(b.typeUniverse,JSON.parse('{"aIT":{"a0":[],"f":[]},"RD":{"a0":[],"f":[]}}'))
+x(A.F,[B.aqv,B.yo,B.yq,B.FF,B.BT,B.pl])
+w(B.aqw,A.tt)})()
+A.fv(b.typeUniverse,JSON.parse('{"aIU":{"a0":[],"f":[]},"RE":{"a0":[],"f":[]}}'))
 var y=(function rtii(){var x=A.N
-return{v:x("pl"),Y:x("dh"),h:x("w<BT>"),Q:x("w<yo>"),R:x("w<aqu>"),q:x("w<FF>"),F:x("w<yq>"),s:x("w<h>"),p:x("w<f>"),t:x("w<e>"),j:x("B<@>"),f:x("D<@,@>"),N:x("h"),d:x("ax<yo>"),z:x("@"),H:x("~")}})();(function constants(){var x=a.makeConstList
+return{v:x("pl"),Y:x("dh"),h:x("w<BT>"),Q:x("w<yo>"),R:x("w<aqv>"),q:x("w<FF>"),F:x("w<yq>"),s:x("w<h>"),p:x("w<f>"),t:x("w<e>"),j:x("B<@>"),f:x("D<@,@>"),N:x("h"),d:x("ax<yo>"),z:x("@"),H:x("~")}})();(function constants(){var x=a.makeConstList
 D.a63=x([],y.h)
-D.c_f=x(["El paquete debe ser un objeto JSON."],y.s)
-D.bbO=new B.pl(D.a63,D.c_f)
-D.pV=new B.aqv(0,"question")
-D.ud=new B.aqv(1,"orders")
+D.c_g=x(["El paquete debe ser un objeto JSON."],y.s)
+D.bbO=new B.pl(D.a63,D.c_g)
+D.pW=new B.aqw(0,"question")
+D.ud=new B.aqw(1,"orders")
 D.bCM=new A.aF(C.a_z,16,null,null,null)
 D.a62=x([],y.Q)
 D.bUn=x([],y.F)
 D.bzx=new A.a5(62269,"MaterialIcons",null,!1)
 D.bDh=new A.aF(D.bzx,18,null,null,null)
-D.d5w=new A.L("SIMULACI\xd3N: caso ficticio con fines educativos. No describe a ning\xfan paciente real y no sustituye el juicio cl\xednico, las gu\xedas vigentes ni la supervisi\xf3n docente.",null,E.ni,null,null,null,null,null,null,null,null)
-D.buQ=new A.e6(1,C.bb,D.d5w,null)
-D.bXD=x([D.bDh,C.aJ,D.buQ],y.p)
-D.cNL=new A.ei(C.ad,C.i,C.j,C.y,null,C.k,null,0,D.bXD,null)
-D.E0=new B.aIT(null)
-D.cZF=new A.Z(!0,null,null,null,null,null,12.5,C.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
+D.d5A=new A.L("SIMULACI\xd3N: caso ficticio con fines educativos. No describe a ning\xfan paciente real y no sustituye el juicio cl\xednico, las gu\xedas vigentes ni la supervisi\xf3n docente.",null,E.ni,null,null,null,null,null,null,null,null)
+D.buQ=new A.e6(1,C.bb,D.d5A,null)
+D.bXE=x([D.bDh,C.aJ,D.buQ],y.p)
+D.cNM=new A.ei(C.ad,C.i,C.j,C.y,null,C.k,null,0,D.bXE,null)
+D.E0=new B.aIU(null)
+D.cZG=new A.Z(!0,null,null,null,null,null,12.5,C.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
 x($,"e5K","cUe",()=>A.ly(new B.cO1(),null,!1,null,null,y.v))})()};
-(a=>{a["jeNeQnKGt/xNC9JlmhhStIdlljk="]=a.current})($__dart_deferred_initializers__);
+(a=>{a["1t6zcF/kgmhFaXqG8LCfbbXtt1I="]=a.current})($__dart_deferred_initializers__);
