@@ -1,6 +1,6 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var A,B,E,F,C={
-dub(d){return new C.L5(d,null)},
+duc(d){return new C.L5(d,null)},
 L5:function L5(d,e){this.e=d
 this.a=e},
 biA:function biA(d,e,f){this.a=d
@@ -45,15 +45,15 @@ x=r==null
 w=x?u:r.b
 w=A.o(w==null?"Clase":w,u,u,u,u,u,u,u,u,u)
 v=A.a([],y.p)
-if(!x)v.push(A.ca(u,u,u,F.a0C,u,u,u,new C.biA(d,e,r),u,u,u,"Editar la clase",u))
-return A.dx(A.e_(v,u,u,!0,!0,u,u,1,u,u,u,!1,u,!1,u,u,u,u,!0,u,u,u,u,u,w,u,u,u,1,u,!0),u,new A.es(e.U($.dp4().$1(this.e),y.R),new C.biB(r,d,q,p,t,e),u,y.a),u,!1,u,u)}}
+if(!x)v.push(A.ca(u,u,u,F.a0B,u,u,u,new C.biA(d,e,r),u,u,u,"Editar la clase",u))
+return A.dx(A.e_(v,u,u,!0,!0,u,u,1,u,u,u,!1,u,!1,u,u,u,u,!0,u,u,u,u,u,w,u,u,u,1,u,!0),u,new A.es(e.U($.dp5().$1(this.e),y.R),new C.biB(r,d,q,p,t,e),u,y.a),u,!1,u,u)}}
 C.aaL.prototype={
 B(d){var x,w,v,u=null,t=A.aS(d),s=this.c,r=y.p,q=A.a([new C.b1t(s,u)],r)
 s=s.w
 if(s.length!==0){x=t.d.O(0.35)
 r=A.a([],r)
 for(w=s.length,v=0;v<s.length;s.length===w||(0,A.y)(s),++v)r.push(new C.aaL(s[v],u))
-q.push(new A.V(D.bsJ,new A.cB(new A.bo(u,u,new A.fm(B.X,B.X,B.X,new A.aJ(x,2,B.u,-1)),u,u,u,u,B.a1),B.ay,new A.V(D.brX,A.W(r,B.F,u,B.i,B.j,0,B.k),u),u),u))}return A.W(q,B.F,u,B.i,B.j,0,B.k)}}
+q.push(new A.V(D.bsI,new A.cB(new A.bo(u,u,new A.fm(B.X,B.X,B.X,new A.aJ(x,2,B.u,-1)),u,u,u,u,B.a1),B.ay,new A.V(D.brW,A.W(r,B.F,u,B.i,B.j,0,B.k),u),u),u))}return A.W(q,B.F,u,B.i,B.j,0,B.k)}}
 C.b1t.prototype={
 cG(d,e){var x,w,v,u,t=null,s=A.aS(d),r=this.e,q=r.d,p=E.cSQ(A.mn(q),s),o=r.e,n=r.c===B.El,m=A.mn(q),l=A.mn(q)
 l=A.eL(A.aqd(p.O(0.18),A.aQ(E.cSR(A.mn(q)),p,t,19),t,17),t,m.c+": "+l.d,t,t,t)
@@ -61,34 +61,34 @@ m=y.p
 x=A.a([],m)
 if(n)B.b.t(x,A.a([A.aQ(B.Kc,s.w,t,14),B.f3],m))
 r=r.b
-x.push(new A.dq(1,B.aV,A.o(r,t,2,B.V,t,t,B.h1,t,t,t),t))
+x.push(new A.dq(1,B.aW,A.o(r,t,2,B.V,t,t,B.h1,t,t,t),t))
 x=A.an(x,B.m,t,B.i,B.j,0,t,t)
 w=A.b9(3)
 v=q.a===0?0:q.gvc()
 u=s.w
 m=A.a([l,B.bQ,A.aL(A.W(A.a([x,B.a3,A.jF(w,A.oy(u.O(0.2),p,5,"Vistas de "+r,v),B.bh),B.a3,A.o(A.mn(q).c+" \xb7 "+E.cSS(q),t,t,t,t,t,A.ac(t,t,u,t,t,t,t,t,t,t,t,12,t,t,t,t,t,!0,t,t,t,t,t,t,t,t),t,t,t)],m),B.y,t,B.i,B.j,0,B.k),1)],m)
 if(o!=null)m.push(A.hX(t,!0,t,t,new C.czv(n),new C.czw(this,d,o,e,n),B.bl,"Opciones de "+r,y.N))
-return A.hG(new A.V(D.bs7,A.an(m,B.m,t,B.i,B.j,0,t,t),t),t,t,t,B.cS,t)}}
+return A.hG(new A.V(D.bs6,A.an(m,B.m,t,B.i,B.j,0,t,t),t),t,t,t,B.cS,t)}}
 var z=a.updateTypes([])
 C.biA.prototype={
 $0(){return E.EV(this.a,this.b,this.c)},
 $S:0}
 C.biB.prototype={
 $1(d){var x,w,v,u,t,s,r,q,p=this,o=null
-if(d==null||p.a==null)return new A.f8(D.bzJ,"Esta clase ya no est\xe1 en el mapa","Sus mazos y tarjetas siguen igual.",A.dg(!1,D.d3l,o,new C.bix(p.b),o),o)
+if(d==null||p.a==null)return new A.f8(D.bzI,"Esta clase ya no est\xe1 en el mapa","Sus mazos y tarjetas siguen igual.",A.dg(!1,D.d3k,o,new C.bix(p.b),o),o)
 x=d.d
 w=A.a([],y.s)
 for(v=d.w,u=v.length,t=0;t<v.length;v.length===u||(0,A.y)(v),++t){s=v[t].e
 if(s!=null)w.push(s)}u=p.e
 s=y.p
 r=u.w
-u=A.a([A.an(A.a([new A.Oy(E.dhm(p.a,p.c,p.d),60,o),B.hu,A.aL(A.W(A.a([new E.aaN(A.mn(x),o),B.ak,A.o(E.cSS(x),o,o,o,o,o,A.ac(o,o,u.r,o,o,o,o,o,o,o,o,o,o,o,o,o,o,!0,o,o,o,o,o,o,o,o),o,o,o)],s),B.y,o,B.i,B.j,0,B.k),1)],s),B.m,o,B.i,B.j,0,o,o),B.an,A.o(A.mn(x).d,o,o,o,o,o,A.ac(o,o,r,o,o,o,o,o,o,o,o,12.5,o,o,o,o,o,!0,o,o,o,o,o,o,o,o),o,o,o)],s)
+u=A.a([A.an(A.a([new A.Oy(E.dhn(p.a,p.c,p.d),60,o),B.hu,A.aL(A.W(A.a([new E.aaN(A.mn(x),o),B.al,A.o(E.cSS(x),o,o,o,o,o,A.ac(o,o,u.r,o,o,o,o,o,o,o,o,o,o,o,o,o,o,!0,o,o,o,o,o,o,o,o),o,o,o)],s),B.y,o,B.i,B.j,0,B.k),1)],s),B.m,o,B.i,B.j,0,o,o),B.an,A.o(A.mn(x).d,o,o,o,o,o,A.ac(o,o,r,o,o,o,o,o,o,o,o,12.5,o,o,o,o,o,!0,o,o,o,o,o,o,o,o),o,o,o)],s)
 if(w.length!==0){q=p.b
-B.b.t(u,A.a([B.a_,A.bZ(B.a4,A.a([A.fG(o,B.m6,o,D.d3x,new C.biy(q,w),o),A.fg(B.vd,o,D.aJc,new C.biz(q,p.f,w),o)],s),B.a8,8,8)],s))}w=A.a([new A.dU(A.W(u,B.F,o,B.i,B.j,0,B.k),B.b1,18,o,!1,o,o),B.d_,D.cOt,B.ak,A.o("Cada rama es un mazo o submazo; en los mazos sin submazos, los temas salen de la primera parte de tus etiquetas (por ejemplo \xabcardio::arritmias\xbb \u2192 \xabcardio\xbb).",o,o,o,o,o,A.ac(o,o,r,o,o,o,o,o,o,o,o,12.5,o,o,o,o,o,!0,o,o,o,o,o,o,o,o),o,o,o),B.an],s)
+B.b.t(u,A.a([B.a_,A.bZ(B.a4,A.a([A.fG(o,B.m6,o,D.d3w,new C.biy(q,w),o),A.fg(B.vd,o,D.aJb,new C.biz(q,p.f,w),o)],s),B.a8,8,8)],s))}w=A.a([new A.dU(A.W(u,B.F,o,B.i,B.j,0,B.k),B.b1,18,o,!1,o,o),B.d_,D.cOs,B.al,A.o("Cada rama es un mazo o submazo; en los mazos sin submazos, los temas salen de la primera parte de tus etiquetas (por ejemplo \xabcardio::arritmias\xbb \u2192 \xabcardio\xbb).",o,o,o,o,o,A.ac(o,o,r,o,o,o,o,o,o,o,o,12.5,o,o,o,o,o,!0,o,o,o,o,o,o,o,o),o,o,o),B.an],s)
 if(v.length===0)w.push(A.o("Esta clase no tiene mazos. Ed\xedtala para elegir alguno.",o,o,o,o,o,A.ac(o,o,r,o,o,o,o,o,o,o,o,o,o,o,o,o,o,!0,o,o,o,o,o,o,o,o),o,o,o))
 for(u=v.length,t=0;t<v.length;v.length===u||(0,A.y)(v),++t)w.push(new C.aaL(v[t],o))
 w.push(B.p0)
-w.push(F.apK)
+w.push(F.apJ)
 return A.eG(w,G.qg,o,!1)},
 $S:1742}
 C.bix.prototype={
@@ -123,9 +123,9 @@ break}},
 $S:8}
 C.czv.prototype={
 $1(d){var x=y.O,w=A.a([],x)
-if(this.a)w.push(D.cEP)
-else B.b.t(w,A.a([D.cEf,D.cEE],x))
-w.push(D.cEv)
+if(this.a)w.push(D.cEO)
+else B.b.t(w,A.a([D.cEe,D.cED],x))
+w.push(D.cEu)
 return w},
 $S:34}
 C.cOF.prototype={
@@ -154,20 +154,20 @@ w(C.aaL,A.a0)
 w(C.cOF,A.ij)})()
 A.fv(b.typeUniverse,JSON.parse('{"L5":{"J":[],"f":[]},"aaL":{"a0":[],"f":[]},"b1t":{"J":[],"f":[]}}'))
 var y=(function rtii(){var x=A.N
-return{r:x("be<nj>"),V:x("be<ue>"),n:x("be<m1>"),R:x("be<id?>"),a:x("es<id?>"),y:x("T<m1>"),b:x("T<kc>"),O:x("w<hr<h>>"),s:x("w<h>"),p:x("w<f>"),_:x("c4<h>"),H:x("eR"),N:x("h"),X:x("F?"),d:x("id?")}})();(function constants(){D.brX=new A.aa(10,0,0,0)
-D.bs7=new A.aa(12,10,4,10)
-D.bsJ=new A.aa(18,0,0,0)
-D.bzJ=new A.a5(62680,"MaterialIcons",null,!1)
-D.cEf=new A.c4("study",null,!0,48,null,null,null,B.Q6,null,y._)
-D.d1v=new A.L("Ver tarjetas",null,null,null,null,null,null,null,null,null,null)
-D.cEv=new A.c4("cards",null,!0,48,null,null,null,D.d1v,null,y._)
-D.aJc=new A.L("Combate",null,null,null,null,null,null,null,null,null,null)
-D.cEE=new A.c4("boss",null,!0,48,null,null,null,D.aJc,null,y._)
-D.d0L=new A.L("Practicar este tema (sin afectar a FSRS)",null,null,null,null,null,null,null,null,null,null)
-D.cEP=new A.c4("practice",null,!0,48,null,null,null,D.d0L,null,y._)
-D.bzK=new A.a5(62755,"MaterialIcons",null,!1)
-D.cOt=new A.fQ("Habilidades",null,D.bzK,null)
-D.d3l=new A.L("Volver al mapa",null,null,null,null,null,null,null,null,null,null)
-D.d3x=new A.L("Estudiar la clase",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
-x($,"e6m","dp4",()=>B.bv.xd(new C.cOF(),y.d,y.N))})()};
-(a=>{a["1B+1IdfLTF+H5XCr6Vhkwird+U8="]=a.current})($__dart_deferred_initializers__);
+return{r:x("be<nj>"),V:x("be<ue>"),n:x("be<m1>"),R:x("be<ic?>"),a:x("es<ic?>"),y:x("T<m1>"),b:x("T<kc>"),O:x("w<hr<h>>"),s:x("w<h>"),p:x("w<f>"),_:x("c4<h>"),H:x("eR"),N:x("h"),X:x("F?"),d:x("ic?")}})();(function constants(){D.brW=new A.aa(10,0,0,0)
+D.bs6=new A.aa(12,10,4,10)
+D.bsI=new A.aa(18,0,0,0)
+D.bzI=new A.a5(62680,"MaterialIcons",null,!1)
+D.cEe=new A.c4("study",null,!0,48,null,null,null,B.Q6,null,y._)
+D.d1u=new A.L("Ver tarjetas",null,null,null,null,null,null,null,null,null,null)
+D.cEu=new A.c4("cards",null,!0,48,null,null,null,D.d1u,null,y._)
+D.aJb=new A.L("Combate",null,null,null,null,null,null,null,null,null,null)
+D.cED=new A.c4("boss",null,!0,48,null,null,null,D.aJb,null,y._)
+D.d0K=new A.L("Practicar este tema (sin afectar a FSRS)",null,null,null,null,null,null,null,null,null,null)
+D.cEO=new A.c4("practice",null,!0,48,null,null,null,D.d0K,null,y._)
+D.bzJ=new A.a5(62755,"MaterialIcons",null,!1)
+D.cOs=new A.fQ("Habilidades",null,D.bzJ,null)
+D.d3k=new A.L("Volver al mapa",null,null,null,null,null,null,null,null,null,null)
+D.d3w=new A.L("Estudiar la clase",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
+x($,"e6n","dp5",()=>B.bu.xd(new C.cOF(),y.d,y.N))})()};
+(a=>{a["okVqISKvrNx2IrMeoDZ6M7uNNhw="]=a.current})($__dart_deferred_initializers__);

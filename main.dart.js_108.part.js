@@ -1,7 +1,7 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,D,B={
-Bi(d,e,f,g,h,i){return B.dW6(d,e,f,g,h,i)},
-dW6(d,e,f,g,h,i){var x=0,w=A.n(y.v),v,u=2,t=[],s,r,q,p,o,n,m,l,k
+Bi(d,e,f,g,h,i){return B.dW7(d,e,f,g,h,i)},
+dW7(d,e,f,g,h,i){var x=0,w=A.n(y.v),v,u=2,t=[],s,r,q,p,o,n,m,l,k
 var $async$Bi=A.j(function(j,a0){if(j===1){t.push(a0)
 x=u}for(;;)switch(x){case 0:l=e.a4($.aH(),y.g).gfg()
 u=4
@@ -75,13 +75,13 @@ B=a.updateHolder(c[38],B)
 C=c[174]
 B.awx.prototype={
 cG(d,e){var x=null,w=e.U($.tN(),y.z).gq()
-if(!(w==null?D.fI:w).d)return D.al
+if(!(w==null?D.fI:w).d)return D.ak
 return new A.V(D.hL,new A.cd(D.aK,x,x,A.aqT(420,this.r,this.e,this.f,0,72,e.U($.lk(),y.F)),x),x)}}
 var z=a.updateTypes([])
 B.cT5.prototype={
 $1(d){var x=null,w=this.a.a
 w=A.o("\xab"+w.b+"\xbb ("+w.c.a.d+") sigue abierto. Solo puede haber uno a la vez: contin\xfaalo o aband\xf3nalo para empezar este. Un examen abandonado no cuenta en tus estad\xedsticas.",x,x,x,x,x,x,x,x,x)
-return A.f7(A.a([A.ch(!1,D.cM,x,x,!0,x,x,new B.cT2(d),x,x),A.ch(!1,C.d2t,x,x,!0,x,x,new B.cT3(d),x,x),A.dg(!1,C.d2P,x,new B.cT4(d),x)],y.u),w,x,C.d2W)},
+return A.f7(A.a([A.ch(!1,D.cM,x,x,!0,x,x,new B.cT2(d),x,x),A.ch(!1,C.d2s,x,x,!0,x,x,new B.cT3(d),x,x),A.dg(!1,C.d2O,x,new B.cT4(d),x)],y.u),w,x,C.d2V)},
 $S:40}
 B.cT2.prototype={
 $0(){A.bh(this.a,!1).bo(null)
@@ -99,7 +99,7 @@ x(B.cT5,A.ec)
 w(A.fo,[B.cT2,B.cT3,B.cT4])
 x(B.awx,A.jZ)})()
 A.fv(b.typeUniverse,JSON.parse('{"awx":{"J":[],"f":[]}}'))
-var y={z:A.N("be<oo>"),F:A.N("i3"),u:A.N("w<f>"),g:A.N("eR"),w:A.N("h"),q:A.N("F?"),v:A.N("~")};(function constants(){C.d2t=new A.L("Abandonarlo y empezar",null,null,null,null,null,null,null,null,null,null)
-C.d2P=new A.L("Continuarlo",null,null,null,null,null,null,null,null,null,null)
-C.d2W=new A.L("Ya tienes un examen en curso",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["xQrsIpiEs7lxL9h/C+SYxgysm8w="]=a.current})($__dart_deferred_initializers__);
+var y={z:A.N("be<oo>"),F:A.N("i2"),u:A.N("w<f>"),g:A.N("eR"),w:A.N("h"),q:A.N("F?"),v:A.N("~")};(function constants(){C.d2s=new A.L("Abandonarlo y empezar",null,null,null,null,null,null,null,null,null,null)
+C.d2O=new A.L("Continuarlo",null,null,null,null,null,null,null,null,null,null)
+C.d2V=new A.L("Ya tienes un examen en curso",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["5wx/TxAneEwmu5Ir/ydzC+9uA64="]=a.current})($__dart_deferred_initializers__);

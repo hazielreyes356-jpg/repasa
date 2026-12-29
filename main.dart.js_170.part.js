@@ -1,18 +1,18 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var A,B,F,C={
-dgc(d,e){var x,w
+dgd(d,e){var x,w
 if(d==null||e==null)return null
 x=B.e.a9((d-e)*100)
 if(x===0)w="igual"
 else{w=x>0?"+":"\u2212"
 w=w+Math.abs(x)+" pts"}return w},
-cZS(d,e){var x,w
+cZT(d,e){var x,w
 if(e===0)return null
 x=B.e.a9((d-e)*100/e)
 if(x===0)w="igual"
 else{w=x>0?"+":"\u2212"
 w=w+Math.abs(x)+" %"}return w},
-dqe(d){return new C.Fb(d,null)},
+dqf(d){return new C.Fb(d,null)},
 cLp:function cLp(){},
 Fb:function Fb(d,e){this.d=d
 this.a=e},
@@ -106,8 +106,8 @@ a0(){return new C.aOD(B.Ry)}}
 C.aOD.prototype={
 gaaJ(){var x=this.w
 return x===$?this.w=this.a.d:x},
-B(d){var x,w,v,u,t,s,r,q,p,o=this,n=null,m=o.gaE(),l=m.U($.q5(),y.r).gq(),k=m.U($.doH().$1(new A.I(o.gaaJ(),o.x)),y.w)
-m=A.e_(n,n,n,!0,!0,n,n,1,n,n,n,!1,n,!1,n,n,n,n,!0,n,n,n,n,n,D.d6H,n,n,n,1,n,!0)
+B(d){var x,w,v,u,t,s,r,q,p,o=this,n=null,m=o.gaE(),l=m.U($.q5(),y.r).gq(),k=m.U($.doI().$1(new A.I(o.gaaJ(),o.x)),y.w)
+m=A.e_(n,n,n,!0,!0,n,n,1,n,n,n,!1,n,!1,n,n,n,n,!0,n,n,n,n,n,D.d6G,n,n,n,1,n,!0)
 x=l==null
 if(x)w=n
 else{w=o.gaaJ()
@@ -122,10 +122,10 @@ s=0
 for(;s<x.length;x.length===u||(0,A.y)(x),++s){r=x[s]
 q=r.a
 v.push(new A.ba(q.a,A.o(B.c.aQ("   ",r.b)+q.c,n,n,n,n,n,n,n,n,n),B.ai,n,t))}x=A.a([],y.e)
-for(u=y.b,s=0;s<4;++s){p=D.bSN[s]
+for(u=y.b,s=0;s<4;++s){p=D.bSM[s]
 x.push(new A.eN(p,n,A.o(p.c,n,n,n,n,n,n,n,n,n),u))}u=y.x
 t=y.p
-return A.dx(m,n,A.eG(A.a([A.ce(new A.cf(G.Sb,A.W(A.a([new A.cV("\xc1mbito",w,v,new C.bZL(o),n,y.U),B.a_,A.e3(A.xb(new C.bZM(o),x,A.bz([o.x],u),!0,n,u),n,B.Q,n,n,n,n,B.ad),B.S,D.dex,B.a_,new A.es(k,new C.bZN(),n,y.u)],t),B.F,n,B.i,B.j,0,B.k),n),n,n)],t),D.bsG,n,!1),n,!1,n,n)}}
+return A.dx(m,n,A.eG(A.a([A.ce(new A.cf(G.Sb,A.W(A.a([new A.cV("\xc1mbito",w,v,new C.bZL(o),n,y.U),B.a_,A.e3(A.xb(new C.bZM(o),x,A.bz([o.x],u),!0,n,u),n,B.Q,n,n,n,n,B.ad),B.S,D.dew,B.a_,new A.es(k,new C.bZN(),n,y.u)],t),B.F,n,B.i,B.j,0,B.k),n),n,n)],t),D.bsF,n,!1),n,!1,n,n)}}
 C.aVH.prototype={
 B(d){var x=null,w=A.M(d).ax,v=w.rx
 return A.o("OBSERVADO: lo que pas\xf3 en tus repasos. ESTIMADO: lo que calcula FSRS. Los porcentajes de retenci\xf3n solo aparecen con 10 repasos o m\xe1s; con menos se indica \xabpocos datos\xbb.",x,x,x,x,x,A.ac(x,x,v==null?w.k3:v,x,x,x,x,x,x,x,x,12.5,x,x,x,x,x,!0,x,x,x,x,x,x,x,x),x,x,x)}}
@@ -134,7 +134,7 @@ B(d){var x=null,w=this.c,v=w.b
 if(v.a+v.c<=0){v=w.c
 v=v==null?x:v.a
 v=(v==null?0:v)>0}else v=!0
-if(!v&&w.e===0)return D.btI
+if(!v&&w.e===0)return D.btH
 return A.W(A.a([new C.b2g(w,x),new C.aXn(w,x),new C.aVq(w,x),new C.b29(w,x),new C.b3O(w,x),new C.aOu(w,x),new C.b1m(w,x),new C.aTp(w,x),new C.aTj(w,x),new C.b1u(w,x)],y.p),B.F,x,B.i,B.j,0,B.k)}}
 C.ty.prototype={
 B(d){var x,w,v=null,u=A.M(d),t=y.p,s=A.a([A.o(this.c,v,v,v,v,v,u.ok.w,v,v,v)],t),r=this.d
@@ -160,13 +160,13 @@ B(a3){var x,w,v,u,t,s,r,q,p,o,n,m,l=null,k="Observado",j="Pocos datos",i="Estima
 a1=h.a
 a1=a1===D.Rz?"todo el historial":"\xfaltimos "+a1.c
 x=g.r.a
-w=e?l:d.$1(C.cZS(x,f.r.a))
+w=e?l:d.$1(C.cZT(x,f.r.a))
 v=g.a
 u=g.c
-t=e?l:d.$1(C.cZS(v,f.a))
+t=e?l:d.$1(C.cZT(v,f.a))
 s=A.awX(g.e)
 a0=a2==null?"Sin d\xedas de estudio":A.v(a2)+" min por d\xeda de estudio ("+a0.a+" d\xedas)"
-r=e?l:d.$1(C.cZS(B.e.a9(g.e/6e4),B.e.a9(f.e/6e4)))
+r=e?l:d.$1(C.cZT(B.e.a9(g.e/6e4),B.e.a9(f.e/6e4)))
 q=g.w
 p=q.a
 o=p>=10
@@ -176,7 +176,7 @@ n=n==null?"\u2014":""+B.e.a9(n*100)+" %"}o=o?q.b/p:l
 if(e)e=l
 else{e=f.w
 m=e.a
-e=m>=10?e.b/m:l}e=d.$1(C.dgc(o,e))
+e=m>=10?e.b/m:l}e=d.$1(C.dgd(o,e))
 if(q.gTT()==null)d=j
 else{d=q.gTT()
 d=d==null?"\u2014":""+B.e.a9(d*100)+" %"}q=h.r
@@ -185,7 +185,7 @@ return new C.ty("Resumen \xb7 "+a1,l,A.bZ(B.a4,A.a([new C.AS("Tarjetas estudiada
 C.aXn.prototype={
 B(d){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j=null,i=this.c,h=i.b.w,g=h.a
 g=g>=10?h.b/g:j
-x=C.dgc(g,h.gTT())
+x=C.dgd(g,h.gTT())
 i=i.y
 w=B.b.cn(i,new C.coM())
 g=h.a
@@ -196,7 +196,7 @@ v=v==null?"\u2014":""+B.e.a9(v*100)+" %"
 u=h.gTT()
 u=u==null?"\u2014":""+B.e.a9(u*100)+" %"
 g="Observada "+v+" \xb7 estimada "+u+" \xb7 diferencia "+A.v(x)+" ("+g+" repasos)."}g=A.a([A.o(g,j,j,j,j,j,j,j,j,j),B.a_,A.o("\xdaltimos 12 meses (no depende del periodo elegido)",j,j,j,j,j,A.M(d).ok.as,j,j,j),B.S],y.p)
-if(!w)g.push(D.dfi)
+if(!w)g.push(D.dfh)
 else{v=y.s
 u=A.a([],v)
 for(t=i.length,s=0;s<i.length;i.length===t||(0,A.y)(i),++s)u.push(i[s].a)
@@ -231,7 +231,7 @@ r=(q===null?"\u2014":""+B.e.a9(q*100)+" %")+" ("+r+")"}else r="Pocos datos ("+r+
 r=A.o(r,i,i,i,i,i,i,i,i,i)
 q=s.d
 s=q>=10?s.c/q:i
-f.push(new A.la(i,i,A.a([new A.V(B.o7,t,i),r,A.o(s==null?"\u2014":""+B.e.a9(s*100)+" %",i,i,i,i,i,i,i,i,i)],g)))}f=A.bTG(i,f,D.c2F,B.uV,B.EM)
+f.push(new A.la(i,i,A.a([new A.V(B.o7,t,i),r,A.o(s==null?"\u2014":""+B.e.a9(s*100)+" %",i,i,i,i,i,i,i,i,i)],g)))}f=A.bTG(i,f,D.c2E,B.uV,B.EM)
 t=y.s
 s=A.a([],t)
 for(v=0;v<5;++v)s.push(w[v].a)
@@ -255,10 +255,10 @@ k=p.d
 p=k>=10?p.c/k:i
 p=p==null?"\u2014":""+B.e.a9(p*100)+" %"
 p=m+": recordaste "+l+" de "+n+" ("+o+"); FSRS esperaba "+p+"."}else p=m+": "+n+" repasos, pocos para calcular un porcentaje."
-t.push(p)}h=A.a([f,B.a_,C.cVj(t,r,s,q,"Retenci\xf3n por d\xedas sin repasar"),B.aG,A.o("Si no repasaras desde hoy \xb7 ESTIMADO (FSRS)",i,i,i,i,i,h,i,i,i),B.ak],g)
+t.push(p)}h=A.a([f,B.a_,C.cVj(t,r,s,q,"Retenci\xf3n por d\xedas sin repasar"),B.aG,A.o("Si no repasaras desde hoy \xb7 ESTIMADO (FSRS)",i,i,i,i,i,h,i,i,i),B.al],g)
 f=x.w
 x=A.x(f)
-if(new A.aW(f,x.i("aW<2>")).eN(0,new C.ck_()))h.push(D.dfd)
+if(new A.aW(f,x.i("aW<2>")).eN(0,new C.ck_()))h.push(D.dfc)
 else{g=A.a([],g)
 for(f=new A.cw(f,x.i("cw<1,2>")).gaa(0);f.p();){j=f.d
 x=j.a
@@ -269,7 +269,7 @@ C.b29.prototype={
 B(d){var x,w,v,u,t,s,r,q,p,o,n,m=null,l=A.M(d).ax,k=l.rx
 if(k==null)k=l.k3
 l=this.c.z
-if(l.length===0)l=D.dfh
+if(l.length===0)l=D.dfg
 else{x=y.p
 w=A.a([],x)
 for(v=l.length,u=0;u<l.length;l.length===v||(0,A.y)(l),++u){t=l[u]
@@ -289,7 +289,7 @@ n=t.e
 w.push(new A.V(B.dX,A.W(A.a([r,A.o("Observada: "+o+" ("+p+") \xb7 estimada al repasar: "+q+" \xb7 recuerdo estimado hoy: "+s+" \xb7 "+n+" repasos en el periodo",m,m,m,m,m,new A.Z(!0,k,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m),m,m,m)],x),B.y,m,B.i,B.j,0,B.k),m))}l=A.W(w,B.m,m,B.i,B.j,0,B.k)}return new C.ty("Rendimiento por materia","Cada materia es una clase de tu mapa de la Academia.",l,m)}}
 C.b3O.prototype={
 B(d){var x,w,v,u,t,s,r,q,p,o,n,m,l=null,k=A.M(d),j=new C.cGz(),i=y.p,h=A.a([],i),g=this.c,f=g.Q
-if(f.length===0)h.push(D.df9)
+if(f.length===0)h.push(D.df8)
 else{x=y.s
 w=A.a([],x)
 for(v=f.length,u=0;u<f.length;f.length===v||(0,A.y)(f),++u)w.push(f[u].a)
@@ -315,7 +315,7 @@ f=k.ok.as
 h.push(A.o("Conceptos consolidados",l,l,l,l,l,f,l,l,l))
 h.push(B.a3)
 x=g.as
-if(x.length===0)h.push(D.dfb)
+if(x.length===0)h.push(D.dfa)
 else{i=A.a([],i)
 for(w=x.length,u=0;u<x.length;x.length===w||(0,A.y)(x),++u){p=x[u]
 v=p.b
@@ -327,7 +327,7 @@ h.push(A.o("Requieren refuerzo",l,l,l,l,l,f,l,l,l))
 h.push(B.a3)
 i=g.at
 g=i.length
-if(g===0)h.push(D.dff)
+if(g===0)h.push(D.dfe)
 else for(u=0;u<i.length;i.length===g||(0,A.y)(i),++u)h.push(A.o("\u2022 "+A.v(j.$1(i[u])),l,l,l,l,l,l,l,l,l))
 return new C.ty("Rendimiento por tema (etiquetas)","Usa la primera parte de las etiquetas de tus notas. Si las etiquetas son patolog\xedas (por ejemplo \xabinsuficiencia_cardiaca\xbb), esto es tu rendimiento por patolog\xeda.",A.W(h,B.F,l,B.i,B.j,0,B.k),l)}}
 C.aOu.prototype={
@@ -336,7 +336,7 @@ if(k==null)k=l
 x=[m.b,l,k,E.HL,E.Hx,H.WU]
 k=this.c
 l=k.ax
-if(!B.b.cn(l,new C.bZD()))l=D.dfe
+if(!B.b.cn(l,new C.bZD()))l=D.dfd
 else{w=A.a([],y.A)
 for(v=0;v<6;++v){u=l[v]
 w.push(new A.cA(u.a.c,u.c,x[B.d.a5(v,6)]))}w=A.a([new A.Op(w,n),B.a_],y.p)
@@ -355,7 +355,7 @@ C.b1m.prototype={
 B(d){var x,w,v,u,t,s,r,q=null,p=this.c.ay,o=new C.czr(),n=p.d,m=n.h(0,B.yt)
 m.toString
 x=p.b
-if(x.a===0)n=D.dfa
+if(x.a===0)n=D.df9
 else{x=A.v(o.$1(x))
 w=p.a
 v=w===1?"partida":"partidas"
@@ -376,7 +376,7 @@ C.aTp.prototype={
 B(d){var x,w,v,u,t,s,r,q,p,o,n=null,m=A.a([],y.N)
 for(x=this.c.ch,w=x.length,v=0;v<x.length;x.length===w||(0,A.y)(x),++v){u=x[v].x
 if(u!=null)m.push(u)}t=m.length===0?n:new A.ag(m,new C.ce4(),y.m).jH(0,new C.ce5())/m.length
-if(x.length===0)m=D.dfc
+if(x.length===0)m=D.dfb
 else{w=y.p
 u=A.a([],w)
 if(t!=null){s=B.e.a9(t*100)
@@ -389,13 +389,13 @@ if(r==null)r="Sin calificaci\xf3n"
 else{p=r.gbL()
 o=r.b
 r=B.e.a9((o<=0?0:r.a/o)*100)
-r=p+" ("+(""+r+" %")+")"}u.push(new A.V(B.o7,new A.ei(B.ad,B.i,B.j,B.m,n,B.k,n,0,A.a([new A.e6(1,B.bb,s,n),B.aJ,new A.dq(1,B.aV,A.o(r,n,n,n,n,n,n,B.fr,n,n),n)],w),n),n))}u.push(new A.cd(B.aK,n,n,A.ch(!1,D.d5E,n,n,!0,n,n,new C.ce6(d),n,n),n))
+r=p+" ("+(""+r+" %")+")"}u.push(new A.V(B.o7,new A.ei(B.ad,B.i,B.j,B.m,n,B.k,n,0,A.a([new A.e6(1,B.bb,s,n),B.aJ,new A.dq(1,B.aW,A.o(r,n,n,n,n,n,n,B.fr,n,n),n)],w),n),n))}u.push(new A.cd(B.aK,n,n,A.ch(!1,D.d5D,n,n,!0,n,n,new C.ce6(d),n,n),n))
 m=A.W(u,B.F,n,B.i,B.j,0,B.k)}return new C.ty("Resultados de ex\xe1menes","Calificaciones reales que registras en Ex\xe1menes (men\xfa del examen \u2192 \xabRegistrar calificaci\xf3n\xbb).",m,n)}}
 C.aTj.prototype={
 B(d){var x,w,v,u,t,s,r,q,p=null,o=this.c.CW,n=o.a,m=A.x(n).i("cw<1,2>"),l=m.i("ax<O.E>"),k=A.R(new A.ax(new A.cw(n,m),new C.cbW(),l),l.i("O.E"))
 B.b.dP(k,new C.cbX())
 n=o.c
-if(n===0)n=D.dfg
+if(n===0)n=D.dff
 else{m=n===1?"tarjeta fallada":"tarjetas falladas"
 m=A.a([A.o(""+n+" "+m+".",p,p,p,p,p,p,p,p,p),B.a3],y.p)
 for(n=k.length,x=0;x<k.length;k.length===n||(0,A.y)(k),++x){w=k[x]
@@ -412,7 +412,7 @@ w=B.c.T(B.c.iw(s.charCodeAt(0)==0?s:s))
 s=w.length===0?"(sin texto)":w
 r=u.f
 q=r===1?"fallo":"fallos"
-m.push(A.o("\u2022 "+s+" \u2014 "+r+" "+q,p,2,B.V,p,p,p,p,p,p))}m.push(new A.cd(B.aK,p,p,A.ch(!1,D.d6w,p,p,!0,p,p,new C.cbY(d),p,p),p))
+m.push(A.o("\u2022 "+s+" \u2014 "+r+" "+q,p,2,B.V,p,p,p,p,p,p))}m.push(new A.cd(B.aK,p,p,A.ch(!1,D.d6v,p,p,!0,p,p,new C.cbY(d),p,p),p))
 n=A.W(m,B.F,p,B.i,B.j,0,B.k)}return new C.ty("Errores frecuentes","Tarjetas que fallaste (\xabOtra vez\xbb) en el periodo y el motivo que les asignaste.",n,p)}}
 C.b1u.prototype={
 B(d){var x=new C.czx(d),w=this.c
@@ -434,13 +434,13 @@ r=[new A.I("Observada",e),new A.I("Esperada por FSRS",d)]
 q=r.length
 p=0
 for(;p<q;++p){o=r[p]
-s.push(new A.ei(B.ad,B.i,B.w,B.m,g,B.k,g,0,A.a([A.c5(g,g,B.v,o.b,g,g,g,10,g,g,g,g,10),B.bX,new A.dq(1,B.aV,A.o(o.a,g,g,g,g,g,F.ni,g,g,g),g)],t),g))}s=A.bZ(B.a4,s,B.a8,4,16)
+s.push(new A.ei(B.ad,B.i,B.w,B.m,g,B.k,g,0,A.a([A.c5(g,g,B.v,o.b,g,g,g,10,g,g,g,g,10),B.bX,new A.dq(1,B.aW,A.o(o.a,g,g,g,g,g,F.ni,g,g,g),g)],t),g))}s=A.bZ(B.a4,s,B.a8,4,16)
 h.a.toString
 r=A.a([],t)
 for(q=v==null,o=!q,n=y.O,m=0;m<w;++m){l=h.a.d[m]
 l=u.$3(l,e,o&&v!==m)
 k=h.a.e[m]
-r.push(new A.e6(1,B.bb,A.e9(!1,g,!0,new A.V(D.bt5,new A.ei(B.ad,B.i,B.j,B.eS,g,B.k,g,0,A.a([l,B.apF,u.$3(k,d,o&&v!==m)],t),g),g),g,!0,g,g,g,g,new A.bi("comparison-group-"+m,n),g,g,g,g,g,g,new C.c5o(h,m),g,g,g,g,g,g,g),g))}r=A.aY(A.an(r,B.eS,g,B.i,B.j,0,g,g),150,g)
+r.push(new A.e6(1,B.bb,A.e9(!1,g,!0,new A.V(D.bt4,new A.ei(B.ad,B.i,B.j,B.eS,g,B.k,g,0,A.a([l,B.apE,u.$3(k,d,o&&v!==m)],t),g),g),g,!0,g,g,g,g,new A.bi("comparison-group-"+m,n),g,g,g,g,g,g,new C.c5o(h,m),g,g,g,g,g,g,g),g))}r=A.aY(A.an(r,B.eS,g,B.i,B.j,0,g,g),150,g)
 o=A.a([],t)
 for(n=f.rx,l=f.k3,m=0;m<w;++m){k=h.a.c[m]
 j=v===m?B.a6:B.aj
@@ -463,7 +463,7 @@ x=s!=null?4:6
 break
 case 4:x=7
 return A.d(u.gf2().ig(),$async$$2)
-case 7:g=g.jo(s)
+case 7:g=g.jp(s)
 x=5
 break
 case 6:g=null
@@ -545,7 +545,7 @@ for(x=0;x<6;++x){w=B.KO[x]
 v=e.h(0,w)
 if((v==null?0:v)>0)r.push(w)}v=y.p
 u=A.a([A.o(d,s,s,s,s,s,A.M(this.a).ok.as,s,s,s),B.a3],v)
-if(r.length===0)u.push(D.df8)
+if(r.length===0)u.push(D.df7)
 else{v=A.a([],v)
 for(t=r.length,x=0;x<r.length;r.length===t||(0,A.y)(r),++x){w=r[x]
 v.push(A.vY(s,s,A.o(w.c+": "+A.v(e.h(0,w)),s,s,s,s,s,s,s,s,s),s,s))}u.push(A.bZ(B.a4,v,B.a8,8,8))}return A.W(u,B.y,s,B.i,B.j,0,B.k)},
@@ -580,28 +580,28 @@ A.fv(b.typeUniverse,JSON.parse('{"XE":{"a0":[],"f":[]},"Fb":{"J":[],"f":[]},"aOD
 var y=(function rtii(){var x=A.N
 return{x:x("pi"),r:x("be<nj>"),w:x("be<wx>"),u:x("es<wx>"),b:x("eN<pi>"),d:x("ba<h?>"),n:x("T<kc>"),e:x("w<eN<pi>>"),f:x("w<ba<h?>>"),N:x("w<Cd>"),A:x("w<+(h,e,u)>"),Q:x("w<pL>"),s:x("w<h>"),T:x("w<la>"),p:x("w<f>"),c:x("w<P?>"),U:x("cV<h?>"),o:x("wx"),m:x("ag<Cd,P>"),H:x("eR"),O:x("bi<h>"),S:x("e"),X:x("F?")}})();(function constants(){var x=a.makeConstList
 D.Rz=new A.pi("Todo",null,3,"all")
-D.bsG=new A.aa(16,8,16,40)
-D.bt5=new A.aa(3,0,3,0)
-D.btI=new A.f8(B.K5,"Todav\xeda no hay historial","Cuando estudies, aqu\xed ver\xe1s tu retenci\xf3n observada, la que estima FSRS y tu rendimiento por materia, tema y actividad.",null,null)
-D.aMA=new A.pi("30 d\xedas",30,0,"days30")
-D.aMz=new A.pi("1 a\xf1o",365,2,"year")
-D.bSN=x([D.aMA,B.Ry,D.aMz,D.Rz],A.N("w<pi>"))
-D.bvm=new A.T4(1.4)
-D.c2F=new A.c([0,D.bvm,1,B.uV,2,B.uV],A.N("c<e,Am>"))
-D.d5E=new A.L("Ir a Ex\xe1menes",null,null,null,null,null,null,null,null,null,null)
-D.d6w=new A.L("Abrir registro de errores",null,null,null,null,null,null,null,null,null,null)
-D.d6H=new A.L("An\xe1lisis del aprendizaje",null,null,null,null,null,null,null,null,null,null)
-D.dex=new C.aVH(null)
-D.df8=new C.re("Sin datos.",null)
-D.df9=new C.re("Ning\xfan tema tiene 10 repasos o m\xe1s en este periodo.",null)
-D.dfa=new C.re("A\xfan no has jugado casos en este periodo.",null)
-D.dfb=new C.re("Ning\xfan tema cumple a\xfan la regla de \xabDominado\xbb del \xe1rbol de habilidades.",null)
-D.dfc=new C.re("A\xfan no hay ex\xe1menes pasados.",null)
-D.dfd=new C.re("No hay tarjetas en repaso para proyectar.",null)
-D.dfe=new C.re("Sin actividad en este periodo.",null)
-D.dff=new C.re("Ning\xfan tema est\xe1 en riesgo ni por debajo del 80 % observado.",null)
-D.dfg=new C.re("Sin errores en este periodo.",null)
-D.dfh=new C.re("No hay materias con tarjetas en este \xe1mbito.",null)
-D.dfi=new C.re("Sin repasos de tarjetas en repaso en los \xfaltimos 12 meses.",null)})();(function lazyInitializers(){var x=a.lazyFinal
-x($,"e5g","doH",()=>B.bv.xd(new C.cLp(),y.o,A.N("+(h?,pi)")))})()};
-(a=>{a["zoaPRejgbw98imX2IXwZdQENc3U="]=a.current})($__dart_deferred_initializers__);
+D.bsF=new A.aa(16,8,16,40)
+D.bt4=new A.aa(3,0,3,0)
+D.btH=new A.f8(B.K5,"Todav\xeda no hay historial","Cuando estudies, aqu\xed ver\xe1s tu retenci\xf3n observada, la que estima FSRS y tu rendimiento por materia, tema y actividad.",null,null)
+D.aMz=new A.pi("30 d\xedas",30,0,"days30")
+D.aMy=new A.pi("1 a\xf1o",365,2,"year")
+D.bSM=x([D.aMz,B.Ry,D.aMy,D.Rz],A.N("w<pi>"))
+D.bvl=new A.T4(1.4)
+D.c2E=new A.c([0,D.bvl,1,B.uV,2,B.uV],A.N("c<e,Am>"))
+D.d5D=new A.L("Ir a Ex\xe1menes",null,null,null,null,null,null,null,null,null,null)
+D.d6v=new A.L("Abrir registro de errores",null,null,null,null,null,null,null,null,null,null)
+D.d6G=new A.L("An\xe1lisis del aprendizaje",null,null,null,null,null,null,null,null,null,null)
+D.dew=new C.aVH(null)
+D.df7=new C.re("Sin datos.",null)
+D.df8=new C.re("Ning\xfan tema tiene 10 repasos o m\xe1s en este periodo.",null)
+D.df9=new C.re("A\xfan no has jugado casos en este periodo.",null)
+D.dfa=new C.re("Ning\xfan tema cumple a\xfan la regla de \xabDominado\xbb del \xe1rbol de habilidades.",null)
+D.dfb=new C.re("A\xfan no hay ex\xe1menes pasados.",null)
+D.dfc=new C.re("No hay tarjetas en repaso para proyectar.",null)
+D.dfd=new C.re("Sin actividad en este periodo.",null)
+D.dfe=new C.re("Ning\xfan tema est\xe1 en riesgo ni por debajo del 80 % observado.",null)
+D.dff=new C.re("Sin errores en este periodo.",null)
+D.dfg=new C.re("No hay materias con tarjetas en este \xe1mbito.",null)
+D.dfh=new C.re("Sin repasos de tarjetas en repaso en los \xfaltimos 12 meses.",null)})();(function lazyInitializers(){var x=a.lazyFinal
+x($,"e5h","doI",()=>B.bu.xd(new C.cLp(),y.o,A.N("+(h?,pi)")))})()};
+(a=>{a["mECKCpa64nI4gl/YCggtm6csvxs="]=a.current})($__dart_deferred_initializers__);

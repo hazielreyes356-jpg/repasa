@@ -1,7 +1,7 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,I,K,G,L,B={cQg:function cQg(){},
-du7(){return new B.FV(null)},
-dzW(){return new B.Hg(null)},
+du8(){return new B.FV(null)},
+dzX(){return new B.Hg(null)},
 FV:function FV(d){this.a=d},
 aSq:function aSq(){var _=this
 _.w=!1
@@ -71,8 +71,8 @@ this.b=e
 this.c=f},
 cp4:function cp4(d,e){this.a=d
 this.b=e},
-ann(d,e,f){return B.dOB(d,e,f)},
-dOB(d,e,f){var w=0,v=A.n(x.v),u,t=2,s=[],r,q,p,o,n,m
+ann(d,e,f){return B.dOC(d,e,f)},
+dOC(d,e,f){var w=0,v=A.n(x.v),u,t=2,s=[],r,q,p,o,n,m
 var $async$ann=A.j(function(g,h){if(g===1){s.push(h)
 w=t}for(;;)switch(w){case 0:n=e.a4($.a_X(),x.U)
 if(n==null||e.a4($.JY(),x.D).$0()==null){A.bP(d,"Las sugerencias necesitan conexi\xf3n y sesi\xf3n iniciada. Int\xe9ntalo cuando tengas internet.",null)
@@ -167,7 +167,7 @@ if(d.e==null){w=1
 break}if(J.ev(p)){A.bP(d,"Ese caso a\xfan no tiene preguntas.",null)
 w=1
 break}l=m.c
-o=B.d9z(q,p,l.iV(),null)
+o=B.d9A(q,p,l.iV(),null)
 if(o.gao3().a!==0){A.bP(d,"Por ahora los casos con im\xe1genes no se pueden enviar. Quita las im\xe1genes y vuelve a intentarlo.",null)
 w=1
 break}w=8
@@ -205,16 +205,16 @@ cRv:function cRv(d){this.a=d},
 cRu:function cRu(d,e){this.a=d
 this.b=e},
 cRw:function cRw(d){this.a=d},
-d9z(d,e,f,g){var w,v,u,t,s,r,q,p,o,n,m,l=null,k=A.R(e,x.A)
+d9A(d,e,f,g){var w,v,u,t,s,r,q,p,o,n,m,l=null,k=A.R(e,x.A)
 C.b.dP(k,new B.bCG())
 w=C.c.T(d.b)
 w=A.Nt(l,0,d.c,d.d,f,d.w,d.r,l,0,d.e,1,C.c.T(d.x),d.ax,w,C.c.T(d.y),0,d.f)
 v=A.a([],x.Q)
 for(u=k.length,t="official-source:"+f,s=0,r=0;r<k.length;k.length===u||(0,A.y)(k),++r,s=o){q=k[r]
 p=q.e
-if(p==null)p=A.cXf(t,q.a)
+if(p==null)p=A.cXg(t,q.a)
 o=s+1
-v.push(q.bPa(new B.bCH(),new B.bCI(),s,new B.bCJ(),p,new B.bCK(),C.jJ,C.i4,new B.bCL()))}k=g==null
+v.push(q.bPb(new B.bCH(),new B.bCI(),s,new B.bCJ(),p,new B.bCK(),C.jJ,C.i4,new B.bCL()))}k=g==null
 u=k?l:g.c
 if(u==null)u=C.BA
 t=k?l:g.d
@@ -226,7 +226,7 @@ m=k?l:g.r
 if(m==null)m=0
 k=k?l:g.w
 return new A.nA(w,v,u,t,p,n,m,k==null?0:k)},
-dzX(d){var w,v,u,t,s=A.a([],x.s)
+dzY(d){var w,v,u,t,s=A.a([],x.s)
 for(w=J.a4(d);w.p();){v=w.gD()
 if(v.dx!==C.i4){v=v.r
 u=A.aj("\\s+",!0,!1,!1,!1)
@@ -292,8 +292,8 @@ break
 case 6:case 1:return A.l(u,v)
 case 2:return A.k(s.at(-1),v)}})
 return A.m($async$a0x,v)},
-B(d){var w=this,v=null,u=A.aS(d),t=w.gaE(),s=t.U($.b8a(),x.e).gq(),r=t.U($.Bm(),x.y)!=null&&t.U($.JY(),x.D).$0()!=null,q=A.aC(d,C.aW,x.w).w.a.a<600?12:24,p=A.hX(v,!0,D.bDy,v,new B.cat(),new B.cau(w,d),C.bl,"Sugerencias",x.N),o=w.w,n=o?v:new B.cav(w)
-return A.dx(A.e_(A.a([p,A.ca(v,v,v,o?C.apJ:E.AF,v,v,v,n,v,v,v,"Actualizar",v)],x.p),v,v,!0,!0,v,v,1,v,v,v,!1,v,!1,v,v,v,v,!0,v,v,v,v,v,I.aJs,v,v,v,1,v,!0),v,new A.es(t.U($.dpn(),x.d),new B.caw(w,q,u,s===!0,d,r),v,x.f),v,!1,v,v)}}
+B(d){var w=this,v=null,u=A.aS(d),t=w.gaE(),s=t.U($.b8a(),x.e).gq(),r=t.U($.Bm(),x.y)!=null&&t.U($.JY(),x.D).$0()!=null,q=A.aC(d,C.aU,x.w).w.a.a<600?12:24,p=A.hX(v,!0,D.bDx,v,new B.cat(),new B.cau(w,d),C.bl,"Sugerencias",x.N),o=w.w,n=o?v:new B.cav(w)
+return A.dx(A.e_(A.a([p,A.ca(v,v,v,o?C.apI:E.AF,v,v,v,n,v,v,v,"Actualizar",v)],x.p),v,v,!0,!0,v,v,1,v,v,v,!1,v,!1,v,v,v,v,!0,v,v,v,v,v,I.aJr,v,v,v,1,v,!0),v,new A.es(t.U($.dpo(),x.d),new B.caw(w,q,u,s===!0,d,r),v,x.f),v,!1,v,v)}}
 B.Hg.prototype={
 a0(){return new B.aXo(C.cy,C.cy)}}
 B.aXo.prototype={
@@ -348,7 +348,7 @@ return A.m($async$Ei,v)},
 aEF(d){var w,v,u,t,s,r
 for(w=this.x.gex(),w=w.gaa(w);w.p();){v=w.gD()
 if(v.b===d){u=this.w
-if(u==null)u=C.a5Y
+if(u==null)u=C.a5X
 t=u.length
 v=v.a
 s=0
@@ -450,22 +450,22 @@ break}w=4
 return A.d(t.yx(new B.cp7(t,d)),$async$Pm)
 case 4:case 1:return A.l(u,v)}})
 return A.m($async$Pm,v)},
-B(d){var w,v,u,t,s,r,q=this,p=null,o=A.aS(d),n=q.gaE().U($.b8a(),x.e),m=A.aC(d,C.aW,x.w).w.a.a<600?12:24,l=n.gq(),k=l===!0
+B(d){var w,v,u,t,s,r,q=this,p=null,o=A.aS(d),n=q.gaE().U($.b8a(),x.e),m=A.aC(d,C.aU,x.w).w.a.a<600?12:24,l=n.gq(),k=l===!0
 l=x.p
 w=A.a([],l)
-if(k)C.b.t(w,A.a([A.ca(p,p,p,D.bD6,p,p,p,new B.cpk(d),p,p,p,"Sugerencias de usuarios",p),A.ca(p,p,p,D.bCo,p,p,p,new B.cpl(d),p,p,p,"Estad\xedsticas an\xf3nimas",p)],l))
-w=A.e_(w,p,p,!0,!0,p,p,1,p,p,p,!1,p,!1,p,p,p,p,!0,p,p,p,p,p,D.aIL,p,p,p,1,p,!0)
-if(k&&q.w!=null)v=A.awQ("official-admin-fab",D.bDs,D.d44,q.Q?p:new B.cpm(q))
+if(k)C.b.t(w,A.a([A.ca(p,p,p,D.bD5,p,p,p,new B.cpk(d),p,p,p,"Sugerencias de usuarios",p),A.ca(p,p,p,D.bCn,p,p,p,new B.cpl(d),p,p,p,"Estad\xedsticas an\xf3nimas",p)],l))
+w=A.e_(w,p,p,!0,!0,p,p,1,p,p,p,!1,p,!1,p,p,p,p,!0,p,p,p,p,p,D.aIK,p,p,p,1,p,!0)
+if(k&&q.w!=null)v=A.awQ("official-admin-fab",D.bDr,D.d43,q.Q?p:new B.cpm(q))
 else v=p
 if(n.gnA()!=null)l=C.d4
-else if(!k)l=D.btE
+else if(!k)l=D.btD
 else{u=q.z
 if(u!=null)l=new A.f8(E.As,"Sin cat\xe1logo",u,p,p)
 else if(q.w==null)l=C.d4
 else{u=A.a([A.o("Escribe el caso en tu banco (\xabCasos cl\xednicos\xbb): presentaci\xf3n, etapas, preguntas con su etapa, referencias e im\xe1genes. Marca cada pregunta como \xabRevisada\xbb y publ\xedcalo aqu\xed. Los usuarios no ven tu banco ni tus borradores.",p,p,p,p,p,A.ac(p,p,o.w,p,p,p,p,p,p,p,p,p,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],l)
 if(q.Q)C.b.t(u,A.a([C.an,K.KC],l))
-u.push(C.bq)
-if(q.w.length===0)u.push(D.btD)
+u.push(C.bz)
+if(q.w.length===0)u.push(D.btC)
 for(t=q.w,s=t.length,r=0;r<t.length;t.length===s||(0,A.y)(t),++r)u.push(q.b8E(d,t[r]))
 l=A.eG(A.a([new H.jl(A.W(u,C.F,p,C.i,C.j,0,C.k),760,p)],l),new A.aa(m,12,m,96),p,!1)}}return A.dx(w,p,l,p,!1,v,p)},
 b8E(d,e){var w,v=this,u=null,t=A.aS(d),s=e.a,r=v.x.h(0,s.a),q=r==null?u:v.y.h(0,r),p=e.d,o=p===C.ro,n=o?G.og:N.Kk
@@ -495,11 +495,11 @@ return}v=u.c
 v.toString
 A.bh(v,!1).bo(new A.aZj(s,t))},
 B(d){var w,v=this,u=null,t=A.aS(d),s=v.a,r=A.o(s.c,u,u,u,u,u,u,u,u,u),q=x.p
-s=A.a([A.o(s.d,u,u,u,u,u,A.ac(u,u,t.w,u,u,u,u,u,u,u,u,u,u,u,u,u,u,!0,u,u,u,u,u,u,u,u),u,u,u),C.a_,A.dS(u,C.C,!1,u,!0,C.K,u,A.dZ(),v.gahk(),u,u,u,u,u,2,D.bEm,C.Q,!0,u,u,!0,u,!1,u,C.aH,u,u,u,D.d9f,u,u,u,200,u,1,u,u,!1,"\u2022",u,u,u,u,u,!1,u,u,!1,u,!0,u,C.aO,u,u,u,u,u,u,u,u,u,u,u,u,!0,C.Z,u,C.aS,u,u,u,u),A.dS(u,C.C,!1,u,!0,C.K,u,A.dZ(),v.e,u,u,u,u,u,2,A.kZ(!0,u,u,u,u,u,u,u,!0,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,v.a.r,u,!0,!0,!1,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u),C.Q,!0,u,u,!0,u,!1,u,C.aH,u,u,u,D.d9J,u,u,u,5000,u,10,4,u,!1,"\u2022",u,u,u,u,u,!1,u,u,!1,u,!0,u,C.aO,u,u,u,u,u,u,u,u,u,u,u,u,!0,C.Z,u,C.aS,u,u,u,u)],q)
+s=A.a([A.o(s.d,u,u,u,u,u,A.ac(u,u,t.w,u,u,u,u,u,u,u,u,u,u,u,u,u,u,!0,u,u,u,u,u,u,u,u),u,u,u),C.a_,A.dS(u,C.C,!1,u,!0,C.K,u,A.dZ(),v.gahk(),u,u,u,u,u,2,D.bEl,C.Q,!0,u,u,!0,u,!1,u,C.aH,u,u,u,D.d9e,u,u,u,200,u,1,u,u,!1,"\u2022",u,u,u,u,u,!1,u,u,!1,u,!0,u,C.aO,u,u,u,u,u,u,u,u,u,u,u,u,!0,C.Z,u,C.aS,u,u,u,u),A.dS(u,C.C,!1,u,!0,C.K,u,A.dZ(),v.e,u,u,u,u,u,2,A.kZ(!0,u,u,u,u,u,u,u,!0,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u,v.a.r,u,!0,!0,!1,u,u,u,u,u,u,u,u,u,u,u,u,u,u,u),C.Q,!0,u,u,!0,u,!1,u,C.aH,u,u,u,D.d9I,u,u,u,5000,u,10,4,u,!1,"\u2022",u,u,u,u,u,!1,u,u,!1,u,!0,u,C.aO,u,u,u,u,u,u,u,u,u,u,u,u,!0,C.Z,u,C.aS,u,u,u,u)],q)
 w=v.f
 if(w!=null)s.push(A.o(w,u,u,u,u,u,A.ac(u,u,t.e,u,u,u,u,u,u,u,u,u,u,u,u,u,u,!0,u,u,u,u,u,u,u,u),u,u,u))
 s=A.aY(A.e3(A.W(s,C.F,u,C.i,C.w,0,C.k),u,C.Q,u,u,u,u,C.af),u,480)
-return A.f7(A.a([A.ch(!1,C.cM,u,u,!0,u,u,new B.cCj(d),u,u),A.dg(!1,D.d0G,u,v.gbAQ(),u)],q),s,u,r)}}
+return A.f7(A.a([A.ch(!1,C.cM,u,u,!0,u,u,new B.cCj(d),u,u),A.dg(!1,D.d0F,u,v.gbAQ(),u)],q),s,u,r)}}
 var z=a.updateTypes(["DU(K)","~()"])
 B.cQg.prototype={
 $1(d){d.U(A.dQ(C.ht),x.S)
@@ -521,7 +521,7 @@ case"mine":A.aI(w.b).bs("/evaluacion/distrito/sugerencias",null,x.X)
 break}},
 $S:8}
 B.cat.prototype={
-$1(d){return D.bZo},
+$1(d){return D.bZn},
 $S:34}
 B.cav.prototype={
 $0(){this.a.a0x()
@@ -529,10 +529,10 @@ return null},
 $S:0}
 B.caw.prototype={
 $1(d){var w,v,u,t,s,r,q,p,o,n,m=this,l=null,k=m.b,j=m.c,i=j.w,h=x.p,g=A.a([A.o("Casos cl\xednicos escritos y revisados por el administrador de Repasa. Llegan a tu banco al sincronizar y entran en tus ex\xe1menes como cualquier caso; no se pueden editar. En los casos por etapas, la informaci\xf3n nueva aparece al pulsar \xabContinuar el caso\xbb.",l,l,l,l,l,A.ac(l,l,i,l,l,l,l,l,l,l,l,l,l,l,l,l,l,!0,l,l,l,l,l,l,l,l),l,l,l)],h)
-if(m.d)C.b.t(g,A.a([C.an,new A.cd(C.aK,l,l,A.fg(D.bBX,l,D.aIL,new B.cap(m.e),l),l)],h))
-g.push(C.bq)
+if(m.d)C.b.t(g,A.a([C.an,new A.cd(C.aK,l,l,A.fg(D.bBW,l,D.aIK,new B.cap(m.e),l),l)],h))
+g.push(C.bz)
 w=J.aG(d)
-if(w.ga6(d))g.push(new A.f8(D.a_h,"A\xfan no tienes casos de Maison Noir",m.f?"Pulsa \xabActualizar\xbb para traer los casos publicados.":y.d,l,l))
+if(w.ga6(d))g.push(new A.f8(D.a_g,"A\xfan no tienes casos de Maison Noir",m.f?"Pulsa \xabActualizar\xbb para traer los casos publicados.":y.d,l,l))
 for(w=w.gaa(d),v=m.e,u=m.a,j=j.d;w.p();){t=w.gD()
 s=t.d
 r=A.aQ(G.og,s?i:j,l,l)
@@ -540,10 +540,10 @@ q=t.a
 p=A.o(q.b,l,l,l,l,l,l,l,l,l)
 q=A.o(s?"Retirado por el administrador \xb7 ya no aparece en tus ex\xe1menes":F.b7w(q,t.b),l,l,l,l,l,l,l,l,l)
 if(s)s=l
-else{s=A.ca(l,l,l,D.bDw,l,l,l,new B.caq(u,v,t),l,l,l,"Sugerir una mejora",l)
+else{s=A.ca(l,l,l,D.bDv,l,l,l,new B.caq(u,v,t),l,l,l,"Sugerir una mejora",l)
 o=t.c
 n=o?"Oculto en tus ex\xe1menes":"Aparece en tus ex\xe1menes"
-n=new A.ei(C.ad,C.i,C.w,C.m,l,C.k,l,0,A.a([s,A.eL(A.dbI(l,l,l,l,!1,C.Q,l,l,l,l,l,l,new B.car(u,t),l,l,l,l,l,l,l,l,!o),l,n,l,l,l)],h),l)
+n=new A.ei(C.ad,C.i,C.w,C.m,l,C.k,l,0,A.a([s,A.eL(A.dbJ(l,l,l,l,!1,C.Q,l,l,l,l,l,l,new B.car(u,t),l,l,l,l,l,l,l,l,!o),l,n,l,l,l)],h),l)
 s=n}g.push(new A.V(C.cS,new A.dU(new A.eQ(r,p,q,s,l,l,l,l,l,l,l,!0,new B.cas(v,t),l,l,!1,l,l,l,!1,l,l,l,l,l,l,l,l,!0,l,l),C.U,18,l,!1,l,l),l))}return A.eG(A.a([new H.jl(A.W(g,C.F,l,C.i,C.j,0,C.k),760,l)],h),new A.aa(k,12,k,96),l,!1)},
 $S:1755}
 B.cap.prototype={
@@ -586,7 +586,7 @@ B.cpj.prototype={
 $1(d){var w,v,u,t=null,s=x.p,r=A.a([],s)
 for(w=this.a,v=w.length,u=0;u<w.length;w.length===v||(0,A.y)(w),++u)r.push(new A.V(C.fg,A.o("\u2022 "+w[u],t,t,t,t,t,t,t,t,t),t))
 r=A.aY(A.e3(A.W(r,C.y,t,C.i,C.j,0,C.k),t,C.Q,t,t,t,t,C.af),t,460)
-return A.f7(A.a([A.ch(!1,D.d56,t,t,!0,t,t,new B.cpi(d),t,t)],s),r,t,D.d1i)},
+return A.f7(A.a([A.ch(!1,D.d55,t,t,!0,t,t,new B.cpi(d),t,t)],s),r,t,D.d1h)},
 $S:40}
 B.cpi.prototype={
 $0(){A.bh(this.a,!1).bo(null)
@@ -596,7 +596,7 @@ B.cpd.prototype={
 $1(d){var w,v,u,t,s,r,q=null,p=A.a([],x.p)
 for(w=this.b,v=w.length,u=this.a,t=0;t<w.length;w.length===v||(0,A.y)(w),++t){s=w[t]
 r=s.b
-p.push(new A.Oe(new B.cpc(d,s),A.o(u.aEF(s.a)==null?r:r+" (ya publicado: versi\xf3n nueva)",q,q,q,q,q,q,q,q,q),q))}return A.aaF(p,D.d2E)},
+p.push(new A.Oe(new B.cpc(d,s),A.o(u.aEF(s.a)==null?r:r+" (ya publicado: versi\xf3n nueva)",q,q,q,q,q,q,q,q,q),q))}return A.aaF(p,D.d2D)},
 $S:131}
 B.cpc.prototype={
 $0(){A.bh(this.a,!1).bo(this.b)
@@ -625,8 +625,8 @@ case 4:m=a5
 l=r.c
 k=l==null
 j=k?null:l.a.a
-i=B.d9z(n,m,j==null?a0.a4(q,p).c.iV():j,l)
-l=A.R(B.dzX(m),x.N)
+i=B.d9A(n,m,j==null?a0.a4(q,p).c.iV():j,l)
+l=A.R(B.dzY(m),x.N)
 C.b.t(l,i.aV1())
 w=l.length!==0?5:6
 break
@@ -739,12 +739,12 @@ break}},
 $S:8}
 B.cp4.prototype={
 $1(d){var w,v=x.P,u=A.a([],v),t=this.a==null
-if(!t)u.push(D.cE2)
-if(t)u.push(D.cEL)
+if(!t)u.push(D.cE1)
+if(t)u.push(D.cEK)
 t=this.b
 w=t.d===C.ro
-if(w)C.b.t(u,A.a([D.cEl,D.cE5],v))
-if(!w&&t.f==null)u.push(D.cEm)
+if(w)C.b.t(u,A.a([D.cEk,D.cE4],v))
+if(!w&&t.f==null)u.push(D.cEl)
 return u},
 $S:34}
 B.cCi.prototype={
@@ -763,12 +763,12 @@ $1(d){var w=this.a.a.b
 return new B.DU("Sugerir una mejora","Para \xab"+w+"\xbb. Di qu\xe9 cambiar\xedas y por qu\xe9 (por ejemplo una pregunta confusa o una referencia m\xe1s reciente). El administrador lo revisa y te responde.","Mejora: "+w,!0,"Tu propuesta",null)},
 $S:z+0}
 B.cRd.prototype={
-$1(d){return D.cUb},
+$1(d){return D.cUa},
 $S:z+0}
 B.cRv.prototype={
 $1(d){var w,v,u,t,s=null,r=A.a([],x.p)
 for(w=this.a,v=w.length,u=0;u<w.length;w.length===v||(0,A.y)(w),++u){t=w[u]
-r.push(new A.Oe(new B.cRu(d,t),A.o(t.b,s,s,s,s,s,s,s,s,s),s))}return A.aaF(r,D.d63)},
+r.push(new A.Oe(new B.cRu(d,t),A.o(t.b,s,s,s,s,s,s,s,s,s),s))}return A.aaF(r,D.d62)},
 $S:131}
 B.cRu.prototype={
 $0(){A.bh(this.a,!1).bo(this.b)
@@ -810,45 +810,45 @@ v(B.akp,A.a7)})()
 A.fv(b.typeUniverse,JSON.parse('{"FV":{"J":[],"f":[]},"aSq":{"a7":["FV"]},"Hg":{"J":[],"f":[]},"aXo":{"a7":["Hg"]},"DU":{"J":[],"f":[]},"akp":{"a7":["DU"]}}'))
 var y={d:"Inicia sesi\xf3n para recibir los casos de Maison Noir.",f:"Primero escribe el caso en \xabCasos cl\xednicos\xbb con sus preguntas."}
 var x=(function rtii(){var w=A.N
-return{d:w("be<B<oE>>"),e:w("be<C>"),f:w("es<B<oE>>"),A:w("j9"),x:w("T<~>"),Q:w("w<j9>"),P:w("w<hr<h>>"),c:w("w<ia>"),s:w("w<h>"),p:w("w<f>"),w:w("hf"),B:w("nA"),_:w("c4<h>"),a:w("ia"),V:w("+body,title(h,h)"),n:w("eR"),N:w("h"),O:w("bi<h>"),v:w("C"),S:w("e"),U:w("bdg?"),X:w("F?"),y:w("aEJ?"),D:w("h?()"),H:w("~")}})();(function constants(){var w=a.makeConstList
-D.a_h=new A.a5(61825,"MaterialIcons",null,!1)
-D.btD=new A.f8(D.a_h,"El cat\xe1logo est\xe1 vac\xedo","Publica tu primer caso con el bot\xf3n de abajo.",null,null)
-D.btE=new A.f8(M.Az,"Solo para el administrador","Los casos oficiales los publica la cuenta administradora de Repasa.",null,null)
-D.byT=new A.a5(61011,"MaterialIcons",null,!1)
-D.bBX=new A.aF(D.byT,null,null,null,null)
-D.bCo=new A.aF(C.v6,null,null,null,null)
-D.bD6=new A.aF(E.a_e,null,null,null,null)
-D.bAu=new A.a5(983239,"MaterialIcons",null,!1)
-D.bDs=new A.aF(D.bAu,null,null,null,null)
-D.bzt=new A.a5(62186,"MaterialIcons",null,!1)
-D.bDw=new A.aF(D.bzt,null,null,null,null)
-D.bDy=new A.aF(L.v9,null,null,null,null)
-D.bEm=new A.fa(null,null,null,"T\xedtulo",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
-D.d1C=new A.L("Pedir un caso nuevo",null,null,null,null,null,null,null,null,null,null)
-D.cEw=new A.c4("request",null,!0,48,null,null,null,D.d1C,null,x._)
-D.d5K=new A.L("Enviar un caso completo",null,null,null,null,null,null,null,null,null,null)
-D.cF4=new A.c4("full",null,!0,48,null,null,null,D.d5K,null,x._)
-D.cEW=new A.c4("mine",null,!0,48,null,null,null,E.aJ1,null,x._)
-D.bZo=w([D.cEw,D.cF4,D.cEW],x.P)
-D.d4G=new A.L("Publicar desde mi banco",null,null,null,null,null,null,null,null,null,null)
-D.cE2=new A.c4("publish",null,!0,48,null,null,null,D.d4G,null,x._)
-D.d21=new A.L("Retirar",null,null,null,null,null,null,null,null,null,null)
-D.cE5=new A.c4("retire",null,!0,48,null,null,null,D.d21,null,x._)
-D.d3O=new A.L("Pasar a borrador",null,null,null,null,null,null,null,null,null,null)
-D.cEl=new A.c4("draft",null,!0,48,null,null,null,D.d3O,null,x._)
-D.d12=new A.L("Borrar borrador",null,null,null,null,null,null,null,null,null,null)
-D.cEm=new A.c4("delete",null,!0,48,null,null,null,D.d12,null,x._)
-D.d6U=new A.L("Copiar a mi banco para editar",null,null,null,null,null,null,null,null,null,null)
-D.cEL=new A.c4("copy",null,!0,48,null,null,null,D.d6U,null,x._)
-D.cUb=new B.DU("Pedir un caso nuevo","Di qu\xe9 tema o situaci\xf3n te gustar\xeda practicar. El administrador decide si lo escribe.","",!0,"Tu propuesta",null)
-D.aIL=new A.L("Administrar casos oficiales",null,null,null,null,null,null,null,null,null,null)
-D.d0G=new A.L("Enviar",null,null,null,null,null,null,null,null,null,null)
-D.d1i=new A.L("Falta algo para publicar",null,null,null,null,null,null,null,null,null,null)
-D.d2E=new A.L("\xbfQu\xe9 caso de tu banco publicas?",null,null,null,null,null,null,null,null,null,null)
-D.d44=new A.L("Publicar un caso de mi banco",null,null,null,null,null,null,null,null,null,null)
-D.d56=new A.L("Entendido",null,null,null,null,null,null,null,null,null,null)
-D.d63=new A.L("\xbfQu\xe9 caso de tu banco env\xedas?",null,null,null,null,null,null,null,null,null,null)
-D.d9f=new A.bi("suggestion-title",x.O)
-D.d9J=new A.bi("suggestion-body",x.O)})();(function lazyInitializers(){var w=a.lazyFinal
-w($,"e7e","dpn",()=>A.ly(new B.cQg(),null,!1,null,null,A.N("B<oE>")))})()};
-(a=>{a["e0du0U/0c0gPoCaYcHNDxbUcFRc="]=a.current})($__dart_deferred_initializers__);
+return{d:w("be<B<oE>>"),e:w("be<C>"),f:w("es<B<oE>>"),A:w("j9"),x:w("T<~>"),Q:w("w<j9>"),P:w("w<hr<h>>"),c:w("w<i9>"),s:w("w<h>"),p:w("w<f>"),w:w("hf"),B:w("nA"),_:w("c4<h>"),a:w("i9"),V:w("+body,title(h,h)"),n:w("eR"),N:w("h"),O:w("bi<h>"),v:w("C"),S:w("e"),U:w("bdg?"),X:w("F?"),y:w("aEJ?"),D:w("h?()"),H:w("~")}})();(function constants(){var w=a.makeConstList
+D.a_g=new A.a5(61825,"MaterialIcons",null,!1)
+D.btC=new A.f8(D.a_g,"El cat\xe1logo est\xe1 vac\xedo","Publica tu primer caso con el bot\xf3n de abajo.",null,null)
+D.btD=new A.f8(M.Az,"Solo para el administrador","Los casos oficiales los publica la cuenta administradora de Repasa.",null,null)
+D.byS=new A.a5(61011,"MaterialIcons",null,!1)
+D.bBW=new A.aF(D.byS,null,null,null,null)
+D.bCn=new A.aF(C.v6,null,null,null,null)
+D.bD5=new A.aF(E.a_d,null,null,null,null)
+D.bAt=new A.a5(983239,"MaterialIcons",null,!1)
+D.bDr=new A.aF(D.bAt,null,null,null,null)
+D.bzs=new A.a5(62186,"MaterialIcons",null,!1)
+D.bDv=new A.aF(D.bzs,null,null,null,null)
+D.bDx=new A.aF(L.v9,null,null,null,null)
+D.bEl=new A.fa(null,null,null,"T\xedtulo",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
+D.d1B=new A.L("Pedir un caso nuevo",null,null,null,null,null,null,null,null,null,null)
+D.cEv=new A.c4("request",null,!0,48,null,null,null,D.d1B,null,x._)
+D.d5J=new A.L("Enviar un caso completo",null,null,null,null,null,null,null,null,null,null)
+D.cF3=new A.c4("full",null,!0,48,null,null,null,D.d5J,null,x._)
+D.cEV=new A.c4("mine",null,!0,48,null,null,null,E.aJ0,null,x._)
+D.bZn=w([D.cEv,D.cF3,D.cEV],x.P)
+D.d4F=new A.L("Publicar desde mi banco",null,null,null,null,null,null,null,null,null,null)
+D.cE1=new A.c4("publish",null,!0,48,null,null,null,D.d4F,null,x._)
+D.d20=new A.L("Retirar",null,null,null,null,null,null,null,null,null,null)
+D.cE4=new A.c4("retire",null,!0,48,null,null,null,D.d20,null,x._)
+D.d3N=new A.L("Pasar a borrador",null,null,null,null,null,null,null,null,null,null)
+D.cEk=new A.c4("draft",null,!0,48,null,null,null,D.d3N,null,x._)
+D.d11=new A.L("Borrar borrador",null,null,null,null,null,null,null,null,null,null)
+D.cEl=new A.c4("delete",null,!0,48,null,null,null,D.d11,null,x._)
+D.d6T=new A.L("Copiar a mi banco para editar",null,null,null,null,null,null,null,null,null,null)
+D.cEK=new A.c4("copy",null,!0,48,null,null,null,D.d6T,null,x._)
+D.cUa=new B.DU("Pedir un caso nuevo","Di qu\xe9 tema o situaci\xf3n te gustar\xeda practicar. El administrador decide si lo escribe.","",!0,"Tu propuesta",null)
+D.aIK=new A.L("Administrar casos oficiales",null,null,null,null,null,null,null,null,null,null)
+D.d0F=new A.L("Enviar",null,null,null,null,null,null,null,null,null,null)
+D.d1h=new A.L("Falta algo para publicar",null,null,null,null,null,null,null,null,null,null)
+D.d2D=new A.L("\xbfQu\xe9 caso de tu banco publicas?",null,null,null,null,null,null,null,null,null,null)
+D.d43=new A.L("Publicar un caso de mi banco",null,null,null,null,null,null,null,null,null,null)
+D.d55=new A.L("Entendido",null,null,null,null,null,null,null,null,null,null)
+D.d62=new A.L("\xbfQu\xe9 caso de tu banco env\xedas?",null,null,null,null,null,null,null,null,null,null)
+D.d9e=new A.bi("suggestion-title",x.O)
+D.d9I=new A.bi("suggestion-body",x.O)})();(function lazyInitializers(){var w=a.lazyFinal
+w($,"e7f","dpo",()=>A.ly(new B.cQg(),null,!1,null,null,A.N("B<oE>")))})()};
+(a=>{a["mr207nWJHx9aT+M0H7qPfItZEoE="]=a.current})($__dart_deferred_initializers__);

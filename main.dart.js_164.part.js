@@ -1,8 +1,8 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,F,B={cOE:function cOE(){},
-dyd(){return new B.Mm(null)},
-b75(d,e,f){return B.dPi(d,e,f)},
-dPi(d,e,f){var x=0,w=A.n(y.H),v=1,u=[],t,s,r,q,p
+dye(){return new B.Mm(null)},
+b75(d,e,f){return B.dPj(d,e,f)},
+dPj(d,e,f){var x=0,w=A.n(y.H),v=1,u=[],t,s,r,q,p
 var $async$b75=A.j(function(g,h){if(g===1){u.push(h)
 x=v}for(;;)switch(x){case 0:q=e.a4($.aH(),y.n)
 v=3
@@ -25,8 +25,8 @@ break
 case 5:return A.l(null,w)
 case 1:return A.k(u.at(-1),w)}})
 return A.m($async$b75,w)},
-b7G(d,e){return B.dVV(d,e)},
-dVV(d,e){var x=0,w=A.n(y.H),v,u,t,s
+b7G(d,e){return B.dVW(d,e)},
+dVW(d,e){var x=0,w=A.n(y.H),v,u,t,s
 var $async$b7G=A.j(function(f,g){if(f===1)return A.k(g,w)
 for(;;)switch(x){case 0:u={}
 t=e.a4($.aH(),y.n)
@@ -124,9 +124,9 @@ H=c[135]
 I=c[114]
 K=c[62]
 B.Mm.prototype={
-cG(d,e){var x=null,w=A.aS(d),v=e.U($.dp3(),y.D),u=e.U($.b86(),y.t).gq(),t=e.U($.q5(),y.r).gq(),s=e.U($.F0(),y.V).gq()
+cG(d,e){var x=null,w=A.aS(d),v=e.U($.dp4(),y.D),u=e.U($.b86(),y.t).gq(),t=e.U($.q5(),y.r).gq(),s=e.U($.F0(),y.V).gq()
 if(s==null)s=C.lY
-return A.dx(A.e_(A.a([A.ca(x,x,x,D.bDq,x,x,x,new B.bwq(d,e),x,x,x,"Editar el mapa",x)],y.p),x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,D.d2y,x,x,x,1,x,!0),x,new A.es(v,new B.bwr(u,t,w,s,d,e),x,y.O),x,!1,x,x)}}
+return A.dx(A.e_(A.a([A.ca(x,x,x,D.bDp,x,x,x,new B.bwq(d,e),x,x,x,"Editar el mapa",x)],y.p),x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,D.d2x,x,x,x,1,x,!0),x,new A.es(v,new B.bwr(u,t,w,s,d,e),x,y.O),x,!1,x,x)}}
 B.aSr.prototype={
 B(d){var x,w,v,u,t,s=this,r=null,q=A.aS(d),p=s.c,o=p.b,n=A.mn(o),m=E.cSQ(n,q),l=(s.e&1)===0,k=p.a,j=o.a===0?0:o.gvc(),i=q.w,h=y.p
 j=A.a([A.nN(A.bdM(i.O(0.2),m,"Vistas",5,j),88),new A.Oy(s.d,70,r)],h)
@@ -156,7 +156,7 @@ v=new A.aK(p.r,C.x,null,null,A.a([],w))
 if(!q.c){v.F(new A.b3(Math.max(52,(o+l)/2),0))
 v.F(new A.cs(o,0,o,m-38-6))}if(!q.d){v.F(new A.b3(o,m+38+6))
 v.F(new A.cs(o,n,Math.max(52,(o+l)/2),n))}for(p=A.awe(v),o=A.a([],y.L),n=new A.awf(p,!1,o),m=p.a;n.p();){u=n.c
-if(u===0||n.f)A.a_(A.ib('PathMetricIterator is not pointing to a PathMetric. This can happen in two situations:\n- The iteration has not started yet. If so, call "moveNext" to start iteration.\n- The iterator ran out of elements. If so, check that "moveNext" returns true prior to calling "current".'));--u
+if(u===0||n.f)A.a_(A.ia('PathMetricIterator is not pointing to a PathMetric. This can happen in two situations:\n- The iteration has not started yet. If so, call "moveNext" to start iteration.\n- The iterator ran out of elements. If so, check that "moveNext" returns true prior to calling "current".'));--u
 t=new A.a3O(n,u)
 s=0
 for(;;){n.Sr()
@@ -192,25 +192,25 @@ B.bwq.prototype={
 $0(){return B.b7G(this.a,this.b)},
 $S:0}
 B.bwr.prototype={
-$1(d){var x,w,v,u,t,s,r,q,p,o,n,m,l=this,k=null,j=l.a,i=j==null,h=i||l.b==null||!j.b?D.bUh:j.c35(l.b)
+$1(d){var x,w,v,u,t,s,r,q,p,o,n,m,l=this,k=null,j=l.a,i=j==null,h=i||l.b==null||!j.b?D.bUg:j.c36(l.b)
 j=i?k:j.b
 j=j===!0?"Tu mapa editado. Cada clase agrupa los mazos que elegiste; toca una para ver su \xe1rbol de habilidades.":"Cada mazo principal es una clase. Toca una para ver su \xe1rbol de habilidades. Puedes agrupar mazos, cambiar nombres y ordenarlos con el l\xe1piz de arriba."
 i=l.c.w
 x=y.p
 j=A.a([A.o(j,k,k,k,k,k,A.ac(k,k,i,k,k,k,k,k,k,k,k,k,k,k,k,k,k,!0,k,k,k,k,k,k,k,k),k,k,k),C.aG],x)
 w=J.aG(d)
-if(w.ga6(d))j.push(D.btP)
+if(w.ga6(d))j.push(D.btO)
 for(v=A.pw(d,0,y.f),u=J.a4(v.a),t=v.b,v=new A.h_(u,t,A.x(v).i("h_<1>")),s=l.b,r=l.d;v.p();){q=v.c
 q=q>=0?new A.I(t+q,u.gD()):A.a_(A.dd())
 p=q.a
 o=q.b
-j.push(new B.aSr(o,E.dhm(o.a,s,r),p,p===0,p===w.gu(d)-1,k))}if(h.length!==0){w=l.e
+j.push(new B.aSr(o,E.dhn(o.a,s,r),p,p===0,p===w.gu(d)-1,k))}if(h.length!==0){w=l.e
 v=A.o("Mazos fuera del mapa",k,k,k,k,k,A.M(w).ok.x,k,k,k)
 i=A.o("Estos mazos no est\xe1n en ninguna clase. Siguen ah\xed: solo no aparecen en el mapa.",k,k,k,k,k,A.ac(k,k,i,k,k,k,k,k,k,k,k,12.5,k,k,k,k,k,!0,k,k,k,k,k,k,k,k),k,k,k)
 u=A.a([],x)
 for(t=h.length,s=l.f,n=0;n<h.length;h.length===t||(0,A.y)(h),++n){m=h[n]
-u.push(A.b8D(D.bCB,A.o(m.c,k,k,k,k,k,k,k,k,k),new B.bwp(w,s,m),k))}C.b.t(j,A.a([C.aG,v,C.a3,i,C.ak,A.bZ(C.a4,u,C.a8,8,8)],x))}j.push(C.p0)
-j.push(G.apK)
+u.push(A.b8D(D.bCA,A.o(m.c,k,k,k,k,k,k,k,k,k),new B.bwp(w,s,m),k))}C.b.t(j,A.a([C.aG,v,C.a3,i,C.al,A.bZ(C.a4,u,C.a8,8,8)],x))}j.push(C.p0)
+j.push(G.apJ)
 return A.eG(j,K.qg,k,!1)},
 $S:1746}
 B.bwp.prototype={
@@ -224,8 +224,8 @@ B.cSB.prototype={
 $1(d){return new A.qX(new B.cSz(this.a,this.b,this.c),null)},
 $S:89}
 B.cSz.prototype={
-$2(d,e){var x,w,v,u,t,s,r,q,p,o,n,m,l=null,k=this.a,j=this.b,i=new B.cSA(k,j,e),h=y.p,g=A.a([D.d6e,C.S],h)
-if(k.a.a.length===0)g.push(D.d5u)
+$2(d,e){var x,w,v,u,t,s,r,q,p,o,n,m,l=null,k=this.a,j=this.b,i=new B.cSA(k,j,e),h=y.p,g=A.a([D.d6d,C.S],h)
+if(k.a.a.length===0)g.push(D.d5t)
 for(x=A.pw(k.a.a,0,y.W),w=J.a4(x.a),v=x.b,x=new A.h_(w,v,A.x(x).i("h_<1>")),u=this.c;x.p();){t={}
 s=x.c
 s=s>=0?new A.I(v+s,w.gD()):A.a_(A.dd())
@@ -237,10 +237,10 @@ p=A.o(s,l,l,l,l,l,l,l,l,l)
 o=q.c.length
 o=A.o(o===1?"1 mazo":""+o+" mazos",l,l,l,l,l,l,l,l,l)
 n=r===0?l:new B.cSs(k,t,i)
-n=A.ca(l,l,l,F.a0r,l,l,l,n,l,l,l,"Subir "+s,l)
+n=A.ca(l,l,l,F.a0q,l,l,l,n,l,l,l,"Subir "+s,l)
 m=r===k.a.a.length-1?l:new B.cSt(k,t,i)
-g.push(new A.eQ(l,p,o,new A.ei(C.ad,C.i,C.w,C.m,l,C.k,l,0,A.a([n,A.ca(l,l,l,F.a0f,l,l,l,m,l,l,l,"Bajar "+s,l),A.ca(l,l,l,G.a0C,l,l,l,new B.cSu(t,k,d,u,j,e),l,l,l,"Editar "+s,l),A.ca(l,l,l,D.bCO,l,l,l,new B.cSv(k,t,i),l,l,l,"Quitar "+s+" del mapa",l)],h),l),l,l,l,l,l,l,C.U,!0,l,l,l,!1,l,l,l,!1,l,l,l,l,l,l,l,l,!0,l,l))}g=A.aY(A.e3(A.W(g,C.F,l,C.i,C.w,0,C.k),l,C.Q,l,l,l,l,C.af),l,520)
-return A.f7(A.a([A.ch(!1,D.d5C,l,l,!0,l,l,!k.a.b?l:new B.cSw(k,d,j,e),l,l),A.ch(!1,D.d3e,l,l,!0,l,l,new B.cSx(k,d,u,j,e),l,l),A.dg(!1,I.Q8,l,new B.cSy(d),l)],h),g,l,D.d0b)},
+g.push(new A.eQ(l,p,o,new A.ei(C.ad,C.i,C.w,C.m,l,C.k,l,0,A.a([n,A.ca(l,l,l,F.a0e,l,l,l,m,l,l,l,"Bajar "+s,l),A.ca(l,l,l,G.a0B,l,l,l,new B.cSu(t,k,d,u,j,e),l,l,l,"Editar "+s,l),A.ca(l,l,l,D.bCN,l,l,l,new B.cSv(k,t,i),l,l,l,"Quitar "+s+" del mapa",l)],h),l),l,l,l,l,l,l,C.U,!0,l,l,l,!1,l,l,l,!1,l,l,l,l,l,l,l,l,!0,l,l))}g=A.aY(A.e3(A.W(g,C.F,l,C.i,C.w,0,C.k),l,C.Q,l,l,l,l,C.af),l,520)
+return A.f7(A.a([A.ch(!1,D.d5B,l,l,!0,l,l,!k.a.b?l:new B.cSw(k,d,j,e),l,l),A.ch(!1,D.d3d,l,l,!0,l,l,new B.cSx(k,d,u,j,e),l,l),A.dg(!1,I.Q8,l,new B.cSy(d),l)],h),g,l,D.d0a)},
 $S:86}
 B.cSA.prototype={
 aWT(d){var x=0,w=A.n(y.H),v=this,u,t,s,r
@@ -285,7 +285,7 @@ B.cSq.prototype={
 $0(){return this.a.a=this.b},
 $S:0}
 B.cSv.prototype={
-$0(){return this.c.$1(this.a.a.c3Y(this.b.a.a))},
+$0(){return this.c.$1(this.a.a.c3Z(this.b.a.a))},
 $S:0}
 B.cSw.prototype={
 $0(){var x=0,w=A.n(y.H),v,u=this,t,s,r,q
@@ -338,18 +338,18 @@ w(B.cSz,A.ij)})()
 A.fv(b.typeUniverse,JSON.parse('{"Mm":{"J":[],"f":[]},"aSr":{"a0":[],"f":[]},"b0g":{"aN":[]}}'))
 var y=(function rtii(){var x=A.N
 return{r:x("be<nj>"),V:x("be<ue>"),t:x("be<m1>"),D:x("be<B<pn>>"),O:x("es<B<pn>>"),W:x("ui"),f:x("pn"),y:x("T<m1>"),b:x("T<kc>"),L:x("w<bbc>"),v:x("w<fP>"),s:x("w<h>"),p:x("w<f>"),e:x("B<pn>"),n:x("eR"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
-D.btP=new A.f8(C.a_i,"El mapa est\xe1 vac\xedo","Crea un mazo, o a\xf1ade clases desde el l\xe1piz de arriba.",null,null)
-D.byS=new A.a5(60996,"MaterialIcons",null,!1)
-D.bCB=new A.aF(D.byS,18,null,null,null)
-D.bCO=new A.aF(H.JW,null,null,null,null)
-D.bz5=new A.a5(61449,"MaterialIcons",null,!1)
-D.bDq=new A.aF(D.bz5,null,null,null,null)
-D.bUh=x([],A.N("w<kw>"))
-D.d0b=new A.L("Editar el mapa",null,null,null,null,null,null,null,null,null,null)
-D.d2y=new A.L("Mapa de la Academia",null,null,null,null,null,null,null,null,null,null)
-D.d3e=new A.L("Nueva clase",null,null,null,null,null,null,null,null,null,null)
-D.d5u=new A.L("No hay clases.",null,null,null,null,null,null,null,null,null,null)
-D.d5C=new A.L("Volver al autom\xe1tico",null,null,null,null,null,null,null,null,null,null)
-D.d6e=new A.L("Quitar una clase solo la saca del mapa: sus mazos y tarjetas no cambian.",null,C.Q_,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
-x($,"e6l","dp3",()=>C.bv.$1$1(new B.cOE(),y.e))})()};
-(a=>{a["OWex1IFkZY8wo31FVBQtcPEFxVE="]=a.current})($__dart_deferred_initializers__);
+D.btO=new A.f8(C.a_h,"El mapa est\xe1 vac\xedo","Crea un mazo, o a\xf1ade clases desde el l\xe1piz de arriba.",null,null)
+D.byR=new A.a5(60996,"MaterialIcons",null,!1)
+D.bCA=new A.aF(D.byR,18,null,null,null)
+D.bCN=new A.aF(H.JW,null,null,null,null)
+D.bz4=new A.a5(61449,"MaterialIcons",null,!1)
+D.bDp=new A.aF(D.bz4,null,null,null,null)
+D.bUg=x([],A.N("w<kw>"))
+D.d0a=new A.L("Editar el mapa",null,null,null,null,null,null,null,null,null,null)
+D.d2x=new A.L("Mapa de la Academia",null,null,null,null,null,null,null,null,null,null)
+D.d3d=new A.L("Nueva clase",null,null,null,null,null,null,null,null,null,null)
+D.d5t=new A.L("No hay clases.",null,null,null,null,null,null,null,null,null,null)
+D.d5B=new A.L("Volver al autom\xe1tico",null,null,null,null,null,null,null,null,null,null)
+D.d6d=new A.L("Quitar una clase solo la saca del mapa: sus mazos y tarjetas no cambian.",null,C.Q_,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
+x($,"e6m","dp4",()=>C.bu.$1$1(new B.cOE(),y.e))})()};
+(a=>{a["vrsoo5DP98fhP1mfy/hjq2dpmWE="]=a.current})($__dart_deferred_initializers__);

@@ -1,6 +1,6 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,I,F,G,E,K,L,B={
-dsc(d,e){return new B.FD(e,d,null)},
+dsd(d,e){return new B.FD(e,d,null)},
 FD:function FD(d,e,f){this.d=d
 this.e=e
 this.a=f},
@@ -68,15 +68,15 @@ bec:function bec(d){this.a=d},
 be9:function be9(d){this.a=d},
 bed:function bed(d){this.a=d},
 be8:function be8(){},
-dz2(d,e,f){var x,w,v;++f.a
+dz3(d,e,f){var x,w,v;++f.a
 x=e.a
 if(!(x===C.rh||x===C.w_))return null
 w=d.d
 if(w){v=d.c
 v=(v===C.yt||v===C.yu)&&!f.c.a3("porque")}else v=!1
-if(v)return f.DC(C.cwV)
+if(v)return f.DC(C.cwU)
 if(x!==C.w_)return null
-return f.DC(f.a6G(w?C.a3p:D.bZO))}},D,M,H
+return f.DC(f.a6G(w?C.a3o:D.bZN))}},D,M,H
 J=c[1]
 A=c[0]
 C=c[2]
@@ -93,7 +93,7 @@ H=c[64]
 B.FD.prototype={
 a0(){var x=A.a([],y.s),w=y.N
 $.y1()
-return new B.ae8(new A.TZ(x,A.A(w,y.S)),A.ai(w),A.ai(w),E.a62,new A.v6())}}
+return new B.ae8(new A.TZ(x,A.A(w,y.S)),A.ai(w),A.ai(w),E.a61,new A.v6())}}
 B.ae8.prototype={
 aB(){this.aS()
 this.P0()},
@@ -170,7 +170,7 @@ if(x.b==null)x.b=$.pF.$0()
 w=s.bJd(d,x.gtH())
 v=t.gaE().a4($.y4(),y.o).gq()
 if(v==null)v=C.CT
-u=B.dz2(w,v,t.ax)
+u=B.dz3(w,v,t.ax)
 if(u!=null&&v.b)A.cSU(u.b)
 t.E(new B.c4D(t,w,u))},
 bd4(){var x,w=this,v=w.w
@@ -213,7 +213,7 @@ B(d){var x,w,v=this,u=null,t=v.w
 v.gaE().U($.y4(),y.o)
 x=A.e_(u,u,u,!0,!0,u,u,1,u,u,u,!1,u,!1,u,u,u,u,!0,u,u,u,u,u,A.o(v.a.d.c,u,u,u,u,u,u,u,u,u),u,u,u,1,u,!0)
 w=v.x
-if(w!=null)w=new A.f8(L.K2,"Sin casos para empezar",w,A.dg(!1,I.aJa,u,new B.c4T(d),u),u)
+if(w!=null)w=new A.f8(L.K2,"Sin casos para empezar",w,A.dg(!1,I.aJ9,u,new B.c4T(d),u),u)
 else if(t==null)w=C.d4
 else w=t.e>=t.b.length?new B.b2d(t,v.z,u):v.bCA(d,t)
 return A.dx(x,u,w,u,!1,u,u)},
@@ -225,12 +225,12 @@ p=o.r
 p.toString
 p=C.e.b7(t/p,0,1)
 t=w.db<=10?C.ca:u.d
-C.b.t(q,A.a([C.S,A.an(A.a([D.bBZ,C.bX,s,C.aJ,A.aL(A.oy(m.O(0.2),t,v,v,p),1)],l),C.m,v,C.i,C.j,0,v,v)],l))}q.push(C.a_)
-q.push(A.o(o.c,v,v,v,v,v,D.cZR,v,v,v))
+C.b.t(q,A.a([C.S,A.an(A.a([D.bBY,C.bX,s,C.aJ,A.aL(A.oy(m.O(0.2),t,v,v,p),1)],l),C.m,v,C.i,C.j,0,v,v)],l))}q.push(C.a_)
+q.push(A.o(o.c,v,v,v,v,v,D.cZQ,v,v,v))
 t=o.d
-if(t.length!==0){s=A.a([C.ak],l)
+if(t.length!==0){s=A.a([C.al],l)
 for(p=t.length,x=0;x<t.length;t.length===p||(0,A.y)(t),++x)s.push(A.o("\u2022 "+t[x],v,v,v,v,v,v,v,v,v))
-C.b.t(q,s)}q.push(C.bq)
+C.b.t(q,s)}q.push(C.bz)
 if(o.b===E.ud)C.b.t(q,w.buP(d,e,o))
 else C.b.t(q,w.bco(d,e,o))
 return A.eG(q,K.qg,v,!1)},
@@ -247,7 +247,7 @@ p=A.a([A.o(s.b,l,l,l,l,l,l,l,l,l)],i)
 if(!q||s.a===j.f)C.b.t(p,A.a([C.a3,A.o(s.d,l,l,l,l,l,new A.Z(!0,v,l,l,l,l,13,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l),l,l,l)],i))
 r=A.c5(l,A.W(p,C.y,l,C.i,C.j,0,C.k),C.v,l,l,new A.bo(l,l,new A.fm(o,o,o,o),new A.e0(r,r,r,r),l,l,l,C.a1),l,l,l,C.eA,l,l,l)}h.push(new A.V(C.cS,r,l))}if(!u){if(j.f==null)x="Se acab\xf3 el tiempo."
 else x=j.d?"Decisi\xf3n correcta.":"Decisi\xf3n incorrecta."
-x=A.a([A.o(x,l,l,l,l,l,A.ac(l,l,j.d?F.eR:C.ca,l,l,l,l,l,l,l,l,l,l,l,C.a6,l,l,!0,l,l,l,l,l,l,l,l),l,l,l),C.ak,A.o(f.y,l,l,l,l,l,l,l,l,l),C.S,new G.RE(e.b[e.e],f.z,l)],i)
+x=A.a([A.o(x,l,l,l,l,l,A.ac(l,l,j.d?F.eR:C.ca,l,l,l,l,l,l,l,l,l,l,l,C.a6,l,l,!0,l,l,l,l,l,l,l,l),l,l,l),C.al,A.o(f.y,l,l,l,l,l,l,l,l,l),C.S,new G.RE(e.b[e.e],f.z,l)],i)
 n=m.at
 if(n!=null)C.b.t(x,A.a([C.S,new A.H5(n,!1,new A.bi(""+e.e+"-"+e.f,y.O))],i))
 x.push(C.S)
@@ -264,16 +264,16 @@ if(u){n=q.d
 if(n)m=t.l(0,p)?"\u2713 Necesario y lo pediste.":"Necesario: falt\xf3 pedirlo."
 else m=t.l(0,p)?"No era necesario.":"Bien: no hac\xeda falta."
 p=n===t.l(0,p)?F.eR:C.ca
-o.push(new A.V(D.bsn,A.o(m,k,k,k,k,k,new A.Z(!0,p,k,k,k,k,12.5,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k),k,k,k),k))}g.push(new A.qg(k,k,k,k,C.fg,A.W(o,C.F,k,C.i,C.j,0,C.k),k))}g.push(C.ak)
-if(v){x=A.fg(C.a0A,k,D.d4Y,s.a===0?k:new B.c4N(l),k)
-g.push(A.bZ(C.a4,A.a([x,A.dg(!1,D.d0O,k,t.a===0?k:l.gbd3(),k)],h),C.a8,8,8))}else C.b.t(g,A.a([A.o("Pediste "+i.c+" necesarios, "+i.d+" innecesarios y te faltaron "+i.e+".",k,k,k,k,k,C.ch,k,k,k),C.ak,A.o(f.y,k,k,k,k,k,k,k,k,k),C.S,new G.RE(e.b[e.e],f.z,k),C.S,A.dg(!1,H.Q7,k,l.gaD9(),k)],h))
+o.push(new A.V(D.bsm,A.o(m,k,k,k,k,k,new A.Z(!0,p,k,k,k,k,12.5,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k,k),k,k,k),k))}g.push(new A.qg(k,k,k,k,C.fg,A.W(o,C.F,k,C.i,C.j,0,C.k),k))}g.push(C.al)
+if(v){x=A.fg(C.a0z,k,D.d4X,s.a===0?k:new B.c4N(l),k)
+g.push(A.bZ(C.a4,A.a([x,A.dg(!1,D.d0N,k,t.a===0?k:l.gbd3(),k)],h),C.a8,8,8))}else C.b.t(g,A.a([A.o("Pediste "+i.c+" necesarios, "+i.d+" innecesarios y te faltaron "+i.e+".",k,k,k,k,k,C.ch,k,k,k),C.al,A.o(f.y,k,k,k,k,k,k,k,k,k),C.S,new G.RE(e.b[e.e],f.z,k),C.S,A.dg(!1,H.Q7,k,l.gaD9(),k)],h))
 if(v&&t.a===0)g.push(new A.V(C.fG,A.o("Marca los estudios y pulsa \xabSolicitar\xbb para ver sus resultados.",k,k,k,k,k,A.ac(k,k,j.w,k,k,k,k,k,k,k,k,12.5,k,k,k,k,k,!0,k,k,k,k,k,k,k,k),k,k,k),k))
 return g}}
 B.b2d.prototype={
 B(d){var x,w,v,u,t,s=null,r=A.aS(d),q=this.c,p=q.c,o=p.length,n=q.a===C.lK?"Guardia terminada":"Investigaci\xf3n terminada"
 n=A.o(n,s,s,s,s,s,A.M(d).ok.f,s,s,s)
 x=o===1?"decisi\xf3n":"decisiones"
-x=A.a([E.E0,C.aG,n,C.ak,A.o(""+o+" "+x+": "+q.gakB()+" correctas.",s,s,s,s,s,s,s,s,s)],y.p)
+x=A.a([E.E0,C.aG,n,C.al,A.o(""+o+" "+x+": "+q.gakB()+" correctas.",s,s,s,s,s,s,s,s,s)],y.p)
 if(C.b.cn(p,new B.cCq()))x.push(A.o("Se te acab\xf3 el tiempo en "+new A.ax(p,new B.cCr(),A.a3(p).i("ax<1>")).gu(0)+".",s,s,s,s,s,s,s,s,s))
 for(n=q.d,w=n.length,v=0;v<n.length;n.length===w||(0,A.y)(n),++v){u=n[v]
 x.push(A.o("Estudios: "+u.c+" necesarios, "+u.d+" innecesarios, "+u.e+" faltantes.",s,s,s,s,s,s,s,s,s))}x.push(C.S)
@@ -282,7 +282,7 @@ x.push(A.o(n,s,s,s,s,s,A.ac(s,s,r.w,s,s,s,s,s,s,s,s,12.5,s,s,s,s,s,!0,s,s,s,s,s,
 x.push(C.aG)
 for(q=q.b,n=q.length,w=A.a3(p).i("ax<1>"),v=0;v<n;++v){t=q[v]
 x.push(new A.qg(s,s,s,s,C.cS,new A.eQ(s,A.o(t.d,s,s,s,s,s,s,s,s,s),A.o(""+new A.ax(p,new B.cCs(t),w).gu(0)+" de "+new A.ax(p,new B.cCt(t),w).gu(0)+" correctas",s,s,s,s,s,s,s,s,s),s,s,s,s,s,s,s,s,!0,s,s,s,!1,s,s,s,!1,s,s,s,s,s,s,s,s,!0,s,s),s))}x.push(C.a_)
-x.push(new A.cd(C.aK,s,s,A.dg(!1,D.d38,s,new B.cCu(d),s),s))
+x.push(new A.cd(C.aK,s,s,A.dg(!1,D.d37,s,new B.cCu(d),s),s))
 return A.eG(x,M.IG,s,!1)}}
 B.be5.prototype={
 bJd(d,e){var x,w,v,u,t,s=this,r=s.b,q=r[s.e].r[s.f]
@@ -298,7 +298,7 @@ w=v==null?null:v.c
 t=new A.BS(r.a,q.a,q.f,w===!0,e,d)
 x.push(t)
 return t},
-bYZ(d){var x,w,v,u,t,s=this,r=s.b,q=r[s.e].r[s.f]
+bZ_(d){var x,w,v,u,t,s=this,r=s.b,q=r[s.e].r[s.f]
 if(q.b!==E.ud)throw A.q(A.ak("Este paso no pide estudios."))
 x=q.x
 w=A.a3(x)
@@ -356,7 +356,7 @@ x.at=this.c},
 $S:0}
 B.c4E.prototype={
 $0(){var x=this.a
-return x.as=this.b.bYZ(A.dI(x.ch,y.N))},
+return x.as=this.b.bZ_(A.dI(x.ch,y.N))},
 $S:0}
 B.c4I.prototype={
 $0(){},
@@ -441,12 +441,12 @@ x(B.be5,A.F)})()
 A.fv(b.typeUniverse,JSON.parse('{"FD":{"J":[],"f":[]},"ae8":{"a7":["FD"]},"b2d":{"a0":[],"f":[]}}'))
 var y=(function rtii(){var x=A.N
 return{o:x("be<oB>"),K:x("BT"),T:x("yo"),r:x("T<pl>"),c:x("w<BS>"),X:x("w<BU>"),s:x("w<h>"),p:x("w<f>"),H:x("eR"),N:x("h"),O:x("bi<h>"),S:x("e"),n:x("~")}})();(function constants(){var x=a.makeConstList
-D.bsn=new A.aa(16,0,16,10)
-D.bBZ=new A.aF(C.v5,18,null,null,null)
-D.cwR=new A.dw("dato_falto","Lee la explicaci\xf3n con calma: \xbfqu\xe9 dato se te pas\xf3?",C.bf,null)
-D.bZO=x([C.ahR,D.cwR],A.N("w<dw>"))
-D.cZR=new A.Z(!0,null,null,null,null,null,16,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.d0O=new A.L("Termin\xe9 de pedir estudios",null,null,null,null,null,null,null,null,null,null)
-D.d38=new A.L("Volver al simulador",null,null,null,null,null,null,null,null,null,null)
-D.d4Y=new A.L("Solicitar",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["+MXRNjmoZKAJ9Ql3WEKmAsl8J44="]=a.current})($__dart_deferred_initializers__);
+D.bsm=new A.aa(16,0,16,10)
+D.bBY=new A.aF(C.v5,18,null,null,null)
+D.cwQ=new A.dw("dato_falto","Lee la explicaci\xf3n con calma: \xbfqu\xe9 dato se te pas\xf3?",C.bf,null)
+D.bZN=x([C.ahQ,D.cwQ],A.N("w<dw>"))
+D.cZQ=new A.Z(!0,null,null,null,null,null,16,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.d0N=new A.L("Termin\xe9 de pedir estudios",null,null,null,null,null,null,null,null,null,null)
+D.d37=new A.L("Volver al simulador",null,null,null,null,null,null,null,null,null,null)
+D.d4X=new A.L("Solicitar",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["Kv3FywlZRV9EE8YKDZqDIFzVWIk="]=a.current})($__dart_deferred_initializers__);

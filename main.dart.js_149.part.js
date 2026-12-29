@@ -1,9 +1,9 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,L,M,G,N,H,B={Uk:function Uk(d){this.a=d},
-dBh(){return new B.Nu(null)},
-d53(d){return new B.Fu(d,null)},
-dGG(){var x,w,v=A.A(y.N,y.c)
-for(x=0;x<9;++x){w=D.a7t[x]
+dBi(){return new B.Nu(null)},
+d54(d){return new B.Fu(d,null)},
+dGH(){var x,w,v=A.A(y.N,y.c)
+for(x=0;x<9;++x){w=D.a7s[x]
 v.n(0,w.a,new A.cG(C.cp,$.al()))}return new B.aQ2(v,A.a([],y.E))},
 Nu:function Nu(d){this.a=d},
 bGK:function bGK(d){this.a=d},
@@ -84,17 +84,17 @@ if(J.aw(e)!==A.Y(this))return!1
 return e instanceof B.Uk&&e.a===this.a},
 gJ(d){return A.ad(A.Y(this),A.tG(this.a),C.a,C.a,C.a,C.a,C.a,C.a,C.a,C.a,C.a,C.a,C.a,C.a,C.a,C.a,C.a,C.a,C.a,C.a)},
 k(d){var x="<optimized out>#"
-if(A.Y(this)===D.d8p)return"["+(x+A.cb(this.a))+"]"
+if(A.Y(this)===D.d8o)return"["+(x+A.cb(this.a))+"]"
 return"[ObjectKey "+(x+A.cb(this.a))+"]"}}
 B.Nu.prototype={
-cG(d,e){var x,w,v,u=null,t=A.aS(d),s=e.U($.d35(),y.J).gq()
+cG(d,e){var x,w,v,u=null,t=A.aS(d),s=e.U($.d36(),y.J).gq()
 if(s==null)s=C.fP
-x=A.aC(d,C.aW,y.w).w.a.a<600?12:24
-w=A.e_(u,u,u,!0,!0,u,u,1,u,u,u,!1,u,!1,u,u,u,u,!0,u,u,u,u,u,M.aJk,u,u,u,1,u,!0)
-v=A.awQ("cases-fab",C.is,D.d0F,new B.bGK(d))
+x=A.aC(d,C.aU,y.w).w.a.a<600?12:24
+w=A.e_(u,u,u,!0,!0,u,u,1,u,u,u,!1,u,!1,u,u,u,u,!0,u,u,u,u,u,M.aJj,u,u,u,1,u,!0)
+v=A.awQ("cases-fab",C.is,D.d0E,new B.bGK(d))
 return A.dx(w,u,new A.es(e.U($.cUo(),y.x),new B.bGL(x,t,s,d),u,y.F),u,!1,v,u)}}
 B.Fu.prototype={
-a0(){return B.dGG()}}
+a0(){return B.dGH()}}
 B.aQ2.prototype={
 aB(){this.aS()
 this.Yo()},
@@ -224,7 +224,7 @@ x=8
 return A.d(new E.a52(r.gaE().a4($.aH(),y.n)).aKR(0,m.b,m.a,!1),$async$In)
 case 8:q=g
 o=d.a
-d.sbL(e!=null?E.a6a(o.a,e,null,null,q.a):E.cWU(o.a,A.GY(q.a,"","")))
+d.sbL(e!=null?E.a6a(o.a,e,null,null,q.a):E.cWV(o.a,A.GY(q.a,"","")))
 s.push(7)
 x=6
 break
@@ -267,7 +267,7 @@ default:x=4
 break}break
 case 5:t=u.c
 t.toString
-E.d0S(t,d.a.a,e)
+E.d0T(t,d.a.a,e)
 x=4
 break
 case 6:d.sbL(E.a6b(d.a.a,e,e-1))
@@ -280,7 +280,7 @@ case 8:t=u.c
 t.toString
 s=q[e]
 x=11
-return A.d(E.d_N(t,s.d,s.e),$async$J4)
+return A.d(E.d_O(t,s.d,s.e),$async$J4)
 case 11:r=h
 if(r==null||u.c==null){x=1
 break}d.sbL(E.a6a(d.a.a,e,r.a,r.b,null))
@@ -298,7 +298,7 @@ case 1:return A.l(v,w)}})
 return A.m($async$J4,w)},
 B(d){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null,e=A.aS(d)
 if(!g.z)return C.ww
-x=A.aC(d,C.aW,y.w).w.a.a<600?12:24
+x=A.aC(d,C.aU,y.w).w.a.a<600?12:24
 w=g.y
 v=g.gaF_()
 u=w==null
@@ -311,11 +311,11 @@ u=!u
 if(u&&!v)r.push(A.ca(f,f,f,C.qF,f,f,f,new B.c3k(g),f,f,f,"Borrar",f))
 t=A.e_(r,f,f,!0,!0,f,f,1,f,f,f,!1,f,!1,f,f,f,f,!0,f,f,f,f,f,t,f,f,f,1,f,!0)
 r=A.a([],s)
-if(v)r.push(new A.dU(A.an(A.a([A.aQ(G.og,e.d,f,f),C.bj,H.YK],s),C.m,f,C.i,C.j,0,f,f),C.b1,18,f,!0,f,f))
+if(v)r.push(new A.dU(A.an(A.a([A.aQ(G.og,e.d,f,f),C.bj,H.YJ],s),C.m,f,C.i,C.j,0,f,f),C.b1,18,f,!0,f,f))
 else r.push(A.o("Usa datos ficticios. Las secciones vac\xedas no se muestran.",f,f,f,f,f,A.ac(f,f,e.w,f,f,f,f,f,f,f,f,12.5,f,f,f,f,f,!0,f,f,f,f,f,f,f,f),f,f,f))
 r.push(C.a_)
 for(q=g.w,p=!v,o=0;o<9;++o){n={}
-m=D.a7t[o]
+m=D.a7s[o]
 n.a=null
 l=n.a=m.a
 k=q.h(0,l)
@@ -328,10 +328,10 @@ i=A.dS(f,C.C,!1,f,!0,C.K,f,A.dZ(),k,f,f,f,f,f,2,new A.fa(f,f,f,m.b,f,f,f,f,f,f,f
 h=q.h(0,n.a)
 h.toString
 r.push(new A.V(C.hL,A.W(A.a([i,new A.nx(new B.c3m(n,g),f,h,f)],s),C.F,f,C.i,C.j,0,C.k),f))}C.b.t(r,g.bCi(d,v))
-if(u&&p)r.push(new A.cd(C.aK,f,f,A.hZ(C.is,f,D.d2r,new B.c3n(d,w),f),f))
+if(u&&p)r.push(new A.cd(C.aK,f,f,A.hZ(C.is,f,D.d2q,new B.c3n(d,w),f),f))
 u=A.eG(A.a([new F.jl(A.W(r,C.F,f,C.i,C.j,0,C.k),760,f)],s),new A.aa(x,12,x,32),f,!1)
 if(v)s=f
-else s=A.h4(!0,new A.V(new A.aa(x,8,x,12),new F.jl(A.fG(f,H.a0h,f,D.d2U,g.Q?f:new B.c3o(g),f),760,f),f),!1,C.U,!0,!0)
+else s=A.h4(!0,new A.V(new A.aa(x,8,x,12),new F.jl(A.fG(f,H.a0g,f,D.d2T,g.Q?f:new B.c3o(g),f),760,f),f),!1,C.U,!0,!0)
 return A.dx(t,f,u,s,!1,f,f)},
 bCi(d,e){var x,w,v,u,t,s,r,q,p,o,n,m=this,l=null,k=A.aS(d)
 if(e&&m.x.length===0)return C.kT
@@ -343,12 +343,12 @@ if(u)v.push(A.o("Opcional. Informaci\xf3n que llega despu\xe9s (estudios, evoluc
 v.push(C.S)
 for(t=m.x,s=0;r=t.length,s<r;++s){r=t[s]
 q=A.a([new A.e6(1,C.bb,A.o("Etapa "+(s+2),l,l,l,l,l,C.ch,l,l,l),l)],w)
-if(u){p=A.ca(l,l,l,I.a0r,l,l,l,s===0?l:new B.c3b(x,s),l,l,l,"Subir",l)
-C.b.t(q,A.a([p,A.ca(l,l,l,I.a0f,l,l,l,s===t.length-1?l:new B.c3c(x,s),l,l,l,"Bajar",l),A.ca(l,l,l,C.qF,l,l,l,new B.c3d(m,s),l,l,l,"Quitar etapa",l)],w))}p=A.dS(l,C.C,!1,l,!0,C.K,l,A.dZ(),t[s].a,l,l,l,l,l,2,D.bEB,C.Q,!0,l,l,!0,l,!1,l,C.aH,l,l,l,l,l,l,l,l,l,1,l,l,!1,"\u2022",l,l,l,l,l,!1,l,l,e,l,!0,l,C.aO,l,l,l,l,l,l,l,l,l,l,l,l,!0,C.Z,l,C.aS,l,l,l,l)
+if(u){p=A.ca(l,l,l,I.a0q,l,l,l,s===0?l:new B.c3b(x,s),l,l,l,"Subir",l)
+C.b.t(q,A.a([p,A.ca(l,l,l,I.a0e,l,l,l,s===t.length-1?l:new B.c3c(x,s),l,l,l,"Bajar",l),A.ca(l,l,l,C.qF,l,l,l,new B.c3d(m,s),l,l,l,"Quitar etapa",l)],w))}p=A.dS(l,C.C,!1,l,!0,C.K,l,A.dZ(),t[s].a,l,l,l,l,l,2,D.bEA,C.Q,!0,l,l,!0,l,!1,l,C.aH,l,l,l,l,l,l,l,l,l,1,l,l,!1,"\u2022",l,l,l,l,l,!1,l,l,e,l,!0,l,C.aO,l,l,l,l,l,l,l,l,l,l,l,l,!0,C.Z,l,C.aS,l,l,l,l)
 o=t[s]
 if(e)n=l
 else n=A.ca(l,l,l,K.vc,l,l,l,m.as?l:new B.c3e(m,s),l,l,l,"Agregar imagen",l)
-v.push(new A.V(C.dX,new A.dU(A.W(A.a([new A.ei(C.ad,C.i,C.j,C.m,l,C.k,l,0,q,l),p,C.S,A.dS(l,C.C,!1,l,!0,C.K,l,A.dZ(),o.b,l,l,l,l,l,2,new A.fa(l,l,l,"Informaci\xf3n de la etapa",l,l,l,l,l,l,l,l,l,l,l,l,l,!0,!0,!1,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,n,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,!0,l,!0,l,l,l),C.Q,!0,l,l,!0,l,!1,l,C.aH,l,l,l,l,l,l,l,l,l,l,2,l,!1,"\u2022",l,l,l,l,l,!1,l,l,e,l,!0,l,C.aO,l,l,l,l,l,l,l,l,l,l,l,l,!0,C.Z,l,C.aS,l,l,l,l),new A.nx(new B.c3f(m,s),l,t[s].b,l)],w),C.F,l,C.i,C.j,0,C.k),C.b1,18,l,!1,l,l),new B.Uk(r)))}if(u&&r<20)v.push(new A.cd(C.aK,l,l,A.fg(C.is,l,D.d3T,new B.c3g(m),l),l))
+v.push(new A.V(C.dX,new A.dU(A.W(A.a([new A.ei(C.ad,C.i,C.j,C.m,l,C.k,l,0,q,l),p,C.S,A.dS(l,C.C,!1,l,!0,C.K,l,A.dZ(),o.b,l,l,l,l,l,2,new A.fa(l,l,l,"Informaci\xf3n de la etapa",l,l,l,l,l,l,l,l,l,l,l,l,l,!0,!0,!1,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,n,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,!0,l,!0,l,l,l),C.Q,!0,l,l,!0,l,!1,l,C.aH,l,l,l,l,l,l,l,l,l,l,2,l,!1,"\u2022",l,l,l,l,l,!1,l,l,e,l,!0,l,C.aO,l,l,l,l,l,l,l,l,l,l,l,l,!0,C.Z,l,C.aS,l,l,l,l),new A.nx(new B.c3f(m,s),l,t[s].b,l)],w),C.F,l,C.i,C.j,0,C.k),C.b1,18,l,!1,l,l),new B.Uk(r)))}if(u&&r<20)v.push(new A.cd(C.aK,l,l,A.fg(C.is,l,D.d3S,new B.c3g(m),l),l))
 v.push(C.S)
 return v}}
 B.ake.prototype={}
@@ -358,13 +358,13 @@ $0(){return A.aI(this.a).bs("/evaluacion/caso/nuevo",null,y.X)},
 $S:0}
 B.bGL.prototype={
 $1(d){var x,w,v,u,t,s,r,q,p,o,n,m,l=this,k=null,j=J.aG(d)
-if(j.ga6(d))j=D.btK
+if(j.ga6(d))j=D.btJ
 else{x=l.a
 w=y.p
 v=A.a([],w)
 for(j=j.gaa(d),u=l.d,t=l.c,s=l.b.d,r=y.s;j.p();){q=j.gD()
 p=q.ay!=null
-o=A.aQ(p?G.og:N.a_F,s,k,k)
+o=A.aQ(p?G.og:N.a_E,s,k,k)
 n=A.o(q.b,k,k,k,k,k,k,k,k,k)
 m=A.a([],r)
 if(p)m.push("Caso de Maison Noir")
@@ -494,22 +494,22 @@ w(A.ij,[B.c3m,B.c3j,B.c3h,B.c3f,B.c38])
 x(B.ake,A.F)})()
 A.fv(b.typeUniverse,JSON.parse('{"Uk":{"ny":[],"lC":[]},"Nu":{"J":[],"f":[]},"Fu":{"J":[],"f":[]},"aQ2":{"a7":["Fu"]}}'))
 var y=(function rtii(){var x=A.N
-return{x:x("be<B<ia>>"),J:x("be<D<h,e>>"),F:x("es<B<ia>>"),W:x("w<Fw>"),s:x("w<h>"),p:x("w<f>"),E:x("w<ake>"),w:x("hf"),n:x("eR"),N:x("h"),c:x("cG"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
-D.btK=new A.f8(L.a_d,"Sin casos todav\xeda","Un caso agrupa varias preguntas sobre el mismo paciente ficticio. Cr\xe9alo aqu\xed o imp\xf3rtalo en un archivo JSON junto con sus preguntas.",null,null)
-D.bEB=new A.fa(null,null,null,"T\xedtulo de la etapa (opcional)",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
-D.cJm=new A.I("title","T\xedtulo")
-D.cJW=new A.I("specialty","Especialidad")
-D.cJZ=new A.I("topic","Tema")
-D.cIb=new A.I("description","Presentaci\xf3n")
-D.cJk=new A.I("history","Antecedentes")
-D.cKd=new A.I("physical_exam","Exploraci\xf3n f\xedsica")
-D.cHY=new A.I("vital_signs","Signos vitales")
-D.cIp=new A.I("labs","Laboratorio y gabinete")
-D.cIn=new A.I("images","Im\xe1genes")
-D.a7t=x([D.cJm,D.cJW,D.cJZ,D.cIb,D.cJk,D.cKd,D.cHY,D.cIp,D.cIn],A.N("w<+(h,h)>"))
-D.d0F=new A.L("Nuevo caso",null,null,null,null,null,null,null,null,null,null)
-D.d2r=new A.L("Nueva pregunta de este caso",null,null,null,null,null,null,null,null,null,null)
-D.d2U=new A.L("Guardar caso",null,null,null,null,null,null,null,null,null,null)
-D.d3T=new A.L("Agregar etapa",null,null,null,null,null,null,null,null,null,null)
-D.d8p=A.c8("Uk")})()};
-(a=>{a["ygmLIV3RFjFCKrQ1Eb2aDmdrCS8="]=a.current})($__dart_deferred_initializers__);
+return{x:x("be<B<i9>>"),J:x("be<D<h,e>>"),F:x("es<B<i9>>"),W:x("w<Fw>"),s:x("w<h>"),p:x("w<f>"),E:x("w<ake>"),w:x("hf"),n:x("eR"),N:x("h"),c:x("cG"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
+D.btJ=new A.f8(L.a_c,"Sin casos todav\xeda","Un caso agrupa varias preguntas sobre el mismo paciente ficticio. Cr\xe9alo aqu\xed o imp\xf3rtalo en un archivo JSON junto con sus preguntas.",null,null)
+D.bEA=new A.fa(null,null,null,"T\xedtulo de la etapa (opcional)",null,null,null,null,null,null,null,null,null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,!0,null,null,null,null,null)
+D.cJl=new A.I("title","T\xedtulo")
+D.cJV=new A.I("specialty","Especialidad")
+D.cJY=new A.I("topic","Tema")
+D.cIa=new A.I("description","Presentaci\xf3n")
+D.cJj=new A.I("history","Antecedentes")
+D.cKc=new A.I("physical_exam","Exploraci\xf3n f\xedsica")
+D.cHX=new A.I("vital_signs","Signos vitales")
+D.cIo=new A.I("labs","Laboratorio y gabinete")
+D.cIm=new A.I("images","Im\xe1genes")
+D.a7s=x([D.cJl,D.cJV,D.cJY,D.cIa,D.cJj,D.cKc,D.cHX,D.cIo,D.cIm],A.N("w<+(h,h)>"))
+D.d0E=new A.L("Nuevo caso",null,null,null,null,null,null,null,null,null,null)
+D.d2q=new A.L("Nueva pregunta de este caso",null,null,null,null,null,null,null,null,null,null)
+D.d2T=new A.L("Guardar caso",null,null,null,null,null,null,null,null,null,null)
+D.d3S=new A.L("Agregar etapa",null,null,null,null,null,null,null,null,null,null)
+D.d8o=A.c8("Uk")})()};
+(a=>{a["Mwi5uYunpAzi++pOMn+IyiAavDw="]=a.current})($__dart_deferred_initializers__);

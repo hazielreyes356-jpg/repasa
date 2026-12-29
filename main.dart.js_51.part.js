@@ -8,8 +8,8 @@ _.b=d
 _.c=e
 _.d=f
 _.a=g},amS:function amS(){},
-dE9(d){return new C.Ip(d,null)},
-cZE(d){var x
+dEa(d){return new C.Ip(d,null)},
+cZF(d){var x
 if(B.d.a5(d,100)===0)x=""+B.d.aF(d,100)
 else{x=B.e.k(d/100)
 x=A.az(x,".",",")}return x},
@@ -126,7 +126,7 @@ c7i:function c7i(d){this.a=d},
 am9:function am9(){},
 amW:function amW(){},
 amX:function amX(){},
-d57(d){var x
+d58(d){var x
 switch(d.a){case 3:x=B.T
 break
 case 2:x=B.N
@@ -136,7 +136,7 @@ break
 case 0:x=B.bf
 break
 default:x=null}return x},
-dbG(d){var x
+dbH(d){var x
 if(d>=20)x=100
 else if(d>=10)x=50
 else x=d>=5?25:0
@@ -213,7 +213,7 @@ C.ab0.prototype={
 a0(){return new C.b1M(null,null)}}
 C.b1M.prototype={
 gyz(){var x,w=this,v=w.d
-if(v===$){x=A.c2(null,D.XA,null,1,null,w)
+if(v===$){x=A.c2(null,D.Xz,null,1,null,w)
 w.d!==$&&A.au()
 w.d=x
 v=x}return v},
@@ -266,7 +266,7 @@ this.hu()}}
 C.Ip.prototype={
 a0(){var x=null,w=A.a([],y.s),v=y.N
 $.y1()
-return new C.akq(new A.TZ(w,A.A(v,y.S)),B.fI,A.ai(v),D.bUo,new A.v6(),A.iS(!0,"survival",!0,!0,x,x,!1),A.v0(0,x,x),$,x,x)}}
+return new C.akq(new A.TZ(w,A.A(v,y.S)),B.fI,A.ai(v),D.bUn,new A.v6(),A.iS(!0,"survival",!0,!0,x,x,!1),A.v0(0,x,x),$,x,x)}}
 C.akq.prototype={
 gZZ(){var x,w=this,v=w.k4
 if(v===$){x=A.c2(null,B.Iy,null,1,null,w)
@@ -332,7 +332,7 @@ return A.d(s.gf2().ig(),$async$tc)
 case 11:n=a5
 m=A.ai(f)
 for(p=J.a4(t.a.d.a);p.p();){l=p.gD()
-J.F3(m,n.jo(l))}k=m
+J.F3(m,n.jp(l))}k=m
 if(J.aV(t.a.d.a)===1){p=J.eM(t.a.d.a)
 a0=n.a.h(0,p)}else a0=null
 j=a0
@@ -413,7 +413,7 @@ else t=!0
 if(t){x=1
 break}t=u.gaE()
 s=t.a4($.aob(),y.l)
-s.u8(d?D.bwX:D.bwY)
+s.u8(d?D.bwW:D.bwX)
 m=t.a4($.aH(),y.o).gm3()
 x=4
 return A.d(u.Ph(),$async$EM)
@@ -428,7 +428,7 @@ case 1:return A.l(v,w)}})
 return A.m($async$EM,w)},
 agf(){var x=this
 if(x.x!==B.e3||x.y)return
-x.gaE().a4($.aob(),y.l).u8(D.bwZ)
+x.gaE().a4($.aob(),y.l).u8(D.bwY)
 x.E(new C.cCP(x))
 x.avd()},
 bzR(){var x,w,v,u=this
@@ -475,13 +475,13 @@ l=r.db
 if(l!=null)l.aA()
 r.db=A.cZ(B.zm,new C.cCz(r))
 n=r.gaE().a4($.aob(),y.l)
-if(p.d)n.u8(D.bwW)
-else if(p.c<0){n.u8(B.Zu)
+if(p.d)n.u8(D.bwV)
+else if(p.c<0){n.u8(B.Zt)
 if(r.dy.c){l=r.c
 l.toString
 l=A.uL(l)}else l=!1
 if(l){r.gZZ().nf(0)
-A.a4K()}}else if(p.c>0)n.u8(D.bwV)
+A.a4K()}}else if(p.c>0)n.u8(D.bwU)
 x=p.b.a<=0?8:10
 break
 case 8:x=11
@@ -570,13 +570,13 @@ return B.bJ}v.yg(B.v1)
 return B.bJ}w=A.a6([B.ov,B.jn,B.ow,B.qs,B.ox,B.v1,B.oy,B.od,B.mj,B.jn,B.jB,B.qs,B.mk,B.v1,B.jC,B.od],y.v,y.I).h(0,x)
 if(w!=null){v.yg(w)
 return B.bJ}return B.cw},
-B(d){var x,w=this,v=null,u=w.w,t=u!=null,s=!t||u.x,r=A.kk(w.gaE()),q=A.dgX(r.r,D.bUp),p=y.p
+B(d){var x,w=this,v=null,u=w.w,t=u!=null,s=!t||u.x,r=A.kk(w.gaE()),q=A.dgY(r.r,D.bUo),p=y.p
 p=A.a([A.De(0,new G.WB(w.a.d.b.a,0.7,v)),A.W(A.a([w.boC(d,r),A.aL(A.h4(!0,w.bD9(d,r),!1,B.U,!0,!1),1)],p),B.m,v,B.i,B.j,0,B.k)],p)
 x=!1
 if(t)if(!u.x){t=u.r.a
 t=t>0&&t<=2}else t=x
 else t=x
-if(t)p.push(D.bDI)
+if(t)p.push(D.bDH)
 p.push(new A.f9(!0,A.jC(w.gZZ(),new C.cCU(w),v),v))
 return new A.pP(q,A.zM(s,A.lx(!0,v,A.dx(v,B.e9,new A.d4(B.b6,v,B.c3,B.K,p,v),v,!1,v,v),v,v,v,w.k1,!0,v,v,v,w.gbDb(),v,v),new C.cCV(w),y.K),v)},
 boC(d,e){var x,w,v,u,t,s,r,q,p,o,n,m=this,l=null,k=m.w,j=k==null,i=j?l:k.r,h=i==null,g=h?l:i.c
@@ -589,13 +589,13 @@ j=A.a([B.q.O(0.65),B.q.O(0.2)],y.O)
 v=A.pB(m.a.d.b.a).a.O(0.5)
 u=A.ca(l,l,l,B.jr,l,l,l,new C.cCN(m,d),l,l,l,"Salir",l)
 t=y.p
-s=A.aL(A.W(A.a([A.o(m.fx,l,1,B.V,l,l,A.cY(B.ar,18,1.2,700),l,l,l),D.d1F],t),B.y,l,B.i,B.j,0,B.k),1)
+s=A.aL(A.W(A.a([A.o(m.fx,l,1,B.V,l,l,A.cY(B.ar,18,1.2,700),l,l,l),D.d1E],t),B.y,l,B.i,B.j,0,B.k),1)
 r=h?l:i.d
 if(r==null)r=0
 q=A.b9(20)
 p=A.dN(B.z.O(0.6),B.u,1)
 o=h?l:i.d
-r=A.aZ(l,l,l,A.c5(l,A.o(""+(o==null?0:o)+" XP",l,l,l,l,l,D.cZ6,l,l,l),B.v,l,l,new A.bo(l,l,p,q,l,l,l,B.a1),l,l,l,D.bs0,l,l,l),!1,l,l,l,!1,l,!1,l,l,l,l,l,l,l,l,l,l,l,"Experiencia de la partida "+r,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,B.E,l)
+r=A.aZ(l,l,l,A.c5(l,A.o(""+(o==null?0:o)+" XP",l,l,l,l,l,D.cZ5,l,l,l),B.v,l,l,new A.bo(l,l,p,q,l,l,l,B.a1),l,l,l,D.bs_,l,l,l),!1,l,l,l,!1,l,!1,l,l,l,l,l,l,l,l,l,l,l,"Experiencia de la partida "+r,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,B.E,l)
 q=m.a.d.b.a
 p=A.o("Modo "+q.d,l,l,l,l,l,l,l,l,l)
 q=A.an(A.a([u,s,r,B.aJ,A.vY(l,A.pB(q).a,p,A.ac(l,l,A.pB(q).b,l,l,l,l,l,l,l,l,l,l,l,B.a6,l,l,!0,l,l,l,l,l,l,l,l),l)],t),B.m,l,B.i,B.j,0,l,l)
@@ -613,20 +613,20 @@ r=""+g
 p=""+x
 h=h?l:i.f
 if(h==null)h=0
-h=A.o(r+" respondidas \xb7 "+p+" restantes \xb7 racha "+h,l,l,l,l,l,D.aI8,l,l,l)
+h=A.o(r+" respondidas \xb7 "+p+" restantes \xb7 racha "+h,l,l,l,l,l,D.aI7,l,l,l)
 o=A.b9(4)
 n=A.pB(s.a)
-return A.c5(l,A.h4(!1,new A.V(D.bte,A.W(A.a([q,B.a3,new A.V(D.bs3,A.an(A.a([u,B.mI,A.aL(A.aZ(l,l,l,A.W(A.a([h,B.dA,new C.b1O(s,i,l),B.a3,A.jF(o,A.oy(B.r.O(0.12),n.a,5,l,w),B.bh)],t),B.eS,l,B.i,B.j,0,B.k),!1,l,l,l,!1,l,!1,l,l,l,l,l,l,l,l,l,l,l,"Progreso de la partida: "+r+" respondidas, "+p+" restantes",l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,B.E,l),1)],t),B.m,l,B.i,B.j,0,l,l),l)],t),B.y,l,B.i,B.j,0,B.k),l),!1,B.U,!0,!0),B.v,l,l,new A.bo(l,l,new A.fm(B.X,B.X,new A.aJ(v,1,B.u,-1),B.X),l,l,new A.de(B.ba,B.aX,B.ao,j,l,l),l,B.a1),l,l,l,l,l,l,l)},
+return A.c5(l,A.h4(!1,new A.V(D.btd,A.W(A.a([q,B.a3,new A.V(D.bs2,A.an(A.a([u,B.mI,A.aL(A.aZ(l,l,l,A.W(A.a([h,B.dA,new C.b1O(s,i,l),B.a3,A.jF(o,A.oy(B.r.O(0.12),n.a,5,l,w),B.bh)],t),B.eS,l,B.i,B.j,0,B.k),!1,l,l,l,!1,l,!1,l,l,l,l,l,l,l,l,l,l,l,"Progreso de la partida: "+r+" respondidas, "+p+" restantes",l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,B.E,l),1)],t),B.m,l,B.i,B.j,0,l,l),l)],t),B.y,l,B.i,B.j,0,B.k),l),!1,B.U,!0,!0),B.v,l,l,new A.bo(l,l,new A.fm(B.X,B.X,new A.aJ(v,1,B.u,-1),B.X),l,l,new A.de(B.ba,B.aX,B.ao,j,l,l),l,B.a1),l,l,l,l,l,l,l)},
 bD9(a3,a4){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0=this,a1=null,a2=a0.as
 if(a2!=null)return A.ce(new A.V(B.eB,A.o("No se pudo iniciar: "+A.v(a2),a1,a1,a1,a1,a1,a1,a1,a1,a1),a1),a1,a1)
 x=a0.w
 if(x==null||a0.x==null)return B.d4
-switch(a0.x.a){case 2:if(x.x&&x.r.c===0)return A.ce(new A.V(B.eB,A.W(A.a([D.bDe,B.a_,D.d1T,B.S,D.d2f,B.aG,A.mg(L.aJa,a1,new C.cCE(a3),a1)],y.p),B.m,a1,B.i,B.w,0,B.k),a1),a1,a1)
+switch(a0.x.a){case 2:if(x.x&&x.r.c===0)return A.ce(new A.V(B.eB,A.W(A.a([D.bDd,B.a_,D.d1S,B.S,D.d2e,B.aG,A.mg(L.aJ9,a1,new C.cCE(a3),a1)],y.p),B.m,a1,B.i,B.w,0,B.k),a1),a1,a1)
 return new C.b0v(x,a0.go,a4.as,new C.cCF(a0,a3),a1)
-case 1:return A.ce(new A.V(B.eB,A.W(A.a([D.bCY,B.a_,D.d31,B.S,D.d3E,B.aG,A.fG(a1,D.bBo,a1,D.d3R,a0.gbcg(),a1)],y.p),B.m,a1,B.i,B.w,0,B.k),a1),a1,a1)
+case 1:return A.ce(new A.V(B.eB,A.W(A.a([D.bCX,B.a_,D.d30,B.S,D.d3D,B.aG,A.fG(a1,D.bBn,a1,D.d3Q,a0.gbcg(),a1)],y.p),B.m,a1,B.i,B.w,0,B.k),a1),a1,a1)
 case 0:a2=x.b.db
 a2.toString
-w=A.aC(a3,B.aW,y.w).w.a.a>=1100
+w=A.aC(a3,B.aU,y.w).w.a.a>=1100
 v=a0.at
 u=a0.gaE().U($.lk(),y.n)
 t=A.mE(u.a)!=null?a0.ax:a1
@@ -635,9 +635,9 @@ else s=!0
 if(s)r=a1
 else{s=t==null
 q=s?a1:A.aqU(t.c)
-if(q==null)q=A.aqU(C.d57(v.a))
+if(q==null)q=A.aqU(C.d58(v.a))
 s=s?a1:t.b
-if(s==null)s=C.d57(v.a).c
+if(s==null)s=C.d58(v.a).c
 if(v==null)p=a1
 else{o=A.a([],y.s)
 if(v.d){p=v.e
@@ -646,13 +646,13 @@ if(p<0)o.push("\u2212"+A.pc(-p)+" \u2665")
 else if(p>0)o.push("+"+A.pc(p)+" \u2665")
 else o.push("Sin cambios en la vida")}p=v.x
 n=p>0?" \xb7 racha +"+p+" %":""
-o.push(v.y?"+"+v.r+" XP ("+v.f+" \xd7 "+C.cZE(a0.a.d.b.as)+n+")":"0 XP: esta tarjeta ya dio XP hoy")
+o.push(v.y?"+"+v.r+" XP ("+v.f+" \xd7 "+C.cZF(a0.a.d.b.as)+n+")":"0 XP: esta tarjeta ya dio XP hoy")
 p=B.b.ao(o," \xb7 ")}m=a0.cx
 l=w?160:64
 r=A.aqT(w?210:280,p,q,s,m,l,u)}k=A.aS(a3).a
 j=a0.aVu(a2,a0.y)
-s=A.i8(a3,B.o2)
-q=A.i8(a3,B.Iv)
+s=A.i7(a3,B.o2)
+q=A.i7(a3,B.Iv)
 p=a2.a
 m=a0.y
 l=y.W
@@ -669,13 +669,13 @@ q=A.a([],s)
 if(x.r.c===0){p=a0.a.d.b
 B.b.t(q,A.a([new C.b0t(p,A.pB(p.a),a1),B.a_],s))}p=a0.a
 q.push(k?new A.Ou(e,a1,A.pB(p.d.b.a).a,a1):new A.rQ(a4.z,e,B.m1,A.pB(p.d.b.a).a,a1))
-d=A.jv(B.cm,A.e3(A.ce(new A.cf(B.lw,A.W(q,B.m,a1,B.i,B.j,0,B.k),a1),a1,a1),a0.k3,B.Q,a1,D.bsz,a1,a1,B.af),B.Q,!1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a2,a1,a1,a1,a1,a1,a1,a1,a1,a1,!1,B.cV)
+d=A.jv(B.cm,A.e3(A.ce(new A.cf(B.lw,A.W(q,B.m,a1,B.i,B.j,0,B.k),a1),a1,a1),a0.k3,B.Q,a1,D.bsy,a1,a1,B.af),B.Q,!1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a2,a1,a1,a1,a1,a1,a1,a1,a1,a1,!1,B.cV)
 a2=A.a([],s)
-if(!w){q=A.i8(a3,B.Y)
-a2.push(A.K2(B.W,r==null?B.apI:new A.V(B.XZ,new A.cd(B.aK,a1,a1,r,a1),a1),B.aw,q))}s=A.a([],s)
+if(!w){q=A.i7(a3,B.Y)
+a2.push(A.K2(B.W,r==null?B.apH:new A.V(B.XY,new A.cd(B.aK,a1,a1,r,a1),a1),B.aw,q))}s=A.a([],s)
 if(w)s.push(A.aY(new A.cd(B.aX,a1,a1,r,a1),a1,300))
 s.push(A.aL(d,1))
-if(w)s.push(B.apG)
+if(w)s.push(B.apF)
 a2.push(A.aL(A.an(s,B.m,a1,B.i,B.j,0,a1,a1),1))
 s=a0.k2
 s===$&&A.b()
@@ -687,16 +687,16 @@ a2.push(new A.LB(s,p,a1,a1))
 a2.push(new C.aUs(a0.y,a0.z,a0.Q,a0.gaFJ(),a0.gb8Q(),a1))
 return A.W(a2,B.m,a1,B.i,B.j,0,B.k)}}}
 C.b0t.prototype={
-B(d){var x,w,v,u=null,t=this.c,s=A.pc(t.b),r=C.cZE(t.as),q=t.gIa()
+B(d){var x,w,v,u=null,t=this.c,s=A.pc(t.b),r=C.cZF(t.as),q=t.gIa()
 q=new A.ag(q,new C.cyn(),A.a3(q).i("ag<1,h>")).ao(0," \xb7 ")
 x=B.q.O(0.45)
 w=A.dN(this.d.a.O(0.7),B.u,1)
 v=A.b9(12)
-return A.c5(u,A.o("Modo "+t.a.d+" \xb7 "+s+" \u2665 \xb7 XP \xd7"+r+" \xb7 "+q+". Las reglas de esta partida no cambian aunque modifiques la dificultad en Ajustes.",u,u,u,u,u,D.d_g,u,u,u),B.v,u,u,new A.bo(x,u,w,v,u,u,u,B.a1),u,u,u,B.qf,u,u,1/0)}}
+return A.c5(u,A.o("Modo "+t.a.d+" \xb7 "+s+" \u2665 \xb7 XP \xd7"+r+" \xb7 "+q+". Las reglas de esta partida no cambian aunque modifiques la dificultad en Ajustes.",u,u,u,u,u,D.d_f,u,u,u),B.v,u,u,new A.bo(x,u,w,v,u,u,u,B.a1),u,u,u,B.qf,u,u,1/0)}}
 C.aUs.prototype={
 B(d){var x,w,v,u,t,s,r,q,p=this,o=null
 if(A.aS(d).a)x=p.bce(d)
-else if(!p.c)x=A.aY(A.dg(!1,B.aIT,o,p.f,o),56,1/0)
+else if(!p.c)x=A.aY(A.dg(!1,B.aIS,o,p.f,o),56,1/0)
 else{x=y.p
 w=A.a([],x)
 for(v=!p.d,u=p.e,t=0;t<4;++t){s=B.BS[t]
@@ -704,9 +704,9 @@ r=A.a([],x)
 if(s!==B.jn)r.push(B.aJ)
 q=(u==null?o:u.h(0,s.c))==null?o:A.cP5(u.h(0,s.c).b)
 r.push(new A.e6(1,B.bb,new A.a1M(s,q,s.d+" (tecla "+s.c.c+")",v,new C.chv(p,s),o),o))
-B.b.t(w,r)}x=A.an(w,B.m,o,B.i,B.j,0,o,o)}return A.c5(o,A.h4(!0,A.ce(new A.cf(B.lw,x,o),o,o),!1,B.U,!0,!1),B.v,D.bcz,o,o,o,o,o,B.XY,o,o,o)},
+B.b.t(w,r)}x=A.an(w,B.m,o,B.i,B.j,0,o,o)}return A.c5(o,A.h4(!0,A.ce(new A.cf(B.lw,x,o),o,o),!1,B.U,!0,!1),B.v,D.bcy,o,o,o,o,o,B.XX,o,o,o)},
 bce(d){var x,w,v,u,t,s,r,q,p=this,o=null
-if(!p.c)return A.ce(new A.cf(B.tS,new A.Wr(p.f,A.aC(d,B.aW,y.w).w.a.a>=600,o),o),o,o)
+if(!p.c)return A.ce(new A.cf(B.tS,new A.Wr(p.f,A.aC(d,B.aU,y.w).w.a.a>=600,o),o),o,o)
 x=y.p
 w=A.a([],x)
 for(v=!p.d,u=p.e,t=0;t<4;++t){s=B.BS[t]
@@ -717,30 +717,30 @@ r.push(new A.e6(1,B.bb,new A.Wq(s,q,s.d+" (tecla "+s.c.c+")",v,new C.chu(p,s),o)
 B.b.t(w,r)}return A.an(w,B.m,o,B.i,B.j,0,o,o)}}
 C.b0v.prototype={
 cG(a4,a5){var x,w,v,u,t,s,r,q,p,o,n=this,m=null,l=n.e,k=l.r,j=k.a,i=j<=0,h=l.c,g=h.a,f=A.pB(g),e=i?B.X0:B.q5,d=a5.U($.lk(),y.n),a0=A.mE(d.a),a1=k.e,a2=y.p,a3=A.a([],a2)
-if(i)B.b.t(a3,A.a([D.cFh,D.cFe],a2))
-else a3.push(D.cFc)
+if(i)B.b.t(a3,A.a([D.cFg,D.cFd],a2))
+else a3.push(D.cFb)
 x=a0==null
 w=x?A.anr(e,n.r):a0.Sk(g,a1===0,!i).b
 if(x)x=m
 else{x=a0.aiO(!i)
 x=x==null?m:x.b}w=A.aqT(260,x,e,w,1,130,d)
 x=y.t
-v=A.i8(a4,B.XH)
+v=A.i7(a4,B.XG)
 u=i?"Has ca\xeddo en la Arena":"\xa1Has sobrevivido!"
-v=A.E4(new C.cyo(),A.o(u,m,m,m,m,m,A.cY(i?B.cR:f.a,30,1.2,900),B.ah,m,m),D.aQ5,v,m,new A.bs(0.6,1,x),y.Y)
-j=A.a([w,B.a_,v,B.ak,A.o(i?"Tus tarjetas y tu historial siguen intactos: FSRS registr\xf3 todas tus respuestas.":"Modo "+g.d+" superado.",m,m,m,m,m,B.nk,B.ah,m,m),B.d_,A.hG(new A.V(B.b1,A.W(A.a([n.J7("Modo",g.d+" (\xd7"+C.cZE(h.as)+" XP)"),n.J7("Respuestas",""+k.c),n.J7("Vida restante",A.pc(j)+" de "+A.pc(h.b)+" \u2665"),n.J7("Da\xf1o recibido",A.pc(a1)+" \u2665"),n.J7("Mejor racha sin da\xf1o",""+k.r),n.J7("XP obtenida",""+k.d)],a2),B.m,m,B.i,B.j,0,B.k),m),m,D.Ho,m,m,m)],a2)
+v=A.E4(new C.cyo(),A.o(u,m,m,m,m,m,A.cY(i?B.cR:f.a,30,1.2,900),B.ah,m,m),D.aQ4,v,m,new A.bs(0.6,1,x),y.Y)
+j=A.a([w,B.a_,v,B.al,A.o(i?"Tus tarjetas y tu historial siguen intactos: FSRS registr\xf3 todas tus respuestas.":"Modo "+g.d+" superado.",m,m,m,m,m,B.nk,B.ah,m,m),B.d_,A.hG(new A.V(B.b1,A.W(A.a([n.J7("Modo",g.d+" (\xd7"+C.cZF(h.as)+" XP)"),n.J7("Respuestas",""+k.c),n.J7("Vida restante",A.pc(j)+" de "+A.pc(h.b)+" \u2665"),n.J7("Da\xf1o recibido",A.pc(a1)+" \u2665"),n.J7("Mejor racha sin da\xf1o",""+k.r),n.J7("XP obtenida",""+k.d)],a2),B.m,m,B.i,B.j,0,B.k),m),m,D.Ho,m,m,m)],a2)
 h=n.f
 if(h.length!==0){g=A.o("\xa1Nueva recompensa!",m,m,m,m,m,A.cY(B.z,20,1.2,700),m,m,m)
 a1=A.a([],a2)
 for(w=h.length,v=y.V,u=y.i,t=0;t<h.length;h.length===w||(0,A.y)(h),++t){s=h[t]
-r=A.i8(a4,B.qe)
+r=A.i7(a4,B.qe)
 q=new A.bB(16,16)
 p=new A.aJ(B.z,1,B.u,-1)
 o=A.a([new A.cJ(0,B.aF,B.z.O(0.5),B.t,18)],v)
-a1.push(new A.II(new A.bs(0,1,x),new C.cyp(),A.c5(m,A.W(A.a([D.bDd,A.o(s.b,m,m,m,m,m,B.Q2,B.ah,m,m),A.o(s.c,m,m,m,m,m,B.F5,B.ah,m,m)],a2),B.m,m,B.i,B.j,0,B.k),B.v,m,m,new A.bo(D.Ho,m,new A.fm(p,p,p,p),new A.e0(q,q,q,q),o,m,m,B.a1),m,m,m,B.eA,m,m,180),B.uD,r,m,m,u))}B.b.t(j,A.a([B.aG,g,B.S,A.bZ(B.f6,a1,B.a8,10,10)],a2))}j.push(B.aG)
+a1.push(new A.II(new A.bs(0,1,x),new C.cyp(),A.c5(m,A.W(A.a([D.bDc,A.o(s.b,m,m,m,m,m,B.Q2,B.ah,m,m),A.o(s.c,m,m,m,m,m,B.F5,B.ah,m,m)],a2),B.m,m,B.i,B.j,0,B.k),B.v,m,m,new A.bo(D.Ho,m,new A.fm(p,p,p,p),new A.e0(q,q,q,q),o,m,m,B.a1),m,m,m,B.eA,m,m,180),B.uD,r,m,m,u))}B.b.t(j,A.a([B.aG,g,B.S,A.bZ(B.f6,a1,B.a8,10,10)],a2))}j.push(B.aG)
 j.push(new C.ahh(l.d,i,m))
 j.push(B.d_)
-j.push(A.bZ(B.f6,A.a([A.fG(m,D.bCd,m,D.d6y,n.w,m),A.mg(D.d5y,m,new C.cyq(a4),m),A.mg(B.Q5,m,new C.cyr(a4),m)],a2),B.a8,8,12))
+j.push(A.bZ(B.f6,A.a([A.fG(m,D.bCc,m,D.d6x,n.w,m),A.mg(D.d5x,m,new C.cyq(a4),m),A.mg(B.Q5,m,new C.cyr(a4),m)],a2),B.a8,8,12))
 a3.push(A.ce(A.e3(new A.cf(B.Gr,A.W(j,B.m,m,B.i,B.w,0,B.k),m),m,B.Q,m,B.eB,m,m,B.af),m,m))
 return new A.d4(B.b6,m,B.c3,B.K,a3,m)},
 J7(d,e){var x=null
@@ -758,7 +758,7 @@ B(d){var x,w,v,u,t,s,r=null,q=this.d
 if(q==null)q=new C.abs(this.c.b,0,0,0,0,0,0,0,0)
 x=A.a([],y.s)
 w=this.c
-v=w.z?C.dbG(q.f):0
+v=w.z?C.dbH(q.f):0
 if(v>0)x.push("XP +"+v+" % por racha")
 u=w.y
 if(u>1&&q.a<w.b)x.push("cura en "+(u-B.d.a5(q.x,u))+" \xabBien\xbb")
@@ -766,14 +766,14 @@ if(w.w===0){t=w.x-q.w
 x.push(t>0?"oportunidades: "+t:"sin oportunidades")}w=q.a
 s=w>0&&w<=2
 u=A.a([],y.p)
-if(s)u.push(A.o(w===1?"\xa1Te queda \xbd coraz\xf3n!":"\xa1\xdaltimo coraz\xf3n!",r,r,r,r,r,D.cZu,r,r,r))
-if(x.length!==0)u.push(A.o(B.b.ao(x," \xb7 "),r,r,r,r,r,D.aI8,r,r,r))
+if(s)u.push(A.o(w===1?"\xa1Te queda \xbd coraz\xf3n!":"\xa1\xdaltimo coraz\xf3n!",r,r,r,r,r,D.cZt,r,r,r))
+if(x.length!==0)u.push(A.o(B.b.ao(x," \xb7 "),r,r,r,r,r,D.aI7,r,r,r))
 return A.bZ(B.xe,u,B.a8,0,8)}}
 C.aeN.prototype={
 a0(){return new C.aRx(null,null)}}
 C.aRx.prototype={
 gQT(){var x,w=this,v=w.d
-if(v===$){x=A.c2(null,D.XA,null,1,null,w)
+if(v===$){x=A.c2(null,D.Xz,null,1,null,w)
 w.d!==$&&A.au()
 w.d=x
 v=x}return v},
@@ -845,7 +845,7 @@ q=r>s?s:r}p=q-g
 o=p<0
 n=o?0:d.f+1
 g=h.a
-m=g.z?C.dbG(n):0
+m=g.z?C.dbH(n):0
 l=g.as*(100+m)
 k=a0?B.d.aF(e.e*l+5000,1e4):0
 s=g.w
@@ -883,8 +883,8 @@ x=1
 break
 case 1:return A.l(v,w)}})
 return A.m($async$tl,w)},
-Cc(d){return this.bSg(d)},
-bSg(d){var x=0,w=A.n(y.H),v,u=this,t,s
+Cc(d){return this.bSh(d)},
+bSh(d){var x=0,w=A.n(y.H),v,u=this,t,s
 var $async$Cc=A.j(function(e,f){if(e===1)return A.k(f,w)
 for(;;)switch(x){case 0:if(u.x){x=1
 break}u.x=!0
@@ -986,8 +986,8 @@ $0(){return this.a.x=B.mG},
 $S:0}
 C.cCK.prototype={
 $1(d){var x=null,w=this.a
-w=w!=null?A.W(A.a([A.o("\xab"+w.b+"\xbb",x,x,x,x,x,H.aGx,x,x,x),B.an,D.aJo],y.p),B.y,x,B.i,B.w,0,B.k):D.aJo
-return A.f7(A.a([A.ch(!1,D.d24,x,x,!0,x,x,new C.cCI(d),x,x),A.dg(!1,I.aJ5,x,new C.cCJ(d),x)],y.p),w,x,D.d3A)},
+w=w!=null?A.W(A.a([A.o("\xab"+w.b+"\xbb",x,x,x,x,x,H.aGw,x,x,x),B.an,D.aJn],y.p),B.y,x,B.i,B.w,0,B.k):D.aJn
+return A.f7(A.a([A.ch(!1,D.d23,x,x,!0,x,x,new C.cCI(d),x,x),A.dg(!1,I.aJ4,x,new C.cCJ(d),x)],y.p),w,x,D.d3z)},
 $S:40}
 C.cCI.prototype={
 $0(){A.bh(this.a,!1).bo(!1)
@@ -1017,7 +1017,7 @@ u=v.r
 if(u!=null&&u.a!=null){v=v.x
 v===$&&A.b()
 x=(1-v)*(0.12+0.1*t)}else x=0
-return x<=0?B.jK:new A.cB(new A.bo(w,w,w,w,w,new A.jy(B.W,1.1,B.ao,w,0,A.a([D.WY,D.blD.O(B.e.b7(x,0,0.8))],y.O),E.a7s,w),w,B.a1),B.ay,B.jK,w)},
+return x<=0?B.jK:new A.cB(new A.bo(w,w,w,w,w,new A.jy(B.W,1.1,B.ao,w,0,A.a([D.WY,D.blC.O(B.e.b7(x,0,0.8))],y.O),E.a7r,w),w,B.a1),B.ay,B.jK,w)},
 $S:419}
 C.cCN.prototype={
 $0(){var x=0,w=A.n(y.H),v=this
@@ -1066,9 +1066,9 @@ $0(){return A.aI(this.a).bo(null)},
 $S:0}
 C.cmQ.prototype={
 $2(d,e){var x,w,v,u,t,s,r,q,p,o,n,m=null,l=e.b
-if(l==null)return B.al
+if(l==null)return B.ak
 x=J.aG(l)
-if(x.ga6(l))return D.d1s
+if(x.ga6(l))return D.d1r
 w=x.jZ(l,8).eS(0)
 v=A.o("An\xe1lisis de errores",m,m,m,m,m,A.cY(B.z,18,1.2,700),m,m,m)
 u=y.p
@@ -1082,9 +1082,9 @@ n=r.c
 n=n>1?" \xd7"+n:""
 v.push(new A.V(B.jk,new A.ei(B.ad,B.i,B.j,B.y,m,B.k,m,0,A.a([p,B.bj,new A.e6(1,B.bb,o,m),B.aJ,A.o(q.d+n,m,m,m,m,m,B.eH,m,m,m)],u),m),m))}if(x.gu(l)>w.length)v.push(A.o("\u2026y "+(x.gu(l)-w.length)+" m\xe1s.",m,m,m,m,m,B.eH,m,m,m))
 v.push(B.a_)
-v.push(A.fG(m,D.bDG,m,A.o(this.a.a.e?"Continuar en entrenamiento, sin penalizaciones":"Entrenar estos errores, sin penalizaciones",m,m,m,m,m,m,m,m,m),new C.cmP(d,l),m))
+v.push(A.fG(m,D.bDF,m,A.o(this.a.a.e?"Continuar en entrenamiento, sin penalizaciones":"Entrenar estos errores, sin penalizaciones",m,m,m,m,m,m,m,m,m),new C.cmP(d,l),m))
 v.push(B.a3)
-v.push(D.d4B)
+v.push(D.d4A)
 return A.hG(new A.V(B.b1,A.W(v,B.F,m,B.i,B.j,0,B.k),m),m,D.Ho,m,m,m)},
 $S:1625}
 C.cmP.prototype={
@@ -1095,7 +1095,7 @@ $S:0}
 C.c7i.prototype={
 $2(d,e){var x=null,w=this.a.gQT().x
 w===$&&A.b()
-return new A.cB(new A.bo(x,x,x,x,x,new A.jy(B.W,1.15,B.ao,x,0,A.a([D.WY,D.bfC.O(0.18+0.14*w)],y.O),F.a36,x),x,B.a1),B.ay,B.jK,x)},
+return new A.cB(new A.bo(x,x,x,x,x,new A.jy(B.W,1.15,B.ao,x,0,A.a([D.WY,D.bfB.O(0.18+0.14*w)],y.O),F.a35,x),x,B.a1),B.ay,B.jK,x)},
 $S:1626}
 C.bSV.prototype={
 $0(){var x=0,w=A.n(y.D),v,u=this,t,s,r,q,p,o,n,m
@@ -1164,61 +1164,61 @@ x(C.amW,A.fs)
 x(C.amX,A.abn)})()
 A.fv(b.typeUniverse,JSON.parse('{"avZ":{"lZ":[]},"ab0":{"J":[],"f":[]},"b1M":{"a7":["ab0"]},"aPL":{"aN":[]},"ahh":{"J":[],"f":[]},"aeN":{"J":[],"f":[]},"Ip":{"J":[],"f":[]},"akq":{"a7":["Ip"]},"b0t":{"a0":[],"f":[]},"aUs":{"a0":[],"f":[]},"b0v":{"J":[],"f":[]},"aWG":{"a7":["ahh"]},"b1O":{"a0":[],"f":[]},"aRx":{"a7":["aeN"]}}'))
 var y=(function rtii(){var x=A.N
-return{n:x("i3"),x:x("T<~>"),I:x("us"),V:x("w<cJ>"),O:x("w<u>"),z:x("w<ps>"),u:x("w<hN>"),s:x("w<h>"),p:x("w<f>"),j:x("B<HR>"),v:x("S"),w:x("hf"),K:x("F"),B:x("x3"),o:x("eR"),M:x("Oa"),l:x("I0"),m:x("DN"),N:x("h"),r:x("aKb"),D:x("X8"),i:x("II<P>"),t:x("bs<P>"),W:x("bi<h>"),q:x("EA"),y:x("C"),Y:x("P"),S:x("e"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
-D.aQ5=new C.avZ()
-D.bcz=new A.u(0.9019607843137255,0.06274509803921569,0.07450980392156863,0.09803921568627451,B.f)
-D.bfC=new A.u(1,0.6901960784313725,0,0.09411764705882353,B.f)
+return{n:x("i2"),x:x("T<~>"),I:x("us"),V:x("w<cJ>"),O:x("w<u>"),z:x("w<ps>"),u:x("w<hN>"),s:x("w<h>"),p:x("w<f>"),j:x("B<HR>"),v:x("S"),w:x("hf"),K:x("F"),B:x("x3"),o:x("eR"),M:x("Oa"),l:x("I0"),m:x("DN"),N:x("h"),r:x("aKb"),D:x("X8"),i:x("II<P>"),t:x("bs<P>"),W:x("bi<h>"),q:x("EA"),y:x("C"),Y:x("P"),S:x("e"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
+D.aQ4=new C.avZ()
+D.bcy=new A.u(0.9019607843137255,0.06274509803921569,0.07450980392156863,0.09803921568627451,B.f)
+D.bfB=new A.u(1,0.6901960784313725,0,0.09411764705882353,B.f)
 D.Ho=new A.u(0.9333333333333333,0.08235294117647059,0.09411764705882353,0.12549019607843137,B.f)
-D.blD=new A.u(1,0.8156862745098039,0.06274509803921569,0.12549019607843137,B.f)
+D.blC=new A.u(1,0.8156862745098039,0.06274509803921569,0.12549019607843137,B.f)
 D.WY=new A.u(0,1,0,0,B.f)
-D.XA=new A.bc(14e5)
-D.bs0=new A.aa(10,5,10,5)
-D.bs3=new A.aa(12,0,0,0)
-D.bsz=new A.aa(16,20,16,24)
-D.bte=new A.aa(4,4,12,8)
-D.bwV=new A.Ct(0,"heal")
-D.bwW=new A.Ct(2,"shield")
-D.bwX=new A.Ct(3,"victory")
-D.bwY=new A.Ct(4,"defeat")
-D.bwZ=new A.Ct(5,"reveal")
-D.by3=new A.a5(57900,"MaterialIcons",null,!1)
-D.bBo=new A.aF(D.by3,null,null,null,null)
-D.byz=new A.a5(58659,"MaterialIcons",null,!1)
-D.bCd=new A.aF(D.byz,null,null,null,null)
-D.bCY=new A.aF(B.a05,56,null,null,null)
-D.bDd=new A.aF(B.qB,40,B.z,null,null)
-D.byM=new A.a5(59099,"MaterialIcons",null,!1)
-D.bDe=new A.aF(D.byM,56,null,null,null)
-D.bDG=new A.aF(K.a_W,null,null,null,null)
-D.dd0=new C.aeN(null)
-D.bDI=new A.f9(!0,D.dd0,null)
-D.bUo=x([],y.z)
-D.bUp=x([],A.N("w<kM<@>>"))
-D.cSK=new C.ab0(null)
-D.cFc=new A.nE(0,0,0,0,null,null,D.cSK,null)
-D.btz=new A.FZ(4,60,1.4,null)
-D.cFe=new A.nE(0,0,0,0,null,null,D.btz,null)
-D.bkd=new A.u(0.5333333333333333,0,0,0,B.f)
-D.bon=new A.yu(D.bkd,!0,null,null)
-D.cFh=new A.nE(0,0,0,0,null,null,D.bon,null)
-D.cZ6=new A.Z(!0,B.z,null,null,null,null,null,B.bx,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.bfr=new A.u(1,1,0.35294117647058826,0.37254901960784315,B.f)
-D.cZu=new A.Z(!0,D.bfr,null,null,null,null,12,B.bx,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.bjU=new A.u(1,0.9098039215686274,0.9176470588235294,0.9333333333333333,B.f)
-D.d_g=new A.Z(!0,D.bjU,null,null,null,null,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.aI8=new A.Z(!0,E.Wx,null,null,null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.d1s=new A.L("Sin errores en esta ronda.",null,B.iR,B.ah,null,null,null,null,null,null,null)
-D.d1F=new A.L("Modo supervivencia",null,B.F5,null,null,null,null,null,null,null,null)
-D.aI3=new A.Z(!0,null,null,null,null,null,20,B.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.d1T=new A.L("No hay tarjetas pendientes ahora",null,D.aI3,null,null,null,null,null,null,null,null)
-D.d24=new A.L("Seguir",null,null,null,null,null,null,null,null,null,null)
-D.d2f=new A.L("La partida no se ha contado. Vuelve cuando tengas repasos o tarjetas nuevas.",null,null,B.ah,null,null,null,null,null,null,null)
-D.d31=new A.L("Has despejado la Arena por ahora",null,D.aI3,null,null,null,null,null,null,null,null)
-D.d3A=new A.L("\xbfAbandonar la partida?",null,null,null,null,null,null,null,null,null,null)
-D.d3E=new A.L("Quedan tarjetas en aprendizaje que volver\xe1n en unos minutos. Puedes esperar o reclamar la victoria.",null,null,B.ah,null,null,null,null,null,null,null)
-D.d3R=new A.L("Reclamar victoria",null,null,null,null,null,null,null,null,null,null)
-D.d4B=new A.L("Pr\xe1ctica sin corazones ni temporizador: no cambia tus intervalos de FSRS.",null,B.eH,B.ah,null,null,null,null,null,null,null)
-D.d5y=new A.L("Ver progreso",null,null,null,null,null,null,null,null,null,null)
-D.aJo=new A.L("Se registrar\xe1 como abandonada. Tus respuestas ya est\xe1n guardadas en tu programaci\xf3n de estudio.",null,null,null,null,null,null,null,null,null,null)
-D.d6y=new A.L("Otra partida",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["hRA/UOqgyLTYGsgiW1Gbhgo0kgU="]=a.current})($__dart_deferred_initializers__);
+D.Xz=new A.bc(14e5)
+D.bs_=new A.aa(10,5,10,5)
+D.bs2=new A.aa(12,0,0,0)
+D.bsy=new A.aa(16,20,16,24)
+D.btd=new A.aa(4,4,12,8)
+D.bwU=new A.Ct(0,"heal")
+D.bwV=new A.Ct(2,"shield")
+D.bwW=new A.Ct(3,"victory")
+D.bwX=new A.Ct(4,"defeat")
+D.bwY=new A.Ct(5,"reveal")
+D.by2=new A.a5(57900,"MaterialIcons",null,!1)
+D.bBn=new A.aF(D.by2,null,null,null,null)
+D.byy=new A.a5(58659,"MaterialIcons",null,!1)
+D.bCc=new A.aF(D.byy,null,null,null,null)
+D.bCX=new A.aF(B.a04,56,null,null,null)
+D.bDc=new A.aF(B.qB,40,B.z,null,null)
+D.byL=new A.a5(59099,"MaterialIcons",null,!1)
+D.bDd=new A.aF(D.byL,56,null,null,null)
+D.bDF=new A.aF(K.a_V,null,null,null,null)
+D.dd_=new C.aeN(null)
+D.bDH=new A.f9(!0,D.dd_,null)
+D.bUn=x([],y.z)
+D.bUo=x([],A.N("w<kM<@>>"))
+D.cSJ=new C.ab0(null)
+D.cFb=new A.nE(0,0,0,0,null,null,D.cSJ,null)
+D.bty=new A.FZ(4,60,1.4,null)
+D.cFd=new A.nE(0,0,0,0,null,null,D.bty,null)
+D.bkc=new A.u(0.5333333333333333,0,0,0,B.f)
+D.bom=new A.yu(D.bkc,!0,null,null)
+D.cFg=new A.nE(0,0,0,0,null,null,D.bom,null)
+D.cZ5=new A.Z(!0,B.z,null,null,null,null,null,B.bw,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.bfq=new A.u(1,1,0.35294117647058826,0.37254901960784315,B.f)
+D.cZt=new A.Z(!0,D.bfq,null,null,null,null,12,B.bw,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.bjT=new A.u(1,0.9098039215686274,0.9176470588235294,0.9333333333333333,B.f)
+D.d_f=new A.Z(!0,D.bjT,null,null,null,null,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.aI7=new A.Z(!0,E.Wx,null,null,null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.d1r=new A.L("Sin errores en esta ronda.",null,B.iR,B.ah,null,null,null,null,null,null,null)
+D.d1E=new A.L("Modo supervivencia",null,B.F5,null,null,null,null,null,null,null,null)
+D.aI2=new A.Z(!0,null,null,null,null,null,20,B.a6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.d1S=new A.L("No hay tarjetas pendientes ahora",null,D.aI2,null,null,null,null,null,null,null,null)
+D.d23=new A.L("Seguir",null,null,null,null,null,null,null,null,null,null)
+D.d2e=new A.L("La partida no se ha contado. Vuelve cuando tengas repasos o tarjetas nuevas.",null,null,B.ah,null,null,null,null,null,null,null)
+D.d30=new A.L("Has despejado la Arena por ahora",null,D.aI2,null,null,null,null,null,null,null,null)
+D.d3z=new A.L("\xbfAbandonar la partida?",null,null,null,null,null,null,null,null,null,null)
+D.d3D=new A.L("Quedan tarjetas en aprendizaje que volver\xe1n en unos minutos. Puedes esperar o reclamar la victoria.",null,null,B.ah,null,null,null,null,null,null,null)
+D.d3Q=new A.L("Reclamar victoria",null,null,null,null,null,null,null,null,null,null)
+D.d4A=new A.L("Pr\xe1ctica sin corazones ni temporizador: no cambia tus intervalos de FSRS.",null,B.eH,B.ah,null,null,null,null,null,null,null)
+D.d5x=new A.L("Ver progreso",null,null,null,null,null,null,null,null,null,null)
+D.aJn=new A.L("Se registrar\xe1 como abandonada. Tus respuestas ya est\xe1n guardadas en tu programaci\xf3n de estudio.",null,null,null,null,null,null,null,null,null,null)
+D.d6x=new A.L("Otra partida",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["6an36NnKoqwkyNEVZzIK+GJE3oM="]=a.current})($__dart_deferred_initializers__);

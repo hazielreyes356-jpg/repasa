@@ -1,15 +1,15 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var A,C,H,F,E,I,K,L,B={
-dv6(){return new B.G1(null)},
-d_q(d){var x
-switch(d.a){case 0:x=M.a_S
+dv7(){return new B.G1(null)},
+d_r(d){var x
+switch(d.a){case 0:x=M.a_R
 break
-case 1:x=D.bAP
+case 1:x=D.bAO
 break
 case 2:x=C.Ar
 break
 default:x=null}return x},
-dgx(d,e){var x
+dgy(d,e){var x
 switch(d.a){case 0:x=e.e
 break
 case 1:x=e.d
@@ -19,8 +19,8 @@ break
 default:x=null}return x},
 cJh(d){var x=I.b7i(d),w=C.c.e_(x,",")
 return w<0?x:C.c.a2(x,0,w)},
-dVS(d,e){var x=null
-return A.dY(x,x,!0,x,new B.cSh(A.aC(d,C.aW,y.w).w.a.a<640,e),d,x,!0,!0,y.H)},
+dVT(d,e){var x=null
+return A.dY(x,x,!0,x,new B.cSh(A.aC(d,C.aU,y.w).w.a.a<640,e),d,x,!0,!0,y.H)},
 G1:function G1(d){this.a=d},
 aTe:function aTe(){var _=this
 _.w=null
@@ -87,12 +87,12 @@ G=c[84]
 B.G1.prototype={
 a0(){return new B.aTe()}}
 B.aTe.prototype={
-B(d){var x=null,w=A.aS(d),v=this.gaE().U($.d3i(),y.a),u=A.aC(d,C.aW,y.w).w.a.a<600?12:24
-return A.dx(A.e_(A.a([A.ca(x,x,x,G.Kt,x,x,x,new B.cbt(d),x,x,x,"Informe de rendimiento",x)],y.p),x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,G.aJ4,x,x,x,1,x,!0),x,A.a0z(v,new B.cbu(this,u,w,d),new B.cbv(),new B.cbw(),!1),x,!1,x,x)}}
+B(d){var x=null,w=A.aS(d),v=this.gaE().U($.d3j(),y.a),u=A.aC(d,C.aU,y.w).w.a.a<600?12:24
+return A.dx(A.e_(A.a([A.ca(x,x,x,G.Kt,x,x,x,new B.cbt(d),x,x,x,"Informe de rendimiento",x)],y.p),x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,G.aJ3,x,x,x,1,x,!0),x,A.a0z(v,new B.cbu(this,u,w,d),new B.cbv(),new B.cbw(),!1),x,!1,x,x)}}
 B.aTf.prototype={
-B(d){var x,w,v,u,t,s,r,q,p=null,o=A.aS(d),n=this.c,m=B.dgx(n.gaj(),o),l=n.ax,k=A.b9(18),j=y.p,i=A.a([A.aQ(B.d_q(n.gaj()),m,n.gaj().c,20),C.bX,A.o(n.gaj().c,p,p,p,p,p,A.ac(p,p,m,p,p,p,p,p,p,p,p,p,p,p,C.a6,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],j)
+B(d){var x,w,v,u,t,s,r,q,p=null,o=A.aS(d),n=this.c,m=B.dgy(n.gaj(),o),l=n.ax,k=A.b9(18),j=y.p,i=A.a([A.aQ(B.d_r(n.gaj()),m,n.gaj().c,20),C.bX,A.o(n.gaj().c,p,p,p,p,p,A.ac(p,p,m,p,p,p,p,p,p,p,p,p,p,p,C.a6,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],j)
 if(n.gajO()){x=o.e
-C.b.t(i,A.a([C.bj,A.aQ(L.Kb,x,p,18),C.f3,new A.dq(1,C.aV,A.o("Fallada estando seguro",p,p,C.V,p,p,A.ac(p,p,x,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p),p)],j))}i.push(C.mJ)
+C.b.t(i,A.a([C.bj,A.aQ(L.Kb,x,p,18),C.f3,new A.dq(1,C.aW,A.o("Fallada estando seguro",p,p,C.V,p,p,A.ac(p,p,x,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p),p)],j))}i.push(C.mJ)
 x=o.w
 i.push(A.aQ(C.qy,x,p,p))
 i=A.an(i,C.m,p,C.i,C.j,0,p,p)
@@ -109,9 +109,9 @@ q=r===1?"vez":"veces"
 s.push("Fallada "+r+" "+q)
 s.push("\xfaltimo error: "+B.cJh(n.r))
 s.push("tu respuesta: "+n.e+" \xb7 correcta: "+w.c)
-x=A.a([i,C.ak,v,C.a3,A.o(C.b.ao(s," \xb7 "),p,p,p,p,p,A.ac(p,p,x,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],j)
+x=A.a([i,C.al,v,C.a3,A.o(C.b.ao(s," \xb7 "),p,p,p,p,p,A.ac(p,p,x,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],j)
 if(l!=null){i=o.d
-w=A.aQ(D.bzC,i,p,16)
+w=A.aQ(D.bzB,i,p,16)
 u=A.a([],u)
 v=l.d
 if(v!=null)u.push(v.d)
@@ -149,7 +149,7 @@ break}q=o.az(y.q).f
 o=r.c
 o.toString
 A.bh(o,!1).fF()
-q.wa(D.cSG)
+q.wa(D.cSF)
 s.push(6)
 x=5
 break
@@ -169,7 +169,7 @@ break
 case 6:case 1:return A.l(v,w)
 case 2:return A.k(t.at(-1),w)}})
 return A.m($async$Z8,w)},
-B(a2){var x,w,v,u,t,s=this,r=null,q=A.aS(a2),p=s.a.d,o=p.d,n=B.dgx(p.gaj(),q),m=p.Q,l=p.b!=null||p.c!=null,k=y.p,j=A.e_(A.a([A.ca(r,r,r,C.AJ,r,r,r,new B.cbC(a2),r,r,r,"Cerrar",r)],k),r,r,!0,!1,r,r,1,r,r,r,!1,r,!1,r,r,r,r,!0,r,r,r,r,r,D.d6V,r,r,r,1,r,!0),i=A.an(A.a([A.aQ(B.d_q(p.gaj()),n,r,r),C.bX,A.o(p.gaj().c,r,r,r,r,r,A.ac(r,r,n,r,r,r,r,r,r,r,r,16,r,r,C.a6,r,r,!0,r,r,r,r,r,r,r,r),r,r,r)],k),C.m,r,C.i,C.j,0,r,r),h=p.w,g=h===1?"vez":"veces",f=p.x,e=f===1?"intento":"intentos",d=B.cJh(p.f),a0=B.cJh(p.r),a1=B.cJh(p.y)
+B(a2){var x,w,v,u,t,s=this,r=null,q=A.aS(a2),p=s.a.d,o=p.d,n=B.dgy(p.gaj(),q),m=p.Q,l=p.b!=null||p.c!=null,k=y.p,j=A.e_(A.a([A.ca(r,r,r,C.AJ,r,r,r,new B.cbC(a2),r,r,r,"Cerrar",r)],k),r,r,!0,!1,r,r,1,r,r,r,!1,r,!1,r,r,r,r,!0,r,r,r,r,r,D.d6U,r,r,r,1,r,!0),i=A.an(A.a([A.aQ(B.d_r(p.gaj()),n,r,r),C.bX,A.o(p.gaj().c,r,r,r,r,r,A.ac(r,r,n,r,r,r,r,r,r,r,r,16,r,r,C.a6,r,r,!0,r,r,r,r,r,r,r,r),r,r,r)],k),C.m,r,C.i,C.j,0,r,r),h=p.w,g=h===1?"vez":"veces",f=p.x,e=f===1?"intento":"intentos",d=B.cJh(p.f),a0=B.cJh(p.r),a1=B.cJh(p.y)
 switch(p.z.a){case 0:x="correcta"
 break
 case 1:x="incorrecta"
@@ -181,7 +181,7 @@ if(w==null)w="sin registrar"
 w=A.a(["Fallada "+h+" "+g+" de "+f+" "+e,"primer error: "+d,"\xfaltimo error: "+a0,"\xfaltimo intento: "+a1+" ("+A.v(x)+")","confianza en el \xfaltimo error: "+w],y.s)
 if(p.gaj()!==C.m2)w.push("aciertos seguidos desde el \xfaltimo error: "+p.at+" de 2")
 h=q.w
-w=A.a([i,C.ak,A.o(C.b.ao(w," \xb7 "),r,r,r,r,r,A.ac(r,r,h,r,r,r,r,r,r,r,r,13,r,r,r,r,r,!0,r,r,r,r,r,r,r,r),r,r,r)],k)
+w=A.a([i,C.al,A.o(C.b.ao(w," \xb7 "),r,r,r,r,r,A.ac(r,r,h,r,r,r,r,r,r,r,r,13,r,r,r,r,r,!0,r,r,r,r,r,r,r,r),r,r,r)],k)
 if(o.gA8().length!==0)C.b.t(w,A.a([C.a3,A.o(o.gA8(),r,r,r,r,r,A.ac(r,r,h,r,r,r,r,r,r,r,r,13,r,r,r,r,r,!0,r,r,r,r,r,r,r,r),r,r,r)],k))
 w.push(C.a_)
 k=o.cx
@@ -194,19 +194,19 @@ if(e===f)d=E.w8
 else d=e===g?E.Nf:E.rq
 w.push(new F.Hk(e,u.b,d,r,r))}w.push(new F.Ge(o,g,r,r))
 w.push(C.fo)
-w.push(D.cOa)
-w.push(C.ak)
+w.push(D.cO9)
+w.push(C.al)
 w.push(A.o("Tipo de error: lo eliges t\xfa; la app no asigna causas.",r,r,r,r,r,A.ac(r,r,h,r,r,r,r,r,r,r,r,13,r,r,r,r,r,!0,r,r,r,r,r,r,r,r),r,r,r))
 w.push(C.S)
 k=s.gaIU()
 i=A.a([D.bqx],y.C)
-for(h=y.D,v=0;v<9;++v){t=C.a5c[v]
+for(h=y.D,v=0;v<9;++v){t=C.a5b[v]
 i.push(new A.ba(t,A.o(t.d,r,r,r,r,r,r,r,r,r),C.ai,r,h))}w.push(new A.cV("Tipo de error",k,i,new B.cbD(s),r,y.v))
 w.push(C.a_)
-w.push(A.dS(r,C.C,!1,r,!0,C.K,r,A.dZ(),s.gaf0(),r,r,r,r,r,2,D.bED,C.Q,!0,r,r,!0,r,!1,r,C.aH,r,r,r,r,r,r,r,5000,r,8,3,r,!1,"\u2022",r,r,r,r,r,!1,r,r,!1,r,!0,r,C.aO,r,r,r,r,r,r,r,r,r,r,r,r,!0,C.Z,r,C.aS,r,r,r,r))
+w.push(A.dS(r,C.C,!1,r,!0,C.K,r,A.dZ(),s.gaf0(),r,r,r,r,r,2,D.bEC,C.Q,!0,r,r,!0,r,!1,r,C.aH,r,r,r,r,r,r,r,5000,r,8,3,r,!1,"\u2022",r,r,r,r,r,!1,r,r,!1,r,!0,r,C.aO,r,r,r,r,r,r,r,r,r,r,r,r,!0,C.Z,r,C.aS,r,r,r,r))
 w.push(C.S)
-w.push(new A.cd(C.cj,r,r,A.fG(r,D.bBO,r,D.d6K,s.y||!l?r:s.gbgn(),r),r))
-return A.dx(j,r,A.eG(w,N.Y7,r,!1),r,!1,r,r)}}
+w.push(new A.cd(C.cj,r,r,A.fG(r,D.bBN,r,D.d6J,s.y||!l?r:s.gbgn(),r),r))
+return A.dx(j,r,A.eG(w,N.Y6,r,!1),r,!1,r,r)}}
 var z=a.updateTypes(["T<~>()"])
 B.cbt.prototype={
 $0(){return A.aI(this.a).bs("/evaluacion/informe",null,y.X)},
@@ -236,10 +236,10 @@ t=n.c.w
 s=A.o("Cada pregunta que respondiste mal en un examen terminado (las que dejaste en blanco no cuentan como error). Se da por recuperada cuando la aciertas en 2 ex\xe1menes distintos seguidos despu\xe9s del \xfaltimo error; una respuesta incorrecta o en blanco reinicia la cuenta.",m,m,m,m,m,A.ac(m,m,t,m,m,m,m,m,m,m,m,m,m,m,m,m,m,!0,m,m,m,m,m,m,m,m),m,m,m)
 q=y.p
 p=A.a([A.lW(m,m,A.o("Todos ("+A.v(k.$1(m))+")",m,m,m,m,m,m,m,m,m),new B.cbo(w),w.w==null,m,m)],q)
-for(v=0;v<3;++v){o=D.bJm[v]
-p.push(A.lW(A.aQ(B.d_q(o),m,m,18),m,A.o(o.c+" ("+A.v(k.$1(o))+")",m,m,m,m,m,m,m,m,m),new B.cbp(w,o),w.w===o,m,m))}p.push(A.boe(D.d3c,new B.cbq(w),w.x))
+for(v=0;v<3;++v){o=D.bJl[v]
+p.push(A.lW(A.aQ(B.d_r(o),m,m,18),m,A.o(o.c+" ("+A.v(k.$1(o))+")",m,m,m,m,m,m,m,m,m),new B.cbp(w,o),w.w===o,m,m))}p.push(A.boe(D.d3b,new B.cbq(w),w.x))
 w=A.a([s,C.a_,A.bZ(C.a4,p,C.a8,8,8)],q)
-if(r>0)C.b.t(w,A.a([C.a_,new A.cd(C.aK,m,m,A.wl(A.aQ(Q.anz(C.jl),m,m,m),m,D.d5i,new B.cbr(n.d)),m)],q))
+if(r>0)C.b.t(w,A.a([C.a_,new A.cd(C.aK,m,m,A.wl(A.aQ(Q.anz(C.jl),m,m,m),m,D.d5h,new B.cbr(n.d)),m)],q))
 w.push(C.a_)
 if(l.length===0)w.push(A.o("No tienes errores en ex\xe1menes terminados.",m,m,m,m,m,A.ac(m,m,t,m,m,m,m,m,m,m,m,m,m,m,m,m,m,!0,m,m,m,m,m,m,m,m),m,m,m))
 else{s=j.length
@@ -282,11 +282,11 @@ $0(){var x=C.jl.gq0().aka(C.Lm)
 return A.aI(this.a).bs("/evaluacion/nuevo?modo=exam_recovery",new A.rM(x,"Reconquista: falladas"),y.X)},
 $S:0}
 B.cby.prototype={
-$0(){return B.dVS(this.a,this.b)},
+$0(){return B.dVT(this.a,this.b)},
 $S:0}
 B.cSh.prototype={
 $1(d){var x=null,w=this.b
-return this.a?A.d6g(x,new B.SR(w,x)):A.Su(x,x,new A.cf(D.aOk,new B.SR(w,x),x),x,x,x,x,C.mF,x,x,x)},
+return this.a?A.d6h(x,new B.SR(w,x)):A.Su(x,x,new A.cf(D.aOj,new B.SR(w,x),x),x,x,x,x,C.mF,x,x,x)},
 $S:463}
 B.cbz.prototype={
 $0(){return this.a.y=!0},
@@ -314,20 +314,20 @@ w(B.aTf,A.a0)})()
 A.fv(b.typeUniverse,JSON.parse('{"SR":{"J":[],"f":[]},"G1":{"J":[],"f":[]},"aTe":{"a7":["G1"]},"aTf":{"a0":[],"f":[]},"aft":{"a7":["SR"]}}'))
 var y=(function rtii(){var x=A.N
 return{a:x("be<wV>"),D:x("ba<nn?>"),C:x("w<ba<nn?>>"),Y:x("w<wc>"),s:x("w<h>"),p:x("w<f>"),v:x("cV<nn?>"),w:x("hf"),n:x("eR"),q:x("EA"),X:x("F?"),H:x("~")}})();(function constants(){var x=a.makeConstList
-D.aOk=new A.as(0,760,0,820)
-D.d40=new A.L("Sin elegir",null,null,null,null,null,null,null,null,null,null)
-D.bqx=new A.ba(null,D.d40,C.ai,null,y.D)
-D.bzC=new A.a5(62440,"MaterialIcons",null,!1)
-D.bAP=new A.a5(983605,"MaterialIcons",null,!1)
-D.bAC=new A.a5(983334,"MaterialIcons",null,!1)
-D.bBO=new A.aF(D.bAC,null,null,null,null)
-D.bED=new A.fa(null,null,null,"Nota",null,null,null,null,null,null,null,"Por qu\xe9 me equivoqu\xe9, qu\xe9 confund\xed y qu\xe9 debo recordar",null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,C.rr,!0,null,null,null,null,null)
-D.bJm=x([C.zR,C.zQ,C.m2],A.N("w<G2>"))
-D.cOa=new A.fQ("Tus notas",null,O.Kk,null)
-D.d3y=new A.L("Nota guardada.",null,null,null,null,null,null,null,null,null,null)
-D.cSG=new A.xd(D.d3y,null,null,null,null,null,null,null,null,null,null,null,null,C.jj,!1,null,null,null,C.K,null)
-D.d3c=new A.L("Solo falladas estando seguro",null,null,null,null,null,null,null,null,null,null)
-D.d5i=new A.L("Practicar las falladas en la Reconquista",null,null,null,null,null,null,null,null,null,null)
-D.d6K=new A.L("Guardar nota",null,null,null,null,null,null,null,null,null,null)
-D.d6V=new A.L("Error",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["aF70Y1yZ+WdaOhwDzFBw9p9DoJk="]=a.current})($__dart_deferred_initializers__);
+D.aOj=new A.as(0,760,0,820)
+D.d4_=new A.L("Sin elegir",null,null,null,null,null,null,null,null,null,null)
+D.bqx=new A.ba(null,D.d4_,C.ai,null,y.D)
+D.bzB=new A.a5(62440,"MaterialIcons",null,!1)
+D.bAO=new A.a5(983605,"MaterialIcons",null,!1)
+D.bAB=new A.a5(983334,"MaterialIcons",null,!1)
+D.bBN=new A.aF(D.bAB,null,null,null,null)
+D.bEC=new A.fa(null,null,null,"Nota",null,null,null,null,null,null,null,"Por qu\xe9 me equivoqu\xe9, qu\xe9 confund\xed y qu\xe9 debo recordar",null,null,null,null,null,!0,!0,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,C.rr,!0,null,null,null,null,null)
+D.bJl=x([C.zR,C.zQ,C.m2],A.N("w<G2>"))
+D.cO9=new A.fQ("Tus notas",null,O.Kk,null)
+D.d3x=new A.L("Nota guardada.",null,null,null,null,null,null,null,null,null,null)
+D.cSF=new A.xd(D.d3x,null,null,null,null,null,null,null,null,null,null,null,null,C.jj,!1,null,null,null,C.K,null)
+D.d3b=new A.L("Solo falladas estando seguro",null,null,null,null,null,null,null,null,null,null)
+D.d5h=new A.L("Practicar las falladas en la Reconquista",null,null,null,null,null,null,null,null,null,null)
+D.d6J=new A.L("Guardar nota",null,null,null,null,null,null,null,null,null,null)
+D.d6U=new A.L("Error",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["1FeQlHiWdW8qTEHC5uQ+Xkzj0jI="]=a.current})($__dart_deferred_initializers__);

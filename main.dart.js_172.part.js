@@ -1,13 +1,13 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var A,B,E,G,C={cQ5:function cQ5(){},
-dyY(){return new C.H6(null)},
-dHt(d){var x
+dyZ(){return new C.H6(null)},
+dHu(d){var x
 A:{x=null
 if(B.MQ===d||B.MR===d){x="Abrir registro"
 break A}if(B.MS===d){x="Ver clase"
 break A}if(B.MT===d){x="Simulador"
-break A}if(B.ahQ===d)break A}return x},
-dHu(d){var x
+break A}if(B.ahP===d)break A}return x},
+dHv(d){var x
 switch(d.a){case 0:x=B.Aw
 break
 case 1:x=B.oh
@@ -82,24 +82,24 @@ A.aI(w).bs("/simulador",null,y.X)
 break A}break A}},
 B(d){var x=null,w=A.aS(d),v=this.gaE(),u=v.U($.lk(),y.n)
 v.U($.y4(),y.o)
-return A.dx(A.e_(x,x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,D.d5Q,x,x,x,1,x,!0),x,new A.es(v.U($.dpk(),y._),new C.cme(this,u,w,d),x,y.q),x,!1,x,x)}}
+return A.dx(A.e_(x,x,x,!0,!0,x,x,1,x,x,x,!1,x,!1,x,x,x,x,!0,x,x,x,x,x,D.d5P,x,x,x,1,x,!0),x,new A.es(v.U($.dpl(),y._),new C.cme(this,u,w,d),x,y.q),x,!1,x,x)}}
 C.aDX.prototype={
-cG(d,e){var x,w,v,u,t,s,r,q,p=null,o=A.aS(d),n=A.d0d(e),m=e.U($.tN(),y.r).gq()
+cG(d,e){var x,w,v,u,t,s,r,q,p=null,o=A.aS(d),n=A.d0e(e),m=e.U($.tN(),y.r).gq()
 m=m==null?p:m.b
 x=new C.bA6(e.U($.aH(),y.H),d)
 w=A.o("\xbfCu\xe1ndo habla?",p,p,p,p,p,A.M(d).ok.x,p,p,p)
 v=y.p
 u=A.a([],v)
-for(t=n.a,s=0;s<4;++s){r=B.a86[s]
+for(t=n.a,s=0;s<4;++s){r=B.a85[s]
 u.push(A.lW(p,p,A.o(r.c,p,p,p,p,p,p,p,p,p),new C.bA4(x,n,r),t===r,p,p))}q=o.w
-u=A.a([w,B.ak,A.bZ(B.a4,u,B.a8,6,8),B.ak,A.o(t.d,p,p,p,p,p,A.ac(p,p,q,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],v)
+u=A.a([w,B.al,A.bZ(B.a4,u,B.a8,6,8),B.al,A.o(t.d,p,p,p,p,p,A.ac(p,p,q,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],v)
 if(m===!1)m=t===B.rh||t===B.w_
 else m=!1
-if(m)B.b.t(u,A.a([B.ak,A.o("Las apariciones del personaje est\xe1n desactivadas en Personalizaci\xf3n: mientras estudias no saldr\xe1, pero s\xed en los res\xfamenes, el simulador y esta pantalla.",p,p,p,p,p,A.ac(p,p,q,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],v))
+if(m)B.b.t(u,A.a([B.al,A.o("Las apariciones del personaje est\xe1n desactivadas en Personalizaci\xf3n: mientras estudias no saldr\xe1, pero s\xed en los res\xfamenes, el simulador y esta pantalla.",p,p,p,p,p,A.ac(p,p,q,p,p,p,p,p,p,p,p,12.5,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p)],v))
 u.push(B.S)
 m=A.o(A.b7L()?"Usa una voz en espa\xf1ol de tu navegador o de tu sistema, sin costo. Algunas voces del navegador (por ejemplo, las de Google en Chrome) funcionan por internet.":"Por ahora solo en la versi\xf3n web.",p,p,p,p,p,p,p,p,p)
 w=n.b&&A.b7L()
-u.push(A.j1(B.U,A.b7L()?new C.bA5(x,n):p,p,m,D.d6a,w))
+u.push(A.j1(B.U,A.b7L()?new C.bA5(x,n):p,p,m,D.d69,w))
 return A.W(u,B.F,p,B.i,B.j,0,B.k)}}
 var z=a.updateTypes([])
 C.cQ5.prototype={
@@ -124,26 +124,26 @@ w=d.a
 v=h.c
 u=v.w
 t=y.p
-t=A.a([new A.dU(A.W(A.a([A.aqT(420,w.d,A.aqU(w.c),w.b,0,96,x),B.an,A.o(x.b+" es tu mentor: paciente y exigente. Todo lo que te dice sale de tus datos con reglas fijas; no usa IA ni inventa informaci\xf3n m\xe9dica.",g,g,g,g,g,A.ac(g,g,u,g,g,g,g,g,g,g,g,12.5,g,g,g,g,g,!0,g,g,g,g,g,g,g,g),g,g,g)],t),B.F,g,B.i,B.j,0,B.k),B.b1,18,g,!1,g,g),B.d_,D.cOy,B.S],t)
+t=A.a([new A.dU(A.W(A.a([A.aqT(420,w.d,A.aqU(w.c),w.b,0,96,x),B.an,A.o(x.b+" es tu mentor: paciente y exigente. Todo lo que te dice sale de tus datos con reglas fijas; no usa IA ni inventa informaci\xf3n m\xe9dica.",g,g,g,g,g,A.ac(g,g,u,g,g,g,g,g,g,g,g,12.5,g,g,g,g,g,!0,g,g,g,g,g,g,g,g),g,g,g)],t),B.F,g,B.i,B.j,0,B.k),B.b1,18,g,!1,g,g),B.d_,D.cOx,B.S],t)
 for(x=d.b.a,x=A.dJ(x,0,A.fj(3,"count",y.S),A.a3(x).c),w=x.$ti,x=new A.aX(x,x.gu(0),w.i("aX<am.E>")),v=v.d,s=h.d,w=w.i("am.E");x.p();){r=x.d
 if(r==null)r=w.a(r)
 q=r.a
-t.push(new A.qg(g,g,g,g,B.cS,new A.eQ(A.aQ(E.d5_(q),v,g,g),A.o(r.b,g,g,g,g,g,g,g,g,g),A.o(r.c,g,g,g,g,g,g,g,g,g),A.ch(!1,A.o(E.d50(q),g,g,g,g,g,g,g,g,g),g,g,!0,g,g,new C.cmb(s,r),g,g),g,g,g,g,g,g,g,!0,g,g,g,!1,g,g,g,!1,g,g,g,g,g,g,g,g,!0,g,g),g))}t.push(B.d_)
-t.push(D.cOj)
+t.push(new A.qg(g,g,g,g,B.cS,new A.eQ(A.aQ(E.d50(q),v,g,g),A.o(r.b,g,g,g,g,g,g,g,g,g),A.o(r.c,g,g,g,g,g,g,g,g,g),A.ch(!1,A.o(E.d51(q),g,g,g,g,g,g,g,g,g),g,g,!0,g,g,new C.cmb(s,r),g,g),g,g,g,g,g,g,g,!0,g,g,g,!1,g,g,g,!1,g,g,g,g,g,g,g,g,!0,g,g),g))}t.push(B.d_)
+t.push(D.cOi)
 t.push(B.S)
 x=d.c
 if(x.length===0)t.push(A.o("A\xfan no hay datos suficientes para se\xf1alar lagunas. Aparecer\xe1n cuando falles tarjetas, clasifiques errores, expliques conceptos con el modo Feynman o uses el simulador.",g,g,g,g,g,A.ac(g,g,u,g,g,g,g,g,g,g,g,g,g,g,g,g,g,!0,g,g,g,g,g,g,g,g),g,g,g))
 for(w=x.length,p=0;p<x.length;x.length===w||(0,A.y)(x),++p){o=x[p]
 r=o.a
-q=A.aQ(C.dHu(r),v,g,g)
+q=A.aQ(C.dHv(r),v,g,g)
 n=A.o(o.b,g,g,g,g,g,g,g,g,g)
 m=A.o(o.c,g,g,g,g,g,g,g,g,g)
-l=C.dHt(r)
+l=C.dHu(r)
 A:{r=g
 if(l!=null){r=A.ch(!1,A.o(l,g,g,g,g,g,g,g,g,g),g,g,!0,g,g,new C.cmc(f,o),g,g)
 break A}break A}t.push(new A.qg(g,g,g,g,B.cS,new A.eQ(q,n,m,r,g,g,g,g,g,g,g,!0,g,g,g,!1,g,g,g,!1,g,g,g,g,g,g,g,g,!0,g,g),g))}t.push(B.d_)
-t.push(D.cOo)
-t.push(B.ak)
+t.push(D.cOn)
+t.push(B.al)
 t.push(A.o("Modo Feynman: explicas un concepto sin mirar, lo comparas con la tarjeta y te eval\xfaas en seis criterios. La calificaci\xf3n es tuya: la app no punt\xfaa por palabras que coincidan.",g,g,g,g,g,A.ac(g,g,u,g,g,g,g,g,g,g,g,13,g,g,g,g,g,!0,g,g,g,g,g,g,g,g),g,g,g))
 t.push(B.S)
 f=d.d
@@ -155,12 +155,12 @@ A.jx(A.io(A.a(A.az(v,"\r","\n").split("\n"),w),0),j)
 v=j.a
 i=B.c.T(B.c.iw(v.charCodeAt(0)==0?v:v))
 v=A.o(i.length===0?"(sin texto)":i,g,2,B.V,g,g,g,g,g,g)
-t.push(new A.qg(g,g,g,g,B.cS,new A.eQ(g,v,A.o(k.r>=3||k.f>=3?"La olvidas una y otra vez":"Fallada hace poco",g,g,g,g,g,g,g,g,g),A.ch(!1,D.d1g,g,g,!0,g,g,new C.cmd(s,k),g,g),g,g,g,g,g,g,g,!0,g,g,g,!1,g,g,g,!1,g,g,g,g,g,g,g,g,!0,g,g),g))}f=d.e
+t.push(new A.qg(g,g,g,g,B.cS,new A.eQ(g,v,A.o(k.r>=3||k.f>=3?"La olvidas una y otra vez":"Fallada hace poco",g,g,g,g,g,g,g,g,g),A.ch(!1,D.d1f,g,g,!0,g,g,new C.cmd(s,k),g,g),g,g,g,g,g,g,g,!0,g,g,g,!1,g,g,g,!1,g,g,g,g,g,g,g,g,!0,g,g),g))}f=d.e
 if(f>0){f=f===1?"1 explicaci\xf3n evaluada.":""+f+" explicaciones evaluadas."
 t.push(A.o(f,g,g,g,g,g,A.ac(g,g,u,g,g,g,g,g,g,g,g,12.5,g,g,g,g,g,!0,g,g,g,g,g,g,g,g),g,g,g))}t.push(B.d_)
-t.push(D.cOu)
+t.push(D.cOt)
 t.push(B.S)
-t.push(D.cx0)
+t.push(D.cx_)
 return A.eG(t,I.IG,g,!1)},
 $S:1750}
 C.cma.prototype={
@@ -168,7 +168,7 @@ $1(d){var x=this.a
 if(x.c!=null)x.bCe(this.b.a)},
 $S:4}
 C.cmb.prototype={
-$0(){return E.d51(this.a,this.b)},
+$0(){return E.d52(this.a,this.b)},
 $S:0}
 C.cmc.prototype={
 $0(){return this.a.buL(this.b)},
@@ -215,14 +215,14 @@ x(A.fo,[C.cmb,C.cmc,C.cmd])
 w(C.aDX,A.jZ)})()
 A.fv(b.typeUniverse,JSON.parse('{"H6":{"J":[],"f":[]},"aWm":{"a7":["H6"]},"aDX":{"J":[],"f":[]}}'))
 var y=(function rtii(){var x=A.N
-return{r:x("be<oo>"),_:x("be<wF>"),o:x("be<oB>"),q:x("es<wF>"),n:x("i3"),b:x("T<kc>"),s:x("w<h>"),p:x("w<f>"),N:x("wF"),H:x("eR"),S:x("e"),X:x("F?"),t:x("~")}})();(function constants(){D.cx0=new C.aDX(null)
-D.bAi=new A.a5(63647,"MaterialIcons",null,!1)
-D.cOj=new A.fQ("Tus lagunas",null,D.bAi,null)
-D.cOo=new A.fQ("Expl\xedcalo con tus palabras",null,F.Ka,null)
-D.cOu=new A.fQ("Ajustes del mentor",null,B.vb,null)
-D.cOy=new A.fQ("Para hoy",null,G.a_x,null)
-D.d1g=new A.L("Explicar",null,null,null,null,null,null,null,null,null,null)
-D.d5Q=new A.L("Mentor",null,null,null,null,null,null,null,null,null,null)
-D.d6a=new A.L("Leer sus mensajes en voz alta",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
-x($,"e76","dpk",()=>B.bv.$1$1(new C.cQ5(),y.N))})()};
-(a=>{a["dplMOC1XyvUwiXgWJw/XwJDP1ks="]=a.current})($__dart_deferred_initializers__);
+return{r:x("be<oo>"),_:x("be<wF>"),o:x("be<oB>"),q:x("es<wF>"),n:x("i2"),b:x("T<kc>"),s:x("w<h>"),p:x("w<f>"),N:x("wF"),H:x("eR"),S:x("e"),X:x("F?"),t:x("~")}})();(function constants(){D.cx_=new C.aDX(null)
+D.bAh=new A.a5(63647,"MaterialIcons",null,!1)
+D.cOi=new A.fQ("Tus lagunas",null,D.bAh,null)
+D.cOn=new A.fQ("Expl\xedcalo con tus palabras",null,F.Ka,null)
+D.cOt=new A.fQ("Ajustes del mentor",null,B.vb,null)
+D.cOx=new A.fQ("Para hoy",null,G.a_w,null)
+D.d1f=new A.L("Explicar",null,null,null,null,null,null,null,null,null,null)
+D.d5P=new A.L("Mentor",null,null,null,null,null,null,null,null,null,null)
+D.d69=new A.L("Leer sus mensajes en voz alta",null,null,null,null,null,null,null,null,null,null)})();(function lazyInitializers(){var x=a.lazyFinal
+x($,"e77","dpl",()=>B.bu.$1$1(new C.cQ5(),y.N))})()};
+(a=>{a["QWSfqUXeGI7jhEv93i/foPJ3Vwo="]=a.current})($__dart_deferred_initializers__);

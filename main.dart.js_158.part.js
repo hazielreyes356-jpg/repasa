@@ -1,6 +1,6 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,E,G,B={
-dsG(d,e){return new B.FL(e,d,null)},
+dsH(d,e){return new B.FL(e,d,null)},
 FL:function FL(d,e,f){this.d=d
 this.e=e
 this.a=f},
@@ -130,17 +130,17 @@ break
 case 6:case 1:return A.l(v,w)
 case 2:return A.k(t.at(-1),w)}})
 return A.m($async$Pe,w)},
-B(d){var x,w,v,u,t,s,r,q,p,o,n,m=this,l=null,k=A.aS(d),j=m.gaE().U($.q5(),y.r).gq(),i=m.w,h=A.aC(d,C.aW,y.w).w.a.a<600?12:24,g=m.y
+B(d){var x,w,v,u,t,s,r,q,p,o,n,m=this,l=null,k=A.aS(d),j=m.gaE().U($.q5(),y.r).gq(),i=m.w,h=A.aC(d,C.aU,y.w).w.a.a<600?12:24,g=m.y
 if(g!=null)x=(j==null?l:j.a.h(0,g))!=null
 else x=!1
-g=A.e_(l,l,l,!0,!0,l,l,1,l,l,l,!1,l,!1,l,l,l,l,!0,l,l,l,l,l,E.aJd,l,l,l,1,l,!0)
+g=A.e_(l,l,l,!0,!0,l,l,1,l,l,l,!1,l,!1,l,l,l,l,!0,l,l,l,l,l,E.aJc,l,l,l,1,l,!0)
 w=m.z
 if(w!=null)w=new A.f8(C.kN,"No se pudo abrir",w,l,l)
 else if(i==null)w=C.d4
 else{w=k.w
 v=A.o("Cada pregunta se convierte en una nota \xabB\xe1sica\xbb: el frente lleva el caso y el enunciado; el reverso, la respuesta correcta, la explicaci\xf3n, la perla y las referencias. Empiezan como tarjetas nuevas: el examen no les da historial.",l,l,l,l,l,A.ac(l,l,w,l,l,l,l,l,l,l,l,l,l,l,l,l,l,!0,l,l,l,l,l,l,l,l),l,l,l)
 u=x?m.y:l
-t=A.a([G.Xy],y.u)
+t=A.a([G.Xx],y.u)
 if(j!=null)for(s=j.lT(),r=s.length,q=y.d,p=0;p<s.length;s.length===r||(0,A.y)(s),++p){o=s[p].a.a
 t.push(new A.ba(o,A.o(j.rn(o),l,l,l,l,l,l,l,l,l),C.ai,l,q))}s=y.p
 t=A.a([v,C.a_,new A.cV("Mazo de destino",u,t,new B.c5K(m),l,y.U)],s)
@@ -172,14 +172,14 @@ p=s.h(0,"back")
 if(p==null)p=""
 o=y.p
 p=A.a([t,C.a3,new A.h1(r,l,l,C.Z,l),C.an,q,C.a3,new A.h1(p,l,l,C.Z,l)],o)
-for(n=0;n<3;++n){t=D.bIY[n]
+for(n=0;n<3;++n){t=D.bIX[n]
 m=t.a
 r=s.h(0,m)
 if((r==null?"":r).length!==0){t=A.o(t.b,l,l,l,l,l,new A.Z(!0,u,l,l,l,l,l,C.a6,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l),l,l,l)
 r=s.h(0,m)
 r.toString
-C.b.t(p,A.a([C.an,t,C.a3,new A.h1(r,l,l,C.Z,l)],o))}}if(f.e!=null)p.push(new A.cd(C.aK,l,l,A.hZ(D.bB4,l,D.d6E,new B.c5D(d,f),l),l))
-return new A.V(C.cS,new A.dU(A.a44(p,E.Y_,l,l,C.F,l,!1,j,v,l,l,w,l),H.zH,18,l,x,l,l),l)}}
+C.b.t(p,A.a([C.an,t,C.a3,new A.h1(r,l,l,C.Z,l)],o))}}if(f.e!=null)p.push(new A.cd(C.aK,l,l,A.hZ(D.bB3,l,D.d6D,new B.c5D(d,f),l),l))
+return new A.V(C.cS,new A.dU(A.a44(p,E.XZ,l,l,C.F,l,!1,j,v,l,l,w,l),H.zH,18,l,x,l,l),l)}}
 var z=a.updateTypes([])
 B.c5H.prototype={
 $0(){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j=this,i=j.a,h=i.w=j.b,g=i.x
@@ -248,11 +248,11 @@ w(A.ec,[B.c5E,B.c5G,B.c5K,B.c5C])})()
 A.fv(b.typeUniverse,JSON.parse('{"FL":{"J":[],"f":[]},"aQG":{"a7":["FL"]}}'))
 var y=(function rtii(){var x=A.N
 return{r:x("be<nj>"),d:x("ba<h?>"),u:x("w<ba<h?>>"),S:x("w<m3>"),P:x("w<UY>"),s:x("w<h>"),p:x("w<f>"),U:x("cV<h?>"),w:x("hf"),H:x("eR"),q:x("e"),X:x("F?"),n:x("~")}})();(function constants(){var x=a.makeConstList
-D.bAo=new A.a5(983092,"MaterialIcons",null,!0)
-D.bB4=new A.aF(D.bAo,18,null,null,null)
-D.cIf=new A.I("explanation","Explicaci\xf3n")
-D.cJd=new A.I("extra","Perla")
-D.cJV=new A.I("source","Referencias")
-D.bIY=x([D.cIf,D.cJd,D.cJV],A.N("w<+(h,h)>"))
-D.d6E=new A.L("Abrir la tarjeta que ya existe",null,null,null,null,null,null,null,null,null,null)})()};
-(a=>{a["nZQqs087+78rzHXBygJYNWXQkMg="]=a.current})($__dart_deferred_initializers__);
+D.bAn=new A.a5(983092,"MaterialIcons",null,!0)
+D.bB3=new A.aF(D.bAn,18,null,null,null)
+D.cIe=new A.I("explanation","Explicaci\xf3n")
+D.cJc=new A.I("extra","Perla")
+D.cJU=new A.I("source","Referencias")
+D.bIX=x([D.cIe,D.cJc,D.cJU],A.N("w<+(h,h)>"))
+D.d6D=new A.L("Abrir la tarjeta que ya existe",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["qz7+C0V0ny4v2cEdNWxqNHn9c1o="]=a.current})($__dart_deferred_initializers__);
